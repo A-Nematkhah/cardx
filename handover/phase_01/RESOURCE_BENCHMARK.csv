@@ -1,0 +1,17 @@
+arm,kind,steps,sac_update_iterations,wall_seconds,cpu_seconds,checkpoint_publish_seconds,restore_seconds,rollout_seconds,disk_bytes,boundary
+legacy_recorded,train,112,12,3.970241499977419,3.5625,1.8705087999987882,,,,including setup and checkpoint
+legacy_recorded,train,112,112,5.022374199994374,4.859375,1.6941752999846358,,,,including setup and checkpoint
+legacy_recorded,pure_warmed_sac_updates,,124,1.6019543999864254,,,,,,"post-warmup SB3 train calls, exclusive"
+explicit_recorded,train,224,124,6.270292599976528,6.125,3.541117699991446,,,,including setup and checkpoint
+explicit_recorded,pure_warmed_sac_updates,,124,1.6061683000589255,,,,,,"post-warmup SB3 train calls, exclusive"
+explicit_no_recorder,train,224,124,2.686150399997132,,,,,,no recorder and no checkpoint
+explicit_no_recorder,pure_warmed_sac_updates,,124,1.6332361998793203,,,,,,"post-warmup SB3 train calls, exclusive"
+snapshot_legacy_recorded,restore_and_fingerprint,,,1.9041491000098176,,,,,,full replay and prefix recovery plus hashes
+snapshot_explicit_recorded,restore_and_fingerprint,,,1.9129392000031658,,,,,,full replay and prefix recovery plus hashes
+evaluate_full,development,70,0,2.202099599991925,2.1875,,1.8590184999920893,0.3190998999925796,,two paired episodes
+evaluate_frozen,development,70,0,0.4281335000123363,0.421875,,0.049536499980604276,0.35881049997988157,,two paired episodes
+environment_only,environment_probe,128,0,0.5279397999984212,,,,,,fixed zero command; reset included
+legacy_recorded/step_000000000112_78453b60173c_b64065be,checkpoint_disk,,,,,,,,8535329,total checkpoint bytes
+legacy_recorded/step_000000000224_fa94f62a6387_7361ab71,checkpoint_disk,,,,,,,,8804941,total checkpoint bytes
+explicit_recorded/step_000000000112_78453b60173c_51f11d6d,checkpoint_disk,,,,,,,,8536054,total checkpoint bytes
+explicit_recorded/step_000000000224_fa94f62a6387_b0eee2dd,checkpoint_disk,,,,,,,,8805566,total checkpoint bytes

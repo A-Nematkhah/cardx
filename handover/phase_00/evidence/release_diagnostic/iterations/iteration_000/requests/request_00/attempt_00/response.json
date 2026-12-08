@@ -1,0 +1,10 @@
+{
+  "data": {
+    "status": "response",
+    "content": "```python\ndef compute_dense_reward(self, action, obs):\n    return np.linalg.norm(self.pre_obs[0:2] - self.pre_obs[4:6]) - np.linalg.norm(obs[0:2] - obs[4:6])\n```",
+    "usage": null,
+    "wall_seconds": 1.2100004823878407e-05,
+    "prompt_sha256": "7cfe79a74e15ad5c75d01673358a1ac77eb10fd879bcdbf954903d497eb6798f"
+  },
+  "sha256": "96f82eb41a654b03d7524ac3b0b426d69f18f27ffab2b06231f87b0dde3873bb"
+}

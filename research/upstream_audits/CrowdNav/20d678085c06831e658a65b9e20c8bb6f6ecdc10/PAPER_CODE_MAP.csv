@@ -1,0 +1,2 @@
+paper_id,commit_or_release,files_and_lines,mapping_decision
+arXiv:1809.08835,20d678085c06831e658a65b9e20c8bb6f6ecdc10,crowd_sim/envs/crowd_sim.py:317–416; LICENSE,swept relative segment and goal-at-endpoint differ from Native legacy

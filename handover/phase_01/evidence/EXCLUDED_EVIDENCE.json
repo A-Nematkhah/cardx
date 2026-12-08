@@ -1,0 +1,142 @@
+[
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000112_78453b60173c_b64065be/model.zip",
+    "bytes": 4298420,
+    "sha256": "57495948df2806721c75ef91fa926f018336155d131ce09958f783decae13490",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000112_78453b60173c_b64065be/replay.pkl.gz",
+    "bytes": 4186851,
+    "sha256": "43ee66f107acf56c3fb02f1ae72cc3978f75076872ccd19a382885049979cae8",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000112_78453b60173c_b64065be/state.pkl",
+    "bytes": 48675,
+    "sha256": "699f2017e0a361a07636966e3f3cdcf9d3bd6a4f2731e8ae09984114eaabcc54",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000224_fa94f62a6387_7361ab71/model.zip",
+    "bytes": 4298492,
+    "sha256": "80e8ab5f7aca5d9dcb6a75cce3ecc2126f2266178d567afd3b0e6fdab65330ef",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000224_fa94f62a6387_7361ab71/replay.pkl.gz",
+    "bytes": 4233465,
+    "sha256": "103c6f73f6aff3aa008d337745ec9cde98787e1614d8b2e2a16f005b642e7d54",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/checkpoints/step_000000000224_fa94f62a6387_7361ab71/state.pkl",
+    "bytes": 271600,
+    "sha256": "c2f3291314218310d77bbdaa1bf7aedc5cba89513336216b93c2174cd09dc652",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/transitions/shard-00000001.npz",
+    "bytes": 28566,
+    "sha256": "5abd36c7c716509a4a15473ade0d10065aecdddee796ef202511389db097b16e",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/transitions/shard-00000002.npz",
+    "bytes": 28669,
+    "sha256": "8cd34536838bb1f9861a0c81e3925fdbb5d5f8089eaee9c6cc1c7646f5dad46e",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/transitions/shard-00000003.npz",
+    "bytes": 28681,
+    "sha256": "ba3df87d66e2e672fc2363af81e1d3deffb22212bffcca69c45d0030b8c29162",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/legacy_recorded/transitions/shard-00000004.npz",
+    "bytes": 28656,
+    "sha256": "f22d7d1a1a36d468747a1db66becb7ec84acb9e986bcd2b53a6efc3bdf949d1c",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000112_78453b60173c_51f11d6d/model.zip",
+    "bytes": 4299145,
+    "sha256": "9449620b67a01c34b104cc28cdc89831c349ad3901c7907adb8fe1815ba4ec13",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000112_78453b60173c_51f11d6d/replay.pkl.gz",
+    "bytes": 4186851,
+    "sha256": "10b434c96e7e24a1bb343d452ada129d49af3b51573622a9a4da6fc0c8be677a",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000112_78453b60173c_51f11d6d/state.pkl",
+    "bytes": 48675,
+    "sha256": "c6e7e5e77ebdb43ea771109c3406d78d0ef3970552fdf4ca8ab5464f527d3478",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000224_fa94f62a6387_b0eee2dd/model.zip",
+    "bytes": 4299188,
+    "sha256": "90b7901d9d04cc7cb094ec3d4de52e5f26210e894c267f1e5b05df1d74e64b7b",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000224_fa94f62a6387_b0eee2dd/replay.pkl.gz",
+    "bytes": 4233465,
+    "sha256": "3f49e5a461b5e3fb4e305b3e7d5cb9c576fe00b41d8d0ad132729c1fc8c2750c",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/checkpoints/step_000000000224_fa94f62a6387_b0eee2dd/state.pkl",
+    "bytes": 271529,
+    "sha256": "f64649cfb0e8f44b28b99ae14452e472868ffa79a5ab34d0ce358484bcf098aa",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/transitions/shard-00000001.npz",
+    "bytes": 28566,
+    "sha256": "5abd36c7c716509a4a15473ade0d10065aecdddee796ef202511389db097b16e",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/transitions/shard-00000002.npz",
+    "bytes": 28669,
+    "sha256": "8cd34536838bb1f9861a0c81e3925fdbb5d5f8089eaee9c6cc1c7646f5dad46e",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/transitions/shard-00000003.npz",
+    "bytes": 28681,
+    "sha256": "ba3df87d66e2e672fc2363af81e1d3deffb22212bffcca69c45d0030b8c29162",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  },
+  {
+    "path": ".t/p1/explicit_recorded/transitions/shard-00000004.npz",
+    "bytes": 28656,
+    "sha256": "f22d7d1a1a36d468747a1db66becb7ec84acb9e986bcd2b53a6efc3bdf949d1c",
+    "reason": "binary/checkpoint/archive retained locally",
+    "recoverable": "with trusted Phase 1 runtime and matching identity"
+  }
+]

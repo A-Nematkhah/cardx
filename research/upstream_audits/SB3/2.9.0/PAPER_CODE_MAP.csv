@@ -1,0 +1,2 @@
+paper_id,commit_or_release,files_and_lines,mapping_decision
+arXiv:1812.05905,2.9.0,"stable_baselines3/sac/sac.py:91–120,162–295; stable_baselines3/sac/policies.py:214–350; stable_baselines3/common/vec_env/dummy_vec_env.py:61–72; stable_baselines3/common/buffers.py:270–322; stable_baselines3/common/off_policy_algorithm.py:367–410,449–498,565–583",same learner/space implementation; no copied algorithm

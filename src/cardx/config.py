@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import json
 
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
+from cardx.learner import SAC_PROFILES
 
 
 @dataclass(frozen=True)
@@ -15,13 +16,16 @@ class Config:
     validation_seed: int
     validation_episodes: int
     validation_start_case: int = 0
+    sac_profile: str = "legacy"
 
     def __post_init__(self):
-        values = tuple(vars(self).values())
+        values = (value for key, value in vars(self).items() if key != "sac_profile")
         if any(type(value) is not int or value < 0 for value in values):
             raise ValueError("Configuration values must be nonnegative integers")
         if min(self.steps, self.checkpoint_every, self.shard_size, self.threads, self.validation_episodes) < 1:
             raise ValueError("Steps, checkpoint interval, shard size, threads and episode count must be positive")
+        if self.sac_profile not in SAC_PROFILES:
+            raise ValueError("Unknown fixed SAC profile")
         if self.steps + 1 > CASE_SIZES["train"]:
             raise ValueError("Training reservation would wrap")
         if self.validation_start_case + self.validation_episodes > CASE_SIZES["val"]:

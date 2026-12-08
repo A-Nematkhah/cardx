@@ -1,0 +1,11 @@
+Baseline: cardx-foundation-v0.1@1c2720e9223eee67978da26f694685cb5384badf
+Branch: main
+Initial captured Git status: clean
+Post-audit tracked/unrelated status: clean
+Expected untracked deliverable: handover/
+Uncommitted source patch: none
+Audit start (Tehran): 2026-12-08T10:48:58+03:30
+Original repository: local CARD++ checkout named card-v1.0 at the same parent as cardx.
+Private remote account details were omitted.
+1c2720e9223eee67978da26f694685cb5384badf 2026-12-08T10:41:59+03:30 Pin source line endings and verify provenance digests
+0325259f8660699d53f087656f67202b5f674f97 2026-12-08T10:41:30+03:30 Establish independent CARD-X CrowdNav SAC foundation

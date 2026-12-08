@@ -1,0 +1,51 @@
+{
+  "adam_defaults_observed": {
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": null,
+    "capturable": false,
+    "differentiable": false,
+    "fused": null,
+    "decoupled_weight_decay": false
+  },
+  "actor_parameters": 96772,
+  "critic_parameters": 193026,
+  "target_critic_parameters": 193026,
+  "replay_shapes": {
+    "observations": [
+      1000000,
+      1,
+      116
+    ],
+    "next_observations": [
+      1000000,
+      1,
+      116
+    ],
+    "actions": [
+      1000000,
+      1,
+      2
+    ],
+    "rewards": [
+      1000000,
+      1
+    ],
+    "dones": [
+      1000000,
+      1
+    ],
+    "timeouts": [
+      1000000,
+      1
+    ]
+  },
+  "torch_interop_threads": 8
+}

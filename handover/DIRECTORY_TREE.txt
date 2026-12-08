@@ -1,0 +1,197 @@
+cardx/
+├── .git
+│   └──  [contents omitted]
+├── .gitattributes
+├── .gitignore
+├── .t
+│   ├── SB3-2026-12-08-10-35-30-090377
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-33-726052
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-38-110408
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-38-756683
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-38-988190
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-39-133459
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-48-547174
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-35-58-447179
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-28-856113
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-32-345864
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-36-523449
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-37-085979
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-37-303598
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-37-440294
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-46-278358
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-39-55-865416
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-11-591551
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-15-745370
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-20-427638
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-21-070765
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-21-390443
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-50-21-531792
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-52-07-249978
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-10-52-14-905825
+│   │   └──  [contents omitted]
+│   ├── SB3-2026-12-08-11-04-41-328915
+│   │   └──  [contents omitted]
+│   ├── audit-cli
+│   │   └──  [contents omitted]
+│   ├── audit-current-probe.json
+│   │   └──  [contents omitted]
+│   ├── audit-p
+│   │   └──  [contents omitted]
+│   ├── clean-pt
+│   │   └──  [contents omitted]
+│   ├── clean-tests.xml
+│   ├── install
+│   │   └──  [contents omitted]
+│   ├── isolated
+│   │   └──  [contents omitted]
+│   ├── pt
+│   │   └──  [contents omitted]
+│   ├── test-results.xml
+│   ├── torchinductor_<local>
+│   │   └──  [contents omitted]
+│   └── wheels
+│       ├── cardx-0.1.0-py3-none-any.whl
+│       └── pyrvo2-0.0.0-cp310-cp310-win_amd64.whl
+├── .venv-clean
+│   └──  [contents omitted]
+├── .venv
+│   └──  [contents omitted]
+├── LICENSE-CrowdNav.txt
+├── PROVENANCE.json
+├── README.md
+├── build
+│   └──  [contents omitted]
+├── configs
+│   └── native-h10-smoke.json
+├── docs
+│   ├── ARCHITECTURE.md
+│   ├── PARITY.json
+│   ├── READINESS_FA.md
+│   └── VERIFICATION.json
+├── pyproject.toml
+├── requirements-win-py310.txt
+├── runs
+│   └── verified-native
+│       ├── .writer.lock
+│       ├── checkpoint_link.json
+│       ├── checkpoints
+│       │   ├── step_000000000064_1c170ccfaa5a
+│       │   │   ├── checkpoint.json
+│       │   │   ├── model.zip
+│       │   │   ├── replay.pkl.gz
+│       │   │   └── state.pkl
+│       │   └── step_000000000128_06ac0392fcea
+│       │       ├── checkpoint.json
+│       │       ├── model.zip
+│       │       ├── replay.pkl.gz
+│       │       └── state.pkl
+│       ├── resources
+│       │   ├── training-1eadad8ddb244190a9c59e083103db12.json
+│       │   ├── training-42621fd4679f4067af7aa8f55b652310.json
+│       │   └── validation-62994b10e75d429393a4b384a007f456.json
+│       ├── run.json
+│       └── transitions
+│           ├── .writer.lock
+│           ├── manifest.json
+│           ├── shard-00000001.npz
+│           ├── shard-00000002.npz
+│           ├── shard-00000003.npz
+│           └── shard-00000004.npz
+├── src
+│   ├── cardx.egg-info
+│   │   └──  [contents omitted]
+│   └── cardx
+│       ├── __init__.py
+│       ├── _vendor
+│       │   ├── __init__.py
+│       │   ├── crowd_nav
+│       │   │   ├── __init__.py
+│       │   │   └── policy
+│       │   │       ├── __init__.py
+│       │   │       ├── orca.py
+│       │   │       ├── policy.py
+│       │   │       ├── policy_factory.py
+│       │   │       ├── social_force.py
+│       │   │       └── srnn.py
+│       │   └── crowd_sim
+│       │       ├── __init__.py
+│       │       └── envs
+│       │           ├── __init__.py
+│       │           ├── crowd_sim.py
+│       │           ├── crowd_sim_var_num.py
+│       │           └── utils
+│       │               ├── __init__.py
+│       │               ├── action.py
+│       │               ├── agent.py
+│       │               ├── human.py
+│       │               ├── info.py
+│       │               ├── robot.py
+│       │               └── state.py
+│       ├── checkpoint.py
+│       ├── cli.py
+│       ├── config.py
+│       ├── crowdnav.py
+│       ├── environment.py
+│       ├── evaluation.py
+│       ├── files.py
+│       ├── observation.py
+│       ├── recording.py
+│       ├── reward.py
+│       ├── run.py
+│       ├── safety.py
+│       ├── scenarios.py
+│       └── transitions.py
+├── tests
+│   ├── reference_parity.py
+│   ├── test_foundation.py
+│   └── test_transition_archive.py
+└── vendor
+    └── python-rvo2
+        ├── LICENSE
+        ├── MANIFEST.in
+        ├── build
+        │   └──  [contents omitted]
+        ├── pyproject.toml
+        ├── pyrvo2.egg-info
+        │   ├── PKG-INFO
+        │   ├── SOURCES.txt
+        │   ├── dependency_links.txt
+        │   └── top_level.txt
+        ├── setup.py
+        └── src
+            ├── Agent.cpp
+            ├── Agent.h
+            ├── Definitions.h
+            ├── KdTree.cpp
+            ├── KdTree.h
+            ├── Obstacle.cpp
+            ├── Obstacle.h
+            ├── RVO.h
+            ├── RVOSimulator.cpp
+            ├── RVOSimulator.h
+            ├── Vector2.h
+            ├── rvo2.cpp
+            └── rvo2.pyx

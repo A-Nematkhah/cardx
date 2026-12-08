@@ -1,0 +1,37 @@
+{
+  "reference_revision": "3dc38509a2ffd752aa7d9ed98cc9193a4825c697",
+  "matched": {
+    "learner_states": true,
+    "trajectories": true,
+    "validation": true
+  },
+  "trajectory_probes": [
+    {
+      "phase": "train",
+      "seed": 1,
+      "sha256": "89218dee399e73bd16435ef3915474cfd67377728a333ba7c4649095899f6a44",
+      "steps": 152
+    },
+    {
+      "phase": "val",
+      "seed": 980017,
+      "sha256": "e179ffc2444ce4928a479436fa1750eeeb732dad8ae4cffdc9ff194770ab937a",
+      "steps": 155
+    },
+    {
+      "phase": "train",
+      "seed": 7,
+      "sha256": "ebe49ab958fed38445b70c60e8d51178b64f6f440e6eca8126162dc2caaca83f",
+      "steps": 9
+    },
+    {
+      "phase": "val",
+      "seed": 980018,
+      "sha256": "496620b9153fecade0bdb8016c0e1d80acc7f1077d40316ac6d2029c4cc335a2",
+      "steps": 26
+    }
+  ],
+  "learner_checkpoints_compared": 45,
+  "learner_states_sha256": "0f7062260179842452e74d35b23ed037bbca5338af9b55e6fb6e6f903f74a07c",
+  "validation_cases": 2
+}

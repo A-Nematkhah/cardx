@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=78", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardx"
+version = "0.2.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "numpy==1.26.4",
+    "gym==0.15.7",
+    "gymnasium==1.3.0",
+    "stable-baselines3==2.9.0",
+    "torch==2.11.0",
+    "pyrvo2==0.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+cardx = "cardx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cardx = ["prompts/*.txt"]

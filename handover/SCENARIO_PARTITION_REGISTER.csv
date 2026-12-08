@@ -1,0 +1,7 @@
+role,sim_phase,seed,start_case,reserved_resets,effective_seeds,status
+train,train,1,0,129,2001 to 2129,active smoke reservation; worst-case resets
+validation,val,980017,0,1,980017,active smoke development validation only
+development,unset,,,,,role in API; current val consumed for development
+calibration,unset,,,,,role in API; no committed reservation
+final,not accessed,,,,,role in API only for audit; no panel contents consulted
+legacy simulator test,test,,,,offset 1000,capacity 500; no active CLI reservation

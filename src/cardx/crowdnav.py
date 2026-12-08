@@ -7,6 +7,7 @@ import gym
 import numpy as np
 from cardx._vendor.crowd_sim.envs.crowd_sim_var_num import CrowdSimVarNum
 from cardx.observation import MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, flatten_observation
+from cardx.resources import account_reset, account_step
 
 INFO_PREFIX = "convert_info/"
 
@@ -216,14 +217,16 @@ class CrowdNavEnv(gym.Env):
         return [seed]
 
     def reset(self):
+        account_reset(self._sim.phase)
         self._elapsed_steps = 0
         self._sim.reset(phase=self._sim.phase or "train")
         return flatten_observation(self._sim)
 
-    def step(self, action):
+    def step(self, action, *, budget_role=None):
         action = np.asarray(action, dtype=np.float32).reshape(2)
         # Map [-1,1] -> preferred-speed scaled holonomic velocity for clip_action.
         scaled = action * float(self._sim.robot.v_pref)
+        account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self._sim.phase))
         ob_dict, reward, done, info = self._sim.step(scaled)
         del ob_dict  # dict obs unused; we flatten from sim state
         self._elapsed_steps += 1

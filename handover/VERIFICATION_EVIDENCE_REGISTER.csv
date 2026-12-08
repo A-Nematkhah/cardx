@@ -1,0 +1,14 @@
+id,kind,outcome,packaged_evidence,limit
+E01,historical source artifact,7 passed 12.068 s,evidence/tests/historical-clean-tests.xml,elapsed on historical env
+E02,current failed attempt,5 passed 2 failed,evidence/tests/current.log,long Windows temp path; WinError 3
+E03,current native suite,7 passed 14.13 s,evidence/tests/short-path.log,short path; H10 CPU
+E04,current installed CLI,"64+64 train, 28 updates, 197 val steps",evidence/cli_smoke.json,one seed and one development validation episode
+E05,historical comparative parity,"four trajectories, 45 learner states, two validation cases matched",evidence/parity.json,pinned reference receipt; comparative execution not repeated
+E06,current source parity,42 reference comparisons; Native AST equals,evidence/provenance_comparison.json,13 vendor source inputs unpinned
+E07,current reward checks,ten executable direct Native examples,NATIVE_REWARD_EXAMPLES.csv,constructed states and boundaries
+E08,current dependencies,pip check; byte-equivalent isolated install,evidence/environment.json; evidence/tests/pip-check.txt,wheel already installed; no second clean build
+E09,current resources,"arrays, checkpoint timing, throughput probe and CLI costs",evidence/direct_measurements.json; RESOURCE_MEASUREMENTS.csv,short runs and single measurements
+E10,current verified record examples,"four active shards both 128-step smoke runs, examples exported",SAMPLE_TRANSITIONS.jsonl and evidence/smoke_runs/,NPZ archive retained locally
+E11,current exact continuation,bounded small synthetic reward control and real Native resume,source/tests/test_transition_archive.py#L75; evidence/tests/short-path.xml; evidence/cli_smoke.json,no hardware/version change or crash
+E12,current parity probe,four trajectory hashes and 45 learner-state digest match historical receipt,evidence/current_parity_probe.json,CARD-X side only; historical receipt has no per-case validation rows for this probe
+E13,current checkpoint file integrity,historical and current checkpoint payload hashes match manifests,evidence/checkpoint_file_integrity.json,integrity check reads bytes without deserializing

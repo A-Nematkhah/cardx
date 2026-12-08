@@ -1,0 +1,282 @@
+[
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/model.zip",
+    "bytes": 4298460,
+    "sha256": "eeb717af73a9d3ab2a7fe2ad707a488da151ecfb103c6f10be131c4c9633ea13",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/replay.pkl.gz",
+    "bytes": 4194576,
+    "sha256": "a1a5b073994a9a4d645ecdcae9e37e5d081812f012c5719dff66df42b58484d2",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/state.pkl",
+    "bytes": 22753,
+    "sha256": "196e7bd7faf09d47ab98527dfcaa9850978a709fe049203c528918c57aa65c8f",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/model.zip",
+    "bytes": 4298492,
+    "sha256": "ae314b9c8b3574c0314f7363bf88ce206303b074cd3f0e4416d2cb84d698d63a",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/replay.pkl.gz",
+    "bytes": 4245735,
+    "sha256": "b034dfdd5b7feeffa9178c8c2fceb48954f062c5ab5a52b6e5cc029245d65fc8",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/state.pkl",
+    "bytes": 354439,
+    "sha256": "f72a9bf8cadecd0c768a475f69bc15200d72afa1bcb1d12fbcabedacb4e88baf",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/transitions/shard-00000001.npz",
+    "bytes": 32085,
+    "sha256": "e10be25fc529432100c02b3f862ef0eae8f79b09d2019fafcb780f3654695d98",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/transitions/shard-00000002.npz",
+    "bytes": 32211,
+    "sha256": "8a7c8fb870354fcde1bd12a48b8fd9223d2700a3fdad3fdc19babad09bef1aef",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/transitions/shard-00000003.npz",
+    "bytes": 32221,
+    "sha256": "2e945a24403b04b6807be6170c687d4e11602585823cac5c1bba3f6887b82393",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_000/training/seed_1/transitions/shard-00000004.npz",
+    "bytes": 32146,
+    "sha256": "690025a25d5a9d81efcd2b05d5e401b6ad6a67159c78bc2afd979d2a3757e709",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_7880c3cff2a1/model.zip",
+    "bytes": 4298489,
+    "sha256": "fb08f6ca08f87c3feb3bf0e744ec46c129aec34f40d598c89c8f55b2380da65d",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_7880c3cff2a1/replay.pkl.gz",
+    "bytes": 4194567,
+    "sha256": "8a8d69a6b45e01f24f57eec2839eab402977f328024aff5ed450663be744483a",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_7880c3cff2a1/state.pkl",
+    "bytes": 22753,
+    "sha256": "d62ce98b0b9221088856ec6cef5534cd667d97e81b1c840b6b8286f4d4bdd0ff",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_b7b3c5b810c4/model.zip",
+    "bytes": 4298492,
+    "sha256": "280e2211f6032dae62511047f4aa40b84dc6e15cfa46762b58ce28afb58faafc",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_b7b3c5b810c4/replay.pkl.gz",
+    "bytes": 4245586,
+    "sha256": "ea10cc124735cde00a643e1b4a791925ce1da73833b330f5431cc45d99931855",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_b7b3c5b810c4/state.pkl",
+    "bytes": 354439,
+    "sha256": "f2e61363058e88e5f12b493e8a5f2c48e6d219d148d378635c0e841f57f17377",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/transitions/shard-00000001.npz",
+    "bytes": 32085,
+    "sha256": "e10be25fc529432100c02b3f862ef0eae8f79b09d2019fafcb780f3654695d98",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/transitions/shard-00000002.npz",
+    "bytes": 32200,
+    "sha256": "5431c29ea7d54ae61f379cab58f0de3d2e5ad23dba0a76e1c642651f66d8b6e1",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/transitions/shard-00000003.npz",
+    "bytes": 32171,
+    "sha256": "4de56844c901cf7e72fc94f4e41ccf6ebc731230b90c81f6c86bfdd51a87dfb6",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-verified/iterations/iteration_001/training/seed_1/transitions/shard-00000004.npz",
+    "bytes": 32151,
+    "sha256": "debd18972fa25a8bb54f82be3e69b76623a280460a155ff1f589d88a205bb032",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/model.zip",
+    "bytes": 4298460,
+    "sha256": "2a9463188b36007e75b26b791c0bac79f24a6926c62f2a205af289a542f628a5",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/replay.pkl.gz",
+    "bytes": 4194576,
+    "sha256": "286a65228edf770bf8faa11b19c7c11b6e1fed160e375c683d311f7d8e4c5c25",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/state.pkl",
+    "bytes": 15084,
+    "sha256": "552b04341f07126942e471fdbe1acc902d7e2f3e43efbd0ad02b07266b6f4909",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/model.zip",
+    "bytes": 4298492,
+    "sha256": "4aec6c812a680112f3853e7d94d04f70b03aedb406cae2c590236f0e70182c28",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/replay.pkl.gz",
+    "bytes": 4245735,
+    "sha256": "032dee8aec7c004d3f9eebecfe15e435c0fde50b363db724eac738db8cb7d800",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/checkpoints/step_000000000256_41b25babd841/state.pkl",
+    "bytes": 20509,
+    "sha256": "5322ce6ddc428c9f0b81c26d8caebba9cb445036ed4cef69fd2d1cffd692b1ec",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/transitions/shard-00000001.npz",
+    "bytes": 32085,
+    "sha256": "e10be25fc529432100c02b3f862ef0eae8f79b09d2019fafcb780f3654695d98",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/transitions/shard-00000002.npz",
+    "bytes": 32211,
+    "sha256": "8a7c8fb870354fcde1bd12a48b8fd9223d2700a3fdad3fdc19babad09bef1aef",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/transitions/shard-00000003.npz",
+    "bytes": 32221,
+    "sha256": "2e945a24403b04b6807be6170c687d4e11602585823cac5c1bba3f6887b82393",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_000/training/seed_1/transitions/shard-00000004.npz",
+    "bytes": 32146,
+    "sha256": "690025a25d5a9d81efcd2b05d5e401b6ad6a67159c78bc2afd979d2a3757e709",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/model.zip",
+    "bytes": 4298489,
+    "sha256": "8e2773688e5bb3745890afd267a9990d41428337866af81ea100e82ad926c007",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/replay.pkl.gz",
+    "bytes": 4194576,
+    "sha256": "1220593d8ae5275b4dabd7a88d7d8da98500d740e5152bbb6cfe3fd96d30ac24",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000128_9c770706a9ea/state.pkl",
+    "bytes": 15084,
+    "sha256": "73412485efff4577e328a3032d8e5469e6e2bb38dbae854761e5e9609d324123",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_41b25babd841/model.zip",
+    "bytes": 4298492,
+    "sha256": "5be035d45a3900ffce1d06ef028c69929e0f1488b6dbe6ee309195fa2aeb37f2",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_41b25babd841/replay.pkl.gz",
+    "bytes": 4245735,
+    "sha256": "f1bcd2f1cf79ef3be5213831860aa4f1afdba90e371578fe0724d7862f1fbe87",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/checkpoints/step_000000000256_41b25babd841/state.pkl",
+    "bytes": 20509,
+    "sha256": "db54bb0e6ed099caedf0a2586c5da43f9a0a3e48eaeddfa34c481ec57359b844",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/transitions/shard-00000001.npz",
+    "bytes": 32085,
+    "sha256": "e10be25fc529432100c02b3f862ef0eae8f79b09d2019fafcb780f3654695d98",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/transitions/shard-00000002.npz",
+    "bytes": 32211,
+    "sha256": "8a7c8fb870354fcde1bd12a48b8fd9223d2700a3fdad3fdc19babad09bef1aef",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/transitions/shard-00000003.npz",
+    "bytes": 32221,
+    "sha256": "2e945a24403b04b6807be6170c687d4e11602585823cac5c1bba3f6887b82393",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  },
+  {
+    "path": "runs/vanilla-v02-smoke/iterations/iteration_001/training/seed_1/transitions/shard-00000004.npz",
+    "bytes": 32146,
+    "sha256": "690025a25d5a9d81efcd2b05d5e401b6ad6a67159c78bc2afd979d2a3757e709",
+    "reason": "large or trusted binary; payload checks packaged",
+    "recovery": "available locally; model/replay/state require matching trusted runtime"
+  }
+]

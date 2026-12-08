@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "freeze_id": "phase-00-engineering-v1",
+  "source_commit": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "scope": "Phase 0 audit evidence only; no scientific protocol freeze",
+  "plan_sha256": "2d0e682a9b30119ea1d6d334a4e4cf1f8090902d29a62ca7a0defff9f887d5d9",
+  "matched_smoke_config_canonical_sha256": "dfc7e6869385d12ef5e2502e6d0556e986bcbabe426641891c070ff193ddd271",
+  "data_access_policy": {
+    "training": "bounded existing regression fixtures; archived evidence",
+    "development": "bound historical smoke receipts and existing fixture evaluations",
+    "calibration": "closed",
+    "validation_research": "closed",
+    "final_held_out": "sealed, no access or materialization",
+    "original_CARDPP": "out of audit execution scope"
+  },
+  "authorization_scope": {
+    "phase_0": "complete",
+    "phase_1": "awaiting explicit user approval",
+    "LLM_network_or_spend": false,
+    "remote_push": false
+  },
+  "freeze_payload_sha256": "fcf881307a01dd2073b383c5d08562fa3c3a2be982e0119306f01f38b491a79b"
+}

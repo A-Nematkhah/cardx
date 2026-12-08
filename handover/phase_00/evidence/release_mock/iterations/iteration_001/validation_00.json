@@ -1,0 +1,16 @@
+{
+  "data": {
+    "request": 0,
+    "kind": "refine",
+    "status": "valid",
+    "probes": {
+      "normal": 0.20000000298023224,
+      "goal": 2.9000000953674316,
+      "near_human": 0.057500001043081284,
+      "overlap": 0.0,
+      "stationary_timeout_proxy": 0.0
+    },
+    "reward_sha256": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83"
+  },
+  "sha256": "a1388abea4a64f6dd90b7369edbe29f959d4455bb5d52612839255923dbb99f9"
+}

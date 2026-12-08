@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="7" time="4.939" timestamp="2026-12-08T10:49:45.298262+03:30" hostname="redacted"><testcase classname="tests.test_foundation" name="test_scenario_budget_and_disjoint_reservations" time="0.001" /><testcase classname="tests.test_foundation" name="test_finite_reward_contract" time="0.001" /><testcase classname="tests.test_foundation" name="test_native_entry_points_resume_and_validate" time="1.661"><failure message="FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_native_entry_points_resum0\\run\\checkpoints\\step_000000000058_fe6642be201e.3c536d35744b473ca18ad80412f20606.partial'">self = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8c42569b-38aa-4e7e-9...st_native_entry_points_resum0/run/checkpoints/step_000000000058_fe6642be201e.3c536d35744b473ca18ad80412f20606.partial')
+mode = 511, parents = True, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_native_entry_points_resum0\\run\\checkpoints\\step_000000000058_fe6642be201e.3c536d35744b473ca18ad80412f20606.partial'
+
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1175: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/[SANDBOX]/Temp/cardx-audit-6fe93e4e/p/test_native_entry_points_resum0')
+
+    def test_native_entry_points_resume_and_validate(tmp_path):
+        configuration = tmp_path / "config.json"
+        configuration.write_text(json.dumps(vars(Config(1, 116, 58, 29, 1, 980017, 1))), encoding="utf-8")
+        run = tmp_path / "run"
+&gt;       assert train(run, config_file=configuration, until=58)["end_step"] == 58
+
+tests\test_foundation.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-clean\lib\site-packages\cardx\run.py:93: in train
+    return _advance_run(root, config, reward, identity, target, clock)
+.venv-clean\lib\site-packages\cardx\run.py:118: in _advance_run
+    publish_checkpoint(model, root, identity, recorder)
+.venv-clean\lib\site-packages\cardx\recording.py:43: in publish_checkpoint
+    manifest = save_checkpoint(model, path, identity)
+.venv-clean\lib\site-packages\cardx\checkpoint.py:202: in save_checkpoint
+    staging.mkdir(parents=True)
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1180: in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8c42569b-38aa-4e7e-9...st_native_entry_points_resum0/run/checkpoints/step_000000000058_fe6642be201e.3c536d35744b473ca18ad80412f20606.partial')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_native_entry_points_resum0\\run\\checkpoints\\step_000000000058_fe6642be201e.3c536d35744b473ca18ad80412f20606.partial'
+
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1175: FileNotFoundError</failure></testcase><testcase classname="tests.test_transition_archive" name="test_interrupt_and_resume_keep_a_single_active_lineage" time="0.065" /><testcase classname="tests.test_transition_archive" name="test_corrupt_shard_is_rejected_on_read_and_resume" time="0.021" /><testcase classname="tests.test_transition_archive" name="test_episode_boundaries_and_numeric_relabeling" time="0.031" /><testcase classname="tests.test_transition_archive" name="test_recording_preserves_training_and_checkpoint_continuation" time="0.785"><failure message="FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_recording_preserves_train0\\capture\\checkpoints\\step_000000000014_3d38f223fc1a.28d479ccd0c044329cae06e4a53e0042.partial'">self = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8c42569b-38aa-4e7e-9...ecording_preserves_train0/capture/checkpoints/step_000000000014_3d38f223fc1a.28d479ccd0c044329cae06e4a53e0042.partial')
+mode = 511, parents = True, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_recording_preserves_train0\\capture\\checkpoints\\step_000000000014_3d38f223fc1a.28d479ccd0c044329cae06e4a53e0042.partial'
+
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1175: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/[SANDBOX]/Temp/cardx-audit-6fe93e4e/p/test_recording_preserves_train0')
+
+    def test_recording_preserves_training_and_checkpoint_continuation(tmp_path):
+        pytest.importorskip("stable_baselines3")
+        from stable_baselines3 import SAC
+        import torch
+    
+        from cardx.reward import compile_numeric_reward
+        from cardx.checkpoint import (
+            PilotEnvironment, advance, fingerprint, replay_fingerprint, restore_checkpoint,
+            rng_state, simulator_fingerprint,
+        )
+        from cardx.recording import (
+            TrainingObserver, checkpoint_link, publish_checkpoint,
+        )
+    
+        def make_env():
+            env = PilotEnvironment("train", SEED, compile_numeric_reward(REWARD))
+            env.env.max_episode_steps = 9
+            return env
+    
+        def make_model(env):
+            return SAC("MlpPolicy", env, device="cpu", seed=SEED,
+                       buffer_size=128, batch_size=8, learning_starts=4)
+    
+        def bind(env, recorder, resumed=False):
+            observer = TrainingObserver(recorder)
+            if resumed:
+                observer.reset(env, env.previous_obs)
+            env.reset_observer = observer.reset
+            env.step_observer = observer.step
+    
+        def snapshot(model, env):
+            return {
+                "model": fingerprint(model.get_parameters()),
+                "entropy": fingerprint(model.log_ent_coef),
+                "replay": replay_fingerprint(model.replay_buffer),
+                "rng": fingerprint(rng_state()),
+                "observation": fingerprint(model._last_obs),
+                "simulator": simulator_fingerprint(env),
+                "space_rng": fingerprint(model.action_space.np_random.bit_generator.state),
+                "updates": model._n_updates,
+            }
+    
+        old_threads = torch.get_num_threads()
+        old_mode = torch.are_deterministic_algorithms_enabled()
+        torch.set_num_threads(1)
+        torch.use_deterministic_algorithms(True)
+        envs = []
+        try:
+            env = make_env()
+            envs.append(env)
+            control = make_model(env)
+            states = []
+            advance(control, 45, horizon=45, after_update=lambda model: states.append(snapshot(model, env)))
+            path = tmp_path / "capture"
+            path.mkdir()
+            root = path / "transitions"
+            identity = {"reward": "test"}
+            env = make_env()
+            envs.append(env)
+            model = make_model(env)
+            observed = []
+            with open_recorder(root, identity, shard_size=7) as recorder:
+                bind(env, recorder)
+                advance(model, 14, horizon=45, after_update=lambda model: observed.append(snapshot(model, env)))
+&gt;               checkpoint = publish_checkpoint(model, path, identity, recorder)
+
+tests\test_transition_archive.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-clean\lib\site-packages\cardx\recording.py:43: in publish_checkpoint
+    manifest = save_checkpoint(model, path, identity)
+.venv-clean\lib\site-packages\cardx\checkpoint.py:202: in save_checkpoint
+    staging.mkdir(parents=True)
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1180: in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('[USER_PROFILE]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8c42569b-38aa-4e7e-9...ecording_preserves_train0/capture/checkpoints/step_000000000014_3d38f223fc1a.28d479ccd0c044329cae06e4a53e0042.partial')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: '[USER_PROFILE]\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\[SANDBOX]\\Temp\\cardx-audit-6fe93e4e\\p\\test_recording_preserves_train0\\capture\\checkpoints\\step_000000000014_3d38f223fc1a.28d479ccd0c044329cae06e4a53e0042.partial'
+
+[USER_PROFILE]\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1175: FileNotFoundError</failure></testcase></testsuite></testsuites>

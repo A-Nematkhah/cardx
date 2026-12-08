@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "project": "CARD-X",
+  "updated_at": "2026-12-08T14:46:10+03:30",
+  "phase": 1,
+  "phase_status": "COMPLETE_AWAITING_USER_ACCEPTANCE",
+  "branch": "feature/vanilla-reward-discovery",
+  "source_commit": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
+  "baseline_version": "0.2.0",
+  "verified_release_runtime_sha256": "7c486fb1590c2c71dea2e55b3338ad5d69c4265db2c30f8389a1d526ff75a3f0",
+  "acceptance": {
+    "phase_1_engineering": "GO_BOUNDED_CPU_CONTRACT",
+    "scientific_native_baseline": "NO_GO",
+    "real_llm_integration": "NOT_VERIFIED",
+    "phase_2": "WAITING_FOR_USER_APPROVAL"
+  },
+  "current_approved_budget": {
+    "phase_0": "closed",
+    "additional_smoke_steps": 0,
+    "real_llm_requests": 0,
+    "phase_1": "closed after authorized execution",
+    "phase_2": null
+  },
+  "counters": {
+    "official_mock_smoke_historical": {
+      "training_receipted_steps": 512,
+      "training_archive_attempted_steps": 512,
+      "training_archive_active_steps": 512,
+      "development_evaluation_receipted_steps": 606,
+      "learner_optimizer_iterations": 312,
+      "process_cpu_seconds_successful_train_eval": 19.0,
+      "train_eval_wall_seconds_successful_receipts": 19.394309199997224,
+      "published_checkpoint_seconds_subset_of_training": 7.223168400028953,
+      "checkpoint_time_receipts_available": true,
+      "experiment_wall_seconds_cumulative_includes_resumes_if_present": 19.921914599981392,
+      "mock_requests": 2,
+      "reserved_token_proxy": 6743,
+      "paid_provider_requests": 0,
+      "provider_tokens": null,
+      "usd": 0,
+      "peak_rss_bytes": null,
+      "iteration_disk_bytes": 35132020
+    },
+    "current_regression": {
+      "phase": 0,
+      "attempt_id": "P00-REGRESSION",
+      "origin": "fresh tests, not a standalone smoke",
+      "status": "23 passed",
+      "train_environment_steps_attempted": 660,
+      "train_active_archive_steps": 609,
+      "discarded_archived_steps": 6,
+      "unrecorded_control_training_steps": 45,
+      "learner_optimizer_iterations_all_fixtures": 352,
+      "development_evaluation_steps_attempted": 336,
+      "checkpoint_reconstruction_steps_attempted": 387,
+      "mock_generations": 7,
+      "fake_provider_transport_calls": 1,
+      "wall_seconds": 32.8208266000147,
+      "process_cpu_seconds": 31.6875,
+      "peak_working_set_bytes": 2642513920,
+      "scratch_bytes_after": 54282911,
+      "paid_provider_requests": 0,
+      "provider_tokens": null,
+      "usd": 0,
+      "evidence": "handover/phase_00/evidence/REGRESSION_RESOURCES.json"
+    },
+    "standalone_smoke_runs_started_in_phase_0": 0,
+    "final_episodes": 0,
+    "phase_1": {
+      "attempted": {
+        "train_probe": 1668,
+        "development": 818,
+        "reconstruction": 697
+      },
+      "committed": {
+        "train_probe": 1140,
+        "development": 476,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 380,
+        "development": 1182,
+        "reconstruction": 903
+      },
+      "unknown_reserved": {},
+      "reset_calls": 68,
+      "updates_started": 765,
+      "updates_completed": 765,
+      "wall_seconds": 79.44220889997086,
+      "cpu_seconds": 60.21875,
+      "checkpoint_seconds": 17.767397599905962,
+      "peak_working_set_bytes": 3601227776
+    }
+  },
+  "checkpoints": [
+    {
+      "run": "workspace_complete",
+      "candidate": "iteration_000",
+      "checkpoint": "step_000000000256_41b25babd841",
+      "checkpoint_file_hashes": {
+        "model.zip": "ae314b9c8b3574c0314f7363bf88ce206303b074cd3f0e4416d2cb84d698d63a",
+        "replay.pkl.gz": "b034dfdd5b7feeffa9178c8c2fceb48954f062c5ab5a52b6e5cc029245d65fc8",
+        "state.pkl": "f72a9bf8cadecd0c768a475f69bc15200d72afa1bcb1d12fbcabedacb4e88baf"
+      },
+      "verified_payloads": [
+        "model.zip",
+        "replay.pkl.gz",
+        "state.pkl"
+      ],
+      "active_steps": 256,
+      "optimizer_iterations": 156,
+      "online_offline_float32_mismatches": 0,
+      "archived_result": "complete"
+    },
+    {
+      "run": "workspace_complete",
+      "candidate": "iteration_001",
+      "checkpoint": "step_000000000256_b7b3c5b810c4",
+      "checkpoint_file_hashes": {
+        "model.zip": "280e2211f6032dae62511047f4aa40b84dc6e15cfa46762b58ce28afb58faafc",
+        "replay.pkl.gz": "ea10cc124735cde00a643e1b4a791925ce1da73833b330f5431cc45d99931855",
+        "state.pkl": "f2e61363058e88e5f12b493e8a5f2c48e6d219d148d378635c0e841f57f17377"
+      },
+      "verified_payloads": [
+        "model.zip",
+        "replay.pkl.gz",
+        "state.pkl"
+      ],
+      "active_steps": 256,
+      "optimizer_iterations": 156,
+      "online_offline_float32_mismatches": 0,
+      "archived_result": "complete"
+    },
+    {
+      "run": "workspace_diagnostic",
+      "candidate": "iteration_000",
+      "checkpoint": "step_000000000256_41b25babd841",
+      "checkpoint_file_hashes": {
+        "model.zip": "4aec6c812a680112f3853e7d94d04f70b03aedb406cae2c590236f0e70182c28",
+        "replay.pkl.gz": "032dee8aec7c004d3f9eebecfe15e435c0fde50b363db724eac738db8cb7d800",
+        "state.pkl": "5322ce6ddc428c9f0b81c26d8caebba9cb445036ed4cef69fd2d1cffd692b1ec"
+      },
+      "verified_payloads": [
+        "model.zip",
+        "replay.pkl.gz",
+        "state.pkl"
+      ],
+      "active_steps": 256,
+      "optimizer_iterations": 156,
+      "online_offline_float32_mismatches": 0,
+      "archived_result": "failed"
+    },
+    {
+      "run": "workspace_diagnostic",
+      "candidate": "iteration_001",
+      "checkpoint": "step_000000000256_41b25babd841",
+      "checkpoint_file_hashes": {
+        "model.zip": "5be035d45a3900ffce1d06ef028c69929e0f1488b6dbe6ee309195fa2aeb37f2",
+        "replay.pkl.gz": "f1bcd2f1cf79ef3be5213831860aa4f1afdba90e371578fe0724d7862f1fbe87",
+        "state.pkl": "db54bb0e6ed099caedf0a2586c5da43f9a0a3e48eaeddfa34c481ec57359b844"
+      },
+      "verified_payloads": [
+        "model.zip",
+        "replay.pkl.gz",
+        "state.pkl"
+      ],
+      "active_steps": 256,
+      "optimizer_iterations": 156,
+      "online_offline_float32_mismatches": 0,
+      "archived_result": "failed"
+    }
+  ],
+  "blockers": [
+    "Native long-horizon performance and scientific estimands not qualified",
+    "Live LLM service not verified or authorized",
+    "Peak resource guard sampling and pure recorder overhead require more evidence for long runs"
+  ],
+  "next_action": "WAIT_FOR_EXPLICIT_PHASE_2_AUTHORIZATION",
+  "proposed_phase_1_budget": {
+    "status": "not authorized",
+    "training_and_environment_probe_steps": 2048,
+    "development_eval_steps": 2000,
+    "checkpoint_reconstruction_steps": 1600,
+    "max_benchmark_active_seconds": 1800,
+    "max_api_requests": 0,
+    "max_local_llm": 0,
+    "final_heldout_access_allowed": false
+  },
+  "report": "handover/phase_01/PHASE_01_REPORT_FA.md",
+  "review_zip": "handover/phase_01/CARDX_Phase_01_Review.zip",
+  "phase_0_acceptance_record": {
+    "status": "COMPLETE_AWAITING_USER_ACCEPTANCE",
+    "acceptance": {
+      "mock_pipeline": "GO",
+      "foundation_regressions": "GO",
+      "same_runtime_controlled_resume": "GO",
+      "resource_accounting": "CONDITIONAL_GO",
+      "real_llm_integration": "NOT_VERIFIED",
+      "scientific_baseline": "NO_GO",
+      "phase_1": "WAITING_FOR_USER_APPROVAL"
+    },
+    "report": "handover/phase_00/PHASE_00_REPORT_FA.md",
+    "review_zip": "handover/phase_00/CARDX_Phase_00_Review.zip",
+    "blockers": [
+      "Live provider interoperability and usage not verified",
+      "Scientific Native/Vanilla long-horizon matched outcomes not qualified",
+      "Crash during publication, runtime byte identity portability and failed work resource accounting",
+      "Independent event semantics and complete scientific panel registry remain pending"
+    ]
+  },
+  "phase_1_authorization": {
+    "train_probe": 2048,
+    "development": 2000,
+    "reconstruction": 1600,
+    "device": "cpu",
+    "external_llm_requests": 0,
+    "final_access": false
+  },
+  "proposed_phase_2_budget": {
+    "status": "proposal_only",
+    "training_steps": 100000,
+    "evaluation_steps": 16000,
+    "reconstruction_steps": 1000,
+    "development_episodes": 80,
+    "cpu_only": true,
+    "external_llm_requests": 0,
+    "final_panel": false,
+    "max_active_wall_seconds": 6000,
+    "max_artifact_gib": 6
+  },
+  "baseline_development_revision": "v0.3-pre"
+}

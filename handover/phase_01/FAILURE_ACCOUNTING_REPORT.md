@@ -1,0 +1,13 @@
+# Failure accounting and recovery
+
+A reservation is opened under an operating-system writer lock. The journal appends and syncs the attempt, caps and metadata before dispatch. The simulator gateway charges once just before calling the real simulator. Training/probe, development and reconstruction use separate limits. Resets count separately. An exception is charged even when no successor or receipt was produced. A successful update counts when SB3 returns.
+
+Checkpoint publication marks newly linked training rows as committed. Evaluation rows become committed after the receipt is written. The remaining calls include matched reference paths, an unrecorded control, observer fixtures and reconstruction. They are not all wasted work. Settlements include wall/CPU time, scratch size, process peak working set and checkpoint publication time when measured.
+
+A process that exits without a durable settlement leaves its outstanding upper reservation charged. A subordinate receipt survives and can establish a lower bound for later reconciliation. It does not release a reservation automatically. Malformed journals block dispatch. Physical memory and disk are checked at admission and sampled every 32 interactions. Sampling does not establish the exact peak artifact size or a sub-sample RSS bound.
+
+The writer flushes transitions, records the pending cursor/destination, stages and syncs checkpoint files, renames the directory and atomically replaces the link. An orphan is promoted only after checking every checkpoint payload and active shard hashes against the software/reward identity and recorder head. Incomplete staging is retained. A corrupt orphan does not replace the prior link. Policy-only restore verifies and loads the trusted model and identity while excluding unused replay/state payloads. Full resume verifies those payloads too.
+
+Actual child processes exited at three checkpoint windows with synthetic payloads and real publication code. Before a bundle was complete the old link remained usable. After bundle completion the valid orphan was promoted. After linking, repeated recovery was idempotent. Two additional child fixtures exited before and after writing a training receipt. The after-receipt file survived and both unknown reservations stayed charged. Synthetic faults consumed zero real simulator steps. No hardware power-loss tolerance was tested.
+
+The live journal settled every real attempt: 1,668 train/probe, 818 development, 697 reconstruction, 68 resets and 765 completed learner iterations. Three optimizers are called per successful auto-temperature iteration in this pinned configuration, yielding 2,295 inferred individual calls. [Budget settlement](evidence/budget_totals.json)

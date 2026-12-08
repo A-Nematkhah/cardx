@@ -1,0 +1,32 @@
+{
+  "branch": "feature/vanilla-reward-discovery",
+  "commit": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "foundation_tag": "foundation-v0.1",
+  "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
+  "tracked_status_at_start_and_end": "clean",
+  "preexisting_untracked": [
+    "CARDX_Master_Implementation_Plan_v1.0.md",
+    "handover/"
+  ],
+  "added_deliverables": [
+    "research/master_plan/",
+    "handover/phase_00/"
+  ],
+  "concurrent_untracked_policy_update_preserved": [
+    ".cursor/",
+    "AGENTS.md",
+    "research/master_plan/UPSTREAM_RESEARCH_REGISTER.md"
+  ],
+  "initial_attached_plan_sha256": "c7d6808896b3c04521a3df8d38ae1beddafc67069151ca10d4bc46cafacadb12",
+  "current_root_plan_sha256": "caf177dd8eafe7bdc49da41495ebc41948b74c337ee9ab7da9c16a4a119b2fd9",
+  "current_saved_plan_sha256": "2d0e682a9b30119ea1d6d334a4e4cf1f8090902d29a62ca7a0defff9f887d5d9",
+  "current_plan_difference": "same text once two relative links are adapted",
+  "upstream_index_lookup": "index not available at the registered path; no upstream algorithm implemented",
+  "history": [
+    "654444deed367eb210d9f5d6c185aa745d1b80a3 2026-12-08T11:52:19+03:30 Establish the recorded CARD-X vanilla reward discovery baseline",
+    "1c2720e9223eee67978da26f694685cb5384badf 2026-12-08T10:41:59+03:30 Pin source line endings and verify provenance digests",
+    "0325259f8660699d53f087656f67202b5f674f97 2026-12-08T10:41:30+03:30 Establish independent CARD-X CrowdNav SAC foundation"
+  ],
+  "refs_created": [],
+  "original_cardpp_touched": false
+}

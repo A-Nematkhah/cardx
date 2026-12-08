@@ -1,0 +1,39 @@
+{
+  "source": {
+    "phase": 1,
+    "method": "SB3",
+    "reference": "arXiv:1812.05905",
+    "url": "https://github.com/DLR-RM/stable-baselines3",
+    "local_reference": "existing CPU venv site-packages/stable_baselines3",
+    "revision": "2.9.0",
+    "license": "MIT installed release, dependency use only",
+    "files": "stable_baselines3/sac/sac.py:91–120,162–295; stable_baselines3/sac/policies.py:214–350; stable_baselines3/common/vec_env/dummy_vec_env.py:61–72; stable_baselines3/common/buffers.py:270–322; stable_baselines3/common/off_policy_algorithm.py:367–410,449–498,565–583",
+    "decision": "USE_EXISTING_DEPENDENCY",
+    "audit_status": "SOURCE_AND_CARDX_FIXTURES",
+    "distinction": "same learner/space implementation; no copied algorithm",
+    "git_verified": "installed version and source SHA-256; upstream Git commit not assumed",
+    "report": "handover/phase_01/evidence/UPSTREAM_PREFLIGHT.md"
+  },
+  "installed_files": {
+    "stable_baselines3/sac/sac.py": {
+      "anchors": "91–120,162–295",
+      "sha256": "ead503c743da378ccb5183bba5a3fb7387ec079aa6aa611d3043fa172355e8b6"
+    },
+    "stable_baselines3/sac/policies.py": {
+      "anchors": "214–350",
+      "sha256": "83b04f459da6cbc7a0a207d9796e79e513e7f4a3eca4a99bdec45e7b808f4b90"
+    },
+    "stable_baselines3/common/vec_env/dummy_vec_env.py": {
+      "anchors": "61–72",
+      "sha256": "e9086bccdee89800a03e32fad09b2baa4195bb72ada97a12f381afe211c7c32b"
+    },
+    "stable_baselines3/common/buffers.py": {
+      "anchors": "270–322",
+      "sha256": "21db27f000048615f5848facf18af9afc22e6e2a1c26148911c2cba542d1988d"
+    },
+    "stable_baselines3/common/off_policy_algorithm.py": {
+      "anchors": "367–410,449–498,565–583",
+      "sha256": "ec895fa4b7ce96550b0acdfea3a73561db568f863b24c0b77d106f3f67e540a7"
+    }
+  }
+}

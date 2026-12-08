@@ -1,0 +1,25 @@
+---
+description: CARD-X session start, phase authorization, and scientific governance
+alwaysApply: true
+---
+
+# CARD-X session governance
+
+At the start of substantive work, follow `AGENTS.md` and `research/agent_context/START_HERE.md`. Live authority is `research/master_plan/PROJECT_STATE.json` and `NEXT_ACTION.md`; prefer them over stale plan text or `research/agent_context/CURRENT_STATE.md`.
+
+## Hard bounds
+
+- Execute only the currently authorized phase and budget. Do not start Phase 2+ without explicit user approval.
+- Do not use final held-out panels, assume paid API authorization, or claim scientific success from smoke tests.
+- Do not silently change scientific contracts, metrics, or acceptance criteria; version and re-qualify instead.
+- Do not modify `D:\Thesis\Implementation\card-v1.0` (CARD++). Do not delete unique evidence or reset resource ledgers across sessions.
+- Distinguish engineering GO from scientific qualification. Keep negative results.
+- Attribute compute savings only with complete cost accounting.
+
+## Upstream
+
+Literature-inspired work requires the pinned local library workflow in `.cursor/rules/upstream-research.mdc` and `AGENTS.md`. No runtime dependency on `cardx_upstream`. Unknown license ⇒ no copy.
+
+## Details
+
+Governance, contracts, architecture, and commands: `research/agent_context/`. Do not paste the full knowledge base into every reply; link and follow it.

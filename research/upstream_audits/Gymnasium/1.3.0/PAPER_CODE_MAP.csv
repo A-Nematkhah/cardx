@@ -1,0 +1,2 @@
+paper_id,commit_or_release,files_and_lines,mapping_decision
+API contract,1.3.0,gymnasium/core.py:74–145; gymnasium/spaces/box.py:55–175,same learner/space implementation; no copied algorithm

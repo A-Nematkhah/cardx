@@ -1,0 +1,18 @@
+{
+  "source": {
+    "phase": 1,
+    "method": "DS-RNN",
+    "reference": "arXiv:2011.04820",
+    "url": "https://github.com/Shuijing725/CrowdNav_DSRNN.git",
+    "local_reference": "DS-RNN",
+    "revision": "91fb53c0f81964bbce8dd47960419fa8ab2fa810",
+    "license": "MIT at commit root, no port or new copy",
+    "files": "crowd_sim/envs/crowd_sim.py:721–787,817–900; crowd_nav/configs/config.py:11–21,67,140–141; LICENSE",
+    "decision": "REFERENCE_ONLY",
+    "audit_status": "STATIC_AUDIT_ONLY",
+    "distinction": "pre-motion reward/collision, separate recurrent PPO learner",
+    "git_verified": "HEAD and origin matched index; clean",
+    "report": "handover/phase_01/evidence/UPSTREAM_PREFLIGHT.md"
+  },
+  "installed_files": null
+}

@@ -1,0 +1,480 @@
+{
+  "learner_states": [
+    {
+      "entropy": "36e5240fb001a7e28d1770e3aa96265b5346eed5f5f9b7f9571eb01cc87c4388",
+      "environment": "743d241faca6d40381e4def0a30fb0374f58e6132ffdc1ef112fd5afb4e4240e",
+      "observation": "793c2bed8aba87040543be532f75562dfb6dea4fb2e5f1240fbc87c551aabfc0",
+      "parameters": "0fa1edc8708cf25ed848fff2dcb694f72403ea46df26438f62363d87332b6bd1",
+      "replay": "2634196ba6862e4a139d2c7469d6ddfb926dccc5eb07aff1123c0548ea6828b8",
+      "rng": "0c85e3327f16189a80645dceb161c3c31d4c169e2318758dfe2f580469657fa7",
+      "updates": 0
+    },
+    {
+      "entropy": "36e5240fb001a7e28d1770e3aa96265b5346eed5f5f9b7f9571eb01cc87c4388",
+      "environment": "841bf7cee7c99f14be738c47599d3dec9f3dd8cdadc216cf753f184b528d1d60",
+      "observation": "14594f3c50b31999538db268dc3f3a6a2a9f317925116a7beb163ab5848b3aa5",
+      "parameters": "0fa1edc8708cf25ed848fff2dcb694f72403ea46df26438f62363d87332b6bd1",
+      "replay": "b9b1cda47f5ac2fb3399670910b78dd04f386ca16a0cc3af746c48a042abea6f",
+      "rng": "0c85e3327f16189a80645dceb161c3c31d4c169e2318758dfe2f580469657fa7",
+      "updates": 0
+    },
+    {
+      "entropy": "36e5240fb001a7e28d1770e3aa96265b5346eed5f5f9b7f9571eb01cc87c4388",
+      "environment": "36a0d9ee28d58c5bba7e51d821464173033cd4c5193489540e3483d171ef5e28",
+      "observation": "6d6c238fe953b95b387cb6a483b6d3d28d35182d8c01ac593c38dd379bc4440d",
+      "parameters": "0fa1edc8708cf25ed848fff2dcb694f72403ea46df26438f62363d87332b6bd1",
+      "replay": "e17f27551f7f4c11ebd56b0b98e6854c92b6adfa46e0dc99b6164227b1864e9e",
+      "rng": "0c85e3327f16189a80645dceb161c3c31d4c169e2318758dfe2f580469657fa7",
+      "updates": 0
+    },
+    {
+      "entropy": "36e5240fb001a7e28d1770e3aa96265b5346eed5f5f9b7f9571eb01cc87c4388",
+      "environment": "d5a5245b540dad383e30a6217b0943fac971f8936e8070cd72fa51a84f93ab33",
+      "observation": "0b559315c059cfc28f2a4fac9ac4562ffb9c08e377621a4d2f9b154a55ce5430",
+      "parameters": "0fa1edc8708cf25ed848fff2dcb694f72403ea46df26438f62363d87332b6bd1",
+      "replay": "5e50daa6ca156a09b4b6c8465651ac6b07c248142eb4d92ad6545688cfa8b72b",
+      "rng": "e2815c88428a4aba55bd8d48e4e1064dce5de89c8b9c35886498efb3e8eb6778",
+      "updates": 0
+    },
+    {
+      "entropy": "bc1dda12e4acaa0b2c14f813fe2d1ea1d0ce0d17e51535b64af967812cda6d28",
+      "environment": "389e64e93285969e28dc3614e08aeee3b78c4b8b35fc2f462a5a8481446c8d9a",
+      "observation": "1f027116d82e94a54a486363e85a9676c3f9a6cd8201bbebf4b6edceec7133c3",
+      "parameters": "a260a64c64fe2eb92c6d635bc5a57ee60777f887e0fbff5a18d41ed77ab68de5",
+      "replay": "f2b631badeeac7e8bc9998916c12a247580cb929d77c7bb37055bd170bd8e0a7",
+      "rng": "35b6fb65f468293d3d91e5b848f9685bf2f9ade9c6c60fc0b96bda24e5361676",
+      "updates": 1
+    },
+    {
+      "entropy": "bd8f26ee184242b200398d5ad2a7c4e067e0e793cf9e2fa470357b3d76689036",
+      "environment": "6f0cc21db6a7a10f3c0aa975036ba7b9a3d6942b97fabb3bf6c3cc7dfffc19da",
+      "observation": "9f4b2559336c6f7808eaf8db344f57ecd93ec32139a4b1e3b6b3012080edf188",
+      "parameters": "e9cf90bd5f32c533e447e649468f5f9c93904ca0586a8e76ec304d5b7fd7971e",
+      "replay": "dac3776a24469957f8d0a9e880b7009bae29620aa7a243c64bfd939e66c4519f",
+      "rng": "2da9e78d00b707dbf108b183f5a4ef143e3ca8f1d3ad9f2986a7cdbd261c7e10",
+      "updates": 2
+    },
+    {
+      "entropy": "b8b6e6bb7c4b6e7bf387a76a50b51b78013a1e4b6d135c2dc5888a5ec0cde5a2",
+      "environment": "173745c74dfd3ebc06ba3468e7a66c40a82d4bb26df02093898a81ef334466cc",
+      "observation": "4aa8460caf36b3e2a5950e2192babdfe5ab6aacebf78d99ca42cfec57576372c",
+      "parameters": "f81cf009d8ab9e368ff4ef9c4e02af8f4732ecb1a1de0b811b6f877c2d244a63",
+      "replay": "de9947e1f01c35b28488db1a772b8c0df00f14c1de65103ee010a557072cfc4d",
+      "rng": "697393fb4f9f93cd5582ac766ddd3a7e5c8746536e71085d40fd381bd0ce8bda",
+      "updates": 3
+    },
+    {
+      "entropy": "4e2519a4309a56dfe9338ac05ab3ff639c0e322d455e0f40da1100a9248d5f5a",
+      "environment": "a55603c73a14f120dd7eacf072b2432fd99a78b5bf6f5342c60ae9d2c0ecdfc5",
+      "observation": "004be6e66029162407c128e650a62c037800f8f9d5954a02acf8054fa97e2026",
+      "parameters": "3de278146911998415b627994d2e408d7e6ec600f8aeab8abfad82158ff928ab",
+      "replay": "9494a6eb1f5401784d7d56db10c224b72504b745e67c9fafc5a874573a5ff8c2",
+      "rng": "f78ac3abe452d55df12365d8e3801193a3a9f14236da3bb6ed651705fc90e38a",
+      "updates": 4
+    },
+    {
+      "entropy": "9d2bd390995990150b99838d17b3777ff859df69623ad3b40352fc6761cd20ce",
+      "environment": "077085a9868f38e2774a5142364d8542eef68280a5ae8a4868e3ae6455e8b74a",
+      "observation": "96d40840d318836f92c607718462dec5666a29a53f781de3ff4faea11fd11f44",
+      "parameters": "ea6aadfaa52bb0fb8f198d2fa3289edc2199680f66a82c2cea22e332484fa66c",
+      "replay": "b1862c781a586a0d17560c4e774b93be85bdc299324a68e324362e6abf128c00",
+      "rng": "550f7e8294c1b9c58ec007b000333d49028b91948be9f4ef7466b61b1674f1e1",
+      "updates": 5
+    },
+    {
+      "entropy": "958ee2eae7da4cf0ed7eeed3e0f6b02dfe818cb9f9950a589012f98b89d52a7e",
+      "environment": "d03cc012ba78478a33fe417735335c71f79720d4b9d19c13d8c64635f975a6c5",
+      "observation": "280f83e1b467678936452e5a5fedbc37d02c843378eef4edf89d6437798cdd8d",
+      "parameters": "8f0853b755f4635c5bf9221bcc8c3ed9863589f9f1d8f8156cb11b5052d61679",
+      "replay": "890a07417eec6b895a1eed20348fc632951c2c47e1869b6e580fb685822234ec",
+      "rng": "ec27fb8c2807745de23633ee8aaf035006e7e21ee6cdf9a5db98bf5b1e452286",
+      "updates": 6
+    },
+    {
+      "entropy": "97906ccc4b481aa6edbcf4b2adae7dc955a4b673f66d1cf27efe1a3240addc30",
+      "environment": "ae4d66aa622f7ea6c48e78203ff74d786ab249c02948968e8f2940b78906e647",
+      "observation": "dbd40891732885fbe5a2e705ccabd311f3b36844233c5fa15727a3db5cde6f33",
+      "parameters": "be5211e17ae2c0cb731ac3006e8b902483bddd2be5be5ace0c61b74c30807cbd",
+      "replay": "155db8cd9309d652a22ea1cc547c4274265c0cfdc141a9e2c6eb9a58dc9d9bc7",
+      "rng": "98a4872e71b7d11e72be6ab69ce81f50f76c362d1abb320b10375f3a4189d35b",
+      "updates": 7
+    },
+    {
+      "entropy": "4a437e4c7ecc0aebe57a6311995ced8f85cbc6fe872431cf412350399478c5af",
+      "environment": "9d4ffe1de97387eb3997931f5cb08f1e58a75cd662483663dd2d20f83c378825",
+      "observation": "41846acfd0603c73a29eea52cad4d1ebdcb013472ca2ec59f8a711d842651ec7",
+      "parameters": "90049ba991297c07adda9e7852891f5cf1f61a6f7503be69c20e5f603526a3f1",
+      "replay": "4abd98ef13c2e0b962c7b8887a67937d021f6a4f5f38ea0fdddce40fa91ccb1f",
+      "rng": "5a8554e4b1ca35a992022c3c5311645fc4c1d0c3e2acad41d0ae044552ebfc2b",
+      "updates": 8
+    },
+    {
+      "entropy": "2b8e1a800dcfb8a003840741d646b51b4e09ef9bbbf3089afb1eceb9842b0ae2",
+      "environment": "6d2876a3e129186538925039d99f387ea2b8ccb54d17001967154cfa1771ea19",
+      "observation": "876606555e4b3f66f210f3eabdd689d155a34b44550c62c8cb9a1350c7790859",
+      "parameters": "be5796d4d57ee598bebb100e3e1fec12f401e68519922f8aa041dd445e5a2fa1",
+      "replay": "41b8a1ad21ac20ddb1d2931ed4fffe9e85dd3c77f3dc20123af345a3a16151ef",
+      "rng": "6e1d459c87d091903680e9aeb0a4b064b5f4ac532675c1d46e84399c5d86c1e2",
+      "updates": 9
+    },
+    {
+      "entropy": "e2a973dc359b23f3202a09dc0411bb064d6d181f72a10eedb55574558a8be66b",
+      "environment": "3006ef8649f953dd57272d2504fe420ee55964e6de892d4b5dffe83b72585e6a",
+      "observation": "2e6850bccdd724983ed33437652105a512690c7e85d66f3f2ae5aaf5f6123ddf",
+      "parameters": "add17b988b218a097a4f59a6e50cf2adca31d43c4d2842865f1f06a6c7f0f987",
+      "replay": "b802bef66078d5f62dad3e2921419f87118b1798c555b13e4f24015c88b76f01",
+      "rng": "ee9f1ce5feeed43cf4d3c993fb0ad4323e8441491cb7a3151a2e9928279e030e",
+      "updates": 10
+    },
+    {
+      "entropy": "3ace40b2f538c67ae9bd15b519e832cf821a31c837404e4bac0899b47a46e49e",
+      "environment": "7b397c695eb4e08b2b2cf62d83550051d03ccc4bb3d747c82c62bfd2ccba1566",
+      "observation": "55b84d99c1f3c76eee4e813fc0d5378b261b58e355097427e7620f72c19159f2",
+      "parameters": "a2cb5e400f97c29cca806ab6ad3e9ace2ad67cfe03e966b84e0c5f4d778cc5cd",
+      "replay": "de160d4012b093aeeb3b1bff28df73d5ac2bfde0d735a8d9cc31a719a3c223b4",
+      "rng": "7863ecca24ecc63ee9bfdc775320060e710777948c5a6adb71eb943129781f8f",
+      "updates": 11
+    },
+    {
+      "entropy": "2738b8a0f7489d36be421acfd503990075b05be142b16b50231464f4d8d59185",
+      "environment": "0dac3773b005f07895010f37152f34f076370efd8cd868540afdbdee4bfefa60",
+      "observation": "f673fc4f2bb72c27868c388c5fc662169a887561e0fc0a1a0eebdf5fe37f8ae0",
+      "parameters": "2b9f27f0cdb1d99b58c6c3884fbc224a091a4fe05ba22348e89be89796d69c68",
+      "replay": "7e0ce95dd77cd62dd065717e5dbb67290eee21d49489be7a97c98c3f00c35065",
+      "rng": "4f38aed726974bc879f1ac50a3c0b5cd17cabb7a5e6d3ccb0a2c8b3563b7c171",
+      "updates": 12
+    },
+    {
+      "entropy": "a7575c15dda4229b99c02087c67da0f052044a9c77c1498eaf36c783fcb5f987",
+      "environment": "52682f46c2b4090c1d99e06354c41e04a07f69859ee75af6f61af715ed958720",
+      "observation": "65872407b57b824f7906c56db9ab0af69613a56cf4db729a34e5f74a10d6071b",
+      "parameters": "48dcbfe1d63df14ad0cfc09f3dff2474a06c0bfc176551f1a74caa54b0f036f3",
+      "replay": "ad8c34d6e7a3511af0059383f3eed565a41e7b0c3c5df7976cb5d56e98c3823a",
+      "rng": "19f5a5e26fa1f30fffdb4fec3c1e0b483f607e321a0248a3094e8d2ad78429a1",
+      "updates": 13
+    },
+    {
+      "entropy": "4681d3e06b1957aa84684166d2e9bb89494d226b66dbf8a358eb5780731dfaa0",
+      "environment": "89cc0125ca9e4d8ca97fa8a918698e58901190881dee950772e74e0b8d96e2b2",
+      "observation": "d5c09afe3f5f673bef34a75bee993f5048b40bca0f015b0a9c195158e5145a37",
+      "parameters": "76633fc275663781e4a4cad326097b6814f90d9007f4ccd05798a4e10ada1a33",
+      "replay": "ae8f85c8fb721fca35a5677808327f6655e66fe45d40db9f59de556a16985bbb",
+      "rng": "ec07e4d8841432b0e82653376889e65720e893f1c1e76f861ab9c14d1d740439",
+      "updates": 14
+    },
+    {
+      "entropy": "30d9129d72fd5f73baea3a309dbfa02478b2520bdc45a7003028395b10208268",
+      "environment": "57802c400f7afe5e6950577ee013e7b5b6b01ba61206ca5a05ae2e7b1a5cf6bc",
+      "observation": "d8998392bd2193a864120e4f3f2e87ade9348732b652adb11d6361d0224cb35c",
+      "parameters": "564b609c3a46ffd86fd2c2d3603a60965f385e96d7767a5989a086a4a9699ca7",
+      "replay": "5d11c320ec961190d5722913ef1067dfc1aa00f0b3e6c7b7226141dccd6591f5",
+      "rng": "cc5d2c98615bf50ab4eada9fbbb1bf71eab62e3c0b32d788fac60505da6b5f4e",
+      "updates": 15
+    },
+    {
+      "entropy": "76678d80aa452f4d1017578a7b909393aec61f8f531b364db471779f8a429488",
+      "environment": "9d75c33857766f60877089f2a4987b6765956c184527e0f5209e85618a58a63f",
+      "observation": "b89918a865a237d8d0fadac0140b7d41789e111397189d55cfa63fcaf9d8a39d",
+      "parameters": "6e688172b3251aa5a2aa225c0e8b1dba5c1e807e0b8c8275b6d2e277ac79bf56",
+      "replay": "032377ca11af4508c2a4c7c5d4e6c9a3be84e9f562dc9c485026f7c0643b0604",
+      "rng": "b84207ba528955f0560aa19ad2bc6cf557a8b1da4c95e2bb8fb30e491fdb1123",
+      "updates": 16
+    },
+    {
+      "entropy": "b04d4f15934f56d5c111663b29e6d009d7d4a7879533be5fc4587ef0671c2e0e",
+      "environment": "17f425f1bacf10606250fedec7fba54d332cd040d2c86e0dd8a23a57dbf076c8",
+      "observation": "4eecbbb7550ded4c86d6582b31b028e7d68e93017b1568189bb414f3368c3fa5",
+      "parameters": "417f157d512567c935d285211cae35b313adc7d5fce5d49d449e7662d410689f",
+      "replay": "67cc98bb87c78354a168e1a486ff0ab1f77e7e9b7979e9ee5f04007533afbf65",
+      "rng": "cc743306e442ceb9c8713200c1ee4f373f121c7aab00a83edb399772d3c87897",
+      "updates": 17
+    },
+    {
+      "entropy": "ab9b7b69b93b89d8aafba077c3c8cff95f31ec7abeb6e50bc03498c5b0025510",
+      "environment": "b2fccf4be598dae81ad9ddaf1048d2681b3814a5cc26e35298e69bf38aa56797",
+      "observation": "cccaa7e347bb56ebd1800d8be770f5f554b2a2b415353480859a5456514030aa",
+      "parameters": "b1946e1ec36c0564936b5488326735d472c174349d07a6cdf4bac5b93ddb3262",
+      "replay": "16833d28ab8fab1f67db2ef2cb88e301923b809658f74c7b18f2a56b3f6ddbd5",
+      "rng": "eedfc2597322584fb7c87f1fe72fafcc47c066aa3d959f425ad710629b900143",
+      "updates": 18
+    },
+    {
+      "entropy": "8a4090527b9fc8f7ef273645c67d084665d6068de695a1f66a4ba4fdc52d3964",
+      "environment": "299b31840d596dc38bf35a9007aab7e9ec2b8af462a773285f448a5138d55bdd",
+      "observation": "6653fbb7150d4fd88c6dba52a44aac398789ab85c32d85fc3cacd5b8ecbffd21",
+      "parameters": "ad5ab478c25548c12b359f8a5649b088847851e998ed8620c03ffe098577cb36",
+      "replay": "9ae4175613ba055d431891b50ad6e5ab8ab0d3f953ea2fe1080d75d79e70c7a0",
+      "rng": "43abdab77f5b7ccd7b5471d6fa02ea686c32de1fcc67af81c861bec57fa90dcc",
+      "updates": 19
+    },
+    {
+      "entropy": "308502007b3fddf1dec3d29cc4cb9385e628b5534c6a9c16503d8aaa1c60f106",
+      "environment": "db7a7216ced7d7f43a0c3e0058f4401f83daa13e4a182e03d19808248e1bb45f",
+      "observation": "300211819b9214f0df44fabc21e68d4305bc419da5c845f9896234252aeb1c17",
+      "parameters": "9c3552de23a8ab3db42490d1d7b1e48d4c33e160633a4cc033c01599603134c9",
+      "replay": "db341249316e563ee23cd52a07bba477225ed5f06714a942856ccb8c61cc5776",
+      "rng": "309fefb1b95439549d3fb3f25ea6d2858252ca0da1af499b932840a15b050eca",
+      "updates": 20
+    },
+    {
+      "entropy": "a69267161a8f8659e449c427ecc317e8dbcd5f432de0f5e6e2f7b9c95aa16f4f",
+      "environment": "091f08ef18a14fe9f78cc95ffa92c1901733e83f49f619df9881904ab3e9323e",
+      "observation": "55d54d166b30ecb74aedc78153e32fa49610a0869acb265be16eccd21ce7485f",
+      "parameters": "25fd8df47fa14b429caaee247bf8e13bb50e3c6c99a9995d95f66d8915a53fde",
+      "replay": "db243594d2beb541c926b0f8ca25ad9a6a00ab95a6a54f4b22d3a86b3d50c5c8",
+      "rng": "aa01d52edc8888683cd0c4d6a9007be9c30a86d20f6dc8dfb400b6cd540e56cf",
+      "updates": 21
+    },
+    {
+      "entropy": "0fb51a81525bbd96f8d7e4a08c1fc1a4e7de04f5b8bb3261eaeab851bac2d20b",
+      "environment": "7c2af2388bcc090119b3b740c0e91dfcb6b4cfe01ddafd78fddfcc5894c9b0d1",
+      "observation": "d97c2a9df32c654864bf82afb097586532fa4cc4ecd2746382c4074f0125ef2d",
+      "parameters": "94bf4527e0fa8bbca775324885b8786f9825ce3b19408315f733c5d0bf55863b",
+      "replay": "05d6811dd5c71a7140605def00bf5cd06205238c0a166cfcea9bec61f7d2fa09",
+      "rng": "089899e4854c4ee9feb4b859186c59ff3c3535ebb2a05049144a2a0e8b3e102c",
+      "updates": 22
+    },
+    {
+      "entropy": "affcf347cdc48846c942a9b747d3842f3c9a3424e31c7fa28d15e9d621bcb1a5",
+      "environment": "df1a8ac4d6c4a43f09960fd39ede9c6b1a730cd5076257634ed1d9dcad308f91",
+      "observation": "9fb2a2563784408f07a80f6dfb02c35fb783e80e5aa723094653a17897bf2240",
+      "parameters": "53e745540e550b3c15672fa83e6f958fa03599d888448b7ae8a61c584fb24cd2",
+      "replay": "487f9cb4c09f58841a6f83442cb8eacf944178404990aae3531412af8f99a3cb",
+      "rng": "61614369048a76c4c6d084e30deb4e2595fafb0b9d6e318b213a9f183af75ff4",
+      "updates": 23
+    },
+    {
+      "entropy": "ac2beab6d61362e6b3ec6fb5e21ca85eabe6a36210b0e4c35990a3945712c11c",
+      "environment": "721c4263f171e7a95d44817426bdea7bd2acd6cbeafa77dddc5321d3ecfabc54",
+      "observation": "599ff6853ce602a3bdf98670503098eb87a0e9743e6c30898cc538e857df5762",
+      "parameters": "70c19415d9b5e174088191f928677f5a23dab4834529fe639d731077384b3472",
+      "replay": "bb61d81e5c3ee6d838e2a1f7bd727252c6ab496ff9b16d9479253fa613b64394",
+      "rng": "6719c1d573648951027b2e256e0056593f0690cadb76879627497bc8f7b86854",
+      "updates": 24
+    },
+    {
+      "entropy": "285638f5150b82a300451441a8c64ec5a7f1489ea68037276249011b21a4294f",
+      "environment": "34192906e3d331f923fabed8918c912926dd104f7169f3e0307b00b0d735201a",
+      "observation": "78b16520dbd78b486141d598a157f374f331c05df4e619f9552c35ca094dfd2d",
+      "parameters": "2e6d2eec7556eeb83f5163ea114ea12e3f39bc7f6426ea036d11c54698317bcb",
+      "replay": "d3688bfcf747e5530752e577e7263ac9830158142d76ef6a4f3b77e8ac191776",
+      "rng": "f2865a5b18a184e6297ec767e85c29e15eaa20decd9187908b8dddf4a720a285",
+      "updates": 25
+    },
+    {
+      "entropy": "615a2962170662fdbab3ca6bf6aa5049d6225f2cb161bf246a273ad4e9b13b7f",
+      "environment": "4909673609b14297224fe574f93156fc18a9a0f14038809779a334711c76417e",
+      "observation": "52e08b10ed05507e17ae63541362b6db4deb35dd414f29044450db68c63af747",
+      "parameters": "74338c7ce5654981dc61e24a2dcc95cfdd7e412915e27e8eda95cd763038ff75",
+      "replay": "6a111911c2467c42056598b967111d03c2b17bb7cf6c14c36e10e56678651a27",
+      "rng": "114cabe4aea62e467c45c4df9a723b6675a02c80f5ce3a72ca314d1ecd017ab4",
+      "updates": 26
+    },
+    {
+      "entropy": "bbcddbe1f063ba79c3c785978bc8f9f5114f4dea35ce65010a6e6e57b9b4ef39",
+      "environment": "3980808c0959a75242d1561ad2e1daa01e20db81b0730570eb79989546d60527",
+      "observation": "1f636c901e52d5a9b1f1b2361d30e6da00d3bd50b0be4c473a77f73ad78330ad",
+      "parameters": "e05b362673d88eb60b065c1ad88808b588b2ef835abca8209d48ec325686f107",
+      "replay": "05268d154be13e86f1371764331d16c8a6097c1e28726166f56bde1cf35d51bb",
+      "rng": "a9a70be4bcbcd7ed1631b2a5d07e24d4480eed40eeb26ffcfeb1892a75961899",
+      "updates": 27
+    },
+    {
+      "entropy": "e133315bfbbb8df740c82626774217be3bc61e6e8c57c43b8c898ec9ecfe1bc4",
+      "environment": "b62265f10dcb28a82e316ff8d2fb42e90100c7dfe3c7c8c89be5f73e6459912b",
+      "observation": "bebd3ff732dae3ea55fea7ae8b58a6f761749c898e8b9e9e44df87e7c29337e8",
+      "parameters": "ea760e71c494ee1f74782906253eda5af79cd043155f4721175dc01e9b305ed6",
+      "replay": "40eb5fea59fef79eac25e4a75d98cefbd930c2d7a662292ae4e59f87ee7678fd",
+      "rng": "2b4dd6e6e56c2f0ad0f98a5df138b5c9778447fbbbd4799805adcb26e4a971fc",
+      "updates": 28
+    },
+    {
+      "entropy": "0850aa498bd009288f976b15889376a73eee0b18bb5e561d990745fd12b7de5c",
+      "environment": "b5830985fbff183cb831ea15fdcb2c244af8162a5a1b5f5b95897389600493b7",
+      "observation": "54e8868ed6419945b5098af173e6af769814c313ccf850295c434f0c40fa8946",
+      "parameters": "228db9363c58b06c11e7f25989c087935535e96337bf2b906fd235fab3d0d1f7",
+      "replay": "d6c0ba59783404d2981961310a8d26ec5b90f2d1a61bccdbd3b5cf12bac2c7eb",
+      "rng": "ef7c686e22bf63a6c07380997f1aac7e39f157d129fff5a9cc872f04ee3ebcd9",
+      "updates": 29
+    },
+    {
+      "entropy": "423cfb252a465e80a7cfaf83d896c69f9b38e6098dadb1d9c1bcec3df786e80e",
+      "environment": "5128a8b2f058d0369a7f5c6dd57c75286690fa51356aac1d4e2f57d3df1bccf2",
+      "observation": "2582e8e33d8a02bd3b57534cd004b85f372212857e54a204a04c774eb3a12883",
+      "parameters": "7240a48092b3800b77df2bfac629933d2fa143a8a78e4bc9ef22f6fb708a6199",
+      "replay": "f8cc0a410159fdadda13bf0f5d95a88409f0c6c112d62a8ac5d222adb8fa5458",
+      "rng": "07d992450cf6f28cd96afcb5b361cbd14f1da8a9c95d7fc15cbadbfab7ec123e",
+      "updates": 30
+    },
+    {
+      "entropy": "fceea308852d05bd6cce3aca57b858fa94f564a876526b7cad2b30efec20ce78",
+      "environment": "9f1aca0141d3a40c689dc0be78758e11cfc28eb638189783297cc8d219a25ddc",
+      "observation": "bdf777e864045b0bc6f05c66525b0fea4d31daa513b37870c015ce6ab0eaa0ab",
+      "parameters": "7fbad95c1f40f2699ff632948a711fd8c0dbaaca036557ace4b8bb419717db01",
+      "replay": "c8cf478cfd2af837d43b449138b5dcde5aa5a82e874323e5c5db29381375e898",
+      "rng": "012e050c206f321197baaaa0ef0970cafeca782a6148aa92a62c7febd8340fdc",
+      "updates": 31
+    },
+    {
+      "entropy": "a8757c672c492311bb1c41d3e42ca402e919abde06375e50a20775149e1502c9",
+      "environment": "c3d2a05947c01c631bbb08e397eb6979a8221be6787e2a4099fa99531611f01d",
+      "observation": "a0dbf6ca25e74418d62ce22e9404c6c172dd23662f23ad5c9ffdb467a995a58e",
+      "parameters": "42cfd762e7337085dbc5b941ca4a028b37ce6e03f474aea3b0d5feeaa0102c2c",
+      "replay": "a51dbd5a293002ce17b21426e6a6e5c70191202928078444a486c924d5cefcbe",
+      "rng": "9925dd6a80d62f91e89f2b4ad4aa34c1c3c19f34a47b048a8353e1fa07bc19b3",
+      "updates": 32
+    },
+    {
+      "entropy": "b44f759813f96cd135aee6b6a938fca107e33188102b6a52f66df8eade7805ed",
+      "environment": "fadd1810db4d5d658448929c52216ad795bf301a8c41aba3808c7a1e62b06185",
+      "observation": "fc3c3954193e3fe9052f155628b039400c7d6e348a787df7a818b5ed0f5072b0",
+      "parameters": "bd9d09137a23898b9cc66fb30b88e8f433674c999bd4ee4bd53c87860bd8575c",
+      "replay": "27579a7ca7e449f2513fddae9c58855b7230d6754c330bc88b0f3d4aeb0bb52e",
+      "rng": "6bb48bf3e5dd7a7920baa5defdcf86bbf2a73546cc1ef50363b02736aee3c1ed",
+      "updates": 33
+    },
+    {
+      "entropy": "67d57f91f7ac1dc308227d364c6fd8f068548d8c2663e84f5265400b785944ba",
+      "environment": "8296a56b29f9c609755f40a2d0c70042e247ae882fccfbb18786edcd7da186bd",
+      "observation": "b34d9275f1c76beb25b62ea322d990a0de5c4dd858b2f4205a0026769e0ca94d",
+      "parameters": "b94882a42c68b1fd17ced27999e05b4be48c523ff70ea1e5c35f4fba6334447b",
+      "replay": "9ec4755609d1e260903762c33a693700db618f2243b7418bd5535d262d2d99f6",
+      "rng": "4b01cea8dca333383c61c1fa9ff6a096a7bcd9a7cd3b24a231621c83bb34a36a",
+      "updates": 34
+    },
+    {
+      "entropy": "cca182f8a5b902b1851e09e8377e37c69e28a954598b660a6898e9938408d5bd",
+      "environment": "008894e8134f6b4d7acc7270c57edf362ae8b12b92d1bc5c468389c7495f57c9",
+      "observation": "4adb5f43960f0f0ca44ed32cc23356e613b7a87d36fdeb3ad8b3c29ee9d90ff9",
+      "parameters": "4ad45de403f0e6389f2d72dcc8eefbbbf24689a2cfc8f3aaf5a8b26bedd57b59",
+      "replay": "062e67fbbfbf3a973d15e721b61d3eeec0d0b28316693f27f5f2920eb11f9f93",
+      "rng": "24c885a8d74f65eca2d8ee9f3710ce30176d1f4198fa353d0ecc31beae76784a",
+      "updates": 35
+    },
+    {
+      "entropy": "ef45491b910f473190bdfe32a5c2176d022709ae8286d19b9dbaf0ad686886a1",
+      "environment": "98cc98304d9437b90e00aa0f574df6794dc85cd4793ccca5796f1d1afa0159eb",
+      "observation": "7b617fbf1d6e7fdd2a52841f94f3b6f28a18d9079e3dfcf6bd638c042a2d8cdf",
+      "parameters": "c29062dfb182a496b90dfde48f9c37831174848f4c38bf315ac66d9fa8853ef9",
+      "replay": "d64a2bd12f677eb3c8b74b4e996919fb0ffb96d30c4e799a97e2bcd99ec7c381",
+      "rng": "b0d8213194964d6e6f6ce3a17880e4e79d5e39cd8ffc369402a5cb07ad250c5f",
+      "updates": 36
+    },
+    {
+      "entropy": "32511a8fb022d7f5790db2e97eb127cf55dd4df1fcfd2cf10a9e4bfc53080115",
+      "environment": "2857b458e614a489e6774662aa1954484032e35204cec9652a302bd366dcd608",
+      "observation": "55c60227a13536e4d67d5e94af4ab1a357e7456f2c6f0895386919c13fa7dcab",
+      "parameters": "1353b08df38e4121e7f676a3d5878495b0247fa4e6ef02cd995d5dddebecf804",
+      "replay": "d2d58f70d87aad1f64e0285b46b06cc74c627fa28f283175dbb3bcc36855dd06",
+      "rng": "db65fa8e790b846d1989f627d50d116993d79e606fd3d29f223d749884572b0d",
+      "updates": 37
+    },
+    {
+      "entropy": "d5ea710ae4f24016e53846f3f04aed95b5e3a66054b4abde0929d1ff96e657da",
+      "environment": "18972c71e711875acde2ae0f3a912978536d4aba5b574615affdba4f48aeddd7",
+      "observation": "a71ab9610bba97a33b9b2abaa39a5bc87e7acddea7d55b5f1b2234691b2a96ed",
+      "parameters": "fabc2c2cc86630b7396f4de5231843990de7acca6034dfd22c2273dc0fecb688",
+      "replay": "7dd8ce0ba34de2875e43244d678c97466a39326b3b2df0e4d3d16718e0c19f6f",
+      "rng": "0388c2fee3d250720fd1feb908a74bb99557ab1481b6adad7d6942796a35c62e",
+      "updates": 38
+    },
+    {
+      "entropy": "ac43d1f967429f59b6c2f39d864438c4a6f01b8c62fb86eeb059474db8122bb9",
+      "environment": "b1967bedaaec0c31646e04464d546a3944d3c62609cde820b34ec97295e51772",
+      "observation": "d7af414ea0a36b1bf18dc23ddfedd8e02ec14f581c03e74a164402c7f31dcd9a",
+      "parameters": "bf1ebcf4bad3216927ed2ae32b15181e532deffb8f810938dd758b295b88951f",
+      "replay": "6c6c19a1b2c620996f331010fe19c7b96de8f8b2543522a86699e20d3fe715d5",
+      "rng": "fe5507fed6b123b905f182694e2df386b4140f82e9b3276665b545f993b00e19",
+      "updates": 39
+    },
+    {
+      "entropy": "276e4a687b46395ec311c31241308da22690298ad15d526f144a154e40ae59c2",
+      "environment": "41519cca364b0ee947f343f90544ce1c670ee074e9b81dfefde9324e2bb06c47",
+      "observation": "20b59905b93d7da158af6853ffa26c24faccdd6f3376013b5a370fb279087793",
+      "parameters": "4b81d0fd1cbce40d7fd4ca55c2b18df90e3c7042f3cb969f650ee0e77d08dd97",
+      "replay": "0cfcf75dc252babcdcd4060523b583e14f5f7cebbfe90a98de0c14df2251273b",
+      "rng": "d20442b66f8fb258a2fb29c50e180119f9ca64c4cfda0a02ac04a8135e5460a4",
+      "updates": 40
+    },
+    {
+      "entropy": "2b0908858da780ec659065b8581b3ba3d8a4f71ab6bc5dc960656b1813720e48",
+      "environment": "936ac3485221b942c7795d117e14d1d677c8fa10dbe43a91fcb0be42d42154a6",
+      "observation": "48bd19cf96bd6fa82b5aa7fd503854a5ee3e9d155061afe2c022615c974837eb",
+      "parameters": "127929ff1f82cb9cefdb262dc7490d7ef672762d18e5d6364ad92102c63e7d85",
+      "replay": "5f9100df71e969de9d90cada1351d0b0ea4ff577b94455ef079de2a5084a3829",
+      "rng": "d57499dcb8c8e3eef84387beb8db66815ab6f22f5efa2f7330a3caf41681fc25",
+      "updates": 41
+    }
+  ],
+  "trajectories": [
+    {
+      "phase": "train",
+      "seed": 1,
+      "sha256": "89218dee399e73bd16435ef3915474cfd67377728a333ba7c4649095899f6a44",
+      "steps": 152
+    },
+    {
+      "phase": "val",
+      "seed": 980017,
+      "sha256": "e179ffc2444ce4928a479436fa1750eeeb732dad8ae4cffdc9ff194770ab937a",
+      "steps": 155
+    },
+    {
+      "phase": "train",
+      "seed": 7,
+      "sha256": "ebe49ab958fed38445b70c60e8d51178b64f6f440e6eca8126162dc2caaca83f",
+      "steps": 9
+    },
+    {
+      "phase": "val",
+      "seed": 980018,
+      "sha256": "496620b9153fecade0bdb8016c0e1d80acc7f1077d40316ac6d2029c4cc335a2",
+      "steps": 26
+    }
+  ],
+  "validation": [
+    {
+      "collision": true,
+      "discomfort_seconds": 1.25,
+      "discomfort_steps": 5,
+      "effective_seed": 980017,
+      "geometric_overlap_steps": 1,
+      "minimum_clearance_m": -0.00020197603692528876,
+      "navigation_seconds": null,
+      "normalized_goal_progress": 0.2646992249690659,
+      "path_efficiency": null,
+      "simulator_return": -17.03999934696157,
+      "steps": 116,
+      "success": false,
+      "terminated": true,
+      "timeout": false,
+      "truncated": false
+    },
+    {
+      "collision": true,
+      "discomfort_seconds": 1.0,
+      "discomfort_steps": 4,
+      "effective_seed": 980018,
+      "geometric_overlap_steps": 2,
+      "minimum_clearance_m": -0.1286918228553064,
+      "navigation_seconds": null,
+      "normalized_goal_progress": 0.19063837292521213,
+      "path_efficiency": null,
+      "simulator_return": -17.657145693681578,
+      "steps": 45,
+      "success": false,
+      "terminated": true,
+      "timeout": false,
+      "truncated": false
+    }
+  ],
+  "learner_states_sha256": "0f7062260179842452e74d35b23ed037bbca5338af9b55e6fb6e6f903f74a07c",
+  "audit": {
+    "command": "python -I -B tests/reference_parity.py --probe cardx",
+    "four_trajectory_hashes_match_historical": true,
+    "learner_states_digest_matches_historical": true,
+    "validation_cases_executed": 2,
+    "historical_validation_rows_individually_comparable": false,
+    "original_runtime_rerun": false
+  }
+}

@@ -10,6 +10,7 @@ from cardx.recording import checkpoint_link
 from cardx.run import _reward_and_identity, _settings, deterministic_cpu
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
 from cardx.transitions import read_json
+from cardx.resources import current_attempt
 
 
 def confirm(root, panel, out):
@@ -30,6 +31,8 @@ def confirm(root, panel, out):
                                    cfg.validation_episodes, CASE_SIZES["val"])],
         "final": [Reservation("val", seed, start, count, CASE_SIZES["val"])],
     })
+    if current_attempt() is not None:
+        raise PermissionError("Final evaluation is unavailable in a bounded development attempt")
     if out.exists():
         raise FileExistsError(out)
     saved_rng = rng_state()
@@ -64,6 +67,8 @@ def main():
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if current_attempt() is not None:
+        raise PermissionError("Final panel is unavailable in a bounded development attempt")
     confirm(args.run, read_json(args.panel), args.out)
 
 

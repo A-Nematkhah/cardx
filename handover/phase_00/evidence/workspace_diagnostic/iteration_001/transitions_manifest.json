@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "collision_semantics": "crowdnav-pre-integration-v1",
+  "identity": {
+    "reward_sha256": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+    "configuration_sha256": "e596a6c85babbb7836d68b20d6bbf300ebc57047a53a6b7106704d8812b27632",
+    "scenario_manifest_sha256": "18e74c14f21012c755402d5ef7e31568d855d0a31371b0dc26978ee32175bde7",
+    "runtime_source_sha256": "55efa13d53b3f1a5ec1ded66fde28589be60cc6fa5ce8ae7fcebb4e685f7a6a7",
+    "checkpoint_implementation_sha256": "b0c00b991ceab62477ebefe8f51e379199c3d9a40901ab4709e6f8ef0b855911",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "numpy": "1.26.4",
+      "torch": "2.11.0",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    }
+  },
+  "shards": [
+    {
+      "file": "shard-00000001.npz",
+      "sha256": "e10be25fc529432100c02b3f862ef0eae8f79b09d2019fafcb780f3654695d98",
+      "first": 1,
+      "last": 64,
+      "parent": null,
+      "active": true,
+      "head": "5fd7b1331d82fc094dde878e3673dcac092abf8fbff5dae759ed3b89ea9776f5"
+    },
+    {
+      "file": "shard-00000002.npz",
+      "sha256": "8a7c8fb870354fcde1bd12a48b8fd9223d2700a3fdad3fdc19babad09bef1aef",
+      "first": 65,
+      "last": 128,
+      "parent": "5fd7b1331d82fc094dde878e3673dcac092abf8fbff5dae759ed3b89ea9776f5",
+      "active": true,
+      "head": "9c770706a9eae06b387756eb33966d285a1a0561ab0dfc1b6b3fc98f230ed705"
+    },
+    {
+      "file": "shard-00000003.npz",
+      "sha256": "2e945a24403b04b6807be6170c687d4e11602585823cac5c1bba3f6887b82393",
+      "first": 129,
+      "last": 192,
+      "parent": "9c770706a9eae06b387756eb33966d285a1a0561ab0dfc1b6b3fc98f230ed705",
+      "active": true,
+      "head": "1c8b1d48906a7217a134acb0f264607a5f7a378fbc86cbe16ce596b7b73e4ff3"
+    },
+    {
+      "file": "shard-00000004.npz",
+      "sha256": "690025a25d5a9d81efcd2b05d5e401b6ad6a67159c78bc2afd979d2a3757e709",
+      "first": 193,
+      "last": 256,
+      "parent": "1c8b1d48906a7217a134acb0f264607a5f7a378fbc86cbe16ce596b7b73e4ff3",
+      "active": true,
+      "head": "41b25babd841c9f412cbd4eac24a16f12141895c3e040f7a733e0e188ec2916a"
+    }
+  ]
+}

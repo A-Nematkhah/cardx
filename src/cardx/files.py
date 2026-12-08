@@ -23,6 +23,8 @@ def atomic_output(path: PathLike):
     try:
         with stream:
             yield stream
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(temporary, target)
     finally:
         temporary.unlink(missing_ok=True)

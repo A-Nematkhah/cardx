@@ -1,0 +1,59 @@
+{
+  "source": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "phase0_zip_sha256": "d291ed5d9a2aa0805d1a291188046de36b3bb4a5bc2419b29cd708c8784e8fee",
+  "phase0_counts": [
+    512,
+    312,
+    606,
+    23
+  ],
+  "phase0_selection": "NO_SELECTION",
+  "literature": {
+    "source": "User-supplied Downloads/CARDX_Literature_Architecture_Decision_Matrix.md",
+    "sha256": "ab1fdcde80c7b19aace84b7f3d3d52b5ba766b2a37b4babdb4e8542a5f6d70a1",
+    "bytes": 57412,
+    "evidence_scope": "124 chapter entries + six prior-bank candidate records"
+  },
+  "plan": {
+    "delivered_sha256": "f12bfb9916cf7df1694a34ab197dbcb56529795693010f014440ca93ea1d034e",
+    "prior_canonical_sha256": "2d0e682a9b30119ea1d6d334a4e4cf1f8090902d29a62ca7a0defff9f887d5d9"
+  },
+  "upstream": {
+    "artifacts": {
+      "REPOSITORY_INDEX.csv": {
+        "sha256": "645595722840fc919d8e433e0acab23e71e1519fad20952e094edf92b0d16eef",
+        "bytes": 56284
+      },
+      "REPOSITORY_INDEX.json": {
+        "sha256": "491b840fb27958fbd4d08c88b5ca6a2782751ec600f1bccf930d1343301d54c9",
+        "bytes": 100966
+      },
+      "LICENSE_REGISTER.md": {
+        "sha256": "757c3847c81e1b430e51b0658d5519af60c917416f15184a5160709e51059063",
+        "bytes": 7947
+      },
+      "PAPER_CODE_MAP.md": {
+        "sha256": "79f56bd8518780e85d2202e5b5b94573ebd99f5f4217b700014cf0595036d273",
+        "bytes": 21732
+      },
+      "AUDIT_STATUS.csv": {
+        "sha256": "f4fcc6874a100ff9c2eddba9a6c0b1358a89946412a6e61892dcdff313f271f3",
+        "bytes": 21586
+      },
+      "MISSING_REPOSITORIES.md": {
+        "sha256": "cb6e4ad850f4b2d91b78caf21927b0c01b41145b41a90b21b6859daf2dd19109",
+        "bytes": 6535
+      },
+      "CLONE_REPORT.md": {
+        "sha256": "5d7c827be27a87cd8ce760ecd567fa6e4cbdec5e972cf1d1b7a83046ad5e672f",
+        "bytes": 11081
+      }
+    },
+    "index_rows": 54,
+    "distinct_cloned_paths": 34,
+    "clone_status_counts": {
+      "cloned": 35,
+      "not cloned; no verified repository": 19
+    }
+  }
+}

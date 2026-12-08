@@ -1,0 +1,11 @@
+{
+  "file": "CARDX_Phase_01_Review.zip",
+  "files_including_manifest": 213,
+  "size_bytes": 355998,
+  "sha256": "621b5b645363a34b539c77bd528784a88f4834f711b11c9db637a6bc1aaedc5a",
+  "zip_crc": "PASS",
+  "manifest_and_extraction": "PASS",
+  "secret_scan": "PASS",
+  "heldout_material_present": false,
+  "source_files_verified": 99
+}

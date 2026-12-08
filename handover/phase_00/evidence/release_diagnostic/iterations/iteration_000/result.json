@@ -1,0 +1,18 @@
+{
+  "data": {
+    "status": "failed",
+    "reason": "ValueError: Unexpected termination during pilot checkpoint reconstruction",
+    "candidate": "iteration_000",
+    "parent": null,
+    "evidence": {
+      "prompt.txt": "7cfe79a74e15ad5c75d01673358a1ac77eb10fd879bcdbf954903d497eb6798f",
+      "requests/request_00/attempt_00/reservation.json": "7cc2f4e5452d6607034f845d4d6a3a81ec49e8dc8b925d34996cbcba0a2a1b7c",
+      "requests/request_00/attempt_00/response.json": "ad1c87e4e59d7f39fc49b3aae787e8b459ae0c50a3fb58de626ce2d8fc192ca4",
+      "response.txt": "068f7d5772b2b54da7ec092beefbb23ea4ff7f3062d93da4ef6a1d54889e4037",
+      "reward.py": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+      "validation.json": "98ed7f9fe48071e502cf6beb87e1acc39323a3571817857244947d27a29468e8",
+      "validation_00.json": "720d432c6c2af81d624671db6378c2fd796b3349e647b25ec42f5c906e2c7158"
+    }
+  },
+  "sha256": "10aea49a3b3feb357b8c07fdfc5b854938d991c2f5e4d25e7cf6fe12529e8d38"
+}

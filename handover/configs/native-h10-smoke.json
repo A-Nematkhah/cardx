@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": 128,
+  "checkpoint_every": 64,
+  "shard_size": 32,
+  "threads": 1,
+  "validation_seed": 980017,
+  "validation_episodes": 1,
+  "validation_start_case": 0
+}

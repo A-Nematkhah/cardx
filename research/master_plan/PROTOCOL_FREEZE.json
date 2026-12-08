@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "freeze_id": "phase-01-engineering-v1",
+  "base_commit": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "source_tree_digest": "0f683f108ee6498578658001881255f5cc16c755a3b0e339da5c92ae918a05da",
+  "prior_freeze_sha256": "dd8fd4ce9424d0ff62ac61d668fe135e1099e75821f3091afe5063ce1e014036",
+  "canonical_plan_sha256": "5304c68887d9f47d88d782ee8705cae56cc846db9386616d174f54c4ae0927e7",
+  "contracts_sha256": {
+    "TASK_CONTRACT.md": "5c061194f662f779c26a82d0fd2e89df3b24bf18afb085010651955f88a53c83",
+    "METRIC_CONTRACT.json": "459e270034918bca5c8075880c16dfce4c86c2141ca84b041530c30e5679b77a",
+    "PANEL_REGISTER.json": "dffa18241a2c54f7b1237487dbbad57f60c623f971fd3370b6682b0dfcd86f74",
+    "SAC_RESOLVED_CONFIG.json": "fc9cc293075eafc49d5b496008654714773a2ae07786e33951148003dbb076c3"
+  },
+  "scope": "engineering and development contracts only; confirmatory protocol is not frozen",
+  "historical_phase_1_authorization": {
+    "train_probe": 2048,
+    "development": 2000,
+    "reconstruction": 1600,
+    "device": "cpu",
+    "external_llm_requests": 0,
+    "final_access": false
+  },
+  "phase_2_authorized": false,
+  "data_access_policy": {
+    "development": "explicit reserved panel only",
+    "calibration": "sealed",
+    "research_validation": "sealed",
+    "final": "sealed and unavailable"
+  },
+  "confirmatory_thresholds_frozen": false,
+  "freeze_payload_sha256": "40d9fa8d870e4d58fe883b3cda6f76bc759972af51d8715d7bb87b4070572c2a"
+}

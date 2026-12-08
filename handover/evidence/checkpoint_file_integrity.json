@@ -1,0 +1,46 @@
+[
+  {
+    "run": "historical",
+    "checkpoint": "step_000000000064_1c170ccfaa5a",
+    "files_verified": {
+      "model.zip": true,
+      "replay.pkl.gz": true,
+      "state.pkl": true
+    },
+    "manifest_sha256": "2a482ca783a8ff805f5d0b98e98d029c59682608bb4a4a2de309f64a07ab3786",
+    "pickle_deserialized_for_integrity_check": false
+  },
+  {
+    "run": "historical",
+    "checkpoint": "step_000000000128_06ac0392fcea",
+    "files_verified": {
+      "model.zip": true,
+      "replay.pkl.gz": true,
+      "state.pkl": true
+    },
+    "manifest_sha256": "dda779c41430d56431f806b986fdaf2c9aa99b1a6b5bb5b23451d4c78962a6ee",
+    "pickle_deserialized_for_integrity_check": false
+  },
+  {
+    "run": "audit",
+    "checkpoint": "step_000000000064_1c170ccfaa5a",
+    "files_verified": {
+      "model.zip": true,
+      "replay.pkl.gz": true,
+      "state.pkl": true
+    },
+    "manifest_sha256": "0175a47314e17c4baa34ee40ae865131eef387b30a572949ea6dd1c5706d377a",
+    "pickle_deserialized_for_integrity_check": false
+  },
+  {
+    "run": "audit",
+    "checkpoint": "step_000000000128_06ac0392fcea",
+    "files_verified": {
+      "model.zip": true,
+      "replay.pkl.gz": true,
+      "state.pkl": true
+    },
+    "manifest_sha256": "c8699d0290c2a6ff1924d3fd922779895a57b083020ef234a0bd57ee50a9d117",
+    "pickle_deserialized_for_integrity_check": false
+  }
+]

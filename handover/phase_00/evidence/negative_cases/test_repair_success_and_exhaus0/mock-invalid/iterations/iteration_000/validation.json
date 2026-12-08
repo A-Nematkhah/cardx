@@ -1,0 +1,27 @@
+{
+  "data": {
+    "status": "valid",
+    "attempts": [
+      {
+        "request": 0,
+        "kind": "initial",
+        "status": "invalid",
+        "error": "ValueError: Expected exactly one nonempty Python code fence"
+      },
+      {
+        "request": 1,
+        "kind": "repair",
+        "status": "valid",
+        "probes": {
+          "normal": 0.20000000298023224,
+          "goal": 2.9000000953674316,
+          "near_human": 0.10000000149011612,
+          "overlap": 0.10000000149011612,
+          "stationary_timeout_proxy": 0.0
+        },
+        "reward_sha256": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6"
+      }
+    ]
+  },
+  "sha256": "d7380e22554e54e4467bea7c27f4545fded167344d7e530ef44315d065573da2"
+}

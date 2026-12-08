@@ -1,0 +1,16 @@
+{
+  "filename": "CARDX_Foundation_Review_Package_v0.1.zip",
+  "size_bytes": 311608,
+  "sha256": "3b5bcb7628ec2946c6b35ea9cc6b1f2399ffc6bb1701e68169218de9478f1c4e",
+  "packaged_files_including_manifest": 156,
+  "tracked_files_verified_byte_for_byte": 65,
+  "verified_manifest_payload_files": 155,
+  "verified_manifest_itself_by_extracted_byte_comparison": true,
+  "verified_by_crc_extraction_and_sha256": true,
+  "relative_markdown_links_verified": true,
+  "canonical_report_chapters": 28,
+  "secret_pattern_scan": "passed",
+  "final_held_out_data": "not accessed and absent from package",
+  "production_tree_changes": "none",
+  "optional_docx": "omitted; bundled renderer unavailable for verified Persian RTL"
+}

@@ -1,0 +1,34 @@
+{
+  "SB3": {
+    "stable_baselines3/sac/sac.py": {
+      "anchors": "91\u2013120,162\u2013295",
+      "sha256": "ead503c743da378ccb5183bba5a3fb7387ec079aa6aa611d3043fa172355e8b6"
+    },
+    "stable_baselines3/sac/policies.py": {
+      "anchors": "214\u2013350",
+      "sha256": "83b04f459da6cbc7a0a207d9796e79e513e7f4a3eca4a99bdec45e7b808f4b90"
+    },
+    "stable_baselines3/common/vec_env/dummy_vec_env.py": {
+      "anchors": "61\u201372",
+      "sha256": "e9086bccdee89800a03e32fad09b2baa4195bb72ada97a12f381afe211c7c32b"
+    },
+    "stable_baselines3/common/buffers.py": {
+      "anchors": "270\u2013322",
+      "sha256": "21db27f000048615f5848facf18af9afc22e6e2a1c26148911c2cba542d1988d"
+    },
+    "stable_baselines3/common/off_policy_algorithm.py": {
+      "anchors": "367\u2013410,449\u2013498,565\u2013583",
+      "sha256": "ec895fa4b7ce96550b0acdfea3a73561db568f863b24c0b77d106f3f67e540a7"
+    }
+  },
+  "Gymnasium": {
+    "gymnasium/core.py": {
+      "anchors": "74\u2013145",
+      "sha256": "245745bf21d7b6f6f6d187260c17fd3c19988806ce12fc9c606b2bbe813d37a8"
+    },
+    "gymnasium/spaces/box.py": {
+      "anchors": "55\u2013175",
+      "sha256": "d4d291c0a8508828cc893b4a82af30a6c975b713687bec0b450d7d0251c1a2a1"
+    }
+  }
+}

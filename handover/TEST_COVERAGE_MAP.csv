@@ -1,0 +1,9 @@
+file,test,type,verification assertion,limit
+test_foundation.py:13,test_scenario_budget_and_disjoint_reservations,unit/scientific contract,cross-role effective-seed overlap and val wrap are rejected,no population or final data test
+test_foundation.py:20,test_finite_reward_contract,unit/reward,finite total+parts succeed and nonfinite component rejected,not compiler exhaustive
+test_foundation.py:26,test_native_entry_points_resume_and_validate,integration/environment/eval/resources,"58→116, 16 updates, 116 rows, restored RNG, val seed and digests, receipt count","train/validate API, subprocess CLI checked separately"
+test_transition_archive.py:20,test_interrupt_and_resume_keep_a_single_active_lineage,regression/recorder,"older committed cursor keeps active prefix, supersedes tail and leaves retained bytes",not crash-durability
+test_transition_archive.py:44,test_corrupt_shard_is_rejected_on_read_and_resume,regression/recorder,mutated shard detected by hash for reading and append,not every failure mode
+test_transition_archive.py:59,test_episode_boundaries_and_numeric_relabeling,contract/reward/archive,two synthetic rows distinguish overlap and collision and verify signed numeric rewards,small hand-coded formula
+test_transition_archive.py:75,test_recording_preserves_training_and_checkpoint_continuation,integration/checkpoint/replay,45 state vectors match across unrecorded/recorded/resumed; rollback six orphaned rows; float32 reward agreement,9-step artificial cap and small settings
+reference_parity.py:16,probe,optional comparative harness,"four trajectories, 45 numeric learner snapshots and two validation rows",reference checkout and same binary stack; not pytest

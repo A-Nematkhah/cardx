@@ -1,0 +1,2 @@
+paper_id,commit_or_release,files_and_lines,mapping_decision
+arXiv:2203.01821,390773137be04ed14e27620dc5fd7c5e1a5b1f62,"crowd_sim/envs/crowd_sim_var_num.py:303–561; crowd_nav/configs/config.py:18–32,99; crowd_nav/policy/orca.py:64–116; LICENSE","pre-motion collision/goal and timeout precedence, active comparison for the existing simulator"

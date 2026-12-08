@@ -1,0 +1,52 @@
+{
+  "phase": "validation",
+  "wall_seconds": 2.661663700011559,
+  "process_cpu_seconds": 2.65625,
+  "checkpoint_step": 256,
+  "rollout_seconds": 0.9781158000114374,
+  "environment_steps": 301,
+  "success_rate": 0.0,
+  "collision_rate": 1.0,
+  "episodes": [
+    {
+      "effective_seed": 980017,
+      "scenario_case": 0,
+      "initial_observation_sha256": "e85302259f8542786a4857c4dba3d17cb51e12aa46537b45587996e341e80f65",
+      "initial_state_sha256": "9e4591eb485b40d003dccf3f63fde2225d4891484e8b5e21dc8061cb420a42d6",
+      "success": false,
+      "collision": true,
+      "timeout": false,
+      "terminated": true,
+      "truncated": false,
+      "normalized_goal_progress": -0.03723884004671419,
+      "discomfort_steps": 3,
+      "discomfort_seconds": 0.75,
+      "geometric_overlap_steps": 2,
+      "minimum_clearance_m": -0.31259474855053215,
+      "navigation_seconds": null,
+      "path_efficiency": null,
+      "steps": 108,
+      "simulator_return": -20.97162367019245
+    },
+    {
+      "effective_seed": 980018,
+      "scenario_case": 1,
+      "initial_observation_sha256": "c7be0c6636e38e822f1f90e5f73fe75e4237370b94783b2a5750834e3d57f69c",
+      "initial_state_sha256": "ac4a07937806be5838da6ae453c45d54862136160d57548519571947a10a5c28",
+      "success": false,
+      "collision": true,
+      "timeout": false,
+      "terminated": true,
+      "truncated": false,
+      "normalized_goal_progress": -0.16384741559239818,
+      "discomfort_steps": 5,
+      "discomfort_seconds": 1.25,
+      "geometric_overlap_steps": 2,
+      "minimum_clearance_m": -0.15754277805610734,
+      "navigation_seconds": null,
+      "path_efficiency": null,
+      "steps": 193,
+      "simulator_return": -23.35595519306224
+    }
+  ]
+}

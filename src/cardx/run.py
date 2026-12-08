@@ -5,14 +5,17 @@ from hashlib import sha256
 from time import perf_counter, process_time
 from uuid import uuid4
 
-from stable_baselines3 import SAC
 import torch
 
-from cardx.checkpoint import PilotEnvironment, advance, resolve_identity, restore_checkpoint, restore_rng, rng_state
+from cardx.checkpoint import (
+    PilotEnvironment, advance, load_frozen_model, resolve_identity, restore_checkpoint, restore_rng, rng_state,
+)
 from cardx.config import Config
 from cardx.evaluation import evaluate
 from cardx.files import atomic_write_text
-from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint
+from cardx.learner import make_sac, resolved_sac
+from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint, recover_checkpoint_publication
+from cardx.resources import current_attempt
 from cardx.reward import compile_numeric_reward
 from cardx.scenarios import canonical_digest
 from cardx.transitions import EMPTY, open_recorder, read_json, write_json, writer_lock
@@ -61,7 +64,7 @@ def _receipt(root, phase, data, clock):
     return summary
 
 
-def train(root, *, config_file=None, reward_file=None, resume=False, until=None):
+def train(root, *, config_file=None, reward_file=None, resume=False, until=None, panels=None):
     clock = perf_counter(), process_time()
     if resume:
         config, source, expected = _settings(root)
@@ -75,6 +78,8 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None)
     target = config.steps if until is None else until
     if not 0 < target <= config.steps:
         raise ValueError("Training boundary must be positive and within the fixed horizon")
+    if panels is not None:
+        panels.authorize("train", config.seed, 0, config.steps + 1)
 
     with deterministic_cpu(config.threads):
         reward, identity = _reward_and_identity(config, source)
@@ -90,35 +95,60 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None)
                     "configuration": asdict(config), "identity": identity,
                     "reward": "numeric" if source is not None else "native",
                 })
-            return _advance_run(root, config, reward, identity, target, clock)
+                write_json(root / "sac_resolved.json", resolved_sac(config))
+            return _advance_run(root, config, reward, identity, target, clock, panels)
 
 
-def _advance_run(root, config, reward, identity, target, clock):
+def _advance_run(root, config, reward, identity, target, clock, panels=None):
     env = PilotEnvironment("train", config.seed, reward)
+    def record_reset(environment, observation):
+        if panels is not None:
+            panels.observe("train", environment, observation)
+    env.reset_observer = record_reset
     try:
+        recovery = recover_checkpoint_publication(root, identity)
         checkpoint = root / "checkpoint_link.json"
         if checkpoint.is_file():
             parent, cursor = checkpoint_link(root)
             model = restore_checkpoint(parent, env, identity)
         else:
             cursor = EMPTY if (root / "transitions" / "manifest.json").is_file() else None
-            model = SAC("MlpPolicy", env, seed=config.seed, device="cpu")
+            model = make_sac(env, config)
         start, updates = model.num_timesteps, model._n_updates
         checkpoint_seconds = 0.0
+        committed = 0
+        if recovery is not None and target == start:
+            return _receipt(root, "training", {
+                "start_step": start, "end_step": start, "environment_steps": 0, "optimizer_updates": 0,
+                "checkpoint_seconds": 0.0, "recovery": recovery,
+            }, clock)
         if target <= start:
             raise ValueError("Training boundary must follow the committed checkpoint")
         with open_recorder(root / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor) as recorder:
             observer = TrainingObserver(recorder)
             if start:
                 observer.reset(env, env.previous_obs)
-            env.reset_observer = observer.reset
+            def on_reset(environment, observation):
+                record_reset(environment, observation)
+                observer.reset(environment, observation)
+            env.reset_observer = on_reset
             env.step_observer = observer.step
             while model.num_timesteps < target:
                 boundary = min(target, (model.num_timesteps // config.checkpoint_every + 1) * config.checkpoint_every)
                 advance(model, boundary, horizon=config.steps)
                 checkpoint_started = perf_counter()
-                publish_checkpoint(model, root, identity, recorder)
-                checkpoint_seconds += perf_counter() - checkpoint_started
+                try:
+                    publish_checkpoint(model, root, identity, recorder)
+                finally:
+                    elapsed = perf_counter() - checkpoint_started
+                    checkpoint_seconds += elapsed
+                    attempt = current_attempt()
+                    if attempt is not None:
+                        attempt.checkpoint_seconds += elapsed
+                attempt = current_attempt()
+                if attempt is not None:
+                    attempt.mark_committed(train_probe=boundary - start - committed)
+                    committed = boundary - start
         return _receipt(root, "training", {
             "start_step": start, "end_step": target, "environment_steps": target - start,
             "optimizer_updates": model._n_updates - updates,
@@ -128,33 +158,46 @@ def _advance_run(root, config, reward, identity, target, clock):
         env.close()
 
 
-def validate(root):
+def validate(root, *, frozen=False, panels=None, event_sink=None):
     state = rng_state()
     try:
-        return _validate(root)
+        return _validate(root, frozen=frozen, panels=panels, event_sink=event_sink)
     finally:
         restore_rng(state)
 
 
-def _validate(root):
+def _validate(root, *, frozen=False, panels=None, event_sink=None):
     clock = perf_counter(), process_time()
     config, source, expected = _settings(root)
+    if panels is not None:
+        panels.authorize("development", config.validation_seed, config.validation_start_case, config.validation_episodes)
     with deterministic_cpu(config.threads):
         reward, identity = _reward_and_identity(config, source)
         if identity != expected:
             raise ValueError("Incompatible run identity")
         path, cursor = checkpoint_link(root)
-        env = PilotEnvironment("train", config.seed, reward)
+        env = None if frozen else PilotEnvironment("train", config.seed, reward)
+        started = perf_counter()
         try:
-            model = restore_checkpoint(path, env, identity)
+            model = load_frozen_model(path, identity) if frozen else restore_checkpoint(path, env, identity)
+            restore_seconds = perf_counter() - started
             rows, rollout_seconds = evaluate(model, config.validation_seed, config.validation_episodes,
-                                              start_case=config.validation_start_case)
+                                              start_case=config.validation_start_case, frozen=frozen,
+                                              panels=panels, event_sink=event_sink)
         finally:
-            env.close()
-    return _receipt(root, "validation", {
+            if env is not None:
+                env.close()
+    steps = sum(row["steps"] for row in rows)
+    result = _receipt(root, "validation", {
         "checkpoint_step": cursor["step"], "rollout_seconds": rollout_seconds,
-        "environment_steps": sum(row["steps"] for row in rows),
+        "environment_steps": steps,
+        **({"restore_seconds": restore_seconds, "evaluation_mode": "policy_only" if frozen else "full"}
+           if frozen or panels is not None or event_sink is not None else {}),
         "success_rate": sum(row["success"] for row in rows) / len(rows),
         "collision_rate": sum(row["collision"] for row in rows) / len(rows),
         "episodes": rows,
     }, clock)
+    attempt = current_attempt()
+    if attempt is not None:
+        attempt.mark_committed(development=steps)
+    return result

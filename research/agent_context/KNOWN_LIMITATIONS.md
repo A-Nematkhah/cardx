@@ -1,0 +1,38 @@
+# CARD-X — Known limitations
+
+## Engineering
+
+- Exact continuation is for deterministic **CPU**, matching installed build / identity; cross-machine and changed-reward resume are not qualified.
+- Checkpoint schema v2 rejects older schemas; historical restores need matching wheels.
+- Hard power-loss resilience is only partially tested (controlled process-death fixtures); incomplete-work accounting remains a residual risk (Phase 0 CONDITIONAL GO; Phase 1 improved but not absolute).
+- Peak resource guards are sampled; pure recorder overhead vs checkpoint I/O is not fully separated for long horizons.
+- Private SB3 APIs (`_setup_learn`, `collect_rollouts`, `_n_updates`, vec/monitor fields) create upgrade fragility.
+- Runtime identity hashes broad package sources — small edits break resume identity.
+- Vanilla discovery uses default SAC profile `legacy` unless configuration is explicitly extended under an authorized protocol; Phase 1 benchmarks may use `explicit-sb3-2.9`.
+- Windows memory measurement path in `resources.memory_bytes`; non-Windows returns nulls.
+- Working tree may contain uncommitted Phase 1 artifacts relative to HEAD `654444d`.
+
+## Scientific
+
+- No qualified long-horizon Native multi-seed baseline in CARD-X yet (scientific NO-GO).
+- Smoke / short development episodes do not support quality, safety, or savings claims.
+- Unsafe event is an **endpoint proxy** (Native collision or post-step overlap), not continuous-time contact proof; timeout can mask Native classifications.
+- Confirmatory thresholds not frozen (`PROTOCOL_FREEZE.json`).
+- Real LLM behavior, token billing metadata, and provider reliability NOT_VERIFIED.
+- Shared experience / controllers / modular LLM research modules are unimplemented.
+- Transition archive lacks several fields useful for future shared-bank research (components, event rows, donor ids).
+
+## Unresolved hypotheses
+
+H1–H5 remain open proposals (`NOVELTY_REGISTER.md`). Novelty versus LaRes/ORSO/Eureka/CARD is unverified.
+
+## Unavailable or external evidence
+
+| Item | Status |
+| --- | --- |
+| Thesis Chapter 1 | Outside repo: `D:\Thesis\Chapter_01_v1.0.pdf` / `.docx` |
+| Project `.bib` inside cardx | Not present; references in literature matrix |
+| Official EvoNav / MLREF / R* / several BAI repos | Listed in `MISSING_REPOSITORIES.md` |
+| Some upstream root licenses | Unknown — no copy until clarified |
+| Final held-out panel contents | Sealed / not accessed |
+| CARD++ historical success rates | Not transferable as CARD-X proof |

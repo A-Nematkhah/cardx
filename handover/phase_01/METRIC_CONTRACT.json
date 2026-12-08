@@ -1,0 +1,34 @@
+{
+  "version": "cardx-endpoint-events-v1",
+  "environment_contract": "native-legacy-v1",
+  "time_quantum_s": 0.25,
+  "distance_unit": "m",
+  "event_fields": {
+    "pre_clearance_m": "minimum disk-edge separation before integration",
+    "post_clearance_m": "minimum disk-edge separation from reported simulator successor",
+    "native_collision": "simulator Collision outcome after legacy outcome precedence",
+    "post_overlap": "post_clearance_m < 0",
+    "timeout": "legacy simulator or outer limit timeout",
+    "goal": "legacy ReachGoal",
+    "pre_goal_inside": "distance to goal from pre-step center < robot radius",
+    "timeout_with_pre_overlap": "timeout AND pre_clearance_m < 0",
+    "timeout_with_pre_goal": "timeout AND pre_goal_inside",
+    "unsafe_event": "native_collision OR post_overlap",
+    "terminated": "Gymnasium terminated",
+    "truncated": "Gymnasium truncated"
+  },
+  "episode_metrics": {
+    "unsafe_episode": "any unsafe_event",
+    "clean_success": "goal outcome AND NOT unsafe_episode",
+    "raw_success_collision_timeout": "native outcomes, all completed episodes as denominator",
+    "minimum_clearance_m": "minimum post_clearance_m",
+    "discomfort_seconds": "count(post_clearance_m < 0.25) times 0.25",
+    "path_efficiency": "initial goal distance / total traversed path; success-conditioned",
+    "navigation_seconds": "steps times 0.25; success-conditioned",
+    "simulator_return": "undiscounted sum of Native rewards under the development evaluator"
+  },
+  "continuous_collision_validated": false,
+  "safety_shield": false,
+  "confirmatory_thresholds_frozen": false,
+  "estimand": "descriptive episode outcomes for the admitted development reservation"
+}

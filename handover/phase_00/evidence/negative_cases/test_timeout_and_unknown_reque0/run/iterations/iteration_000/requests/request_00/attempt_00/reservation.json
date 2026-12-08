@@ -1,0 +1,9 @@
+{
+  "data": {
+    "kind": "initial",
+    "prompt": "never archive [REDACTED]",
+    "prompt_sha256": "3d46e27eea729e0af1b784510ee53b3757373b87669732e599362c24b63c3f4f",
+    "reserved_tokens": 380
+  },
+  "sha256": "b24940f0d28df784ba91fbac626904e19f07388cab0cd9fb0ea27cc2122f1d0e"
+}

@@ -1,0 +1,35 @@
+capability,status,source_or_integration,evidence,prerequisite,engineering_difficulty,scientific_risk
+Native CrowdNav H10,IMPLEMENTED_AND_VERIFIED,crowdnav.py; _vendor/,E04 E05 E06,Broader H counts separately,Medium,Simulator realism and reward timing
+SAC CPU,IMPLEMENTED_AND_VERIFIED,run.py; checkpoint.py; SB3,E03 E04 E11,Long matched Native run for performance,Medium,Instability across seeds
+Reward execution,IMPLEMENTED_AND_VERIFIED,reward.py; environment.py,E03 E07,More candidates and edge cases for wider domain,Low,Semantic reward confounds
+Recorder,IMPLEMENTED_AND_VERIFIED,recording.py; transitions.py,E03 E10,Crash injection and scaling for stronger evidence,Medium,Missing latent state
+Replay Buffer,IMPLEMENTED_AND_VERIFIED,SB3 ReplayBuffer,E03 E11,Capacity and throughput at steady state,Medium,Coverage
+Offline archive reward relabeling,IMPLEMENTED_AND_VERIFIED,transitions.py:209,E03,Each reward needs visible ABI coverage,Medium,Off-policy support limits
+Exact continuation,IMPLEMENTED_PARTIALLY_VERIFIED,checkpoint.py,E03 E04 E11,"Cross-build, crashes and changed reward remain separate",High,Reproduction drift
+Independent evaluation,IMPLEMENTED_PARTIALLY_VERIFIED,evaluation.py,E03 E04,Larger preregistered scenario panel,Medium,Single-case variance
+Safety measurement,IMPLEMENTED_PARTIALLY_VERIFIED,safety.py; evaluation.py,E04 E07,Boundary-specific tests and scientific thresholds,Medium,Discrete measurement misses intra-step events
+Scenario management,IMPLEMENTED_PARTIALLY_VERIFIED,config.py; scenarios.py,E03 E04,Persist intended partitions and hashes,Medium,Leakage between roles
+Seed management,IMPLEMENTED_AND_VERIFIED,scenarios.py; checkpoint.py,E03 E04 E11,More platform coverage for larger claims,Medium,RNG drift
+Resource accounting,IMPLEMENTED_AND_VERIFIED,run.py:53,E04 E09,Host/GPU/peak profiling for deeper analysis,Medium,Biased cost models
+Long-horizon Native qualification,IMPLEMENTED_UNVERIFIED,run.py; evaluation.py,128-step Native evidence only,Matched experiments over multiple seeds,High,Unstable baseline
+Modular reward representation,PARTIALLY_IMPLEMENTED,reward.py return components,AST and finite TDD; no module taxonomy,Canonical component and schema version,Medium,Representation/units confounds
+LLM-based reward generation,NOT_IMPLEMENTED,reward.py compiler boundary,no runner,Prompt/schema and cost budget,High,Output validity and contamination
+Reward component memory,NOT_IMPLEMENTED,reward.py,no store,Stable IDs and versioned metadata,Medium,Selection bias
+Semantic reward verification,NOT_IMPLEMENTED,reward.py; transitions.py,finite result only,Falsifiable behavioral probes,High,Proxy mismatch
+Reward deduplication,NOT_IMPLEMENTED,run.py identity,source hashes only,Canonical equivalence protocol,High,False merge of distinct rewards
+Shared Replay Buffer across candidates,NOT_IMPLEMENTED,replay ownership in SB3,single policy only,Shared replay API and support coverage,High,State/action imbalance
+Multi-policy training,NOT_IMPLEMENTED,run.py,one policy per run,"Scheduler, seed control and isolation",High,Budget leakage
+Cross-reward experience reuse,PARTIALLY_IMPLEMENTED,transitions.py,offline factual relabel only,Learner ingestion and matching kernel support,High,Shift and incompatible reward targets
+Actor transfer,NOT_IMPLEMENTED,SAC model loader,same-run restore only,Weight-only transfer and baselines,Medium,Negative transfer
+Critic transfer,NOT_IMPLEMENTED,SAC model loader,same-run restore only,Reward-based calibration,High,Incompatible value scale
+Adaptive resource allocation,NOT_IMPLEMENTED,run.py resource receipts,static boundaries only,Budget objective and scheduler,High,Selection bias
+Multi-fidelity training,NOT_IMPLEMENTED,run.py:75,until merely stops fixed horizon,Fidelity comparability protocol,High,Rank reversals
+Learning-curve prediction,NOT_IMPLEMENTED,run receipts,no model,Adequate learning curves across seeds,High,Calibration failure
+Safe candidate selection,NOT_IMPLEMENTED,evaluation.py; safety.py,measurements only,"Statistical limits, multiple testing and abstention",High,False safety declaration
+Uncertainty estimation,NOT_IMPLEMENTED,evaluation.py,point estimates only,Design and high-enough trial count,High,Overconfidence
+Adaptive scenario evaluation,NOT_IMPLEMENTED,scenarios.py,static reservation,Adaptive estimator and leakage control,High,Preferential sampling
+Adaptive seed allocation,NOT_IMPLEMENTED,config.py; scenarios.py,static seed reservation,Selection-adjusted inference,High,Winner's curse
+Failure-guided reward refinement,NOT_IMPLEMENTED,evaluation.py; reward.py,trace and evaluator components only,Robust failure taxonomy and versioning,High,Overfitting failures
+Bayesian optimization of reward coefficients,NOT_IMPLEMENTED,reward.py; run.py,no search,Candidate parametrization and evaluation budget,High,Noisy objective optimization
+End-to-end reward discovery,NOT_IMPLEMENTED,run.py + reward.py + evaluation.py,infrastructure only,Qualified Native and bridged components,High,Unattributed gains
+Final-panel qualification,BLOCKED,scenario registry,outside audit scope,Separate authorized study design,High,Test contamination

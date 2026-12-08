@@ -1,0 +1,29 @@
+{
+  "checkpoint_load_seconds": 1.2873956999974325,
+  "checkpoint_save_seconds": 1.6953350999974646,
+  "replay_array_bytes": {
+    "observations": 464000000,
+    "next_observations": 464000000,
+    "actions": 8000000,
+    "rewards": 4000000,
+    "dones": 4000000,
+    "timeouts": 4000000
+  },
+  "environment_probe_steps": 256,
+  "environment_probe_seconds": 0.6937479999905918,
+  "environment_probe_includes_resets": true,
+  "checkpoint_files_bytes": {
+    "checkpoint.json": 1345,
+    "model.zip": 4298461,
+    "replay.pkl.gz": 4194586,
+    "state.pkl": 15152
+  },
+  "transition_files_bytes": {
+    "shard-00000001.npz": 17948,
+    "shard-00000002.npz": 17988,
+    "shard-00000003.npz": 18046,
+    "shard-00000004.npz": 18083
+  },
+  "archive_row_bytes": 1014,
+  "smoke_run_files_bytes": 14738092
+}

@@ -1,0 +1,3 @@
+Host memory (available, working, peak): (7825911808, 219967488, 219967488)
+[CARDX_ROOT]\.venv-clean\lib\site-packages\gym\logger.py:30: UserWarning: WARN: Box bound precision lowered by casting to float32
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))

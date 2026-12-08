@@ -1,0 +1,10 @@
+{"candidate": "iteration_000", "phase": "llm", "request": "requests/request_00/attempt_00", "reserved_tokens": 2859, "status": "response", "usage": null, "wall_seconds": 1.069999416358769e-05}
+{"candidate": "iteration_000", "checkpoint_seconds": 3.4600987000158057, "end_step": 256, "environment_steps": 256, "optimizer_updates": 156, "phase": "training", "process_cpu_seconds": 6.9375, "seed": "seed_1", "start_step": 0, "wall_seconds": 7.246677599992836}
+{"candidate": "iteration_000", "checkpoint_step": 256, "collision_rate": 0.5, "environment_steps": 305, "phase": "validation", "process_cpu_seconds": 2.75, "rollout_seconds": 1.0715001999924425, "seed": "seed_1", "success_rate": 0.0, "wall_seconds": 2.7383764999976847}
+{"active_steps": 256, "candidate": "iteration_000", "checkpoint_gradient_updates": 156, "phase": "training_archive", "recorded_steps": 256, "seed": "seed_1"}
+{"candidate": "iteration_000", "disk_bytes": 17564897, "phase": "iteration", "status": "complete", "wall_seconds": 10.091979599994374}
+{"candidate": "iteration_001", "phase": "llm", "request": "requests/request_00/attempt_00", "reserved_tokens": 3884, "status": "response", "usage": null, "wall_seconds": 4.3400010326877236e-05}
+{"candidate": "iteration_001", "checkpoint_seconds": 3.7630697000131477, "end_step": 256, "environment_steps": 256, "optimizer_updates": 156, "phase": "training", "process_cpu_seconds": 6.65625, "seed": "seed_1", "start_step": 0, "wall_seconds": 6.7475913999951445}
+{"candidate": "iteration_001", "checkpoint_step": 256, "collision_rate": 1.0, "environment_steps": 301, "phase": "validation", "process_cpu_seconds": 2.65625, "rollout_seconds": 0.9781158000114374, "seed": "seed_1", "success_rate": 0.0, "wall_seconds": 2.661663700011559}
+{"active_steps": 256, "candidate": "iteration_001", "checkpoint_gradient_updates": 156, "phase": "training_archive", "recorded_steps": 256, "seed": "seed_1"}
+{"candidate": "iteration_001", "disk_bytes": 17567123, "phase": "iteration", "status": "complete", "wall_seconds": 9.494104299985338}

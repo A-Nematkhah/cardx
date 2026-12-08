@@ -1,0 +1,12 @@
+{
+  "data": {
+    "status": "NO_SELECTION",
+    "candidate": null,
+    "metrics": null,
+    "collision_threshold": 0.25,
+    "rule": "development success desc, collision asc, timeout asc, candidate ID asc",
+    "scientific_qualification": "not established by this development selection",
+    "reason": null
+  },
+  "sha256": "595208cac42744b9bb20cfd16c7760d47f1944d7102c22705feb1b17f0f7d8ba"
+}

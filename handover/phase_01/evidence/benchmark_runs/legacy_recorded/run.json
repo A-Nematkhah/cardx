@@ -1,0 +1,34 @@
+{
+  "configuration": {
+    "seed": 1,
+    "steps": 224,
+    "checkpoint_every": 112,
+    "shard_size": 56,
+    "threads": 1,
+    "validation_seed": 983117,
+    "validation_episodes": 2,
+    "validation_start_case": 0,
+    "sac_profile": "legacy"
+  },
+  "identity": {
+    "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+    "configuration_sha256": "b5096bebc0e279906da22378166253e613197aa889a6ab22963ad3763b752511",
+    "scenario_manifest_sha256": "52dea2325552877fc21639630248ca16b816d31ffba4a30d0613e8c91d1fa310",
+    "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cpu",
+      "numpy": "1.26.4",
+      "torch": "2.11.0",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    }
+  },
+  "reward": "native"
+}

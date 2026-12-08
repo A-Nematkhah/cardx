@@ -1,0 +1,13 @@
+method,origin,implementation,config,scope_and_evidence
+SAC and automatic entropy,Haarnoja et al. 2018; SB3 2.9.0,evidence/framework_index.json; source/src/cardx/run.py#L105,gamma=.99 tau=.005 alpha auto,CPU smoke and 45 snapshots
+ORCA and RVO2,van den Berg et al.; extracted CrowdNav and Python-RVO2,source/src/cardx/_vendor/crowd_nav/policy/orca.py#L64; source/vendor/python-rvo2/src/Agent.cpp,neighbor=10m time horizon=5s radius buffer=.16m,Humans only; historical trajectory and fresh H10 smoke
+Holonomic Euler integration,CrowdNav,source/src/cardx/_vendor/crowd_sim/envs/utils/agent.py#L143,dt=.25s speed cap=1m/s,Executed velocities in sample archive
+Social Force alternative,CrowdNav vendor,source/src/cardx/_vendor/crowd_nav/policy/social_force.py#L11,A=2 B=1 KI=1,Packaged and inactive
+Collision and clearance,CrowdNav; CARD-X diagnostics,source/src/cardx/_vendor/crowd_sim/envs/crowd_sim_var_num.py#L465; source/src/cardx/safety.py#L8,signed clearance; discomfort .25m,Different pre/post timing; no sweep
+Goal shaping,CrowdNav Native,source/src/cardx/_vendor/crowd_sim/envs/crowd_sim_var_num.py#L513,goal +10 collision -20 discomfort x2.5 progress x2,Source parity and direct examples
+Scenario generation/reservations,CrowdNav; CARD++ extracted,source/src/cardx/scenarios.py#L25; source/src/cardx/_vendor/crowd_sim/envs/crowd_sim_var_num.py#L303,H10 train and val,Preflight and seeded repeated smoke
+Off-policy replay,SB3,evidence/framework_index.json,1000000 rows sampled with replacement,Single policy; bootstrap handles timeout
+Transition recording and offline relabel,CARD++ compiler/archive + CARD-X runner,source/src/cardx/recording.py#L7; source/src/cardx/transitions.py#L209,compressed numeric shards; AST subset,Four archive tests
+Exact continuation and RNG,CARD++ pilot adapted,source/src/cardx/checkpoint.py#L174,CPU fixed horizon same reward,45-step parity
+Independent policy rollout,CARD++ pilot adapted,source/src/cardx/evaluation.py#L7,fresh Native val; deterministic actor,RNG recheck and smoke
+Resource accounting,CARD-X runner,source/src/cardx/run.py#L53,perf_counter and process_time,"Actual receipts, no cost prediction"

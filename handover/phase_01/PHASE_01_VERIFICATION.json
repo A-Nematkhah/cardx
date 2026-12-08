@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "phase": 1,
+  "base_commit": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "source_snapshot": "evidence/SOURCE_SNAPSHOT.json",
+  "readiness": {
+    "phase_1_engineering": "GO_BOUNDED_CPU_CONTRACT",
+    "scientific_native_baseline": "NO_GO",
+    "real_llm_integration": "NOT_VERIFIED",
+    "phase_2": "WAITING_FOR_USER_APPROVAL"
+  },
+  "budget": {
+    "train_probe": 2048,
+    "development": 2000,
+    "reconstruction": 1600,
+    "device": "cpu",
+    "external_llm_requests": 0,
+    "final_access": false
+  },
+  "attempted": {
+    "train_probe": 1668,
+    "development": 818,
+    "reconstruction": 697
+  },
+  "committed": {
+    "train_probe": 1140,
+    "development": 476,
+    "reconstruction": 0
+  },
+  "unused": {
+    "train_probe": 380,
+    "development": 1182,
+    "reconstruction": 903
+  },
+  "unknown_reserved": {},
+  "resources": {
+    "reset_calls": 68,
+    "updates_started": 765,
+    "updates_completed": 765,
+    "wall_seconds": 79.44220889997086,
+    "cpu_seconds": 60.21875,
+    "checkpoint_seconds": 17.767397599905962,
+    "peak_working_set_bytes": 3601227776
+  },
+  "tests": {
+    "full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "31",
+      "time": "44.113",
+      "timestamp": "2026-12-08T14:36:35.033370+03:30"
+    },
+    "additional_offline": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "3",
+      "time": "5.209",
+      "timestamp": "2026-12-08T14:40:22.876140+03:30"
+    }
+  },
+  "parity": {
+    "explicit_defaults_match": true,
+    "recorder_rng_noninterference": true,
+    "historical_trajectory_digests": true,
+    "historical_learner_digest": true,
+    "frozen_evaluation": true
+  },
+  "final_heldout_access": false,
+  "LLM_real_requests": 0,
+  "phase_2_started": false,
+  "checkpoint_format": 2,
+  "phase_0_repeated": false
+}

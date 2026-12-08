@@ -1,0 +1,696 @@
+diff --git a/src/cardx/checkpoint.py b/src/cardx/checkpoint.py
+index 5385a77..8857494 100644
+--- a/src/cardx/checkpoint.py
++++ b/src/cardx/checkpoint.py
+@@ -6,6 +6,7 @@ import hashlib
+ from importlib.metadata import version
+ from io import BufferedReader, BufferedWriter
+ import json
++import os
+ from pathlib import Path
+ import pickle
+ import random
+@@ -23,8 +24,9 @@ import torch
+ from cardx.files import file_sha256
+ from cardx.environment import SACEnvironment
+ from cardx.scenarios import canonical_digest
++from cardx.resources import current_attempt
+ 
+-SCHEMA_VERSION = 1
++SCHEMA_VERSION = 2
+ VEC_FIELDS = (
+     "buf_obs", "buf_dones", "buf_rews", "buf_infos", "reset_infos", "_seeds", "_options", "actions",
+ )
+@@ -79,15 +81,21 @@ def restore_rng(state):
+ 
+ 
+ def resolve_identity(reward_sha, configuration_sha, manifest_sha):
++    package = Path(__file__).parent
++    source = {p.relative_to(package).as_posix(): hashlib.sha256(
++        p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
++        for p in sorted(package.rglob("*")) if p.is_file()
++        and (p.suffix == ".py" or (p.parent.name == "prompts" and p.suffix == ".txt"))}
+     return {
+         "reward_sha256": reward_sha,
+         "configuration_sha256": configuration_sha,
+         "scenario_manifest_sha256": manifest_sha,
+-        "runtime_source_sha256": canonical_digest({p.relative_to(Path(__file__).parent).as_posix(): file_sha256(p) for p in sorted(Path(__file__).parent.rglob("*.py"))}),
+-        "checkpoint_implementation_sha256": file_sha256(__file__),
++        "runtime_source_sha256": canonical_digest(source),
++        "checkpoint_implementation_sha256": source["checkpoint.py"],
+         "rvo2_binary_sha256": file_sha256(rvo2.__file__),
+         "runtime": {
+             "python": sys.version,
++            "torch_backend": torch.__version__,
+             **{p: version(p) for p in ("numpy", "torch", "stable-baselines3", "gym", "gymnasium", "pyrvo2")},
+             "threads": torch.get_num_threads(),
+             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+@@ -170,7 +178,12 @@ def advance(model, target, *, horizon, after_update=None):
+         if not rollout.continue_training:
+             raise RuntimeError("Unexpected pilot callback stop")
+         if model.num_timesteps > model.learning_starts and model.gradient_steps > 0:
++            attempt = current_attempt()
++            if attempt is not None:
++                attempt.update_iterations_started += model.gradient_steps
+             model.train(batch_size=model.batch_size, gradient_steps=model.gradient_steps)
++            if attempt is not None:
++                attempt.update_iterations_completed += model.gradient_steps
+         if after_update is not None:
+             after_update(model)
+     callback.on_training_end()
+@@ -220,14 +233,16 @@ def save_checkpoint(model, directory, identity):
+             "files": {name: file_sha256(staging / name) for name in ("model.zip", "replay.pkl.gz", "state.pkl")},
+         }
+         (staging / "checkpoint.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
++        for file in staging.iterdir():
++            with file.open("r+b") as stream:
++                os.fsync(stream.fileno())
+         staging.rename(directory)
+         return manifest
+     finally:
+         restore_rng(state)
+ 
+ 
+-def restore_checkpoint(directory, env, identity):
+-    """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
++def verified_checkpoint(directory, identity, *, model_only=False):
+     directory = Path(directory)
+     manifest = json.loads((directory / "checkpoint.json").read_text(encoding="utf-8"))
+     names = {"model.zip", "replay.pkl.gz", "state.pkl"}
+@@ -235,8 +250,26 @@ def restore_checkpoint(directory, env, identity):
+             or set(manifest.get("files", {})) != names):
+         raise ValueError("Incompatible pilot checkpoint version, identity or file inventory")
+     for name, expected in manifest["files"].items():
++        if model_only and name != "model.zip":
++            continue
+         if not (directory / name).is_file() or file_sha256(directory / name) != expected:
+             raise ValueError(f"Missing or corrupt pilot checkpoint file: {name}")
++    return manifest
++
++
++def load_frozen_model(directory, identity):
++    """Load only the trusted policy; no replay, environment prefix or RNG restore."""
++    manifest = verified_checkpoint(directory, identity, model_only=True)
++    model = SAC.load(Path(directory) / "model.zip", device="cpu")
++    if model.num_timesteps != manifest["training_steps"]:
++        raise ValueError("Frozen model counters do not match")
++    return model
++
++
++def restore_checkpoint(directory, env, identity):
++    """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
++    directory = Path(directory)
++    manifest = verified_checkpoint(directory, identity)
+     with (directory / "state.pkl").open("rb") as stream:
+         payload = pickle.load(stream)
+     vec = DummyVecEnv([lambda: Monitor(env)])
+diff --git a/src/cardx/config.py b/src/cardx/config.py
+index ac0b259..7ef9286 100644
+--- a/src/cardx/config.py
++++ b/src/cardx/config.py
+@@ -3,6 +3,7 @@ from dataclasses import dataclass
+ import json
+ 
+ from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
++from cardx.learner import SAC_PROFILES
+ 
+ 
+ @dataclass(frozen=True)
+@@ -15,13 +16,16 @@ class Config:
+     validation_seed: int
+     validation_episodes: int
+     validation_start_case: int = 0
++    sac_profile: str = "legacy"
+ 
+     def __post_init__(self):
+-        values = tuple(vars(self).values())
++        values = (value for key, value in vars(self).items() if key != "sac_profile")
+         if any(type(value) is not int or value < 0 for value in values):
+             raise ValueError("Configuration values must be nonnegative integers")
+         if min(self.steps, self.checkpoint_every, self.shard_size, self.threads, self.validation_episodes) < 1:
+             raise ValueError("Steps, checkpoint interval, shard size, threads and episode count must be positive")
++        if self.sac_profile not in SAC_PROFILES:
++            raise ValueError("Unknown fixed SAC profile")
+         if self.steps + 1 > CASE_SIZES["train"]:
+             raise ValueError("Training reservation would wrap")
+         if self.validation_start_case + self.validation_episodes > CASE_SIZES["val"]:
+diff --git a/src/cardx/crowdnav.py b/src/cardx/crowdnav.py
+index 3c3d484..2056f6c 100644
+--- a/src/cardx/crowdnav.py
++++ b/src/cardx/crowdnav.py
+@@ -7,6 +7,7 @@ import gym
+ import numpy as np
+ from cardx._vendor.crowd_sim.envs.crowd_sim_var_num import CrowdSimVarNum
+ from cardx.observation import MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, flatten_observation
++from cardx.resources import account_reset, account_step
+ 
+ INFO_PREFIX = "convert_info/"
+ 
+@@ -216,14 +217,16 @@ class CrowdNavEnv(gym.Env):
+         return [seed]
+ 
+     def reset(self):
++        account_reset(self._sim.phase)
+         self._elapsed_steps = 0
+         self._sim.reset(phase=self._sim.phase or "train")
+         return flatten_observation(self._sim)
+ 
+-    def step(self, action):
++    def step(self, action, *, budget_role=None):
+         action = np.asarray(action, dtype=np.float32).reshape(2)
+         # Map [-1,1] -> preferred-speed scaled holonomic velocity for clip_action.
+         scaled = action * float(self._sim.robot.v_pref)
++        account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self._sim.phase))
+         ob_dict, reward, done, info = self._sim.step(scaled)
+         del ob_dict  # dict obs unused; we flatten from sim state
+         self._elapsed_steps += 1
+diff --git a/src/cardx/environment.py b/src/cardx/environment.py
+index 4075f0e..7540cec 100644
+--- a/src/cardx/environment.py
++++ b/src/cardx/environment.py
+@@ -3,6 +3,7 @@ import gymnasium as gym
+ import numpy as np
+ from cardx.crowdnav import make_crowdnav_env
+ from cardx.reward import _scalar_reward
++from cardx.safety import event_before, observe_event
+ 
+ DEFAULT_HUMAN_NUM = 10
+ 
+@@ -18,7 +19,7 @@ def step_circle_gt(env, action: np.ndarray):
+     locked_phase = sim.phase
+     sim.phase = "train"
+     try:
+-        return env.step(action)
++        return env.step(action, budget_role="development")
+     finally:
+         sim.phase = locked_phase
+ 
+@@ -30,6 +31,7 @@ class SACEnvironment(gym.Env):
+         self.env.sim.phase = phase
+         self.env.seed(seed)
+         self.reward_fn = reward_fn
++        self.observe_events = False
+         obs = self.env.observation_space
+         action = self.env.action_space
+         self.observation_space = gym.spaces.Box(obs.low, obs.high, dtype=obs.dtype)
+@@ -46,14 +48,18 @@ class SACEnvironment(gym.Env):
+         return obs, {}
+ 
+     def step(self, action):
++        before = event_before(self.env.sim) if self.observe_events else None
+         if self.env.sim.phase == "val":
+             obs, reward, done, info = step_circle_gt(self.env, action)
+         else:
+-            obs, reward, done, info = self.env.step(action)
++            role = "reconstruction" if getattr(self, "reconstructing", False) else None
++            obs, reward, done, info = self.env.step(action, budget_role=role)
+         if self.reward_fn is not None:
+             reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs))
+         self.previous_obs = obs
+         truncated = done and bool(info["timeout"]) and not (info["success"] or info["collided"])
++        if before is not None:
++            info["cardx_event_v1"] = observe_event(before, self.env.sim, info, done and not truncated, truncated)
+         return obs, reward, done and not truncated, truncated, info
+ 
+     def close(self):
+diff --git a/src/cardx/evaluation.py b/src/cardx/evaluation.py
+index 5f13321..c19bcf6 100644
+--- a/src/cardx/evaluation.py
++++ b/src/cardx/evaluation.py
+@@ -1,28 +1,30 @@
+ """Native validation in a fresh CrowdNav environment."""
+-from hashlib import sha256
+ import numpy as np
+-from cardx.checkpoint import PilotEnvironment, isolated_evaluation
+-from cardx.scenarios import state_digest
++from time import perf_counter
++from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng, rng_state
++from cardx.scenarios import scene_identity
++from cardx.safety import EVENT_CONTRACT
+ 
+-def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0):
++def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False, panels=None, event_sink=None):
+     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""
+     def run():
+         env = PilotEnvironment("val", seed, reset_observer=reset_observer)
++        env.observe_events = event_sink is not None or panels is not None
+         env.env.sim.case_counter["val"] = start_case
+         rows = []
+         try:
+             for _ in range(episodes):
+                 obs, _ = env.reset()
+                 sim = env.env.sim
+-                fields = ("px", "py", "vx", "vy", "gx", "gy", "theta", "radius", "v_pref")
+-                agents = [[float(getattr(a, field)) for field in fields] for a in (sim.robot, *sim.humans)]
+-                initial_state = state_digest(agents[0], agents[1:])
+-                initial_observation = sha256(np.asarray(obs, dtype="<f4").tobytes()).hexdigest()
++                identities = scene_identity(env, obs)
++                if panels is not None:
++                    panels.observe("development", env, obs, identities=identities)
+                 initial = float(np.linalg.norm(obs[:2] - obs[4:6]))
+                 travel = 0.0
+                 overlaps = discomfort = steps = 0
+                 minimum = float("inf")
+                 task_return = 0.0
++                unsafe = False
+                 while True:
+                     action, _ = model.predict(obs, deterministic=True)
+                     next_obs, reward, terminated, truncated, info = env.step(action)
+@@ -36,15 +38,18 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0):
+                     discomfort += separation < env.env.config.reward.discomfort_dist
+                     task_return += reward
+                     steps += 1
++                    if env.observe_events:
++                        event = info["cardx_event_v1"]
++                        unsafe |= event["unsafe_event"]
++                        if event_sink is not None:
++                            event_sink({"contract": EVENT_CONTRACT, "role": "development", **identities,
++                                        "episode_step": steps - 1, **event})
+                     if terminated or truncated:
+                         break
+                 dt = env.env.config.env.time_step
+                 final = float(np.linalg.norm(obs[:2] - obs[4:6]))
+                 rows.append({
+-                    "effective_seed": int(sim.rand_seed),
+-                    "scenario_case": env.start_case,
+-                    "initial_observation_sha256": initial_observation,
+-                    "initial_state_sha256": initial_state,
++                    **identities,
+                     "success": bool(info["success"]), "collision": bool(info["collided"]),
+                     "timeout": bool(info["timeout"]), "terminated": terminated, "truncated": truncated,
+                     "normalized_goal_progress": (initial - final) / max(initial, 1e-9),
+@@ -53,9 +58,18 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0):
+                     "navigation_seconds": steps * dt if info["success"] else None,
+                     "path_efficiency": initial / travel if travel and info["success"] else None,
+                     "steps": steps, "simulator_return": task_return,
++                    **({"unsafe_episode": unsafe, "clean_success": bool(info["success"]) and not unsafe}
++                       if env.observe_events else {}),
+                 })
+         finally:
+             env.close()
+         return rows
+ 
+-    return isolated_evaluation(model, run)
++    if not frozen:
++        return isolated_evaluation(model, run)
++    state, mode, started = rng_state(), model.policy.training, perf_counter()
++    try:
++        return run(), perf_counter() - started
++    finally:
++        model.policy.set_training_mode(mode)
++        restore_rng(state)
+diff --git a/src/cardx/files.py b/src/cardx/files.py
+index 007abd0..c67e7c9 100644
+--- a/src/cardx/files.py
++++ b/src/cardx/files.py
+@@ -23,6 +23,8 @@ def atomic_output(path: PathLike):
+     try:
+         with stream:
+             yield stream
++            stream.flush()
++            os.fsync(stream.fileno())
+         os.replace(temporary, target)
+     finally:
+         temporary.unlink(missing_ok=True)
+diff --git a/src/cardx/final_eval.py b/src/cardx/final_eval.py
+index 8d1b6e4..2fecb1f 100644
+--- a/src/cardx/final_eval.py
++++ b/src/cardx/final_eval.py
+@@ -10,6 +10,7 @@ from cardx.recording import checkpoint_link
+ from cardx.run import _reward_and_identity, _settings, deterministic_cpu
+ from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
+ from cardx.transitions import read_json
++from cardx.resources import current_attempt
+ 
+ 
+ def confirm(root, panel, out):
+@@ -30,6 +31,8 @@ def confirm(root, panel, out):
+                                    cfg.validation_episodes, CASE_SIZES["val"])],
+         "final": [Reservation("val", seed, start, count, CASE_SIZES["val"])],
+     })
++    if current_attempt() is not None:
++        raise PermissionError("Final evaluation is unavailable in a bounded development attempt")
+     if out.exists():
+         raise FileExistsError(out)
+     saved_rng = rng_state()
+@@ -64,6 +67,8 @@ def main():
+     parser.add_argument("--panel", type=Path, required=True)
+     parser.add_argument("--out", type=Path, required=True)
+     args = parser.parse_args()
++    if current_attempt() is not None:
++        raise PermissionError("Final panel is unavailable in a bounded development attempt")
+     confirm(args.run, read_json(args.panel), args.out)
+ 
+ 
+diff --git a/src/cardx/recording.py b/src/cardx/recording.py
+index c1ef018..011b938 100644
+--- a/src/cardx/recording.py
++++ b/src/cardx/recording.py
+@@ -1,8 +1,9 @@
+ """Connect native transition recording to exact checkpoints."""
+ from cardx.safety import clearance
+ from cardx.files import file_sha256
+-from cardx.transitions import read_json, write_json
+-from cardx.checkpoint import save_checkpoint
++from cardx.transitions import load_manifest, read_json, verified_bytes, write_json
++from cardx.checkpoint import save_checkpoint, verified_checkpoint
++from uuid import uuid4
+ 
+ class TrainingObserver:
+     """Capture the reward view before DummyVecEnv replaces a terminal observation."""
+@@ -39,15 +40,54 @@ def publish_checkpoint(model, root, identity, recorder):
+     cursor = recorder.flush()
+     if cursor["step"] != model.num_timesteps:
+         raise ValueError("Recorded transition steps disagree with SAC checkpoint")
+-    path = root / "checkpoints" / f"step_{cursor['step']:012d}_{cursor['head'][:12]}"
++    path = root / "checkpoints" / f"step_{cursor['step']:012d}_{cursor['head'][:12]}_{uuid4().hex[:8]}"
++    pending = root / "checkpoint_pending.json"
++    if pending.exists():
++        raise ValueError("Pending checkpoint transaction must be recovered before publication")
++    write_json(pending, {"path": path.relative_to(root).as_posix(), "cursor": cursor})
+     manifest = save_checkpoint(model, path, identity)
+     if manifest["training_steps"] != cursor["step"]:
+         raise ValueError("Checkpoint did not preserve the recorder boundary")
++    _link(root, path, cursor)
++    pending.unlink()
++    return path
++
++
++def _link(root, path, cursor):
+     write_json(root / "checkpoint_link.json", {
+         "version": 1, "path": path.relative_to(root).as_posix(), "cursor": cursor,
+         "checkpoint_sha256": file_sha256(path / "checkpoint.json"),
+     })
+-    return path
++
++
++def recover_checkpoint_publication(root, identity):
++    """Recover a completed unlinked transaction under the run's writer lock."""
++    pending = root / "checkpoint_pending.json"
++    if not pending.is_file():
++        return None
++    entry = read_json(pending)
++    path, cursor = (root / entry["path"]).resolve(), entry["cursor"]
++    if not path.is_relative_to((root / "checkpoints").resolve()) or not cursor["head"]:
++        raise ValueError("Invalid pending checkpoint transaction")
++    previous = checkpoint_link(root) if (root / "checkpoint_link.json").is_file() else None
++    if previous is not None and previous == (path, cursor):
++        pending.unlink()
++        return "already_linked"
++    if not path.exists():
++        pending.unlink()
++        return "unpublished_bundle_retained_for_diagnostics"
++    bundle = verified_checkpoint(path, identity)
++    archive = root / "transitions"
++    manifest, head = load_manifest(archive)
++    if (bundle["training_steps"] != cursor["step"] or cursor != head or manifest["identity"] != identity
++            or (previous is not None and previous[1]["step"] >= cursor["step"])):
++        raise ValueError("Pending checkpoint does not match the recorder head")
++    for shard in manifest["shards"]:
++        if shard["active"]:
++            verified_bytes(archive, shard)
++    _link(root, path, cursor)
++    pending.unlink()
++    return "promoted_verified_bundle"
+ 
+ 
+ def checkpoint_link(root):
+diff --git a/src/cardx/run.py b/src/cardx/run.py
+index ea9cd1f..f163be9 100644
+--- a/src/cardx/run.py
++++ b/src/cardx/run.py
+@@ -5,14 +5,17 @@ from hashlib import sha256
+ from time import perf_counter, process_time
+ from uuid import uuid4
+ 
+-from stable_baselines3 import SAC
+ import torch
+ 
+-from cardx.checkpoint import PilotEnvironment, advance, resolve_identity, restore_checkpoint, restore_rng, rng_state
++from cardx.checkpoint import (
++    PilotEnvironment, advance, load_frozen_model, resolve_identity, restore_checkpoint, restore_rng, rng_state,
++)
+ from cardx.config import Config
+ from cardx.evaluation import evaluate
+ from cardx.files import atomic_write_text
+-from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint
++from cardx.learner import make_sac, resolved_sac
++from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint, recover_checkpoint_publication
++from cardx.resources import current_attempt
+ from cardx.reward import compile_numeric_reward
+ from cardx.scenarios import canonical_digest
+ from cardx.transitions import EMPTY, open_recorder, read_json, write_json, writer_lock
+@@ -61,7 +64,7 @@ def _receipt(root, phase, data, clock):
+     return summary
+ 
+ 
+-def train(root, *, config_file=None, reward_file=None, resume=False, until=None):
++def train(root, *, config_file=None, reward_file=None, resume=False, until=None, panels=None):
+     clock = perf_counter(), process_time()
+     if resume:
+         config, source, expected = _settings(root)
+@@ -75,6 +78,8 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None)
+     target = config.steps if until is None else until
+     if not 0 < target <= config.steps:
+         raise ValueError("Training boundary must be positive and within the fixed horizon")
++    if panels is not None:
++        panels.authorize("train", config.seed, 0, config.steps + 1)
+ 
+     with deterministic_cpu(config.threads):
+         reward, identity = _reward_and_identity(config, source)
+@@ -90,35 +95,60 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None)
+                     "configuration": asdict(config), "identity": identity,
+                     "reward": "numeric" if source is not None else "native",
+                 })
+-            return _advance_run(root, config, reward, identity, target, clock)
++                write_json(root / "sac_resolved.json", resolved_sac(config))
++            return _advance_run(root, config, reward, identity, target, clock, panels)
+ 
+ 
+-def _advance_run(root, config, reward, identity, target, clock):
++def _advance_run(root, config, reward, identity, target, clock, panels=None):
+     env = PilotEnvironment("train", config.seed, reward)
++    def record_reset(environment, observation):
++        if panels is not None:
++            panels.observe("train", environment, observation)
++    env.reset_observer = record_reset
+     try:
++        recovery = recover_checkpoint_publication(root, identity)
+         checkpoint = root / "checkpoint_link.json"
+         if checkpoint.is_file():
+             parent, cursor = checkpoint_link(root)
+             model = restore_checkpoint(parent, env, identity)
+         else:
+             cursor = EMPTY if (root / "transitions" / "manifest.json").is_file() else None
+-            model = SAC("MlpPolicy", env, seed=config.seed, device="cpu")
++            model = make_sac(env, config)
+         start, updates = model.num_timesteps, model._n_updates
+         checkpoint_seconds = 0.0
++        committed = 0
++        if recovery is not None and target == start:
++            return _receipt(root, "training", {
++                "start_step": start, "end_step": start, "environment_steps": 0, "optimizer_updates": 0,
++                "checkpoint_seconds": 0.0, "recovery": recovery,
++            }, clock)
+         if target <= start:
+             raise ValueError("Training boundary must follow the committed checkpoint")
+         with open_recorder(root / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor) as recorder:
+             observer = TrainingObserver(recorder)
+             if start:
+                 observer.reset(env, env.previous_obs)
+-            env.reset_observer = observer.reset
++            def on_reset(environment, observation):
++                record_reset(environment, observation)
++                observer.reset(environment, observation)
++            env.reset_observer = on_reset
+             env.step_observer = observer.step
+             while model.num_timesteps < target:
+                 boundary = min(target, (model.num_timesteps // config.checkpoint_every + 1) * config.checkpoint_every)
+                 advance(model, boundary, horizon=config.steps)
+                 checkpoint_started = perf_counter()
+-                publish_checkpoint(model, root, identity, recorder)
+-                checkpoint_seconds += perf_counter() - checkpoint_started
++                try:
++                    publish_checkpoint(model, root, identity, recorder)
++                finally:
++                    elapsed = perf_counter() - checkpoint_started
++                    checkpoint_seconds += elapsed
++                    attempt = current_attempt()
++                    if attempt is not None:
++                        attempt.checkpoint_seconds += elapsed
++                attempt = current_attempt()
++                if attempt is not None:
++                    attempt.mark_committed(train_probe=boundary - start - committed)
++                    committed = boundary - start
+         return _receipt(root, "training", {
+             "start_step": start, "end_step": target, "environment_steps": target - start,
+             "optimizer_updates": model._n_updates - updates,
+@@ -128,33 +158,46 @@ def _advance_run(root, config, reward, identity, target, clock):
+         env.close()
+ 
+ 
+-def validate(root):
++def validate(root, *, frozen=False, panels=None, event_sink=None):
+     state = rng_state()
+     try:
+-        return _validate(root)
++        return _validate(root, frozen=frozen, panels=panels, event_sink=event_sink)
+     finally:
+         restore_rng(state)
+ 
+ 
+-def _validate(root):
++def _validate(root, *, frozen=False, panels=None, event_sink=None):
+     clock = perf_counter(), process_time()
+     config, source, expected = _settings(root)
++    if panels is not None:
++        panels.authorize("development", config.validation_seed, config.validation_start_case, config.validation_episodes)
+     with deterministic_cpu(config.threads):
+         reward, identity = _reward_and_identity(config, source)
+         if identity != expected:
+             raise ValueError("Incompatible run identity")
+         path, cursor = checkpoint_link(root)
+-        env = PilotEnvironment("train", config.seed, reward)
++        env = None if frozen else PilotEnvironment("train", config.seed, reward)
++        started = perf_counter()
+         try:
+-            model = restore_checkpoint(path, env, identity)
++            model = load_frozen_model(path, identity) if frozen else restore_checkpoint(path, env, identity)
++            restore_seconds = perf_counter() - started
+             rows, rollout_seconds = evaluate(model, config.validation_seed, config.validation_episodes,
+-                                              start_case=config.validation_start_case)
++                                              start_case=config.validation_start_case, frozen=frozen,
++                                              panels=panels, event_sink=event_sink)
+         finally:
+-            env.close()
+-    return _receipt(root, "validation", {
++            if env is not None:
++                env.close()
++    steps = sum(row["steps"] for row in rows)
++    result = _receipt(root, "validation", {
+         "checkpoint_step": cursor["step"], "rollout_seconds": rollout_seconds,
+-        "environment_steps": sum(row["steps"] for row in rows),
++        "environment_steps": steps,
++        **({"restore_seconds": restore_seconds, "evaluation_mode": "policy_only" if frozen else "full"}
++           if frozen or panels is not None or event_sink is not None else {}),
+         "success_rate": sum(row["success"] for row in rows) / len(rows),
+         "collision_rate": sum(row["collision"] for row in rows) / len(rows),
+         "episodes": rows,
+     }, clock)
++    attempt = current_attempt()
++    if attempt is not None:
++        attempt.mark_committed(development=steps)
++    return result
+diff --git a/src/cardx/safety.py b/src/cardx/safety.py
+index 0baf236..18827d7 100644
+--- a/src/cardx/safety.py
++++ b/src/cardx/safety.py
+@@ -8,3 +8,22 @@ from math import hypot
+ def clearance(sim):
+     robot = sim.robot
+     return min(hypot(robot.px - h.px, robot.py - h.py) - robot.radius - h.radius for h in sim.humans)
++
++
++EVENT_CONTRACT = "cardx-endpoint-events-v1"
++
++
++def event_before(sim):
++    robot = sim.robot
++    return {"pre_clearance_m": clearance(sim),
++            "pre_goal_inside": hypot(robot.px - robot.gx, robot.py - robot.gy) < robot.radius}
++
++
++def observe_event(before, sim, info, terminated, truncated):
++    post = clearance(sim)
++    native_collision, timeout, success = (bool(info[name]) for name in ("collided", "timeout", "success"))
++    return {**before, "post_clearance_m": post, "native_collision": native_collision, "post_overlap": post < 0,
++            "timeout": timeout, "goal": success, "terminated": bool(terminated), "truncated": bool(truncated),
++            "timeout_with_pre_overlap": timeout and before["pre_clearance_m"] < 0,
++            "timeout_with_pre_goal": timeout and before["pre_goal_inside"],
++            "unsafe_event": native_collision or post < 0}
+diff --git a/src/cardx/scenarios.py b/src/cardx/scenarios.py
+index 97228a5..ddb3d2c 100644
+--- a/src/cardx/scenarios.py
++++ b/src/cardx/scenarios.py
+@@ -1,9 +1,10 @@
+ """Preflight for explicit CrowdNav reset reservations and scene identities."""
+ 
+-from dataclasses import dataclass
++from dataclasses import asdict, dataclass
+ import hashlib
+ from itertools import combinations
+ import json
++import numpy as np
+ 
+ OFFSETS = {"val": 0, "test": 1000, "train": 2000}
+ ROLES = ("train", "development", "calibration", "validation", "final")
+@@ -86,3 +87,69 @@ def check_isolation(partitions, identities=None, *, require_all=False):
+                         raise ValueError(f"{field} overlap {prior}/{role}: {value}")
+     return intervals
+ 
++
++def scene_identity(environment, observation):
++    sim = environment.env.sim
++    fields = ("px", "py", "vx", "vy", "gx", "gy", "theta", "radius", "v_pref")
++    agents = [[float(getattr(agent, key)) for key in fields] for agent in (sim.robot, *sim.humans)]
++    return {"scenario_case": environment.start_case, "effective_seed": int(sim.rand_seed),
++            "initial_state_sha256": state_digest(agents[0], agents[1:]),
++            "initial_observation_sha256": hashlib.sha256(np.asarray(observation, dtype="<f4").tobytes()).hexdigest()}
++
++
++class PanelRegistry:
++    """Explicit train/development admission, with sealed later scientific roles."""
++    def __init__(self, partitions):
++        self.partitions = {role: tuple(blocks) for role, blocks in partitions.items()}
++        if set(self.partitions) - set(ROLES):
++            raise ValueError("Unknown panel role")
++        if self.partitions.get("final"):
++            raise PermissionError("Final panel cannot be registered for Phase 1")
++        for role, blocks in self.partitions.items():
++            phase = "train" if role == "train" else "val"
++            for r in blocks:
++                if (r.phase != phase or r.case_size != CASE_SIZES[phase] or r.workers != 1
++                        or not 0 <= r.start_case < r.start_case + r.resets <= r.case_size):
++                    raise ValueError(f"Invalid or wrapping panel reservation: {role}")
++        self.intervals = check_isolation(self.partitions)
++        for role, blocks in self.partitions.items():
++            spans = sorted(span for block in blocks for span in block.intervals())
++            if any(left[1] >= right[0] for left, right in zip(spans, spans[1:])):
++                raise ValueError(f"Overlapping reservations within panel: {role}")
++        self.identities = {}
++        self.owners = {}
++
++    def authorize(self, role, seed, start, count):
++        if role not in {"train", "development"}:
++            raise PermissionError(f"Panel unavailable for execution: {role}")
++        if type(count) is not int or count < 1:
++            raise ValueError("Panel count must be positive")
++        if not any(r.seed == seed and r.start_case <= start and start + count <= r.start_case + r.resets
++                   for r in self.partitions.get(role, ())):
++            raise ValueError(f"Unreserved scenario request: {role}")
++
++    def observe(self, role, environment, observation, *, identities=None):
++        row = scene_identity(environment, observation) if identities is None else identities
++        sim = environment.env.sim
++        expected_phase = "train" if role == "train" else "val"
++        self.authorize(role, sim.thisSeed, row["scenario_case"], 1)
++        if sim.phase != expected_phase or row["effective_seed"] != OFFSETS[expected_phase] + sim.thisSeed + row["scenario_case"]:
++            raise ValueError("Observed scenario seed differs from the reservation")
++        seed_key = (role, row["effective_seed"])
++        if self.identities.get(seed_key, row) != row:
++            raise ValueError("Scenario identity changed for an effective seed")
++        hash_keys = [(kind, row[kind]) for kind in ("initial_observation_sha256", "initial_state_sha256")]
++        if any(self.owners.get(key, role) != role for key in hash_keys):
++            raise ValueError("Initial state or observation overlaps roles")
++        self.owners.update(dict.fromkeys(hash_keys, role))
++        self.identities[seed_key] = dict(row)
++
++    def document(self):
++        return {"version": 1, "roles": {
++            role: {"state": "enabled" if role in {"train", "development"} and self.partitions.get(role) else "sealed",
++                   "reservations": [asdict(r) for r in self.partitions.get(role, ())],
++                   "effective_intervals": self.intervals.get(role, []),
++                   "observed": [value for (record_role, _), value in sorted(self.identities.items())
++                                if record_role == role]}
++            for role in ROLES}}
++

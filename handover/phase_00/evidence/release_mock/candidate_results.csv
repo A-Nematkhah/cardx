@@ -1,0 +1,3 @@
+candidate,parent,status,reason,reward_sha256,success_rate,collision_rate,timeout_rate
+iteration_000,,complete,,4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6,0.0,0.5,0.5
+iteration_001,iteration_000,complete,,f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83,0.0,1.0,0.0

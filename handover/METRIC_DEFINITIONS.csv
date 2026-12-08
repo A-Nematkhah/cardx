@@ -1,0 +1,19 @@
+name,unit,definition,timing,aggregation,source
+success,bool,ReachGoal,pre-integration terminal,mean indicator,evaluation.py:48
+collision,bool,Collision class after precedence,pre-integration terminal,mean indicator,evaluation.py:48
+timeout,bool,Timeout class or outer max steps,episode boundary,per episode,evaluation.py:49
+terminated,bool,done without truncation,boundary,per episode,environment.py:56
+truncated,bool,done with timeout and no success/collision,boundary,per episode,environment.py:56
+initial_observation_sha256,digest,little-endian float32 initial vector bytes,reset,per episode,evaluation.py:20
+initial_state_sha256,digest,canonical per-agent physical records in sim order,reset,per episode,evaluation.py:19
+effective_seed,integer,seed + phase offset + case,reset,per episode,evaluation.py:44
+scenario_case,integer,pre-reset case counter,reset,per episode,evaluation.py:45
+minimum_clearance_m,m,min over steps and humans of signed disk clearance,post-integration,minimum,evaluation.py:32
+geometric_overlap_steps,steps,clearance below zero,post-integration,count,evaluation.py:35
+discomfort_steps,steps,clearance below .25m,post-integration,count,evaluation.py:36
+discomfort_seconds,s,discomfort steps times dt,post-integration,sum,evaluation.py:51
+navigation_seconds,s,number of steps times dt on success; else null,whole episode,per episode,evaluation.py:53
+path_efficiency,ratio,initial goal distance / traveled distance on success; else null,whole episode,per episode,evaluation.py:54
+normalized_goal_progress,ratio,"(initial-final)/max(initial,1e-9)",terminal vs reset,per episode,evaluation.py:50
+steps,steps,count of step calls,rollout,episode count and receipt sum,evaluation.py:55
+simulator_return,reward units,"sum of Native reward, undiscounted",mixed pre-step outcomes,sum,evaluation.py:55

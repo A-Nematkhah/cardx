@@ -1,0 +1,112 @@
+[
+  {
+    "example": "goal",
+    "goal_distance": 0.2,
+    "stored_potential": -0.5,
+    "clearance_intended": 1,
+    "pre_time_seconds": 0,
+    "native_reward": 10.0,
+    "done": true,
+    "info": "ReachGoal",
+    "potential_after": -0.5
+  },
+  {
+    "example": "normal",
+    "goal_distance": 4,
+    "stored_potential": -4.1,
+    "clearance_intended": 1,
+    "pre_time_seconds": 0,
+    "native_reward": 0.1999999999999993,
+    "done": false,
+    "info": "Nothing",
+    "potential_after": -4.0
+  },
+  {
+    "example": "progress",
+    "goal_distance": 3.75,
+    "stored_potential": -4,
+    "clearance_intended": 1,
+    "pre_time_seconds": 0,
+    "native_reward": 0.5,
+    "done": false,
+    "info": "Nothing",
+    "potential_after": -3.75
+  },
+  {
+    "example": "away",
+    "goal_distance": 4.25,
+    "stored_potential": -4,
+    "clearance_intended": 1,
+    "pre_time_seconds": 0,
+    "native_reward": -0.5,
+    "done": false,
+    "info": "Nothing",
+    "potential_after": -4.25
+  },
+  {
+    "example": "stop",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": 1,
+    "pre_time_seconds": 0,
+    "native_reward": 0.0,
+    "done": false,
+    "info": "Nothing",
+    "potential_after": -4.0
+  },
+  {
+    "example": "near",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": 0.1,
+    "pre_time_seconds": 0,
+    "native_reward": -0.3749999999999999,
+    "done": false,
+    "info": "Danger",
+    "potential_after": -4
+  },
+  {
+    "example": "collision",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": -0.05,
+    "pre_time_seconds": 0,
+    "native_reward": -20.0,
+    "done": true,
+    "info": "Collision",
+    "potential_after": -4
+  },
+  {
+    "example": "timeout",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": 1,
+    "pre_time_seconds": 49,
+    "native_reward": 0,
+    "done": true,
+    "info": "Timeout",
+    "potential_after": -4
+  },
+  {
+    "example": "timeout_masks_collision",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": -0.05,
+    "pre_time_seconds": 49,
+    "native_reward": 0,
+    "done": true,
+    "info": "Timeout",
+    "potential_after": -4
+  },
+  {
+    "example": "threshold",
+    "goal_distance": 4,
+    "stored_potential": -4,
+    "clearance_intended": 0.25,
+    "pre_time_seconds": 0,
+    "native_reward": -1.3877787807814457e-16,
+    "done": false,
+    "info": "Danger",
+    "potential_after": -4
+  }
+]

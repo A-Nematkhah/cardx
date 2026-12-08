@@ -1,0 +1,30 @@
+measurement,value,unit,kind,scope_or_assumption
+simulator throughput,369.0100728268359,steps/s,measured,"zero commands, resets included"
+training 0→64,18.20254633146604,steps/s,measured,end-to-end warmup and save
+training 64→128,12.181725071167605,steps/s,measured,"restore, warmup end, 28 updates and save"
+optimizer iterations 64→128,5.329504718635827,iterations/s,measured end-to-end,pure update throughput unmeasured
+logical cores busy 0→64,0.911016112780893,CPU-second/wall-second,derived,process only
+logical cores busy 64→128,0.9576453791298752,CPU-second/wall-second,derived,process only
+validation episode,267.987760171002,steps/s,measured,one case and deterministic forward pass
+validation outside rollout,2.7284360000048764,s,derived,"includes restore, setup and hashing"
+buffer capacity bytes,948000000,B,measured array nbytes,not peak RSS
+archive payload per row,1014,B,schema-derived,without compression/overhead
+archive active shard files,72065,B,measured,128 rows compressed
+archive read throughput,4600.278893094314,rows/s,measured,"reading/decompress/schema/hash, not writer"
+checkpoint save,1.6953350999974646,s,measured,one save of checkpoint at step 128
+checkpoint load,1.2873956999974325,s,measured,includes prefix reconstruction
+checkpoint at step 128,8509544,B,measured,all four files
+complete smoke directory,14738092,B,measured,both checkpoints including buffers
+peak host RAM,,B,unmeasured,array allocation reported separately
+GPU / VRAM utilization,,% / B,unmeasured,this Torch wheel and runner use CPU
+recorder overhead and throughput,,% / rows/s,unmeasured,requires controlled paired profiling
+"1000 training steps, optimistic arithmetic",54.937368749961024,s,extrapolation,warmpath throughput held constant
+"1000 training steps, slower arithmetic",82.09017968783883,s,extrapolation,resume smoke throughput held constant
+"10000 training steps, optimistic arithmetic",549.3736874996102,s,extrapolation,warmpath throughput held constant
+"10000 training steps, slower arithmetic",820.9017968783883,s,extrapolation,resume smoke throughput held constant
+"100000 training steps, optimistic arithmetic",5493.736874996102,s,extrapolation,warmpath throughput held constant
+"100000 training steps, slower arithmetic",8209.017968783883,s,extrapolation,resume smoke throughput held constant
+"500000 training steps, optimistic arithmetic",27468.684374980512,s,extrapolation,warmpath throughput held constant
+"500000 training steps, slower arithmetic",41045.08984391941,s,extrapolation,resume smoke throughput held constant
+"1000000 training steps, optimistic arithmetic",54937.368749961024,s,extrapolation,warmpath throughput held constant
+"1000000 training steps, slower arithmetic",82090.17968783883,s,extrapolation,resume smoke throughput held constant

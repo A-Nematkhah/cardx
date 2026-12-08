@@ -1,0 +1,56 @@
+{
+  "pytest_exit": 0,
+  "junit_totals": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "23",
+    "time": "32.616",
+    "timestamp": "2026-12-08T13:00:03.336957+03:30"
+  },
+  "test_counts": {
+    "mock_generations": 7,
+    "provider_transport_fixture_invocations": 1,
+    "train_steps_attempted": 660,
+    "optimizer_iterations_completed": 352,
+    "reconstruction_steps_attempted": 387,
+    "development_eval_steps_attempted": 336
+  },
+  "per_test_counts": {
+    "tests/test_discovery.py::test_mock_feedback_and_probes": {
+      "mock_generations": 2
+    },
+    "tests/test_discovery.py::test_timeout_and_unknown_request_are_not_retried": {
+      "provider_transport_fixture_invocations": 1
+    },
+    "tests/test_discovery.py::test_repair_success_and_exhaustion": {
+      "mock_generations": 4
+    },
+    "tests/test_discovery.py::test_interrupted_training_resumes_without_request_replay": {
+      "mock_generations": 1,
+      "train_steps_attempted": 448,
+      "optimizer_iterations_completed": 248,
+      "reconstruction_steps_attempted": 310,
+      "development_eval_steps_attempted": 139
+    },
+    "tests/test_foundation.py::test_native_entry_points_resume_and_validate": {
+      "train_steps_attempted": 116,
+      "reconstruction_steps_attempted": 75,
+      "optimizer_iterations_completed": 16,
+      "development_eval_steps_attempted": 197
+    },
+    "tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation": {
+      "train_steps_attempted": 96,
+      "optimizer_iterations_completed": 88,
+      "reconstruction_steps_attempted": 2
+    }
+  },
+  "wall_seconds": 32.8208266000147,
+  "process_cpu_seconds": 31.6875,
+  "peak_working_set_bytes": 2642513920,
+  "backend": "2.11.0+cpu",
+  "scratch_disk_bytes_after": 54282911,
+  "actual_paid_provider_requests": 0,
+  "phase_boundary_note": "Explicit regression suite only. No new standalone smoke campaign. All socket connection calls blocked."
+}

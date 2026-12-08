@@ -1,0 +1,12 @@
+{
+  "data": {
+    "status": "error",
+    "kind": "TimeoutError",
+    "retryable": false,
+    "ambiguous": true,
+    "usage": null,
+    "wall_seconds": 0.00022489999537356198,
+    "prompt_sha256": "3d46e27eea729e0af1b784510ee53b3757373b87669732e599362c24b63c3f4f"
+  },
+  "sha256": "35cf1834139bc27fa7b45cf252d2f098c9af89689b9bdb7ece9c5f09c3eb7561"
+}

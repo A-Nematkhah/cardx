@@ -1,0 +1,13 @@
+{
+  "file": "CARDX_Phase_00_Review.zip",
+  "count": 248,
+  "manifest_payload_count": 247,
+  "size_bytes": 312834,
+  "sha256": "d291ed5d9a2aa0805d1a291188046de36b3bb4a5bc2419b29cd708c8784e8fee",
+  "zip_crc_verified": true,
+  "extracted_manifest_items_verified": true,
+  "tracked_git_bytes_verified": 94,
+  "reported_secret_patterns": 0,
+  "final_heldout_data_included": false,
+  "git_source_commit": "654444deed367eb210d9f5d6c185aa745d1b80a3"
+}

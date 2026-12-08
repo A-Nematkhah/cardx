@@ -1,0 +1,100 @@
+{
+  "source": "source/src/cardx/run.py#L105; installed SB3 2.9.0, sac/sac.py:91; sac/policies.py:214; evidence/runtime_config.json",
+  "resolution_order": [
+    "new run file Config",
+    "new run CLI --until (stop boundary only) and optional --reward-file",
+    "CARD-X seed, cpu, MlpPolicy and deterministic thread settings",
+    "omitted Python parameters use SB3 defaults",
+    "on resume persisted run and verified model state supply parameters"
+  ],
+  "effective_sac": {
+    "policy": "MlpPolicy",
+    "env": "single DummyVecEnv(Monitor(PilotEnvironment))",
+    "learning_rate": 0.0003,
+    "buffer_size": 1000000,
+    "learning_starts": 100,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": [
+      1,
+      "step"
+    ],
+    "gradient_steps": 1,
+    "action_noise": null,
+    "replay_buffer_class_argument": null,
+    "resolved_buffer": "ReplayBuffer",
+    "replay_buffer_kwargs": null,
+    "handle_timeout_termination": true,
+    "optimize_memory_usage": false,
+    "n_steps": 1,
+    "ent_coef": "auto",
+    "ent_coef_initial": 1.0,
+    "target_update_interval": 1,
+    "target_entropy_argument": "auto",
+    "target_entropy": -2,
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "use_sde_at_warmup": false,
+    "stats_window_size": 100,
+    "tensorboard_log": null,
+    "policy_kwargs": null,
+    "verbose": 0,
+    "seed": "config.seed (1 in smoke)",
+    "device": "cpu",
+    "_init_setup_model": true,
+    "reward_scale_multiplier": 1.0,
+    "vec_normalize": false,
+    "update_to_data_after_warmup": 1
+  },
+  "effective_policy": {
+    "net_arch_actor_critic": [
+      256,
+      256
+    ],
+    "activation_fn": "ReLU",
+    "features_extractor_class": "FlattenExtractor",
+    "features_extractor_kwargs": null,
+    "normalize_images": "true argument, no effect on vector",
+    "optimizer": "Adam",
+    "optimizer_kwargs": null,
+    "adam_runtime_defaults": {
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": false
+    },
+    "n_critics": 2,
+    "share_features_extractor": false,
+    "log_std_init_gsde_inactive": -3,
+    "use_expln_gsde_inactive": false,
+    "clip_mean_gsde_inactive": 2.0,
+    "log_std_bounds": [
+      -20,
+      2
+    ],
+    "squash_output": true,
+    "log_probability_jacobian_epsilon": 1e-06
+  },
+  "smoke": {
+    "steps": 128,
+    "checkpoint_every": 64,
+    "shard_size": 32,
+    "torch_threads": 1,
+    "torch_interop_threads_observed": 8,
+    "deterministic_algorithms": true,
+    "validation_seed": 980017,
+    "validation_episodes": 1,
+    "validation_start_case": 0
+  }
+}

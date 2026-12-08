@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "explicit_defaults_match": true,
+    "recorder_rng_noninterference": true
+  },
+  "snapshots": {
+    "explicit_no_recorder": {
+      "parameters": "3b8d771f0a4246564ab92fd2064a82ee51026e19b699e4b78f125b25abd25299",
+      "entropy": "71841057d6f3aa9c6315babad0fe95b5f2c1ab9936b3bf7f870c5fff018b3f01",
+      "replay": "418d861aadd158809b37ab563b257be2d48c6afa03694662135f63a28f3d1b47",
+      "rng": "102b90ee50196224ccfa78599b5ba335d531726266eb8e167e279370994a2e77",
+      "environment": "647cc1251893315f4becc90e7471fc2fc951128a79c7c1d0507545e6cad0da49",
+      "last_observation": "db1a31a80a3df634a5a25ebd6f2fb66ea9ddde45c77a9e803bb02b06cb1b5011",
+      "updates": 124,
+      "optimizer_steps": 372
+    },
+    "legacy_recorded": {
+      "parameters": "3b8d771f0a4246564ab92fd2064a82ee51026e19b699e4b78f125b25abd25299",
+      "entropy": "71841057d6f3aa9c6315babad0fe95b5f2c1ab9936b3bf7f870c5fff018b3f01",
+      "replay": "418d861aadd158809b37ab563b257be2d48c6afa03694662135f63a28f3d1b47",
+      "rng": "102b90ee50196224ccfa78599b5ba335d531726266eb8e167e279370994a2e77",
+      "environment": "647cc1251893315f4becc90e7471fc2fc951128a79c7c1d0507545e6cad0da49",
+      "last_observation": "db1a31a80a3df634a5a25ebd6f2fb66ea9ddde45c77a9e803bb02b06cb1b5011",
+      "updates": 124,
+      "optimizer_steps": 372
+    },
+    "explicit_recorded": {
+      "parameters": "3b8d771f0a4246564ab92fd2064a82ee51026e19b699e4b78f125b25abd25299",
+      "entropy": "71841057d6f3aa9c6315babad0fe95b5f2c1ab9936b3bf7f870c5fff018b3f01",
+      "replay": "418d861aadd158809b37ab563b257be2d48c6afa03694662135f63a28f3d1b47",
+      "rng": "102b90ee50196224ccfa78599b5ba335d531726266eb8e167e279370994a2e77",
+      "environment": "647cc1251893315f4becc90e7471fc2fc951128a79c7c1d0507545e6cad0da49",
+      "last_observation": "db1a31a80a3df634a5a25ebd6f2fb66ea9ddde45c77a9e803bb02b06cb1b5011",
+      "updates": 124,
+      "optimizer_steps": 372
+    }
+  }
+}

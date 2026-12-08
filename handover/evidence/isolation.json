@@ -1,0 +1,12 @@
+{
+  "runtime_import_pattern_hits": [],
+  "checked_source_and_runtime_paths": 44,
+  "reparse_points": [],
+  "editable_install": false,
+  "ordinary_venv_system_site_packages": true,
+  "clean_venv_system_site_packages": false,
+  "reference_paths_found_on_isolated_sys_path": false,
+  "pth_filenames": [
+    "distutils-precedence.pth"
+  ]
+}

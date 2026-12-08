@@ -1,0 +1,6 @@
+{"candidate": "iteration_000", "phase": "llm", "request": "requests/request_00/attempt_00", "reserved_tokens": 2859, "status": "response", "usage": null, "wall_seconds": 1.9800005247816443e-05}
+{"candidate": "iteration_000", "checkpoint_seconds": 2.060740699991584, "end_step": 112, "environment_steps": 112, "optimizer_updates": 12, "phase": "training", "process_cpu_seconds": 3.9375, "seed": "seed_1", "start_step": 0, "wall_seconds": 4.357238900003722}
+{"candidate": "iteration_000", "checkpoint_seconds": 1.8296541000017896, "end_step": 224, "environment_steps": 112, "optimizer_updates": 112, "phase": "training", "process_cpu_seconds": 5.09375, "seed": "seed_1", "start_step": 112, "wall_seconds": 5.219185099995229}
+{"candidate": "iteration_000", "checkpoint_step": 224, "collision_rate": 1.0, "environment_steps": 139, "phase": "validation", "process_cpu_seconds": 2.171875, "rollout_seconds": 0.521980200021062, "seed": "seed_1", "success_rate": 0.0, "wall_seconds": 2.2541600999829825}
+{"active_steps": 224, "candidate": "iteration_000", "checkpoint_gradient_updates": 124, "phase": "training_archive", "recorded_steps": 224, "seed": "seed_1"}
+{"candidate": "iteration_000", "disk_bytes": 17471635, "phase": "iteration", "status": "interrupted", "wall_seconds": null}

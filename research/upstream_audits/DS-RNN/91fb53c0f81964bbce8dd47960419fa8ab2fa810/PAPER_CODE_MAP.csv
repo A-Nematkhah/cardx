@@ -1,0 +1,2 @@
+paper_id,commit_or_release,files_and_lines,mapping_decision
+arXiv:2011.04820,91fb53c0f81964bbce8dd47960419fa8ab2fa810,"crowd_sim/envs/crowd_sim.py:721–787,817–900; crowd_nav/configs/config.py:11–21,67,140–141; LICENSE","pre-motion reward/collision, separate recurrent PPO learner"

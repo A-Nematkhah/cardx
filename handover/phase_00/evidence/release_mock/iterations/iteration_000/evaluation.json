@@ -1,0 +1,57 @@
+{
+  "data": [
+    {
+      "phase": "validation",
+      "wall_seconds": 2.7383764999976847,
+      "process_cpu_seconds": 2.75,
+      "checkpoint_step": 256,
+      "rollout_seconds": 1.0715001999924425,
+      "environment_steps": 305,
+      "success_rate": 0.0,
+      "collision_rate": 0.5,
+      "episodes": [
+        {
+          "effective_seed": 980017,
+          "scenario_case": 0,
+          "initial_observation_sha256": "e85302259f8542786a4857c4dba3d17cb51e12aa46537b45587996e341e80f65",
+          "initial_state_sha256": "9e4591eb485b40d003dccf3f63fde2225d4891484e8b5e21dc8061cb420a42d6",
+          "success": false,
+          "collision": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "normalized_goal_progress": -0.03853842468861035,
+          "discomfort_steps": 4,
+          "discomfort_seconds": 1.0,
+          "geometric_overlap_steps": 2,
+          "minimum_clearance_m": -0.3437728886257517,
+          "navigation_seconds": null,
+          "path_efficiency": null,
+          "steps": 108,
+          "simulator_return": -21.178708211944997
+        },
+        {
+          "effective_seed": 980018,
+          "scenario_case": 1,
+          "initial_observation_sha256": "c7be0c6636e38e822f1f90e5f73fe75e4237370b94783b2a5750834e3d57f69c",
+          "initial_state_sha256": "ac4a07937806be5838da6ae453c45d54862136160d57548519571947a10a5c28",
+          "success": false,
+          "collision": false,
+          "timeout": true,
+          "terminated": false,
+          "truncated": true,
+          "normalized_goal_progress": -0.11052845133847995,
+          "discomfort_steps": 0,
+          "discomfort_seconds": 0.0,
+          "geometric_overlap_steps": 0,
+          "minimum_clearance_m": 0.43859119490396986,
+          "navigation_seconds": null,
+          "path_efficiency": null,
+          "steps": 197,
+          "simulator_return": -1.870148810047791
+        }
+      ]
+    }
+  ],
+  "sha256": "77ceb85a83d2a9e30123759d617327cca1001802af410c8dbe4bc90eb8e7618b"
+}

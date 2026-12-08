@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "source": "source/src/cardx/checkpoint.py#L174",
+  "trust": "local trusted pickle only",
+  "model.zip": [
+    "actor",
+    "critics",
+    "target critics",
+    "actor and critic optimizer",
+    "log_alpha",
+    "entropy optimizer",
+    "num_timesteps",
+    "_n_updates",
+    "_total_timesteps",
+    "_last_obs",
+    "SB3 metadata"
+  ],
+  "replay.pkl.gz": [
+    "observations",
+    "next_observations",
+    "actions",
+    "rewards",
+    "dones",
+    "timeouts",
+    "pos",
+    "full"
+  ],
+  "state.pkl": {
+    "global_rng": [
+      "Python",
+      "NumPy legacy global",
+      "Torch CPU"
+    ],
+    "cuda_rng": false,
+    "gym_rng": [
+      "outer/inner environment",
+      "environment, inner and learner action/observation spaces"
+    ],
+    "monitor": [
+      "rewards",
+      "needs_reset",
+      "episode_returns",
+      "episode_lengths",
+      "episode_times",
+      "total_steps",
+      "current_reset_info",
+      "t_start"
+    ],
+    "vector": [
+      "buf_obs",
+      "buf_dones",
+      "buf_rews",
+      "buf_infos",
+      "reset_infos",
+      "_seeds",
+      "_options",
+      "actions"
+    ],
+    "simulator": [
+      "start_case",
+      "case_counter",
+      "this_seed",
+      "effective_seed",
+      "prefix",
+      "environment_digest"
+    ],
+    "human_state": "reconstructed, fields enter environment fingerprint; ORCA internals reconstructed by prefix"
+  },
+  "checkpoint.json": [
+    "identity",
+    "version",
+    "training_steps",
+    "updates",
+    "schedule_horizon",
+    "files"
+  ],
+  "checkpoint_link.json": [
+    "version",
+    "path",
+    "cursor",
+    "checkpoint_sha256"
+  ],
+  "run.json": [
+    "configuration",
+    "identity",
+    "reward_mode"
+  ],
+  "reward.txt": "numeric source only",
+  "supports": {
+    "model_only_inference": "SB3-compatible",
+    "approximate_training": "SB3 API possible outside CLI",
+    "exact": "verified under narrow CPU test",
+    "mid_episode": "verified step 14",
+    "same_reward": true,
+    "changed_reward": false
+  }
+}

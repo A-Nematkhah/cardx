@@ -6,6 +6,7 @@ import hashlib
 from importlib.metadata import version
 from io import BufferedReader, BufferedWriter
 import json
+import os
 from pathlib import Path
 import pickle
 import random
@@ -23,8 +24,9 @@ import torch
 from cardx.files import file_sha256
 from cardx.environment import SACEnvironment
 from cardx.scenarios import canonical_digest
+from cardx.resources import current_attempt
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 VEC_FIELDS = (
     "buf_obs", "buf_dones", "buf_rews", "buf_infos", "reset_infos", "_seeds", "_options", "actions",
 )
@@ -79,15 +81,21 @@ def restore_rng(state):
 
 
 def resolve_identity(reward_sha, configuration_sha, manifest_sha):
+    package = Path(__file__).parent
+    source = {p.relative_to(package).as_posix(): hashlib.sha256(
+        p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for p in sorted(package.rglob("*")) if p.is_file()
+        and (p.suffix == ".py" or (p.parent.name == "prompts" and p.suffix == ".txt"))}
     return {
         "reward_sha256": reward_sha,
         "configuration_sha256": configuration_sha,
         "scenario_manifest_sha256": manifest_sha,
-        "runtime_source_sha256": canonical_digest({p.relative_to(Path(__file__).parent).as_posix(): file_sha256(p) for p in sorted(Path(__file__).parent.rglob("*.py"))}),
-        "checkpoint_implementation_sha256": file_sha256(__file__),
+        "runtime_source_sha256": canonical_digest(source),
+        "checkpoint_implementation_sha256": source["checkpoint.py"],
         "rvo2_binary_sha256": file_sha256(rvo2.__file__),
         "runtime": {
             "python": sys.version,
+            "torch_backend": torch.__version__,
             **{p: version(p) for p in ("numpy", "torch", "stable-baselines3", "gym", "gymnasium", "pyrvo2")},
             "threads": torch.get_num_threads(),
             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
@@ -170,7 +178,12 @@ def advance(model, target, *, horizon, after_update=None):
         if not rollout.continue_training:
             raise RuntimeError("Unexpected pilot callback stop")
         if model.num_timesteps > model.learning_starts and model.gradient_steps > 0:
+            attempt = current_attempt()
+            if attempt is not None:
+                attempt.update_iterations_started += model.gradient_steps
             model.train(batch_size=model.batch_size, gradient_steps=model.gradient_steps)
+            if attempt is not None:
+                attempt.update_iterations_completed += model.gradient_steps
         if after_update is not None:
             after_update(model)
     callback.on_training_end()
@@ -220,14 +233,16 @@ def save_checkpoint(model, directory, identity):
             "files": {name: file_sha256(staging / name) for name in ("model.zip", "replay.pkl.gz", "state.pkl")},
         }
         (staging / "checkpoint.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        for file in staging.iterdir():
+            with file.open("r+b") as stream:
+                os.fsync(stream.fileno())
         staging.rename(directory)
         return manifest
     finally:
         restore_rng(state)
 
 
-def restore_checkpoint(directory, env, identity):
-    """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
+def verified_checkpoint(directory, identity, *, model_only=False):
     directory = Path(directory)
     manifest = json.loads((directory / "checkpoint.json").read_text(encoding="utf-8"))
     names = {"model.zip", "replay.pkl.gz", "state.pkl"}
@@ -235,8 +250,26 @@ def restore_checkpoint(directory, env, identity):
             or set(manifest.get("files", {})) != names):
         raise ValueError("Incompatible pilot checkpoint version, identity or file inventory")
     for name, expected in manifest["files"].items():
+        if model_only and name != "model.zip":
+            continue
         if not (directory / name).is_file() or file_sha256(directory / name) != expected:
             raise ValueError(f"Missing or corrupt pilot checkpoint file: {name}")
+    return manifest
+
+
+def load_frozen_model(directory, identity):
+    """Load only the trusted policy; no replay, environment prefix or RNG restore."""
+    manifest = verified_checkpoint(directory, identity, model_only=True)
+    model = SAC.load(Path(directory) / "model.zip", device="cpu")
+    if model.num_timesteps != manifest["training_steps"]:
+        raise ValueError("Frozen model counters do not match")
+    return model
+
+
+def restore_checkpoint(directory, env, identity):
+    """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
+    directory = Path(directory)
+    manifest = verified_checkpoint(directory, identity)
     with (directory / "state.pkl").open("rb") as stream:
         payload = pickle.load(stream)
     vec = DummyVecEnv([lambda: Monitor(env)])

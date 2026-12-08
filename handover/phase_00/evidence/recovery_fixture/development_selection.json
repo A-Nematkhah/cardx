@@ -1,0 +1,22 @@
+{
+  "data": {
+    "status": "SELECTED",
+    "candidate": "iteration_000",
+    "metrics": {
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "timeout_rate": 0.0,
+      "mean_navigation_seconds": null,
+      "mean_path_efficiency": null,
+      "mean_normalized_goal_progress": -0.021599316484847763,
+      "mean_discomfort_seconds": 1.75,
+      "mean_geometric_overlap_steps": 2.0,
+      "minimum_clearance_m": -0.25764190633242984
+    },
+    "collision_threshold": 1,
+    "rule": "development success desc, collision asc, timeout asc, candidate ID asc",
+    "scientific_qualification": "not established by this development selection",
+    "reason": null
+  },
+  "sha256": "9c53b0a2a05f7172583d00c21502b2e2fbee8391ff9ebba1ba59a5ac44087cea"
+}

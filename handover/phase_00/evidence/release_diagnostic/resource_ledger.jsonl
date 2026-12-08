@@ -1,0 +1,8 @@
+{"candidate": "iteration_000", "phase": "llm", "request": "requests/request_00/attempt_00", "reserved_tokens": 2859, "status": "response", "usage": null, "wall_seconds": 1.2100004823878407e-05}
+{"candidate": "iteration_000", "checkpoint_seconds": 3.837772600003518, "end_step": 256, "environment_steps": 256, "optimizer_updates": 156, "phase": "training", "process_cpu_seconds": 7.859375, "seed": "seed_1", "start_step": 0, "wall_seconds": 8.338853700028267}
+{"active_steps": 256, "candidate": "iteration_000", "checkpoint_gradient_updates": 156, "phase": "training_archive", "recorded_steps": 256, "seed": "seed_1"}
+{"candidate": "iteration_000", "disk_bytes": 17215917, "phase": "iteration", "status": "failed"}
+{"candidate": "iteration_001", "phase": "llm", "request": "requests/request_00/attempt_00", "reserved_tokens": 3006, "status": "response", "usage": null, "wall_seconds": 1.6299978597089648e-05}
+{"candidate": "iteration_001", "checkpoint_seconds": 3.6543150000215974, "end_step": 256, "environment_steps": 256, "optimizer_updates": 156, "phase": "training", "process_cpu_seconds": 6.828125, "seed": "seed_1", "start_step": 0, "wall_seconds": 6.898020200023893}
+{"active_steps": 256, "candidate": "iteration_001", "checkpoint_gradient_updates": 156, "phase": "training_archive", "recorded_steps": 256, "seed": "seed_1"}
+{"candidate": "iteration_001", "disk_bytes": 17216258, "phase": "iteration", "status": "failed"}

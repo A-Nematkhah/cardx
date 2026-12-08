@@ -1,0 +1,33 @@
+{
+  "data": {
+    "status": "complete",
+    "reward_sha256": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83",
+    "metrics": {
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "timeout_rate": 0.0,
+      "mean_navigation_seconds": null,
+      "mean_path_efficiency": null,
+      "mean_normalized_goal_progress": -0.10054312781955618,
+      "mean_discomfort_seconds": 1.0,
+      "mean_geometric_overlap_steps": 2.0,
+      "minimum_clearance_m": -0.31259474855053215
+    },
+    "gradient_updates": 156,
+    "candidate": "iteration_001",
+    "parent": "iteration_000",
+    "wall_seconds": 9.494104299985338,
+    "evidence": {
+      "evaluation.json": "01a7c9efe24bcb3c553f42fcdf604eb3a18c5cb480b32344df4502eb00ec1060",
+      "feedback.json": "feb153d03760f52b3975cd85c37f5faf231650150794835fd179ff5b3cb4bf40",
+      "prompt.txt": "1466c363ae782b75b6dc1c36a4d521ee2958142e5d2fa2255ffcbbae588c5016",
+      "requests/request_00/attempt_00/reservation.json": "9470c084cae5f036b5c32b161c511c5fbfde4bcdd741fac897ae50201c553ed4",
+      "requests/request_00/attempt_00/response.json": "491f8c2cd51d1134ebb46a106b43532ce9a8c613cda4bc5fd4f65f84da66ccd0",
+      "response.txt": "c6b1bf9d6187d1cb30a7504240dfb5a7ef49c565da417dcb4ed246a9c4100005",
+      "reward.py": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83",
+      "validation.json": "0b3809aaf118119d767459b0d5e7128c1fdfe26eb5dd2eafb61a8f63504f7838",
+      "validation_00.json": "fca3b7d8f0c73537abe632d658157436b259b5d09e5f13988b313b1457946c3a"
+    }
+  },
+  "sha256": "b010a60d6786d0c7cc5222d720abc7e262dbff4cbcab51fdcde1be4cdb7396af"
+}

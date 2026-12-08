@@ -1,0 +1,52 @@
+{
+  "distribution": "stable-baselines3==2.9.0",
+  "installed_relative_to": ".venv-clean/Lib/site-packages/stable_baselines3/",
+  "files": {
+    "sac/sac.py": {
+      "sha256": "ead503c743da378ccb5183bba5a3fb7387ec079aa6aa611d3043fa172355e8b6",
+      "line_anchors": {
+        "constructor": 91,
+        "temperature": 162,
+        "optimizer_updates": 202,
+        "checkpoint": 325
+      }
+    },
+    "sac/policies.py": {
+      "sha256": "83b04f459da6cbc7a0a207d9796e79e513e7f4a3eca4a99bdec45e7b808f4b90",
+      "line_anchors": {
+        "actor": 50,
+        "log_std": 147,
+        "policy": 214,
+        "policy_build": 280
+      }
+    },
+    "common/buffers.py": {
+      "sha256": "21db27f000048615f5848facf18af9afc22e6e2a1c26148911c2cba542d1988d",
+      "line_anchors": {
+        "base_uniform_sampling": 106,
+        "replay": 158,
+        "timeout_mask": 322
+      }
+    },
+    "common/off_policy_algorithm.py": {
+      "sha256": "ec895fa4b7ce96550b0acdfea3a73561db568f863b24c0b77d106f3f67e540a7",
+      "line_anchors": {
+        "action_sampling": 367,
+        "terminal_successor": 449
+      }
+    },
+    "common/vec_env/dummy_vec_env.py": {
+      "sha256": "e9086bccdee89800a03e32fad09b2baa4195bb72ada97a12f381afe211c7c32b",
+      "line_anchors": {
+        "auto_reset_and_terminal_observation": 56
+      }
+    },
+    "common/distributions.py": {
+      "sha256": "416b40a1bc3bf6435f45e79553fc553d796b58f95d28e49d3aa4437dcfe6e251",
+      "line_anchors": {
+        "squashed_gaussian": 207
+      }
+    }
+  },
+  "source_acquisition": "Install pinned SB3 via source/pyproject.toml and compare file hashes to link implementation."
+}

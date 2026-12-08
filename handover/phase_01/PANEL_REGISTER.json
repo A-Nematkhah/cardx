@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "roles": {
+    "train": {
+      "state": "enabled",
+      "reservations": [
+        {
+          "phase": "train",
+          "seed": 1,
+          "start_case": 0,
+          "resets": 225,
+          "case_size": 4294965295,
+          "workers": 1
+        }
+      ],
+      "effective_intervals": [
+        [
+          2001,
+          2001
+        ],
+        [
+          2002,
+          2225
+        ]
+      ],
+      "observed": [
+        {
+          "scenario_case": 0,
+          "effective_seed": 2001,
+          "initial_state_sha256": "64d461c9f2e27560d2d3b714286c4dea517a0b628bb1f4e807128d882d009c13",
+          "initial_observation_sha256": "d9a0c1352f6bddfb9f59753e3d7b3936d8cb3eec5d27b4b19b7003d05558c3a8"
+        },
+        {
+          "scenario_case": 1,
+          "effective_seed": 2002,
+          "initial_state_sha256": "a717ae25922f71c09d6cbc7594c0710e4a6323f2d02d2aadcbba4febd1e738e6",
+          "initial_observation_sha256": "658cbc955a38821d8197ae59763d3d3a7d3e58c40475a61e9302afca514df164"
+        },
+        {
+          "scenario_case": 2,
+          "effective_seed": 2003,
+          "initial_state_sha256": "21f61da4897a9d4f92ce307ab2a08c381ee9b39575a07faa25eb42a645de93ad",
+          "initial_observation_sha256": "c61af26067fca77619d27a01485b1dc8e9fdc8213ffc01fc3ba3c5171c0b99b2"
+        },
+        {
+          "scenario_case": 3,
+          "effective_seed": 2004,
+          "initial_state_sha256": "6deeb28a27b7cd177280b6e45da4528326ea47b6b0f6fa5bbe571a04104d80cc",
+          "initial_observation_sha256": "d3d15d570ead186407617668e97f73a9fc85635d3f29f8c793ee60dbe99e8cb4"
+        }
+      ]
+    },
+    "development": {
+      "state": "enabled",
+      "reservations": [
+        {
+          "phase": "val",
+          "seed": 983117,
+          "start_case": 0,
+          "resets": 2,
+          "case_size": 100,
+          "workers": 1
+        }
+      ],
+      "effective_intervals": [
+        [
+          983117,
+          983117
+        ],
+        [
+          983118,
+          983118
+        ]
+      ],
+      "observed": [
+        {
+          "scenario_case": 0,
+          "effective_seed": 983117,
+          "initial_state_sha256": "cbc1abb21b35d2d6b72324fb5b68f3d17e4700b7f8e3e1ac351554db5796fdf5",
+          "initial_observation_sha256": "bcfd1a1b2fc1fabdadbc6a014687331223c1bb2a80c47b38716a0d6a776ee509"
+        },
+        {
+          "scenario_case": 1,
+          "effective_seed": 983118,
+          "initial_state_sha256": "2c74c95d8ad90708f96ab4bed5a67be1b7399b8442f3535c4f39822eb1c321d3",
+          "initial_observation_sha256": "ce902fafa1aee6cdd1e9ec32a5c01e6a8b388270f80e4ed9487767dbd31dcd4d"
+        }
+      ]
+    },
+    "calibration": {
+      "state": "sealed",
+      "reservations": [],
+      "effective_intervals": [],
+      "observed": []
+    },
+    "validation": {
+      "state": "sealed",
+      "reservations": [],
+      "effective_intervals": [],
+      "observed": []
+    },
+    "final": {
+      "state": "sealed",
+      "reservations": [],
+      "effective_intervals": [],
+      "observed": []
+    }
+  }
+}

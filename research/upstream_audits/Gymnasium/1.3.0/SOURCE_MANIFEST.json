@@ -1,0 +1,27 @@
+{
+  "source": {
+    "phase": 1,
+    "method": "Gymnasium",
+    "reference": "API contract",
+    "url": "https://github.com/Farama-Foundation/Gymnasium",
+    "local_reference": "existing CPU venv site-packages/gymnasium",
+    "revision": "1.3.0",
+    "license": "MIT installed release, dependency use only",
+    "files": "gymnasium/core.py:74–145; gymnasium/spaces/box.py:55–175",
+    "decision": "USE_EXISTING_DEPENDENCY",
+    "audit_status": "SOURCE_AND_CARDX_FIXTURES",
+    "distinction": "same learner/space implementation; no copied algorithm",
+    "git_verified": "installed version and source SHA-256; upstream Git commit not assumed",
+    "report": "handover/phase_01/evidence/UPSTREAM_PREFLIGHT.md"
+  },
+  "installed_files": {
+    "gymnasium/core.py": {
+      "anchors": "74–145",
+      "sha256": "245745bf21d7b6f6f6d187260c17fd3c19988806ce12fc9c606b2bbe813d37a8"
+    },
+    "gymnasium/spaces/box.py": {
+      "anchors": "55–175",
+      "sha256": "d4d291c0a8508828cc893b4a82af30a6c975b713687bec0b450d7d0251c1a2a1"
+    }
+  }
+}

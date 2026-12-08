@@ -1,0 +1,10 @@
+{
+  "data": {
+    "status": "response",
+    "content": "invalid response",
+    "usage": null,
+    "wall_seconds": 1.2300006346777081e-05,
+    "prompt_sha256": "5c8c8b6980bd753674e5e2effbaef0748ed5f6f86d5b2fad95935652a8e59049"
+  },
+  "sha256": "2d0345bfbc49b5f804f31ae3a8c296f603c7a71b04859699953bf4275a142bda"
+}

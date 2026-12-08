@@ -1,0 +1,96 @@
+{
+  "format": "NPZ column arrays",
+  "version": 1,
+  "raw_row_bytes": 1014,
+  "source": "source/src/cardx/transitions.py#L19",
+  "global_step_base": 1,
+  "episode_step_base": 0,
+  "episode_id": "global step of first transition of episode",
+  "scenario_role": "train",
+  "minimum_clearance": "post-step meters",
+  "reward_timing": "native before integration; numeric on pre/post ABI",
+  "executed_velocity": "world m/s after robot action",
+  "flags": "sim_collision pre-step; geometric_overlap post-step",
+  "columns": {
+    "training_step": {
+      "dtype": "<i8",
+      "per_row_shape": []
+    },
+    "episode_id": {
+      "dtype": "<i8",
+      "per_row_shape": []
+    },
+    "episode_step": {
+      "dtype": "<i4",
+      "per_row_shape": []
+    },
+    "scenario_case": {
+      "dtype": "<i8",
+      "per_row_shape": []
+    },
+    "effective_seed": {
+      "dtype": "<i8",
+      "per_row_shape": []
+    },
+    "pre_obs": {
+      "dtype": "<f4",
+      "per_row_shape": [
+        116
+      ]
+    },
+    "action": {
+      "dtype": "<f4",
+      "per_row_shape": [
+        2
+      ]
+    },
+    "executed_velocity": {
+      "dtype": "<f8",
+      "per_row_shape": [
+        2
+      ]
+    },
+    "next_obs": {
+      "dtype": "<f4",
+      "per_row_shape": [
+        116
+      ]
+    },
+    "simulator_reward": {
+      "dtype": "<f8",
+      "per_row_shape": []
+    },
+    "sac_reward": {
+      "dtype": "<f4",
+      "per_row_shape": []
+    },
+    "terminated": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "truncated": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "success": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "timeout": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "sim_collision": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "geometric_overlap": {
+      "dtype": "|b1",
+      "per_row_shape": []
+    },
+    "minimum_clearance": {
+      "dtype": "<f8",
+      "per_row_shape": []
+    }
+  }
+}

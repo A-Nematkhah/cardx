@@ -1,0 +1,23 @@
+{
+  "dtype": "float32",
+  "shape": [
+    2
+  ],
+  "bounds": [
+    -1,
+    1
+  ],
+  "action_space": "continuous Box",
+  "ordered": [
+    "world_x_command",
+    "world_y_command"
+  ],
+  "command_to_velocity": "u=v_pref*a; v=u*min(1,v_pref/norm(u)); v=0 if norm(u)=0",
+  "nominal_v_pref_m_s": 1.0,
+  "dt_s": 0.25,
+  "kinematics": "holonomic velocity",
+  "sources": [
+    "source/src/cardx/crowdnav.py#L203",
+    "source/src/cardx/_vendor/crowd_nav/policy/srnn.py#L17"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "phase": "training",
+  "wall_seconds": 3.1686642999993637,
+  "process_cpu_seconds": 2.890625,
+  "start_step": 0,
+  "end_step": 64,
+  "environment_steps": 64,
+  "optimizer_updates": 0
+}

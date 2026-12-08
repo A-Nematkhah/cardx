@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "identity": {
+    "reward_sha256": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+    "configuration_sha256": "c942c9e8d3566469b777d9e8c9b5f591090b859c64765bb18cff12fc44052935",
+    "scenario_manifest_sha256": "585920a6cb3c1460b85c5164dcbb7ba3c6902748a3a10dd5792a5c24c48c7b21",
+    "runtime_source_sha256": "7c486fb1590c2c71dea2e55b3338ad5d69c4265db2c30f8389a1d526ff75a3f0",
+    "checkpoint_implementation_sha256": "1e8fe4c3864f715b6eafcecabb891c4a0513cb106d13388cdd3887f3067743fa",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "numpy": "1.26.4",
+      "torch": "2.11.0",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    }
+  },
+  "training_steps": 224,
+  "updates": 124,
+  "schedule_horizon": 224,
+  "files": {
+    "model.zip": "941c263bdb88d1e988f8006bf63406b715858497b1abce60ce5d6af58a299880",
+    "replay.pkl.gz": "34d662ba1deaae9fe229b2716789a7a2fe930869ac186776401a0caa45d37e68",
+    "state.pkl": "c4ec4a4b20aaa6e0308d1fd9d55dcd8ad72909fa325c1e7ab4cbed7121fa9d0c"
+  }
+}

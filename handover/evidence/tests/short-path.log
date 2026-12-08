@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.1.1, pluggy-1.7.0 -- [CARDX_ROOT]\.venv-clean\Scripts\python.exe
+rootdir: [CARDX_ROOT]
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_foundation.py::test_scenario_budget_and_disjoint_reservations PASSED [ 14%]
+tests/test_foundation.py::test_finite_reward_contract PASSED             [ 28%]
+tests/test_foundation.py::test_native_entry_points_resume_and_validate PASSED [ 42%]
+tests/test_transition_archive.py::test_interrupt_and_resume_keep_a_single_active_lineage PASSED [ 57%]
+tests/test_transition_archive.py::test_corrupt_shard_is_rejected_on_read_and_resume PASSED [ 71%]
+tests/test_transition_archive.py::test_episode_boundaries_and_numeric_relabeling PASSED [ 85%]
+tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_foundation.py::test_native_entry_points_resume_and_validate
+tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation
+  [CARDX_ROOT]\.venv-clean\lib\site-packages\gym\logger.py:30: UserWarning: WARN: Box bound precision lowered by casting to float32
+    warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: [CARDX_ROOT]\handover\evidence\tests\short-path.xml -
+======================= 7 passed, 2 warnings in 14.13s ========================

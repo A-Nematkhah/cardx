@@ -1,0 +1,32 @@
+{
+  "method": "vanilla",
+  "purpose": "smoke",
+  "iterations": 2,
+  "steps": 256,
+  "seeds": [
+    1
+  ],
+  "scenario_partition": "development",
+  "validation_seed": 980017,
+  "validation_start_case": 0,
+  "validation_episodes": 2,
+  "checkpoint_every": 128,
+  "shard_size": 64,
+  "threads": 1,
+  "collision_threshold": 0.25,
+  "max_repairs": 0,
+  "max_requests": 2,
+  "max_tokens": 12000,
+  "max_train_steps": 512,
+  "max_eval_steps": 800,
+  "max_wall_seconds": 600,
+  "max_disk_bytes": 268435456,
+  "llm": {
+    "provider": "xai",
+    "model": "grok-4.3",
+    "temperature": 0,
+    "output_tokens": 512,
+    "timeout_seconds": 45,
+    "retries": 0
+  }
+}

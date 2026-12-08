@@ -1,0 +1,54 @@
+{
+  "source": "source/src/cardx/observation.py#L106",
+  "dtype": "float32",
+  "shape": [
+    116
+  ],
+  "bounds": "unbounded Box",
+  "normalization": null,
+  "ordering": "world x/y; surface clearance for rank",
+  "fields": {
+    "0:2": [
+      "px_m",
+      "py_m"
+    ],
+    "2:4": [
+      "vx_m_s",
+      "vy_m_s"
+    ],
+    "4:6": [
+      "gx_m",
+      "gy_m"
+    ],
+    "6": "robot_radius_m",
+    "7": "min_surface_clearance_m",
+    "8": "nearest_surface_clearance_m",
+    "9:11": "nearest_relative_position_m",
+    "11:13": "nearest_relative_velocity_m_s",
+    "13": "second_surface_clearance_m",
+    "14": "third_surface_clearance_m",
+    "15": "robot visible count using surface range 5 m and 2pi FoV",
+    "16:116": {
+      "shape": [
+        20,
+        5
+      ],
+      "flattening": "row major",
+      "columns": [
+        "dx_m",
+        "dy_m",
+        "dvx_m_s",
+        "dvy_m_s",
+        "radius_m"
+      ],
+      "includes_out_of_range_agents": true,
+      "padding": "all zero"
+    }
+  },
+  "slice_convention": "stop exclusive",
+  "missing_rank_distance_m": 15,
+  "masks": null,
+  "history": null,
+  "predictions": null,
+  "human_identity": null
+}
