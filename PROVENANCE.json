@@ -105,91 +105,91 @@
       "destination": "vendor/python-rvo2/LICENSE",
       "revision": null,
       "source_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
-      "destination_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+      "destination_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
       "source": "third_party/Python-RVO2/src/rvo2.pyx",
       "destination": "vendor/python-rvo2/src/rvo2.pyx",
       "revision": null,
       "source_sha256": "6e45981f0e6a517aa3328e82f6bc0aa7353281d2c87e5c36c0689641c920c2f3",
-      "destination_sha256": "6e45981f0e6a517aa3328e82f6bc0aa7353281d2c87e5c36c0689641c920c2f3"
+      "destination_sha256": "5d44ff219c1f2e2df2c52e423a85bb252898a39b0cff135b9bf0b8075aa1b4aa"
     },
     {
       "source": "third_party/Python-RVO2/src/Agent.cpp",
       "destination": "vendor/python-rvo2/src/Agent.cpp",
       "revision": null,
       "source_sha256": "35787d29e1e089bb97f735e270b38d81e832ac28a808fafa4069ede2d15ae8d7",
-      "destination_sha256": "35787d29e1e089bb97f735e270b38d81e832ac28a808fafa4069ede2d15ae8d7"
+      "destination_sha256": "5907734946eb350ee8e603795d9c62f9ca5534263cc938841a6b67ea7027ac4c"
     },
     {
       "source": "third_party/Python-RVO2/src/Agent.h",
       "destination": "vendor/python-rvo2/src/Agent.h",
       "revision": null,
       "source_sha256": "15ad4e0be1089f52c0ca333e33af9e68326914822de33a1866c98f73c5dcdba0",
-      "destination_sha256": "15ad4e0be1089f52c0ca333e33af9e68326914822de33a1866c98f73c5dcdba0"
+      "destination_sha256": "12f6018b62356edce2cd6191a520420de96b99a090f35ebba0c0b98cc405c529"
     },
     {
       "source": "third_party/Python-RVO2/src/Definitions.h",
       "destination": "vendor/python-rvo2/src/Definitions.h",
       "revision": null,
       "source_sha256": "5e7a6d4352faf8e29d0e80c2fd59cb7b1bf87e62d7b5a58f3f7f99925b2cf4ee",
-      "destination_sha256": "5e7a6d4352faf8e29d0e80c2fd59cb7b1bf87e62d7b5a58f3f7f99925b2cf4ee"
+      "destination_sha256": "09fd40b414a38ca34a076436f89cb04d122747c31a023d679b54562983d06321"
     },
     {
       "source": "third_party/Python-RVO2/src/KdTree.cpp",
       "destination": "vendor/python-rvo2/src/KdTree.cpp",
       "revision": null,
       "source_sha256": "8792b4e94087a6200f9931147eaa7fd3725d8631c7921add20e057e11fb6372a",
-      "destination_sha256": "8792b4e94087a6200f9931147eaa7fd3725d8631c7921add20e057e11fb6372a"
+      "destination_sha256": "7588cbe082757101a499379b8c991df6e1f3b0a9ca3a2a2f0e08f26152b41f06"
     },
     {
       "source": "third_party/Python-RVO2/src/KdTree.h",
       "destination": "vendor/python-rvo2/src/KdTree.h",
       "revision": null,
       "source_sha256": "ecaba85cb94a8c1e93da73f9df4cbc60dc1d4d1ca72829c7860cad69af109541",
-      "destination_sha256": "ecaba85cb94a8c1e93da73f9df4cbc60dc1d4d1ca72829c7860cad69af109541"
+      "destination_sha256": "bb7cfd1159540831c08cb69c7ffad42f601fdc7a5ef351014d4b6dc152e0a765"
     },
     {
       "source": "third_party/Python-RVO2/src/Obstacle.cpp",
       "destination": "vendor/python-rvo2/src/Obstacle.cpp",
       "revision": null,
       "source_sha256": "cc4a2bf0116f2099c7a9c1f1916571a946966366564c332ec45632ce386abe03",
-      "destination_sha256": "cc4a2bf0116f2099c7a9c1f1916571a946966366564c332ec45632ce386abe03"
+      "destination_sha256": "f59bcd473b60e20fd7cd3e86950327e2e282e861c5a5b5ad7b9f4417859b5cc9"
     },
     {
       "source": "third_party/Python-RVO2/src/Obstacle.h",
       "destination": "vendor/python-rvo2/src/Obstacle.h",
       "revision": null,
       "source_sha256": "e2f5abc26c5152560c25305c62de53181585959e2be10d6c4e139bd6ed9ddbd5",
-      "destination_sha256": "e2f5abc26c5152560c25305c62de53181585959e2be10d6c4e139bd6ed9ddbd5"
+      "destination_sha256": "50effb9747913b11d7cc97425b551fa73ddb2684328dfe135528b85f40e1f9fc"
     },
     {
       "source": "third_party/Python-RVO2/src/RVO.h",
       "destination": "vendor/python-rvo2/src/RVO.h",
       "revision": null,
       "source_sha256": "f8e56b435b5e4c6ac302c4c6903bde825417f71396fa52394bd62eb8f0e8257d",
-      "destination_sha256": "f8e56b435b5e4c6ac302c4c6903bde825417f71396fa52394bd62eb8f0e8257d"
+      "destination_sha256": "58404677263716fbed5453948b38ca27d265a0b4b5f730226b0e31586b83a87f"
     },
     {
       "source": "third_party/Python-RVO2/src/RVOSimulator.cpp",
       "destination": "vendor/python-rvo2/src/RVOSimulator.cpp",
       "revision": null,
       "source_sha256": "44392768bdfa5c7f78734170e02e80221182007c3d0e963c52d66ba8614a51dd",
-      "destination_sha256": "44392768bdfa5c7f78734170e02e80221182007c3d0e963c52d66ba8614a51dd"
+      "destination_sha256": "eb95f0449bf95d21395e4a693af380fbbb966300b283c11ee726acb7b9ed1929"
     },
     {
       "source": "third_party/Python-RVO2/src/RVOSimulator.h",
       "destination": "vendor/python-rvo2/src/RVOSimulator.h",
       "revision": null,
       "source_sha256": "cf6d2e4ce845f8f48ada429dac3371931ba8cb027769e72dc061490dabd05494",
-      "destination_sha256": "cf6d2e4ce845f8f48ada429dac3371931ba8cb027769e72dc061490dabd05494"
+      "destination_sha256": "50faf12910010b7e7047207dde76330fd9fce76ebec0660f7773349479967847"
     },
     {
       "source": "third_party/Python-RVO2/src/Vector2.h",
       "destination": "vendor/python-rvo2/src/Vector2.h",
       "revision": null,
       "source_sha256": "40cbc058eccddbf8fc7c8153679dc6e08db5541b49dbe33c2e7c094af254ebd7",
-      "destination_sha256": "40cbc058eccddbf8fc7c8153679dc6e08db5541b49dbe33c2e7c094af254ebd7"
+      "destination_sha256": "f0011aae6fbcdc14a777cabbc19b30f547af08858a4b485fcfcae6b1602a8738"
     },
     {
       "source": "code_generation/self_reflection/crowdnav_observation.py",
@@ -297,5 +297,6 @@
       "destination_sha256": "12fa19f3b567c70d2205d2e8ee42dc60e3234a4b2a5c0cb43cc803f36b88e354"
     }
   ],
-  "cardpp_baseline": "7738503cb4f8b2e01c2afb4fc446a00bb8cedf2b"
+  "cardpp_baseline": "7738503cb4f8b2e01c2afb4fc446a00bb8cedf2b",
+  "destination_digest_convention": "SHA-256 of Git blob bytes"
 }
