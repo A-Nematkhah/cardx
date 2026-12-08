@@ -104,6 +104,7 @@ def _advance_run(root, config, reward, identity, target, clock):
             cursor = EMPTY if (root / "transitions" / "manifest.json").is_file() else None
             model = SAC("MlpPolicy", env, seed=config.seed, device="cpu")
         start, updates = model.num_timesteps, model._n_updates
+        checkpoint_seconds = 0.0
         if target <= start:
             raise ValueError("Training boundary must follow the committed checkpoint")
         with open_recorder(root / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor) as recorder:
@@ -115,10 +116,13 @@ def _advance_run(root, config, reward, identity, target, clock):
             while model.num_timesteps < target:
                 boundary = min(target, (model.num_timesteps // config.checkpoint_every + 1) * config.checkpoint_every)
                 advance(model, boundary, horizon=config.steps)
+                checkpoint_started = perf_counter()
                 publish_checkpoint(model, root, identity, recorder)
+                checkpoint_seconds += perf_counter() - checkpoint_started
         return _receipt(root, "training", {
             "start_step": start, "end_step": target, "environment_steps": target - start,
             "optimizer_updates": model._n_updates - updates,
+            "checkpoint_seconds": checkpoint_seconds,
         }, clock)
     finally:
         env.close()

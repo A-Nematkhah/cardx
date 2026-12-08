@@ -1,0 +1,34 @@
+{
+  "method": "vanilla",
+  "purpose": "scientific",
+  "iterations": 3,
+  "steps": 500000,
+  "seeds": [
+    1,
+    2000001,
+    4000001
+  ],
+  "scenario_partition": "development",
+  "validation_seed": 9000000,
+  "validation_start_case": 0,
+  "validation_episodes": 100,
+  "checkpoint_every": 50000,
+  "shard_size": 4096,
+  "threads": 1,
+  "collision_threshold": 0.25,
+  "max_repairs": 1,
+  "max_requests": 9,
+  "max_tokens": 60000,
+  "max_train_steps": 4500000,
+  "max_eval_steps": 180000,
+  "max_wall_seconds": 86400,
+  "max_disk_bytes": 15000000000,
+  "llm": {
+    "provider": "xai",
+    "model": "grok-4.3",
+    "temperature": 0,
+    "output_tokens": 512,
+    "timeout_seconds": 45,
+    "retries": 0
+  }
+}

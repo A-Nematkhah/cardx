@@ -273,7 +273,7 @@
       "destination": "src/cardx/checkpoint.py",
       "revision": "3dc38509a2ffd752aa7d9ed98cc9193a4825c697",
       "source_sha256": "3c3b33a4ffcf3360a5d67a4f132ce18c31bcf097565209f1fea84624cb6b748c",
-      "destination_sha256": "b0c00b991ceab62477ebefe8f51e379199c3d9a40901ab4709e6f8ef0b855911"
+      "destination_sha256": "1e8fe4c3864f715b6eafcecabb891c4a0513cb106d13388cdd3887f3067743fa"
     },
     {
       "source": "research/gate1_v3/transition_recording/runner.py",

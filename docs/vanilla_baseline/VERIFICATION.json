@@ -1,0 +1,25 @@
+{
+  "train_steps": 512,
+  "evaluation_steps": 606,
+  "updates": 312,
+  "mock_requests": 2,
+  "provider_requests": 0,
+  "provider_tokens": null,
+  "reserved_token_estimate": 6743,
+  "wall_seconds": 19.921914599981392,
+  "process_cpu_seconds": 19.0,
+  "checkpoint_seconds": 7.223168400028953,
+  "iteration_file_bytes": 35132020,
+  "foundation_tests": {
+    "tests": 7,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "release_tests": {
+    "tests": 23,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  }
+}

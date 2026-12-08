@@ -115,6 +115,7 @@ class PilotEnvironment(SACEnvironment):
         self.reset_observer = reset_observer
         self.step_observer = step_observer
         self.prefix = []
+        self.prefix_numpy_rng = []
         self.start_case = None
         self.reconstructing = False
 
@@ -123,12 +124,16 @@ class PilotEnvironment(SACEnvironment):
         self.start_case = int(sim.case_counter[sim.phase])
         result = super().reset(seed=seed, options=options)
         self.prefix.clear()
+        self.prefix_numpy_rng.clear()
         if self.reset_observer is not None:
             self.reset_observer(self, result[0])
         return result
 
     def step(self, action):
+        # Global NumPy draws by SAC replay sampling interleave simulator steps.
+        before = np.random.get_state()
         result = super().step(action)
+        self.prefix_numpy_rng.append(before)
         self.prefix.append(np.asarray(action, dtype=np.float32).copy())
         if self.step_observer is not None:
             self.step_observer(self, action, result)
@@ -185,7 +190,8 @@ def save_checkpoint(model, directory, identity):
         "global_rng": state,
         "start_case": env.start_case, "this_seed": sim.thisSeed,
         "case_counter": dict(sim.case_counter), "effective_seed": sim.rand_seed,
-        "prefix": env.prefix, "environment_digest": simulator_fingerprint(env),
+        "prefix": env.prefix, "prefix_numpy_rng": env.prefix_numpy_rng,
+        "environment_digest": simulator_fingerprint(env),
         "monitor": {key: getattr(monitor, key) for key in MONITOR_FIELDS},
         "vector": {key: getattr(vec, key) for key in VEC_FIELDS},
         "gym_rng": {
@@ -250,7 +256,12 @@ def restore_checkpoint(directory, env, identity):
     env.reconstructing = True
     try:
         env.reset()
-        for action in payload["prefix"]:
+        states = payload.get("prefix_numpy_rng")
+        if states is not None and len(states) != len(payload["prefix"]):
+            raise ValueError("Checkpoint action and NumPy prefixes disagree")
+        for index, action in enumerate(payload["prefix"]):
+            if states is not None:
+                np.random.set_state(states[index])
             _, _, terminated, truncated, _ = env.step(action)
             if terminated or truncated:
                 raise ValueError("Unexpected termination during pilot checkpoint reconstruction")

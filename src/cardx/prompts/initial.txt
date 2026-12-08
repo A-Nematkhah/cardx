@@ -1,0 +1,1 @@
+Propose the initial reward for this task. Return only the Python code fence.

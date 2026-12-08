@@ -32,3 +32,14 @@ Use an unused run directory and a dedicated pytest temp directory. The config fi
 Each successful training and validation invocation writes a resource receipt under `resources/`. The archive stores native and SAC rewards, pre/post observations, commands and actual executed velocities, episode and scenario identities and separated terminal flags. Relabeling reads active shards and computes alternate rewards against the original recorded transitions. It does not modify the learner replay buffer. Exact continuation loads the linked model, replay and runtime state and requires a compatible installed build and original configuration. Only restore checkpoints from a trusted source.
 
 The evaluator uses fresh native-reward validation scenarios and reports simulator collisions, post-step geometric overlap, clearance, discomfort and task outcomes separately. The validated learner contract is one deterministic CPU SAC environment. See [architecture and provenance](docs/ARCHITECTURE.md) and the [Persian readiness report](docs/READINESS_FA.md).
+
+## Vanilla iterative reward discovery (v0.2)
+
+After installing this version, run the offline discovery experiment from the repository root with a new output path.
+
+```powershell
+& $python -m cardx.discovery --config configs/vanilla-smoke.json --out runs/vanilla-demo
+& $python -m cardx.discovery --out runs/vanilla-demo --resume
+```
+
+The Native foundation commands above train directly with the simulator reward. Use `configs/native-baseline.json` and `configs/vanilla-baseline.json` for the planned matched research comparison. The real-provider example is `configs/vanilla-real-llm.json`. It needs an explicit paid authorization flag in addition to the configured credential. See the [protocol](docs/vanilla_baseline/EXPERIMENT_PROTOCOL.md), [provider contract](docs/vanilla_baseline/LLM_INTERFACE.md) and [Persian report](docs/vanilla_baseline/BASELINE_REPORT_FA.md).
