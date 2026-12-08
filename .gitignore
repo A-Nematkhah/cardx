@@ -1,0 +1,13 @@
+.venv/
+.venv-clean/
+.t/
+runs/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pyd
+*.so
+vendor/python-rvo2/src/rvo2.cpp
