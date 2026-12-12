@@ -43,3 +43,47 @@ After installing this version, run the offline discovery experiment from the rep
 ```
 
 The Native foundation commands above train directly with the simulator reward. Use `configs/native-baseline.json` and `configs/vanilla-baseline.json` for the planned matched research comparison. The real-provider example is `configs/vanilla-real-llm.json`. It needs an explicit paid authorization flag in addition to the configured credential. See the [protocol](docs/vanilla_baseline/EXPERIMENT_PROTOCOL.md), [provider contract](docs/vanilla_baseline/LLM_INTERFACE.md) and [Persian report](docs/vanilla_baseline/BASELINE_REPORT_FA.md).
+
+## Post-H1 maintenance review
+
+Scientific execution remains paused. The scientific record stays at Block 2. See
+[the engineering review](handover/CARDX_Post_H1_Independent_Engineering_Audit.zip)
+for the independent maintenance decision. Historical launcher scripts contain
+fixed experiment paths and can publish evidence. Do not run them as diagnostics.
+
+### Local verification on Windows
+
+Run from the root with the pinned Python 3.10 environment. Use the source tree
+explicitly because an installed wheel can predate the checkout. Use a fresh,
+short temporary path for each run. Pytest clears its base directory.
+
+```powershell
+$env:PYTHONPATH = "$PWD\src;$PWD"
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$python = '.\.venv\Scripts\python.exe'
+& $python -B -m cardx.cli --help
+& $python -B -m cardx.discovery --help
+& $python -B -m cardx.transitions --help
+$base = ".t/test-" + [guid]::NewGuid().ToString('N').Substring(0,10)
+& $python -B -m pytest tests -p no:cacheprovider --basetemp=$base -ra
+```
+
+The tests include bounded simulator and SAC work. Record a separate engineering
+budget before running. Keep mock generation enabled. Never supply credentials to
+a fixture. Check the live state, next action, authorization, registry and remaining
+journal balances before any scientific run.
+
+### Trusted recovery
+
+Use only locally trusted checkpoints. Hashes detect corruption and do not
+authenticate pickle files. Preserve the interrupted directory and journal.
+Under the existing single-writer lock, recover pending publication through
+`recording.recover_checkpoint_publication`, resolve `checkpoint_link`, and
+verify the linked bundle against the original identity. For shared replay also
+verify the complete marker, restore through `restore_shared_checkpoint` and
+rebind the exact training donor and reward. Keep unsettled attempts charged.
+Never edit counters, delete a lock on an uncertain PID, use directory timestamps
+to pick a checkpoint, or treat a trained policy alone as resumable.
+Resume requires a valid authorization and matching configuration. A changed
+runtime digest needs review before use with existing scientific receipts.
