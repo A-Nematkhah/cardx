@@ -19,7 +19,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
 from cardx.files import file_sha256  # noqa: E402
 from cardx.transitions import read_json, write_json  # noqa: E402
-from detached_launch import now_iso, process_alive  # noqa: E402
+from detached_launch import claim_owner, now_iso, process_alive  # noqa: E402
 
 OUT = ROOT / "handover" / "phase_h1_execution_v1"
 CONTROL_AUTH = OUT / "AUTHORIZATION_CONTROL.json"
@@ -41,20 +41,12 @@ def beat(**extra):
         "updated_at": now_iso(),
         **extra,
     }
-    tmp = HEARTBEAT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(HEARTBEAT)
+    write_json(HEARTBEAT, payload)
     write_json(STATUS, payload)
 
 
 def acquire_owner():
-    OWNER.parent.mkdir(parents=True, exist_ok=True)
-    if OWNER.is_file():
-        prev = read_json(OWNER)
-        prev_pid = prev.get("pid")
-        if process_alive(prev_pid):
-            raise SystemExit(f"Another H1 v1 supervisor owns the block: pid={prev_pid}")
-    write_json(OWNER, {"pid": os.getpid(), "started_at": now_iso(), "host": os.environ.get("COMPUTERNAME")})
+    claim_owner(OWNER)
 
 
 def wait_for_ram_headroom(*, min_bytes: int, headroom_bytes: int, stable_s: float = 45.0) -> int:

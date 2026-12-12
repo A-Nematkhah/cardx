@@ -74,6 +74,13 @@ def publish_checkpoint(model, root, identity, recorder):
             else shared.relabel_cache.spec.reward_abi
         ),
     }
+    if shared is not None:
+        transaction.update(
+            reward_id=shared.relabel_cache.spec.reward_id,
+            env_contract=shared.env_contract,
+            consumer_replicate_id=shared.consumer_replicate_id,
+            allowed_replicate_ids=list(shared.allowed_replicate_ids or []),
+        )
     write_json(pending, transaction)
     manifest = save_checkpoint(model, path, identity)
     if manifest["training_steps"] != cursor["step"]:
@@ -108,7 +115,11 @@ def recover_checkpoint_publication(root, identity):
     if not path.is_relative_to((root / "checkpoints").resolve()) or not cursor["head"]:
         raise ValueError("Invalid pending checkpoint transaction")
     previous = checkpoint_link(root) if (root / "checkpoint_link.json").is_file() else None
+    if entry.get("mode", "ordinary") not in ("shared", "ordinary"):
+        raise ValueError("Unknown checkpoint transaction mode")
     if previous is not None and previous == (path, cursor):
+        if entry.get("mode") != "shared":
+            verified_checkpoint(path, identity)
         if entry.get("mode") == "shared":
             from cardx.experience.checkpoint_ext import verify_shared_checkpoint
             verify_shared_checkpoint(path, identity=identity, transaction=entry)
@@ -154,6 +165,8 @@ def checkpoint_link(root):
             or file_sha256(path / "checkpoint.json") != link["checkpoint_sha256"]
             or read_json(path / "checkpoint.json")["training_steps"] != link["cursor"]["step"]):
         raise ValueError("Invalid recorder/checkpoint link")
+    if (path / "shared_checkpoint_complete.json").exists() and "shared_manifest_sha256" not in link:
+        raise ValueError("Missing shared checkpoint link digest")
     if "shared_manifest_sha256" in link:
         marker = path / "shared_checkpoint_complete.json"
         if (file_sha256(marker) != link["shared_manifest_sha256"]

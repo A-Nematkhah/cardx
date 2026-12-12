@@ -161,7 +161,7 @@ def preflight() -> dict:
     assert max_eval_interactions <= LIMITS["development"]
 
     source = reconcile_source_snapshot()
-    reward, identity = _reward_and_identity(config, None)
+    reward, identity, _, _ = _reward_and_identity(config, None)
     assert reward is None
     assert identity["reward_sha256"] == NATIVE_REWARD_SHA
     sac = resolved_sac(config)

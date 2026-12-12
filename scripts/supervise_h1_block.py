@@ -39,25 +39,8 @@ def wait_result(root: Path, launch_pid: int | None, log_path: Path, label: str) 
         result = root / "result.json"
         if result.is_file():
             return read_json(result)
-        alive = False
-        if launch_pid:
-            try:
-                import ctypes
-                SYNCHRONIZE = 0x00100000
-                handle = ctypes.windll.kernel32.OpenProcess(SYNCHRONIZE, False, int(launch_pid))
-                if handle:
-                    ctypes.windll.kernel32.CloseHandle(handle)
-                    alive = True
-            except Exception:
-                # Fallback: tasklist probe
-                try:
-                    probe = subprocess.run(
-                        ["tasklist", "/FI", f"PID eq {launch_pid}"],
-                        capture_output=True, text=True, check=False,
-                    )
-                    alive = str(launch_pid) in (probe.stdout or "")
-                except Exception:
-                    alive = False
+        from detached_launch import process_alive
+        alive = process_alive(launch_pid)
         if not alive and not result.is_file():
             # Brief grace: process may still be flushing result.json
             time.sleep(5)

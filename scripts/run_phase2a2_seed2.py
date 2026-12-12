@@ -242,7 +242,7 @@ def main():
         assert config.validation_seed == 983117 and config.validation_episodes == 20
         assert config.sac_profile == 'explicit-sb3-2.9'
         source = mod.reconcile_source_snapshot()
-        reward, identity = _reward_and_identity(config, None)
+        reward, identity, _, _ = _reward_and_identity(config, None)
         assert reward is None and identity['reward_sha256'] == mod.NATIVE_REWARD_SHA
         sac = resolved_sac(config)
         phase1_sac = json.loads(mod.PHASE1_SAC.read_text(encoding='utf-8'))

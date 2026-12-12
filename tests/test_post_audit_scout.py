@@ -377,9 +377,10 @@ def test_incomplete_shared_pending_rolls_back_without_removing_evidence(tmp_path
     class Interrupted(Exception):
         pass
 
-    cache = SimpleNamespace(spec=SimpleNamespace(reward_abi="numeric_flat_v1"), reward_sha256="reward")
+    cache = SimpleNamespace(spec=SimpleNamespace(reward_abi="numeric_flat_v1", reward_id="fixture"), reward_sha256="reward")
     adapter = SimpleNamespace(
         _bank_content_digest="donor", shared_ratio=.5, relabel_cache=cache,
+        env_contract="fixture", consumer_replicate_id="own", allowed_replicate_ids=["donor"],
         adapter_state=lambda: {"reward": {"reward_sha256": "reward"}},
     )
     rows = {name: np.zeros(shape, dtype=dtype) for name, (dtype, shape) in SCHEMA.items()}

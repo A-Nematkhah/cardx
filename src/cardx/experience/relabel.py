@@ -112,6 +112,7 @@ class RelabelCache:
     def __init__(self, spec: RewardSpec):
         spec.ensure_relabelable()
         self.spec = spec
+        self._digest = spec.source_sha256
         self._event_aware: EventAwareReward | None = None
         self._evaluate = None
         if spec.reward_abi == REWARD_ABI:
@@ -133,14 +134,7 @@ class RelabelCache:
         }
 
     def __setstate__(self, state: dict[str, Any]) -> None:
-        self.spec = state["spec"]
-        self.spec.ensure_relabelable()
-        self._event_aware = None
-        self._evaluate = None
-        if self.spec.reward_abi == REWARD_ABI:
-            self._event_aware = make_event_aware_reward(self.spec.reward_id)
-        else:
-            self._evaluate = compile_numeric_reward(self.spec.source)
+        self.__init__(state["spec"])
         self._cache = dict(state.get("cache") or {})
         self.hits = int(state.get("hits", 0))
         self.misses = int(state.get("misses", 0))
@@ -148,7 +142,7 @@ class RelabelCache:
 
     @property
     def reward_sha256(self) -> str:
-        return self.spec.source_sha256
+        return self._digest
 
     def invalidate(self) -> None:
         self._cache.clear()
@@ -170,15 +164,24 @@ class RelabelCache:
     def load_state(self, state: Mapping[str, Any]) -> None:
         if state.get("reward_sha256") != self.reward_sha256:
             raise RelabelError("Cache reward identity mismatch; refusing to load")
-        self.invalidate()
-        for key, value in state.get("entries", {}).items():
-            tid, rsha = key.split("|", 1)
-            if rsha != self.reward_sha256:
+        if state.get("reward_abi", self.spec.reward_abi) != self.spec.reward_abi:
+            raise RelabelError("Cache reward ABI mismatch")
+        entries = state["entries"]
+        if state.get("cache_size", len(entries)) != len(entries):
+            raise RelabelError("Cache entry count mismatch")
+        counters = [state.get(k, 0) for k in ("hits", "misses", "rejects")]
+        if any(type(n) is not int or n < 0 for n in counters):
+            raise RelabelError("Invalid cache counters")
+        restored = {}
+        for key, value in entries.items():
+            tid, _, rsha = key.partition("|")
+            if not tid or rsha != self.reward_sha256:
                 raise RelabelError("Corrupt cache key reward identity")
-            self._cache[(tid, rsha)] = np.float32(value)
-        self.hits = int(state.get("hits", 0))
-        self.misses = int(state.get("misses", 0))
-        self.rejects = int(state.get("rejects", 0))
+            if type(value) not in (int, float) or not abs(value) <= float(np.finfo(np.float32).max):
+                raise RelabelError("Invalid cached reward")
+            restored[(tid, rsha)] = np.float32(value)
+        self._cache = restored
+        self.hits, self.misses, self.rejects = counters
 
     def label(
         self,
@@ -202,7 +205,6 @@ class RelabelCache:
         try:
             if self._event_aware is not None:
                 if events is None:
-                    self.rejects += 1
                     raise RelabelError("event_aware_v1 relabel requires canonical events")
                 canon = events_from_archive_row(
                     success=bool(events["success"]),
@@ -230,11 +232,17 @@ class RelabelCache:
     def label_batch(self, bank, indices: np.ndarray) -> np.ndarray:
         out = np.empty(len(indices), dtype=np.float32)
         for i, idx in enumerate(indices):
+            tid = bank.transition_id(int(idx))
+            cached = self._cache.get((tid, self._digest))
+            if cached is not None:
+                self.hits += 1
+                out[i] = cached
+                continue
             events = None
             if self._event_aware is not None:
                 events = bank.canonical_events(int(idx))
             out[i] = self.label(
-                transition_id=bank.transition_id(int(idx)),
+                transition_id=tid,
                 pre_obs=bank.pre_obs[idx],
                 action=bank.actions[idx],
                 next_obs=bank.next_obs[idx],

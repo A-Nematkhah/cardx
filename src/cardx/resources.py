@@ -118,6 +118,9 @@ class BudgetJournal:
                 else:
                     if event["kind"] != "settle" or key not in reserved or key in settled:
                         raise ValueError("Invalid attempt journal sequence")
+                    if any(set(event[field]) != set(BUCKETS) for field in ("used", "committed")):
+                        raise ValueError("Incomplete attempt settlement")
+                    _counts(event["committed"])
                     for bucket, count in _counts(event["used"]).items():
                         if not 0 <= event["committed"][bucket] <= count <= reserved[key][bucket]:
                             raise ValueError("Invalid attempt settlement")

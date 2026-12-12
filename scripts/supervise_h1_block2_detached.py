@@ -17,7 +17,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from cardx.files import file_sha256  # noqa: E402
 from cardx.resources import memory_bytes  # noqa: E402
 from cardx.transitions import read_json, write_json  # noqa: E402
-from detached_launch import now_iso, process_alive  # noqa: E402
+from detached_launch import claim_owner, now_iso, process_alive  # noqa: E402
 
 OUT = ROOT / "handover" / "phase_h1_execution_v2"
 B1 = ROOT / "handover" / "phase_h1_execution_v1"
@@ -35,19 +35,12 @@ TEH = timezone(timedelta(hours=3, minutes=30))
 
 def beat(**extra):
     payload = {"pid": os.getpid(), "ppid": os.getppid(), "updated_at": now_iso(), **extra}
-    tmp = HEARTBEAT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(HEARTBEAT)
+    write_json(HEARTBEAT, payload)
     write_json(OUT / "SUPERVISOR_STATUS.json", payload)
 
 
 def acquire_owner():
-    OWNER.parent.mkdir(parents=True, exist_ok=True)
-    if OWNER.is_file():
-        prev = read_json(OWNER)
-        if process_alive(prev.get("pid")):
-            raise SystemExit(f"Another H1 v2 supervisor owns the block: pid={prev.get('pid')}")
-    write_json(OWNER, {"pid": os.getpid(), "started_at": now_iso()})
+    claim_owner(OWNER)
 
 
 def wait_ram(auth: Path):

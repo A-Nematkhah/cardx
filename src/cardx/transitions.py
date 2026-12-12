@@ -209,7 +209,7 @@ def open_recorder(root, identity, *, shard_size=1024, resume_cursor=None):
         recorder = TransitionRecorder(root, manifest, cursor, shard_size)
         try:
             yield recorder
-        except Exception as error:
+        except BaseException as error:
             try:
                 # Preserve rows still in memory, but do not mask the original failure.
                 recorder.flush()

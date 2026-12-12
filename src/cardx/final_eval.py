@@ -41,8 +41,8 @@ def confirm(root, panel, out):
         with deterministic_cpu(cfg.threads):
             for value in cfg.seeds:
                 run = root / "iterations" / chosen["candidate"] / "training" / f"seed_{value}"
-                config, source, expected = _settings(run)
-                reward, identity = _reward_and_identity(config, source)
+                config, source, expected, mode, reward_id = _settings(run)
+                reward, identity, _, _ = _reward_and_identity(config, source, reward_mode=mode, reward_id=reward_id)
                 if identity != expected:
                     raise ValueError("Incompatible frozen learner identity")
                 path, cursor = checkpoint_link(run)

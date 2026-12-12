@@ -157,8 +157,8 @@ def test_interrupted_training_resumes_without_request_replay(monkeypatch, tmp_pa
 
     def learner_state(directory):
         with deterministic_cpu(1):
-            config, source, identity = _settings(directory)
-            reward, _ = _reward_and_identity(config, source)
+            config, source, identity, mode, reward_id = _settings(directory)
+            reward, _, _, _ = _reward_and_identity(config, source, reward_mode=mode, reward_id=reward_id)
             environment = PilotEnvironment("train", config.seed, reward)
             try:
                 checkpoint, _ = checkpoint_link(directory)

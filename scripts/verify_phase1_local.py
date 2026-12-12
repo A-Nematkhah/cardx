@@ -85,9 +85,9 @@ def model_snapshot(model, env):
 
 
 def restored_snapshot(root):
-    config, source, identity = _settings(root)
+    config, source, identity, mode, reward_id = _settings(root)
     with deterministic_cpu(config.threads):
-        reward, _ = _reward_and_identity(config, source)
+        reward, _, _, _ = _reward_and_identity(config, source, reward_mode=mode, reward_id=reward_id)
         env = PilotEnvironment("train", config.seed, reward)
         try:
             checkpoint, _ = checkpoint_link(root)

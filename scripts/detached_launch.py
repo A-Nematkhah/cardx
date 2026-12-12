@@ -122,20 +122,45 @@ def launch_schtasks(cmd: list[str], *, cwd: Path, log_path: Path, task_name: str
 def process_alive(pid: int | None) -> bool:
     if not pid:
         return False
+    import ctypes
+    from ctypes import wintypes
+
+    if type(pid) is not int or not 0 < pid <= 0xffffffff:
+        raise ValueError("Invalid supervisor PID")
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    kernel.WaitForSingleObject.restype = wintypes.DWORD
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+    if not handle:
+        error = ctypes.get_last_error()
+        if error == 87:  # no process with this ID
+            return False
+        raise ctypes.WinError(error)
     try:
-        import ctypes
-        SYNCHRONIZE = 0x00100000
-        handle = ctypes.windll.kernel32.OpenProcess(SYNCHRONIZE, False, int(pid))
-        if handle:
-            ctypes.windll.kernel32.CloseHandle(handle)
+        result = kernel.WaitForSingleObject(handle, 0)
+        if result == 0:
+            return False
+        if result == 258:  # WAIT_TIMEOUT
             return True
-    except Exception:
-        pass
-    probe = subprocess.run(
-        ["tasklist", "/FI", f"PID eq {pid}"],
-        capture_output=True, text=True, check=False,
-    )
-    return str(pid) in (probe.stdout or "")
+        raise ctypes.WinError(ctypes.get_last_error())
+    finally:
+        kernel.CloseHandle(handle)
+
+
+def claim_owner(path: Path):
+    from cardx.transitions import read_json, write_json, writer_lock
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with writer_lock(path.parent):
+        if path.exists():
+            pid = read_json(path)["pid"]
+            if not pid or process_alive(pid):
+                raise SystemExit(f"Cannot replace supervisor owner pid={pid}")
+        write_json(path, {"pid": os.getpid(), "started_at": now_iso(),
+                          "host": os.environ.get("COMPUTERNAME")})
 
 
 def launch_detached(

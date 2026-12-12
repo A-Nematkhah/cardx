@@ -45,6 +45,14 @@ def deterministic_cpu(threads):
 
 def _resolve_reward(source, reward_mode, reward_id):
     """Return (reward_fn, digest, reward_kind, reward_meta)."""
+    if reward_mode not in (None, "native", "numeric", REWARD_ABI):
+        raise ValueError("Unknown reward mode")
+    if reward_mode == "numeric" and source is None:
+        raise ValueError("Numeric reward requires a reward file")
+    if source is not None and (reward_mode in ("native", REWARD_ABI) or reward_id is not None):
+        raise ValueError("Conflicting reward source and mode")
+    if reward_id is not None and (reward_mode in ("native", "numeric") or reward_id not in EVENT_AWARE_REWARD_IDS):
+        raise ValueError("Incompatible event reward ID")
     if reward_mode == REWARD_ABI or (reward_mode is None and reward_id in EVENT_AWARE_REWARD_IDS):
         rid = reward_id or REFERENCE_REWARD_ID
         reward = make_event_aware_reward(rid)
@@ -85,6 +93,8 @@ def _settings(root):
     source = None
     reward_mode = None
     reward_id = None
+    if kind not in ("numeric", "native", REWARD_ABI):
+        raise ValueError("Unknown stored reward mode")
     if kind == "numeric":
         source = (root / "reward.txt").read_text(encoding="utf-8")
     elif kind == REWARD_ABI:
@@ -119,6 +129,8 @@ def train(
 ):
     clock = perf_counter(), process_time()
     if resume:
+        if reward_mode is not None or reward_id is not None:
+            raise ValueError("Resume uses the stored reward mode and ID")
         config, source, expected, reward_mode, reward_id = _settings(root)
         if config_file is not None or reward_file is not None:
             raise ValueError("Resume uses the configuration and reward stored in the run")

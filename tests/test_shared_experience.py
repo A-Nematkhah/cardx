@@ -398,3 +398,66 @@ def test_21_existing_transition_and_foundation_imports():
     assert tr.VERSION == 1
     assert callable(rw.compile_numeric_reward)
     assert "explicit-sb3-2.9" in lr.SAC_PROFILES
+
+def test_shared_sac_resume_and_donor_effect(tmp_path):
+    """Compare every boundary, including the first update after CPU restoration."""
+    import torch
+    from scripts import run_phase3b_checkpoint_e2e as fixture
+    from cardx.run import deterministic_cpu
+    from cardx.resources import BudgetJournal
+
+    spec = _spec("p", PROGRESS)
+    fn = fixture.compile_numeric_reward(PROGRESS)
+    identity = {"reward_sha256": spec.source_sha256}
+    bank = _synthetic_bank()
+    checkpoint = tmp_path / "shared"
+    caps = {"train_probe": 48, "reconstruction": 8}
+    journal = BudgetJournal(tmp_path / "journal", caps)
+
+    def trace(name, donor, interrupt=False):
+        states = []
+        env = fixture._make_env(fn)
+        try:
+            with journal.reserve(name, maxima={"train_probe": 16, "reconstruction": 8 if interrupt else 0},
+                                 metadata={}):
+                model = fixture._make_model(env, donor, spec)
+                initial = fixture.fingerprint(model.get_parameters())
+
+                def capture(m):
+                    states.append(fixture._snapshot(m, env))
+                    assert all(torch.isfinite(p).all() for p in m.policy.parameters())
+
+                if interrupt:
+                    fixture.advance(model, 12, horizon=16, after_update=capture)
+                    fixture.save_checkpoint(model, checkpoint, identity)
+                    publish_shared_sidecar(checkpoint, model.replay_buffer)
+                    env.close()
+                    env = fixture._make_env(fn)
+                    model = fixture.restore_shared_checkpoint(checkpoint, env, identity,
+                                                              bank=donor, reward_spec=spec)
+                fixture.advance(model, 16, horizon=16, after_update=capture)
+                assert model._n_updates == 8
+                assert model.replay_buffer.sampler.stats.shared_samples == 32
+                return initial, states
+        finally:
+            env.close()
+
+    with deterministic_cpu(1):
+        initial, reference = trace("continuous", bank)
+        assert trace("restored", bank, True) == (initial, reference)
+        other, changed = trace("donor-change", _synthetic_bank(seed=2))
+        assert other == initial
+        assert changed[7]["model"] == reference[7]["model"]
+        assert changed[8]["model"] != reference[8]["model"]
+    assert journal.snapshot()["attempted"]["train_probe"] == 48
+
+
+def test_nonfinite_cache_restore_is_atomic():
+    cache = RelabelCache(_spec("p", PROGRESS))
+    cache.label_batch(_synthetic_bank(), np.array([0]))
+    old = cache.export_state()
+    bad = cache.export_state()
+    bad["entries"][next(iter(bad["entries"]))] = float("nan")
+    with pytest.raises(RelabelError, match="cached reward"):
+        cache.load_state(bad)
+    assert cache.export_state() == old

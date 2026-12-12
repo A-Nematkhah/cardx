@@ -97,8 +97,8 @@ def verify_shared_checkpoint(checkpoint_dir: Path | str, *, identity=None, trans
         raise ValueError("Shared checkpoint cursor differs from the base step")
     # v2 markers published after H1-prep bind additional scientific identities.
     for key in ("reward_id", "env_contract", "consumer_replicate_id", "allowed_replicate_ids"):
-        if key in meta and key in (transaction or {}):
-            if meta[key] != transaction[key]:
+        if key in (transaction or {}):
+            if key not in meta or meta[key] != transaction[key]:
                 raise ValueError("Shared checkpoint does not match the pending transaction")
     if transaction is not None and any(meta[k] != transaction[k] for k in (
         "cursor", "reward_sha256", "reward_abi", "shared_ratio", "bank_content_digest",
@@ -164,6 +164,12 @@ def restore_shared_checkpoint(
             or state["reward"]["reward_sha256"] != metadata["reward_sha256"]):
         raise ValueError("Shared adapter payload does not match completeness marker")
     cache = RelabelCache(reward_spec)
+    for key in ("env_contract", "consumer_replicate_id", "allowed_replicate_ids"):
+        value = state[key] if key != "allowed_replicate_ids" else list(state[key] or [])
+        if key in metadata and metadata[key] != value:
+            raise ValueError(f"Shared checkpoint {key} mismatch")
+    if "reward_id" in metadata and metadata["reward_id"] != state["reward"]["reward_id"]:
+        raise ValueError("Shared checkpoint reward ID mismatch")
     cache.load_state(state["reward"]["cache"])
     model = restore_checkpoint(directory, env, identity)
     buffer = model.replay_buffer
@@ -171,6 +177,11 @@ def restore_shared_checkpoint(
         raise TypeError(
             f"Expected SharedReplayBuffer after shared checkpoint restore, got {type(buffer).__name__}"
         )
+    if (buffer.shared_ratio != state["shared_ratio"]
+            or buffer.env_contract != state["env_contract"]
+            or buffer.consumer_replicate_id != state["consumer_replicate_id"]
+            or list(buffer.allowed_replicate_ids or []) != list(state["allowed_replicate_ids"] or [])):
+        raise ValueError("Shared replay and sidecar contracts differ")
     if float(buffer.shared_ratio) > 0.0:
         buffer.rebind_donor(bank, relabel_cache=cache)
         buffer.load_adapter_state(state, relabel_cache=cache)
