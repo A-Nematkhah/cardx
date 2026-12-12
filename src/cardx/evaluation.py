@@ -58,8 +58,12 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
                     "navigation_seconds": steps * dt if info["success"] else None,
                     "path_efficiency": initial / travel if travel and info["success"] else None,
                     "steps": steps, "simulator_return": task_return,
-                    **({"unsafe_episode": unsafe, "clean_success": bool(info["success"]) and not unsafe}
-                       if env.observe_events else {}),
+                    **({
+                        "unsafe_episode": unsafe,
+                        # EpisodeCleanSuccess: independent of StepSafeSuccess / reward shaping.
+                        "clean_success": bool(info["success"]) and not unsafe,
+                        "episode_clean_success": bool(info["success"]) and not unsafe,
+                    } if env.observe_events else {}),
                 })
         finally:
             env.close()

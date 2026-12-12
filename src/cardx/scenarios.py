@@ -135,6 +135,13 @@ class PanelRegistry:
         self.authorize(role, sim.thisSeed, row["scenario_case"], 1)
         if sim.phase != expected_phase or row["effective_seed"] != OFFSETS[expected_phase] + sim.thisSeed + row["scenario_case"]:
             raise ValueError("Observed scenario seed differs from the reservation")
+        self.remember(role, row)
+        return row
+
+    def remember(self, role, row):
+        phase = "train" if role == "train" else "val"
+        seed = row["effective_seed"] - OFFSETS[phase] - row["scenario_case"]
+        self.authorize(role, seed, row["scenario_case"], 1)
         seed_key = (role, row["effective_seed"])
         if self.identities.get(seed_key, row) != row:
             raise ValueError("Scenario identity changed for an effective seed")
@@ -152,4 +159,56 @@ class PanelRegistry:
                    "observed": [value for (record_role, _), value in sorted(self.identities.items())
                                 if record_role == role]}
             for role in ROLES}}
+
+
+def study_panels(registry, contract, config):
+    """Validate a pinned study registry and select exactly one pair of reservations."""
+    if registry["version"] != 1:
+        raise ValueError("Unsupported study scenario registry")
+    blocks = registry["blocks"]
+    spans = []
+    for block, entry in blocks.items():
+        role = entry["role"]
+        if role not in {"train", "development"}:
+            raise ValueError("Only training and development blocks may be opened")
+        reservation = Reservation(**entry["reservation"])
+        panel = PanelRegistry({role: [reservation]})
+        spans.extend((start, stop, block) for start, stop in panel.intervals[role])
+        members = entry.get("matched_members", [])
+        if len(set(members)) != len(members) or (members and role != "train"):
+            raise ValueError("Invalid matched scenario block")
+    for left, right in combinations(spans, 2):
+        if left[2] != right[2] and max(left[0], right[0]) <= min(left[1], right[1]):
+            raise ValueError(f"Unintended effective scenario overlap: {left[2]} / {right[2]}")
+    for start, stop in registry["historical_intervals"]:
+        if not 0 <= start <= stop <= MAX_SEED:
+            raise ValueError("Invalid historical effective seed interval")
+        if any(max(start, a) <= min(stop, b) for a, b, _ in spans):
+            raise ValueError("Reserved scenarios overlap historical consumption")
+
+    train = blocks[contract["outer_replicate_id"]]
+    development = blocks[contract["development_panel_id"]]
+    if train["role"] != "train" or development["role"] != "development":
+        raise ValueError("Scenario reservation role mismatch")
+    members = train.get("matched_members", [])
+    if members and contract["member_id"] not in members:
+        raise ValueError("Run is not an explicitly matched member of the training block")
+    if not members and contract["member_id"] != contract["outer_replicate_id"]:
+        raise ValueError("Independent block cannot be reused by an undeclared member")
+    seeds = [contract["network_seed"], contract["learner_seed"], train["reservation"]["seed"]]
+    if any(type(seed) is not int or not 0 <= seed <= MAX_SEED for seed in seeds):
+        raise ValueError("Invalid network, learner or environment seed")
+    if len(set(seeds)) != 3 or seeds[0] != config.seed:
+        raise ValueError("Network, learner and environment seed declarations disagree")
+    training = Reservation(**train["reservation"])
+    validation = Reservation(**development["reservation"])
+    if (training.resets != config.steps + 1
+            or (validation.seed, validation.start_case, validation.resets) != (
+                config.validation_seed, config.validation_start_case, config.validation_episodes,
+            )):
+        raise ValueError("Configured horizon or development panel differs from the reserved block")
+    panels = PanelRegistry({"train": [training], "development": [validation]})
+    for field in ("initial_observation_sha256", "initial_state_sha256"):
+        panels.owners.update({(field, value): "historical" for value in registry.get(field, [])})
+    return panels
 

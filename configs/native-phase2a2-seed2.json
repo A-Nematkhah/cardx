@@ -1,0 +1,1 @@
+{"seed":2,"steps":100000,"checkpoint_every":5000,"shard_size":1024,"threads":1,"validation_seed":983117,"validation_episodes":20,"validation_start_case":0,"sac_profile":"explicit-sb3-2.9"}

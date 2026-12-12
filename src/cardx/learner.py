@@ -22,11 +22,19 @@ def explicit_sac_kwargs():
     }
 
 
-def make_sac(env, config):
+def make_sac(env, config, *, replay_buffer_class=None, replay_buffer_kwargs=None):
+    """Construct pinned SAC. Optional replay overrides are Phase 3B Shared Experience hooks."""
     explicit = config.sac_profile == "explicit-sb3-2.9"
     if explicit and version("stable-baselines3") != "2.9.0":
         raise ValueError("Explicit Native SAC profile requires Stable-Baselines3 2.9.0")
-    return SAC("MlpPolicy", env, seed=config.seed, device="cpu", **(explicit_sac_kwargs() if explicit else {}))
+    kwargs = explicit_sac_kwargs() if explicit else {}
+    if replay_buffer_class is not None:
+        kwargs = {**kwargs, "replay_buffer_class": replay_buffer_class}
+        base = dict(kwargs.get("replay_buffer_kwargs") or {})
+        if replay_buffer_kwargs:
+            base.update(replay_buffer_kwargs)
+        kwargs["replay_buffer_kwargs"] = base
+    return SAC("MlpPolicy", env, seed=config.seed, device="cpu", **kwargs)
 
 
 def resolved_sac(config):

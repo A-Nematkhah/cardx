@@ -2,10 +2,12 @@
 import gymnasium as gym
 import numpy as np
 from cardx.crowdnav import make_crowdnav_env
+from cardx.event_reward import EventAwareReward, build_events_from_sim
 from cardx.reward import _scalar_reward
 from cardx.safety import event_before, observe_event
 
 DEFAULT_HUMAN_NUM = 10
+
 
 def step_circle_gt(env, action: np.ndarray):
     """Step with test-case layout but CARD-train circle GT (not future-danger).
@@ -32,6 +34,7 @@ class SACEnvironment(gym.Env):
         self.env.seed(seed)
         self.reward_fn = reward_fn
         self.observe_events = False
+        self._clean_tracker = None
         obs = self.env.observation_space
         action = self.env.action_space
         self.observation_space = gym.spaces.Box(obs.low, obs.high, dtype=obs.dtype)
@@ -45,6 +48,8 @@ class SACEnvironment(gym.Env):
         if len(self.env.sim.humans) != self.human_num:
             raise RuntimeError(f"Expected exactly {self.human_num} pedestrians")
         self.previous_obs = obs
+        if self._clean_tracker is not None:
+            self._clean_tracker.reset()
         return obs, {}
 
     def step(self, action):
@@ -54,13 +59,23 @@ class SACEnvironment(gym.Env):
         else:
             role = "reconstruction" if getattr(self, "reconstructing", False) else None
             obs, reward, done, info = self.env.step(action, budget_role=role)
-        if self.reward_fn is not None:
+        events = None
+        if isinstance(self.reward_fn, EventAwareReward):
+            # Canonical factual events BEFORE reward calculation (RQ-1 contract).
+            events = build_events_from_sim(self.env.sim, info, done)
+            reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs, events))
+            info["cardx_canonical_events_v1"] = events.to_dict()
+            if self._clean_tracker is not None:
+                self._clean_tracker.observe(events)
+                info["episode_clean_success"] = self._clean_tracker.episode_clean_success
+        elif self.reward_fn is not None:
             reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs))
         self.previous_obs = obs
         truncated = done and bool(info["timeout"]) and not (info["success"] or info["collided"])
+        terminated = done and not truncated
         if before is not None:
-            info["cardx_event_v1"] = observe_event(before, self.env.sim, info, done and not truncated, truncated)
-        return obs, reward, done and not truncated, truncated, info
+            info["cardx_event_v1"] = observe_event(before, self.env.sim, info, terminated, truncated)
+        return obs, reward, terminated, truncated, info
 
     def close(self):
         self.env.close()

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "historical_intervals": [[0, 100000], [983117, 983136], [2002000, 2302000], [4000000, 4000019]],
+  "blocks": {
+    "frq-train": {
+      "role": "train",
+      "reservation": {
+        "phase": "train",
+        "seed": 150100,
+        "start_case": 0,
+        "resets": 129,
+        "case_size": 4294965295
+      }
+    },
+    "frq-dev": {
+      "role": "development",
+      "reservation": {
+        "phase": "val",
+        "seed": 150200,
+        "start_case": 0,
+        "resets": 1,
+        "case_size": 100
+      }
+    }
+  }
+}

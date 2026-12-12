@@ -126,6 +126,7 @@ class TransitionRecorder:
         self.cursor = cursor
         self.shard_size = shard_size
         self.count = 0
+        self.unindexed_shard = None
         self.buffer = {key: np.empty((shard_size, *shape), dtype=dtype)
                        for key, (dtype, shape) in SCHEMA.items()}
         self.sequence = max((int(path.stem.split("-")[-1]) for path in root.glob("shard-*.npz")
@@ -136,7 +137,7 @@ class TransitionRecorder:
         return self.cursor["step"] + self.count
 
     def append(self, **row):
-        if row.keys() != SCHEMA.keys() or row["training_step"] != self.step + 1:
+        if self.unindexed_shard is not None or row.keys() != SCHEMA.keys() or row["training_step"] != self.step + 1:
             raise ValueError("Unexpected transition schema or training step")
         for key, column in self.buffer.items():
             column[self.count] = row[key]
@@ -147,22 +148,28 @@ class TransitionRecorder:
     def flush(self):
         if not self.count:
             return dict(self.cursor)
-        stream = BytesIO()
-        np.savez_compressed(stream, **{key: value[:self.count] for key, value in self.buffer.items()})
-        data = stream.getvalue()
-        self.sequence += 1
-        shard = {
-            "file": f"shard-{self.sequence:08d}.npz", "sha256": sha256(data).hexdigest(),
-            "first": self.cursor["step"] + 1, "last": self.step, "parent": self.cursor["head"],
-            "active": True,
-        }
-        shard["head"] = shard_head(shard)
-        atomic_write_bytes(self.root / shard["file"], data)
+        if self.unindexed_shard is None:
+            stream = BytesIO()
+            np.savez_compressed(stream, **{key: value[:self.count] for key, value in self.buffer.items()})
+            data = stream.getvalue()
+            self.sequence += 1
+            shard = {
+                "file": f"shard-{self.sequence:08d}.npz", "sha256": sha256(data).hexdigest(),
+                "first": self.cursor["step"] + 1, "last": self.step, "parent": self.cursor["head"],
+                "active": True,
+            }
+            shard["head"] = shard_head(shard)
+            atomic_write_bytes(self.root / shard["file"], data)
+            self.unindexed_shard = shard
+        else:
+            shard = self.unindexed_shard
+            verified_bytes(self.root, shard)
         updated = {**self.manifest, "shards": [*self.manifest["shards"], shard]}
         write_json(self.root / "manifest.json", updated)
         self.manifest = updated
         self.cursor = {"step": shard["last"], "head": shard["head"]}
         self.count = 0
+        self.unindexed_shard = None
         return dict(self.cursor)
 
 
@@ -202,7 +209,15 @@ def open_recorder(root, identity, *, shard_size=1024, resume_cursor=None):
         recorder = TransitionRecorder(root, manifest, cursor, shard_size)
         try:
             yield recorder
-        finally:
+        except Exception as error:
+            try:
+                # Preserve rows still in memory, but do not mask the original failure.
+                recorder.flush()
+            except Exception as flush_error:
+                if hasattr(error, "add_note"):
+                    error.add_note(f"Transition settlement also failed: {flush_error!r}")
+            raise
+        else:
             recorder.flush()
 
 

@@ -1,0 +1,21 @@
+{
+  "phase": "3B",
+  "kind": "engineering_smoke_not_scientific_h1",
+  "device": "cpu",
+  "sac_profile": "explicit-sb3-2.9",
+  "reward_file": "handover/phase_02b/candidates/ctrl_dense_progress.py",
+  "reward_id": "ctrl_dense_progress",
+  "donor_archive": "handover/phase_02a2/evidence/native_seed2/transitions",
+  "donor_replicate_id": "native_seed2",
+  "donor_capacity": 256,
+  "env_contract": "crowdnav-h10-obs116-act2",
+  "condition_a": {"seed": 31001, "steps": 256, "shared_ratio": 0.0},
+  "condition_b": {"seed": 31002, "steps": 256, "shared_ratio": 0.5, "checkpoint_at": 128},
+  "limits": {
+    "train_probe": 2048,
+    "development": 0,
+    "reconstruction": 1000
+  },
+  "wall_minutes": 45,
+  "external_llm_api_calls": 0
+}

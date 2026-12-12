@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 from time import perf_counter, process_time
 
+from cardx.files import track_publication
 from cardx.transitions import writer_lock
 
 
@@ -65,8 +66,14 @@ class Attempt:
     update_iterations_started: int = 0
     update_iterations_completed: int = 0
     checkpoint_seconds: float = 0.0
+    publication_retries: int = 0
+    publication_retry_seconds: float = 0.0
+    runtime_guard: object = None
 
     def guard(self):
+        if self.runtime_guard is not None:
+            self.runtime_guard()
+            return
         if self.scratch is None:
             return
         available, working, _ = memory_bytes()
@@ -85,9 +92,10 @@ class Attempt:
 class BudgetJournal:
     """A killed process leaves its reservation charged. Successful settlement releases unused work."""
 
-    def __init__(self, root, limits):
+    def __init__(self, root, limits, *, create=True):
         self.root = Path(root)
-        self.root.mkdir(parents=True, exist_ok=True)
+        if create:
+            self.root.mkdir(parents=True, exist_ok=True)
         self.path = self.root / "attempts.jsonl"
         self.limits = _counts(limits)
 
@@ -121,10 +129,11 @@ class BudgetJournal:
         if min(remaining.values()) < 0:
             raise ValueError("Attempt journal exceeds authorization")
         return {"attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
-                "settlements": settled}
+                "settlements": settled, "wall_seconds": sum(row["wall_seconds"] for row in settled.values())}
 
     @contextmanager
-    def reserve(self, attempt_id, *, maxima, metadata, scratch=None):
+    def reserve(self, attempt_id, *, maxima, metadata, scratch=None, runtime_guard=None,
+                startup_wall=0.0, startup_cpu=0.0):
         if _ATTEMPT.get() is not None:
             raise RuntimeError("Nested simulator reservations are unsupported")
         maxima = _counts(maxima)
@@ -134,33 +143,95 @@ class BudgetJournal:
                 raise ValueError("Attempt already reserved")
             if any(maxima[key] > state["remaining"][key] for key in BUCKETS):
                 raise BudgetExceeded("Request exceeds remaining simulator budget")
-            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None)
+            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None,
+                              runtime_guard=runtime_guard)
             self._append({"kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
                           "limits": self.limits, "metadata": metadata})
             token = _ATTEMPT.set(attempt)
             wall, cpu = perf_counter(), process_time()
             status = "complete"
+            failure = None
             try:
-                attempt.guard()
-                yield attempt
+                with track_publication(attempt):
+                    attempt.guard()
+                    yield attempt
             except BaseException as error:
                 status = type(error).__name__
+                failure = str(error)
                 raise
             finally:
                 _ATTEMPT.reset(token)
-                _, _, peak = memory_bytes()
+                try:
+                    _, _, peak = memory_bytes()
+                    end_bytes = _disk_bytes(attempt.scratch) if attempt.scratch else None
+                except OSError:
+                    peak, end_bytes = None, None
+                runtime_measurements = getattr(runtime_guard, "receipt", None)
                 self._append({
                     "kind": "settle", "attempt_id": attempt_id, "status": status,
                     "used": attempt.used, "committed": attempt.committed,
                     "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
                     "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
-                    "wall_seconds": perf_counter() - wall, "cpu_seconds": process_time() - cpu, "peak_working_set_bytes": peak,
-                    "scratch_bytes_at_end": _disk_bytes(attempt.scratch) if attempt.scratch else None,
+                    "wall_seconds": startup_wall + perf_counter() - wall,
+                    "cpu_seconds": startup_cpu + process_time() - cpu, "peak_working_set_bytes": peak,
+                    "scratch_bytes_at_end": end_bytes,
+                    "publication_retries": attempt.publication_retries,
+                    "publication_retry_seconds_subset_of_wall": attempt.publication_retry_seconds,
+                    **({"failure": failure} if failure is not None else {}),
+                    **({"runtime_measurements": runtime_measurements()} if runtime_measurements else {}),
                 })
 
 
 def current_attempt():
     return _ATTEMPT.get()
+
+
+class AuthorizationLedger:
+    """Durable attempt seals that survive deletion of experiment output trees.
+
+    A fresh authorization may open once. Subsequent fresh admission under the same
+    authorization digest or attempt key is denied even if the run directory was wiped.
+    """
+
+    def __init__(self, path):
+        self.path = Path(path)
+
+    def _rows(self):
+        if not self.path.is_file():
+            return []
+        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def find(self, *, authorization_sha256=None, attempt_key=None):
+        rows = self._rows()
+        matches = []
+        for row in rows:
+            if authorization_sha256 is not None and row.get("authorization_sha256") == authorization_sha256:
+                matches.append(row)
+            elif attempt_key is not None and row.get("attempt_key") == attempt_key:
+                matches.append(row)
+        return matches
+
+    def require_unused(self, *, authorization_sha256, attempt_key):
+        if self.find(authorization_sha256=authorization_sha256) or self.find(attempt_key=attempt_key):
+            raise PermissionError("Authorization or attempt already sealed; fresh admission denied")
+
+    def seal_open(self, *, authorization_sha256, attempt_key, interactions, metadata=None):
+        """Atomically seal a fresh authorization. Fail-closed if already present."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with writer_lock(self.path.parent):
+            self.require_unused(authorization_sha256=authorization_sha256, attempt_key=attempt_key)
+            event = {
+                "kind": "open",
+                "authorization_sha256": authorization_sha256,
+                "attempt_key": attempt_key,
+                "interactions": _counts(interactions),
+                "metadata": metadata or {},
+            }
+            with self.path.open("a", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(event, allow_nan=False, sort_keys=True) + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            return event
 
 
 def account_step(bucket):

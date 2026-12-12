@@ -1,5 +1,6 @@
 """Exact CPU checkpoints for the single-environment Phase 0.6 SAC pilot."""
 
+from contextlib import contextmanager
 from copy import deepcopy
 import gzip
 import hashlib
@@ -21,7 +22,7 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
 import torch
 
-from cardx.files import file_sha256
+from cardx.files import file_sha256, publish_path
 from cardx.environment import SACEnvironment
 from cardx.scenarios import canonical_digest
 from cardx.resources import current_attempt
@@ -118,8 +119,11 @@ def simulator_fingerprint(env):
 class PilotEnvironment(SACEnvironment):
     """The deployed H10 environment with an action prefix for reconstructing hidden ORCA state."""
 
-    def __init__(self, phase, seed, reward_fn=None, *, reset_observer=None, step_observer=None):
-        super().__init__(phase, seed, reward_fn)
+    def __init__(self, phase, seed, reward_fn=None, *, reset_observer=None, step_observer=None,
+                 scenario_seed=None):
+        super().__init__(phase, seed if scenario_seed is None else scenario_seed, reward_fn)
+        self.scenario_seed = scenario_seed
+        self._scenario_rng = None if scenario_seed is None else np.random.RandomState(scenario_seed).get_state()
         self.reset_observer = reset_observer
         self.step_observer = step_observer
         self.prefix = []
@@ -127,10 +131,26 @@ class PilotEnvironment(SACEnvironment):
         self.start_case = None
         self.reconstructing = False
 
+    @contextmanager
+    def _simulator_randomness(self):
+        if self._scenario_rng is None:
+            yield
+            return
+        learner_rng = np.random.get_state()
+        np.random.set_state(self._scenario_rng)
+        try:
+            yield
+        finally:
+            self._scenario_rng = np.random.get_state()
+            np.random.set_state(learner_rng)
+
     def reset(self, *, seed=None, options=None):
         sim = self.env.sim
         self.start_case = int(sim.case_counter[sim.phase])
-        result = super().reset(seed=seed, options=options)
+        with self._simulator_randomness():
+            result = super().reset(seed=seed if self.scenario_seed is None else (
+                None if seed is None else self.scenario_seed
+            ), options=options)
         self.prefix.clear()
         self.prefix_numpy_rng.clear()
         if self.reset_observer is not None:
@@ -139,8 +159,9 @@ class PilotEnvironment(SACEnvironment):
 
     def step(self, action):
         # Global NumPy draws by SAC replay sampling interleave simulator steps.
-        before = np.random.get_state()
-        result = super().step(action)
+        with self._simulator_randomness():
+            before = np.random.get_state()
+            result = super().step(action)
         self.prefix_numpy_rng.append(before)
         self.prefix.append(np.asarray(action, dtype=np.float32).copy())
         if self.step_observer is not None:
@@ -236,7 +257,7 @@ def save_checkpoint(model, directory, identity):
         for file in staging.iterdir():
             with file.open("r+b") as stream:
                 os.fsync(stream.fileno())
-        staging.rename(directory)
+        publish_path(staging, directory, replace=os.rename)
         return manifest
     finally:
         restore_rng(state)
@@ -272,6 +293,8 @@ def restore_checkpoint(directory, env, identity):
     manifest = verified_checkpoint(directory, identity)
     with (directory / "state.pkl").open("rb") as stream:
         payload = pickle.load(stream)
+    if env.scenario_seed is not None and payload["this_seed"] != env.scenario_seed:
+        raise ValueError("Checkpoint environment seed disagrees with scenario reservation")
     vec = DummyVecEnv([lambda: Monitor(env)])
     model = SAC.load(directory / "model.zip", env=vec, device="cpu", force_reset=False)
     _, monitor, _ = components(model)
@@ -294,7 +317,10 @@ def restore_checkpoint(directory, env, identity):
             raise ValueError("Checkpoint action and NumPy prefixes disagree")
         for index, action in enumerate(payload["prefix"]):
             if states is not None:
-                np.random.set_state(states[index])
+                if env.scenario_seed is None:
+                    np.random.set_state(states[index])
+                else:
+                    env._scenario_rng = states[index]
             _, _, terminated, truncated, _ = env.step(action)
             if terminated or truncated:
                 raise ValueError("Unexpected termination during pilot checkpoint reconstruction")
