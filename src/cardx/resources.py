@@ -6,10 +6,11 @@ import json
 import os
 from pathlib import Path
 import shutil
-from time import perf_counter, process_time
+from time import perf_counter, process_time, time
+from uuid import UUID, uuid4
 
-from cardx.files import track_publication
-from cardx.transitions import writer_lock
+from cardx.files import atomic_write_bytes, track_publication
+from cardx.transitions import read_json, write_json, writer_lock
 
 
 BUCKETS = ("train_probe", "development", "reconstruction")
@@ -69,6 +70,14 @@ class Attempt:
     publication_retries: int = 0
     publication_retry_seconds: float = 0.0
     runtime_guard: object = None
+    progress: object = None
+
+    def begin_updates(self, count):
+        if type(count) is not int or count < 1:
+            raise ValueError("Invalid gradient count")
+        if self.progress:
+            self.progress.grant(self, "updates", self.update_iterations_started + count)
+        self.update_iterations_started += count
 
     def guard(self):
         if self.runtime_guard is not None:
@@ -87,6 +96,37 @@ class Attempt:
             if self.committed[key] + value > self.used[key]:
                 raise ValueError("Cannot commit work outside the current attempt")
             self.committed[key] += value
+        if self.progress:
+            self.progress.save(self)
+
+
+class _Progress:
+    """Grant before use. A killed writer forfeits the unused part of each grant."""
+
+    def __init__(self, path, key, token, startup_wall):
+        self.path = path
+        self.key = key
+        self.token = token
+        self.start = time() - startup_wall
+        self.upper = {**_counts({}), "updates": 0}
+
+    def grant(self, attempt, key, needed):
+        if needed <= self.upper[key]:
+            return
+        limit = attempt.reserved["train_probe" if key == "updates" else key]
+        if needed > limit:
+            raise BudgetExceeded(f"Reservation exhausted for {key}")
+        proposed = dict(self.upper)
+        proposed[key] = min(limit, needed + 31)
+        self.save(attempt, proposed)
+        self.upper = proposed
+
+    def save(self, attempt, proposed=None):
+        write_json(self.path, {
+            "attempt_id": self.key, "token": self.token, "start": self.start,
+            "upper": proposed or self.upper, "used": attempt.used,
+            "committed": attempt.committed, "updates_completed": attempt.update_iterations_completed,
+        })
 
 
 class BudgetJournal:
@@ -98,23 +138,68 @@ class BudgetJournal:
             self.root.mkdir(parents=True, exist_ok=True)
         self.path = self.root / "attempts.jsonl"
         self.limits = _counts(limits)
+        self.reopening = not create or self.path.exists()
+
+    def reconcile_interrupted(self, key):
+        """Explicit offline settlement only. Never infer usage from a checkpoint."""
+        with writer_lock(self.root):
+            state = self.snapshot()
+            maximum = state["unknown_reserved"].get(key)
+            if maximum is None:
+                raise ValueError("No outstanding reservation")
+            rows = [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines()]
+            reserve = next(row for row in rows if row["attempt_id"] == key)
+            token = reserve.get("progress_token")
+            if not token or UUID(token).hex != token:
+                raise ValueError("No durable progress contract")
+            progress = read_json(self.root / (token + ".json"))
+            if progress["attempt_id"] != key or progress["token"] != token:
+                raise ValueError("Progress identity mismatch")
+            ceiling = dict(progress["upper"])
+            updates = ceiling.pop("updates")
+            lower, committed = progress["used"], progress["committed"]
+            for values in (lower, committed, ceiling):
+                if set(values) != set(BUCKETS) or _counts(values) != values:
+                    raise ValueError("Incomplete progress")
+            if any(not committed[k] <= lower[k] <= ceiling[k] <= maximum[k] for k in BUCKETS):
+                raise ValueError("Progress outside reservation")
+            completed = progress["updates_completed"]
+            elapsed = time() - progress["start"]
+            if (type(updates) is not int or type(completed) is not int
+                    or not 0 <= completed <= updates <= maximum["train_probe"] or elapsed < 0):
+                raise ValueError("Invalid interrupted progress")
+            self._append({
+                "kind": "settle", "attempt_id": key, "status": "interrupted_upper_bound",
+                "used": ceiling, "measured_lower": lower, "committed": committed,
+                "updates_upper": updates, "updates_completed_lower": completed,
+                "wall_seconds": elapsed, "wall_basis": "includes downtime", "cpu_seconds": None,
+            })
+            return self.snapshot()
 
     def _append(self, event):
-        with self.path.open("a", encoding="utf-8", newline="\n") as stream:
-            stream.write(json.dumps(event, allow_nan=False, sort_keys=True) + "\n")
-            stream.flush()
-            os.fsync(stream.fileno())
+        # Small per-attempt journal. Preserve every byte of the existing prefix.
+        prefix = self.path.read_bytes() if self.path.is_file() else b""
+        row = json.dumps(event, allow_nan=False, sort_keys=True) + "\n"
+        atomic_write_bytes(self.path, prefix + row.encode("utf-8"))
 
     def snapshot(self):
-        reserved, settled = {}, {}
+        reserved, settled, progress_tokens, purposes = {}, {}, {}, {}
+        if self.reopening and (not self.path.is_file() or not self.path.stat().st_size):
+            raise ValueError("Missing or empty resume journal")
         if self.path.is_file():
-            for line in self.path.read_text(encoding="utf-8").splitlines():
+            data = self.path.read_text(encoding="utf-8")
+            if not data.endswith("\n"):
+                raise ValueError("Incomplete journal write")
+            for line in data.splitlines():
                 event = json.loads(line)
                 key = event["attempt_id"]
                 if event["kind"] == "reserve":
                     if key in reserved or event["limits"] != self.limits:
                         raise ValueError("Attempt journal identity or limits differ")
                     reserved[key] = _counts(event["reserved"])
+                    purposes[key] = (event.get("metadata") or {}).get("purpose", "unspecified")
+                    if "progress_token" in event:
+                        progress_tokens[key] = event["progress_token"]
                 else:
                     if event["kind"] != "settle" or key not in reserved or key in settled:
                         raise ValueError("Invalid attempt journal sequence")
@@ -124,6 +209,23 @@ class BudgetJournal:
                     for bucket, count in _counts(event["used"]).items():
                         if not 0 <= event["committed"][bucket] <= count <= reserved[key][bucket]:
                             raise ValueError("Invalid attempt settlement")
+                    if key in progress_tokens:
+                        token = progress_tokens[key]
+                        if UUID(token).hex != token:
+                            raise ValueError("Invalid progress token")
+                        saved = read_json(self.root / (token + ".json"))
+                        if saved["token"] != token or saved["attempt_id"] != key:
+                            raise ValueError("Progress identity mismatch")
+                        if event["status"] == "interrupted_upper_bound":
+                            physical = {k: saved["upper"][k] for k in BUCKETS}
+                            if event["updates_upper"] != saved["upper"]["updates"]:
+                                raise ValueError("Interrupted update charge changed")
+                        else:
+                            physical = saved["used"]
+                            if event["updates_completed"] != saved["updates_completed"]:
+                                raise ValueError("Update charge changed")
+                        if event["used"] != physical or event["committed"] != saved["committed"]:
+                            raise ValueError("Settlement differs from durable progress")
                     settled[key] = event
         unknown = {k: v for k, v in reserved.items() if k not in settled}
         totals = {key: sum(event["used"][key] for event in settled.values()) for key in BUCKETS}
@@ -131,15 +233,26 @@ class BudgetJournal:
         remaining = {key: self.limits[key] - totals[key] - sum(v[key] for v in unknown.values()) for key in BUCKETS}
         if min(remaining.values()) < 0:
             raise ValueError("Attempt journal exceeds authorization")
-        return {"attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
+        by_purpose = {}
+        for key, row in settled.items():
+            group = by_purpose.setdefault(purposes[key], _counts({}))
+            for bucket in BUCKETS:
+                group[bucket] += row["used"][bucket]
+        failed = [row for row in settled.values() if row["status"] != "complete"]
+        return {"charged_by_purpose": by_purpose,
+                "failed_subset": {k: sum(row["used"][k] for row in failed) for k in BUCKETS},
+                "uncommitted_upper": {k: totals[k] - committed[k] for k in BUCKETS},
+                "attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
                 "settlements": settled, "wall_seconds": sum(row["wall_seconds"] for row in settled.values())}
 
     @contextmanager
     def reserve(self, attempt_id, *, maxima, metadata, scratch=None, runtime_guard=None,
-                startup_wall=0.0, startup_cpu=0.0):
+                startup_wall=0.0, startup_cpu=0.0, durable_progress=False):
         if _ATTEMPT.get() is not None:
             raise RuntimeError("Nested simulator reservations are unsupported")
         maxima = _counts(maxima)
+        if not isinstance(metadata, dict) or not isinstance(metadata.get("purpose", ""), str):
+            raise ValueError("Invalid attempt metadata")
         with writer_lock(self.root):
             state = self.snapshot()
             if attempt_id in state["settlements"] or attempt_id in state["unknown_reserved"]:
@@ -148,8 +261,15 @@ class BudgetJournal:
                 raise BudgetExceeded("Request exceeds remaining simulator budget")
             attempt = Attempt(maxima, Path(scratch) if scratch is not None else None,
                               runtime_guard=runtime_guard)
-            self._append({"kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
+            extra = {}
+            if durable_progress:
+                uid = uuid4().hex
+                extra["progress_token"] = uid
+                attempt.progress = _Progress(self.root / (uid + ".json"), attempt_id, uid, startup_wall)
+                attempt.progress.save(attempt)
+            self._append({**extra, "kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
                           "limits": self.limits, "metadata": metadata})
+            self.reopening = True
             token = _ATTEMPT.set(attempt)
             wall, cpu = perf_counter(), process_time()
             status = "complete"
@@ -164,6 +284,8 @@ class BudgetJournal:
                 raise
             finally:
                 _ATTEMPT.reset(token)
+                if attempt.progress:
+                    attempt.progress.save(attempt)
                 try:
                     _, _, peak = memory_bytes()
                     end_bytes = _disk_bytes(attempt.scratch) if attempt.scratch else None
@@ -246,6 +368,8 @@ def account_step(bucket):
             raise BudgetExceeded(f"Simulator reservation exhausted: {bucket}")
         if sum(attempt.used.values()) % 32 == 0:
             attempt.guard()
+        if attempt.progress:
+            attempt.progress.grant(attempt, bucket, attempt.used[bucket] + 1)
         attempt.used[bucket] += 1
 
 

@@ -85,15 +85,13 @@ def run_arm(auth: Path, label: str, root: Path, *, resume: bool = False) -> dict
         while True:
             beat(phase=f"wait_{label}", worker_pid=proc.pid, worker_alive=process_alive(proc.pid))
             if (root / "result.json").is_file():
-                try:
-                    proc.wait(timeout=60)
-                except subprocess.TimeoutExpired:
-                    pass
+                if proc.wait(timeout=60) != 0:
+                    raise RuntimeError(f"{label} exited unsuccessfully after result publication")
                 return read_json(root / "result.json")
             rc = proc.poll()
             if rc is not None:
                 time.sleep(5)
-                if (root / "result.json").is_file():
+                if rc == 0 and (root / "result.json").is_file():
                     return read_json(root / "result.json")
                 raise RuntimeError(f"{label} exited rc={rc}\n{log.read_text(encoding='utf-8', errors='replace')[-8000:]}")
             idx = root / "recovery_index"
@@ -155,6 +153,7 @@ def cost_to_quality(control, treatment, path: Path):
             ("final_300k", 300000),
         ):
             snap = find(step) if step else None
+            bounded = snap and snap.get("accounting_basis") == "upper_bound"
             rows.append({
                 "arm": arm,
                 "event": event,
@@ -163,8 +162,10 @@ def cost_to_quality(control, treatment, path: Path):
                 "committed_train": step,
                 "active_wall_seconds": None if not snap else snap.get("active_wall_seconds"),
                 "active_cpu_seconds": None if not snap else snap.get("active_cpu_seconds"),
-                "wall_status": "NOT_AVAILABLE" if not snap else "measured_checkpoint_cost_profiler",
-                "cpu_status": "NOT_AVAILABLE" if not snap else "measured_checkpoint_cost_profiler",
+                "wall_status": "NOT_AVAILABLE" if not snap else (
+                    "upper_bound_including_downtime" if bounded else "measured_checkpoint_cost_profiler"),
+                "accounting_basis": None if not snap else snap.get("accounting_basis", "legacy"),
+                "cpu_status": "NOT_AVAILABLE" if not snap or bounded else "measured_checkpoint_cost_profiler",
                 "quality_status": qt.get("status"),
                 "physical_accounting_wasted_train": phys.get("wasted_train"),
             })

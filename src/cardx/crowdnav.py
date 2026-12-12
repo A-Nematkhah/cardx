@@ -186,6 +186,14 @@ def extract_feedback_state_from_obs(obs: np.ndarray) -> Dict[str, Any]:
     }
 
 
+class MeteredCrowdSim(CrowdSimVarNum):
+    """The concrete H10 simulator boundary, including direct simulator calls."""
+
+    def step(self, action, update=True, *, budget_role=None):
+        account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self.phase))
+        return super().step(action, update=update)
+
+
 class CrowdNavEnv(gym.Env):
     """gym 0.21 wrapper: Box obs/action around CrowdNav++ ``CrowdSimVarNum``."""
 
@@ -195,7 +203,7 @@ class CrowdNavEnv(gym.Env):
         super().__init__()
         self.task_name = task_name
         self.config = build_config(task_name, env_config)
-        self._sim = CrowdSimVarNum()
+        self._sim = MeteredCrowdSim()
         self._sim.configure(self.config)
         self._sim.thisSeed = 0
         self._sim.nenv = 1
@@ -226,8 +234,7 @@ class CrowdNavEnv(gym.Env):
         action = np.asarray(action, dtype=np.float32).reshape(2)
         # Map [-1,1] -> preferred-speed scaled holonomic velocity for clip_action.
         scaled = action * float(self._sim.robot.v_pref)
-        account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self._sim.phase))
-        ob_dict, reward, done, info = self._sim.step(scaled)
+        ob_dict, reward, done, info = self._sim.step(scaled, budget_role=budget_role)
         del ob_dict  # dict obs unused; we flatten from sim state
         self._elapsed_steps += 1
 

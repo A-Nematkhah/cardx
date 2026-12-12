@@ -122,15 +122,13 @@ def run_arm(auth: Path, label: str, *, resume: bool = False) -> dict:
         while True:
             beat(phase=f"wait_{label}", worker_pid=proc.pid, worker_alive=process_alive(proc.pid))
             if (root / "result.json").is_file():
-                try:
-                    proc.wait(timeout=30)
-                except subprocess.TimeoutExpired:
-                    pass
+                if proc.wait(timeout=60) != 0:
+                    raise RuntimeError(f"{label} exited unsuccessfully after result publication")
                 return read_json(root / "result.json")
             rc = proc.poll()
             if rc is not None:
                 time.sleep(5)
-                if (root / "result.json").is_file():
+                if rc == 0 and (root / "result.json").is_file():
                     return read_json(root / "result.json")
                 tail = log.read_text(encoding="utf-8", errors="replace")[-6000:] if log.is_file() else ""
                 raise RuntimeError(f"{label} exited rc={rc} without result.json\n{tail}")

@@ -34,6 +34,8 @@ from cardx.transitions import read_json, write_json
 
 BOUNDARIES = tuple(range(50_000, 300_001, 50_000))
 RECOVERY_EVERY = 10_000
+H1_DONOR_ARCHIVE = "runs/rq2/scout/attempt-fresh-postfrq/transitions"
+H1_DONOR_DIGEST = "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
 LIMITS = {"train_probe": 300_000, "development": 24_000, "reconstruction": 2_000}
 GIB = 1 << 30
 
@@ -80,6 +82,7 @@ class ScoutAdmission:
     recovery_waste_allowance: int = 0
     experimental_block_id: str = ""
     dual_ceiling: bool = False
+    evidence: Path | None = None
 
 
 def _bound_document(root, location, expected):
@@ -234,6 +237,15 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
     arm = approval.get("arm")
     if arm not in {"control", "treatment"}:
         raise PermissionError("H1 authorization arm must be control or treatment")
+    if block.get("current_arm") != arm:
+        raise PermissionError("H1 arm is not current")
+    evidence = (root / block["evidence"]).resolve()
+    if not evidence.is_relative_to(root / "handover") or evidence != authorization.resolve().parent:
+        raise PermissionError("H1 evidence directory is not bound to this authorization")
+    expected_donor = ({"archive": H1_DONOR_ARCHIVE, "content_digest": H1_DONOR_DIGEST}
+                      if arm == "treatment" else None)
+    if approval.get("donor") != expected_donor:
+        raise PermissionError("H1 donor contract differs")
     arm_rec = (block.get("arms") or {}).get(arm)
     if not isinstance(arm_rec, dict) or approval_hash != arm_rec.get("authorization_sha256"):
         raise PermissionError(f"Unregistered or stale H1 {arm} authorization")
@@ -320,8 +332,10 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
     attempt_key = f"h1/{experiment}/{attempt}"
     ledger = authorization_ledger(root, family="h1")
     if resume:
-        if not ledger.find(authorization_sha256=approval_hash):
-            raise PermissionError("Resume requires a sealed fresh admission")
+        seals = ledger.find(authorization_sha256=approval_hash)
+        if (len(seals) != 1 or seals[0]["attempt_key"] != attempt_key
+                or seals[0]["interactions"] != interaction_limits):
+            raise PermissionError("Resume requires a matching sealed fresh admission")
         stored = read_json(output / "run.json")
         if (stored.get("identity") != identity or stored.get("scenario_contract") != scenario
                 or stored.get("attempt_id") != attempt or stored.get("authorization_sha256") != approval_hash
@@ -364,7 +378,7 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
         interaction_limits=interaction_limits, scientific_committed_horizon=scientific_horizon,
         recovery_waste_allowance=waste_allowance,
         experimental_block_id=str(approval.get("experimental_block_id") or ""),
-        dual_ceiling=dual_ceiling,
+        dual_ceiling=dual_ceiling, evidence=evidence,
     )
 
 

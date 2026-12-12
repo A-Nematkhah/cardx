@@ -201,7 +201,7 @@ def advance(model, target, *, horizon, after_update=None):
         if model.num_timesteps > model.learning_starts and model.gradient_steps > 0:
             attempt = current_attempt()
             if attempt is not None:
-                attempt.update_iterations_started += model.gradient_steps
+                attempt.begin_updates(model.gradient_steps)
             model.train(batch_size=model.batch_size, gradient_steps=model.gradient_steps)
             if attempt is not None:
                 attempt.update_iterations_completed += model.gradient_steps

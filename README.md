@@ -87,3 +87,40 @@ Never edit counters, delete a lock on an uncertain PID, use directory timestamps
 to pick a checkpoint, or treat a trained policy alone as resumable.
 Resume requires a valid authorization and matching configuration. A changed
 runtime digest needs review before use with existing scientific receipts.
+
+### Prospective H1 physical accounting and recovery
+
+For a separately authorized serial H1 worker, keep the entire budget directory,
+including all UUID-named progress files. The process owning the OS writer lock
+in `runs/h1/.workers` has exclusive admission. Its last admission record is
+diagnostic only. Windows can assign the virtual-environment launcher a different
+PID from the Python interpreter. A stale heartbeat or PID alone cannot release
+a worker. Check both the worker lock and the run lock before offline recovery.
+
+1. Preserve the journal, pending transaction, link, transitions and evaluation
+   receipts. Verify the run identity, approval hash, original interaction limits
+   and last valid checkpoint. Never substitute a different donor or recipient.
+2. With the run offline and both locks held, reopen
+   `BudgetJournal(root / "budget", limits, create=False)`. Examine
+   `snapshot()["unknown_reserved"]`. For an interrupted segment created with
+   `durable_progress=True`, invoke `journal.reconcile_interrupted(segment_id)`
+   once. The journal takes its own budget lock. Never apply this to legacy
+   settlements. Missing or inconsistent evidence requires review.
+3. The settlement charges advance grants of up to 32 per bucket, capped by its
+   reservation, including any unused tail. Recorded progress is a lower bound.
+   The wall charge includes downtime and interrupted CPU time is unknown.
+   Failed and uncommitted subsets overlap the charged totals. Do not sum them.
+   Tag training reservations with purpose donor, recipient or smoke. Development
+   and reconstruction have separate counters. Loading an existing bank does
+   not regenerate its donor. Keep original generation costs separately.
+4. Resume only through renewed admission with the same sealed identity, active
+   arm and valid time window. A checkpoint cannot refund any charge. If the
+   remaining physical allowance cannot reach the fixed horizon, stop. The
+   grant size bounds accounting uncertainty, not work lost since a checkpoint.
+   Never reuse historical launch, settlement or report scripts as generic commands.
+   After an OS restart follow the same offline verification process. Physical
+   reboot survival remains unverified.
+
+The new process regression in `tests/test_final_qualification.py` starts bounded
+CPU workers and externally terminates only test children. Use a short fresh
+temporary path and reserve for child work separately from parent counters.

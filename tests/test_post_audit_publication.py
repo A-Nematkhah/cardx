@@ -48,7 +48,12 @@ def test_native_windows_publication_with_concurrent_reader(tmp_path, monkeypatch
     replace = os.replace
     denied = []
     temp_paths = []
+    journal_writes = []
     def observe(source, target):
+        if target != dest:
+            assert target == journal.path
+            journal_writes.append(source)
+            return replace(source, target)
         temp_paths.append(source)
         try:
             replace(source, target)
@@ -76,6 +81,7 @@ def test_native_windows_publication_with_concurrent_reader(tmp_path, monkeypatch
                 assert dest.read_bytes() == b"old" and len(denied) == 6
         assert set(denied) <= {5, 32, 33}
         assert len(set(temp_paths)) == 1
+        assert len(set(journal_writes)) == 2  # independent reservation and settlement
         receipt = journal.snapshot()["settlements"]["write"]
         assert receipt["publication_retries"] == (1 if release_after_first else 5)
         assert receipt["publication_retry_seconds_subset_of_wall"] > 0

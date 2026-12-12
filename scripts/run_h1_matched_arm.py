@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import asdict
 from pathlib import Path
 import sys
@@ -32,18 +33,15 @@ from cardx.instrumentation import process_tree_rss_bytes  # noqa: E402
 from cardx.resources import BudgetExceeded, BudgetJournal  # noqa: E402
 from cardx.run import deterministic_cpu, validate_checkpoint  # noqa: E402
 from cardx.scout import (  # noqa: E402
-    BOUNDARIES, LIMITS, RECOVERY_EVERY, ScoutGuard, admit_h1, check_budget,
+    BOUNDARIES, H1_DONOR_ARCHIVE, H1_DONOR_DIGEST, LIMITS, RECOVERY_EVERY, ScoutGuard, admit_h1, check_budget,
     index_checkpoint, prune_recovery, reconcile_evaluations, restore_scene_receipts, save_scene_receipt,
 )
 from cardx.transitions import open_recorder, read_json, write_json, writer_lock  # noqa: E402
 
-DONOR_ARCH = ROOT / "runs/rq2/scout/attempt-fresh-postfrq/transitions"
+DONOR_ARCH = ROOT / H1_DONOR_ARCHIVE
 RQ2_RUN = ROOT / "runs/rq2/scout/attempt-fresh-postfrq/run.json"
-EXPECTED_DONOR_DIGEST = "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+EXPECTED_DONOR_DIGEST = H1_DONOR_DIGEST
 ENV = "crowdnav-h10-obs116-act2"
-BLOCK_EVIDENCE = Path(
-    __import__("os").environ.get("CARDX_H1_EVIDENCE", str(ROOT / "handover/phase_h1_execution_v1"))
-)
 
 
 def _interaction_limits(admission):
@@ -204,10 +202,10 @@ def execute(admission, *, started=None):
             float(s.get("cpu_seconds") or 0) for s in budget["settlements"].values()
         ))
         with journal.reserve(segment, maxima=budget["remaining"],
-                             metadata={"attempt": admission.attempt_id, "resume": admission.resume,
+                             metadata={"purpose": "recipient", "attempt": admission.attempt_id, "resume": admission.resume,
                                        "arm": admission.arm, "dual_ceiling": admission.dual_ceiling},
                              scratch=root, runtime_guard=guard, startup_wall=startup_wall,
-                             startup_cpu=startup_cpu) as attempt:
+                             startup_cpu=startup_cpu, durable_progress=True) as attempt:
             train_and_reconcile(admission, budget, guard, attempt, journal=journal, profiler=profiler)
             guard(publication=True)
             completed = reconcile_evaluations(
@@ -231,10 +229,13 @@ def execute(admission, *, started=None):
                 "dual_ceiling": admission.dual_ceiling,
             }
         snap = journal.snapshot()
-        write_json(root / "result.json", {**result, "resources": snap,
-                                         "runtime_measurements": guard.receipt()})
+        bounded = any(s["status"] == "interrupted_upper_bound" for s in snap["settlements"].values())
         write_json(root / "physical_accounting.json", {
             "attempted": snap["attempted"],
+            "charged_by_purpose": snap["charged_by_purpose"],
+            "failed_subset": snap["failed_subset"],
+            "uncommitted_upper": snap["uncommitted_upper"],
+            "accounting_basis": "upper_bound" if bounded else "measured",
             "committed": snap["committed"],
             "scientific_horizon": admission.scientific_committed_horizon,
             "physical_ceiling": limits["train_probe"],
@@ -242,6 +243,27 @@ def execute(admission, *, started=None):
             "wasted_train": max(0, snap["attempted"]["train_probe"] - snap["committed"]["train_probe"]),
             "wall_seconds": snap["wall_seconds"],
         })
+        # Completion is the supervisor's publication barrier.
+        write_json(root / "result.json", {**result, "resources": snap,
+                                         "runtime_measurements": guard.receipt()})
+
+
+def physical_cost_fields(budget, attempt):
+    """Model counters exclude rolled-back updates. Retain the physical charge."""
+    prior = list(budget["settlements"].values())
+    upper = any(s["status"] == "interrupted_upper_bound" for s in prior)
+    charges = [s.get("updates_upper", s.get("updates_started", s.get("updates_completed"))) for s in prior]
+    uncertain_update = any(s.get("updates_started") != s.get("updates_completed") for s in prior)
+    fields = {
+        "gradient_basis": "unknown" if None in charges else (
+            "upper_bound" if upper or uncertain_update else "measured"),
+        "physical_gradient_updates": (None if None in charges else
+                                      sum(charges) + attempt.update_iterations_completed),
+        "accounting_basis": "upper_bound" if upper else "measured",
+    }
+    if upper:
+        fields.update(active_cpu_seconds=None, failed_segment_cost_note="wall includes downtime, CPU unknown")
+    return fields
 
 
 def _missing_receipt(*args):
@@ -310,6 +332,7 @@ def train_and_reconcile(admission, budget, guard, attempt, *, journal=None, prof
             updates_completed=updates,
             shared_meta=meta,
             peak_tree_bytes=process_tree_rss_bytes(),
+            extra=physical_cost_fields(budget, attempt),
         )
 
     if admission.resume:
@@ -361,7 +384,7 @@ def train_and_reconcile(admission, budget, guard, attempt, *, journal=None, prof
                 "arm": admission.arm,
             })
             # Order-agnostic matched init: first arm writes reference; second verifies.
-            block_init = BLOCK_EVIDENCE / "MATCHED_INIT_FINGERPRINT.json"
+            block_init = admission.evidence / "MATCHED_INIT_FINGERPRINT.json"
             if not block_init.is_file():
                 write_json(block_init, {
                     "reference_arm": admission.arm,
@@ -460,9 +483,18 @@ def main(argv=None):
     parser.add_argument("--authorization", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args(argv)
-    admission = admit_h1(ROOT, args.authorization, Path(__file__), resume=args.resume)
-    with deterministic_cpu(admission.config.threads):
-        execute(admission, started=started)
+    # A worker owns the lock even if its supervisor dies. Serialize admission too.
+    workers = ROOT / "runs" / "h1" / ".workers"
+    workers.mkdir(parents=True, exist_ok=True)
+    with writer_lock(workers):
+        admission = admit_h1(ROOT, args.authorization, Path(__file__), resume=args.resume)
+        write_json(workers / "last_admission.json", {
+            "interpreter_pid": os.getpid(), "parent_pid": os.getppid(),
+            "authorization_sha256": admission.authorization_sha256,
+            "attempt": admission.attempt_id, "arm": admission.arm,
+        })
+        with deterministic_cpu(admission.config.threads):
+            execute(admission, started=started)
 
 
 if __name__ == "__main__":
