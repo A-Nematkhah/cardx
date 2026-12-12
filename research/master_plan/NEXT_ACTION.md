@@ -1,7 +1,10 @@
 # اقدام بعدی CARD-X
 
-**توقف در مرز پذیرش Phase 1. Phase 2 به تأیید صریح کاربر نیاز دارد.**
+<div dir="rtl" lang="fa">
 
-کار بعدی پیشنهادی، Native H10 روی CPU با seed ۱ و افق ثابت ۱۰۰٬۰۰۰، حداکثر ۸۰ اپیزود توسعه با سقف ۱۶٬۰۰۰ گام و ۱٬۰۰۰ گام بازسازی است. ابتدا هویت و بودجهٔ قرارداد بررسی شوند. تعریف آفلاین پنل ثابت مجوز آموزش 2B نیست. API واقعی، پنل نهایی و فازهای بعدی در این مرز مجوز ندارند.
+**مرز:** <code dir="ltr">WAIT_AT_H1_BLOCK2_SCIENTIFIC_REVIEW_BOUNDARY</code>
 
-[گزارش فاز یک](../../handover/phase_01/PHASE_01_REPORT_FA.md) · [پیشنهاد Phase 2](../../handover/phase_01/PHASE_02_PROPOSAL.md)
+Block 2 کامل شد. Block 3 / Reward C / transfer / Phase 4 را شروع نکنید.
+
+- گزارش: <code dir="ltr">handover/phase_h1_execution_v2/H1_BLOCK2_REPORT_FA.md</code>
+</div>
