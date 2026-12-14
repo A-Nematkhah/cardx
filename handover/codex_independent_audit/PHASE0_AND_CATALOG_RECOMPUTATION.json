@@ -1,0 +1,161 @@
+{
+  "catalog": [
+    {
+      "id": "native_reference",
+      "ref": "cardx/handover/NATIVE_REWARD_SOURCE.py",
+      "expected": "8f5b2b6e25f77f710ac397f52f0f58e9eab944b0c406ba4fb31fb7485e7cee0d",
+      "normalized_text_sha256": "8f5b2b6e25f77f710ac397f52f0f58e9eab944b0c406ba4fb31fb7485e7cee0d",
+      "hash_matches": true,
+      "numeric_probe": null
+    },
+    {
+      "id": "ctrl_dense_progress",
+      "ref": "handover/phase_02b/candidates/ctrl_dense_progress.py",
+      "expected": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "normalized_text_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "hash_matches": true,
+      "numeric_probe": 0.0
+    },
+    {
+      "id": "ctrl_goal_oriented",
+      "ref": "handover/phase_02b/candidates/ctrl_goal_oriented.py",
+      "expected": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151",
+      "normalized_text_sha256": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151",
+      "hash_matches": true,
+      "numeric_probe": [
+        -0.0,
+        {
+          "goal": 0.0,
+          "distance": -0.0
+        }
+      ]
+    },
+    {
+      "id": "ctrl_safety_oriented",
+      "ref": "handover/phase_02b/candidates/ctrl_safety_oriented.py",
+      "expected": "c07a0117ea1f411fc12778ea4a414551cf27b1cf9636c6dce72515209d6f96fe",
+      "normalized_text_sha256": "c07a0117ea1f411fc12778ea4a414551cf27b1cf9636c6dce72515209d6f96fe",
+      "hash_matches": true,
+      "numeric_probe": [
+        -0.625,
+        {
+          "collision": 0.0,
+          "discomfort": -0.625
+        }
+      ]
+    },
+    {
+      "id": "vanilla_mock_iter000",
+      "ref": "handover/phase_00/evidence/release_mock/iterations/iteration_000/reward.py",
+      "expected": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+      "normalized_text_sha256": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+      "hash_matches": true,
+      "numeric_probe": 0.0
+    },
+    {
+      "id": "vanilla_mock_iter001",
+      "ref": "handover/phase_00/evidence/release_mock/iterations/iteration_001/reward.py",
+      "expected": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83",
+      "normalized_text_sha256": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83",
+      "hash_matches": true,
+      "numeric_probe": -0.0625
+    },
+    {
+      "id": "hist_llm_r94a8d024",
+      "ref": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_94a8d024613c168ab03435000ef14864.reward.py.txt",
+      "expected": "a5d73480ef8b0709494c58bef534fa918cc44ced17da50257575bb122e4e49e9",
+      "normalized_text_sha256": "a5d73480ef8b0709494c58bef534fa918cc44ced17da50257575bb122e4e49e9",
+      "hash_matches": true,
+      "numeric_probe": [
+        -16.0,
+        {
+          "progress": 0.0,
+          "clearance": -1.0,
+          "collision": -15.0,
+          "success": 0.0,
+          "speed": 0.0
+        }
+      ]
+    },
+    {
+      "id": "hist_llm_r27011545",
+      "ref": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_2701154517b86bf430d9a1ddaa9f9ebf.reward.py.txt",
+      "expected": "bede51067b07560f00eff1e3938816bb2060211a58600836ec75385b0e641bd5",
+      "normalized_text_sha256": "bede51067b07560f00eff1e3938816bb2060211a58600836ec75385b0e641bd5",
+      "hash_matches": true,
+      "numeric_probe": [
+        10.0,
+        {
+          "success": 10.0,
+          "collision": 0.0,
+          "progress": 0.0,
+          "clearance": 0.0
+        }
+      ]
+    },
+    {
+      "id": "hist_llm_r60369b51",
+      "ref": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_60369b51a5e1ba5d76daee78d86dd672.reward.py.txt",
+      "expected": "c908514b6f34993ea299ae4c328f774096b3f2760438bb551892f869e065dcc3",
+      "normalized_text_sha256": "c908514b6f34993ea299ae4c328f774096b3f2760438bb551892f869e065dcc3",
+      "hash_matches": true,
+      "numeric_probe": [
+        14.928,
+        {
+          "progress": 0.0,
+          "clearance": -0.072,
+          "terminal": 15.0,
+          "stall": 0.0
+        }
+      ]
+    }
+  ],
+  "mock_final_selection": {
+    "data": {
+      "status": "NO_SELECTION",
+      "candidate": null,
+      "metrics": null,
+      "collision_threshold": 0.25,
+      "rule": "development success desc, collision asc, timeout asc, candidate ID asc",
+      "scientific_qualification": "not established by this development selection",
+      "reason": null
+    },
+    "sha256": "595208cac42744b9bb20cfd16c7760d47f1944d7102c22705feb1b17f0f7d8ba"
+  },
+  "diagnostic_final_selection": {
+    "data": {
+      "status": "NO_SELECTION",
+      "candidate": null,
+      "metrics": null,
+      "collision_threshold": 0.25,
+      "rule": "development success desc, collision asc, timeout asc, candidate ID asc",
+      "scientific_qualification": "not established by this development selection",
+      "reason": null
+    },
+    "sha256": "595208cac42744b9bb20cfd16c7760d47f1944d7102c22705feb1b17f0f7d8ba"
+  },
+  "verified_phase0_source_receipt_sha256": "4fa85a00795fd097d01671e3de35db441fe133d41bbb35659e8d0eda4efbd55d",
+  "phase0_receipt_fields": [
+    "commit",
+    "tracked_git_files_verified",
+    "installed_files_match_wheel_and_checkout_bytes",
+    "installed_files_match_git_after_end_of_line_normalization",
+    "installed_working_copy_git_byte_differences",
+    "rvo2_binary_sha256",
+    "original_repo_import_seen",
+    "prior_v02_archive",
+    "config_sha256_canonical",
+    "candidates",
+    "selection",
+    "release_resource_totals",
+    "same_outcome_workspace_resource_totals",
+    "diagnostic_resource_totals",
+    "workspace_diagnostic_resource_totals",
+    "checkpoint_and_archive_checks",
+    "current_test_archive_totals",
+    "runtime_comparisons",
+    "current_discovery_identity",
+    "archive_audit_wall_seconds",
+    "archive_audit_cpu_seconds"
+  ]
+}

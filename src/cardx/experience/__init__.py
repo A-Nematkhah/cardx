@@ -6,6 +6,8 @@ from cardx.experience.relabel import (
     RelabelCache,
     RelabelError,
     event_aware_candidate_b_spec,
+    event_aware_candidate_c_spec,
+    event_aware_candidate_e_spec,
     event_aware_reference_spec,
     native_reference_spec,
 )
@@ -20,6 +22,8 @@ __all__ = [
     "RelabelError",
     "event_aware_reference_spec",
     "event_aware_candidate_b_spec",
+    "event_aware_candidate_c_spec",
+    "event_aware_candidate_e_spec",
     "native_reference_spec",
     "MixedSampler",
     "SamplerStats",

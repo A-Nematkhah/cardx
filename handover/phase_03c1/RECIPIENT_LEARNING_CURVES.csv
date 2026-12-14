@@ -1,0 +1,9 @@
+episodes,success_rate,native_collision_rate,timeout_rate,unsafe_event_rate,geometric_overlap_episode_rate,mean_normalized_goal_progress,mean_minimum_clearance_m,mean_discomfort_seconds,mean_navigation_seconds_success_only,mean_path_efficiency_success_only,environment_steps,arm,reward_id,condition,shared_ratio,training_steps,eval_wall_seconds,n_updates_at_checkpoint,actual_shared_ratio,shared_samples,own_samples,gradient_batches_with_shared
+20,0.0,1.0,0.0,1.0,1.0,0.23356909621702066,-0.28275338161392927,0.9375,,,471,goal_A,ctrl_goal_oriented,A,0.0,10000,1.7303683999925852,9900,,,,
+20,0.0,1.0,0.0,1.0,1.0,0.1374075172980607,-0.24660432104565846,1.0125,,,412,goal_A,ctrl_goal_oriented,A,0.0,25000,1.4718674999894574,24900,,,,
+20,0.15,0.8,0.05,0.8,0.8,0.6017802925324576,-0.22928147344143984,0.7125,10.916666666666666,0.9488430971727696,1003,goal_B,ctrl_goal_oriented,B,0.5,10000,3.326637300022412,9900,0.5,1267200,1267200,9900
+20,0.0,1.0,0.0,1.0,1.0,0.025268172715944382,-0.2543615193546698,0.8,,,261,goal_B,ctrl_goal_oriented,B,0.5,25000,0.9009320000186563,24900,0.5,3187200,3187200,24900
+20,0.0,0.2,0.8,0.2,0.2,-3.3083650556992006,0.9764130727109513,0.3,,,3276,safety_A,ctrl_safety_oriented,A,0.0,10000,11.11565160000464,9900,,,,
+20,0.0,0.35,0.65,0.35,0.35,-2.7033756978154413,0.7133732424197381,0.375,,,2676,safety_A,ctrl_safety_oriented,A,0.0,25000,9.170548600028269,24900,,,,
+20,0.0,0.1,0.9,0.1,0.1,-2.7952613300389637,1.5313159274643384,0.125,,,3598,safety_B,ctrl_safety_oriented,B,0.5,10000,11.578776300011668,9900,0.5,1267200,1267200,9900
+20,0.0,0.0,1.0,0.0,0.0,-4.4641677313923465,1.4664048207459115,0.075,,,3940,safety_B,ctrl_safety_oriented,B,0.5,25000,12.713106500043068,24900,0.5,3187200,3187200,24900

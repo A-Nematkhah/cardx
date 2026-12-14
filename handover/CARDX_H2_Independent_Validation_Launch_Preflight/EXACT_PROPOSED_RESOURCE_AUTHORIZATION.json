@@ -1,0 +1,68 @@
+{
+  "RESOURCE_PROPOSAL_COMPLETENESS": "COMPLETE",
+  "ambiguity_resolution": {
+    "chosen": "single_immutable_physical_train_probe_ceiling_including_recovery_headroom",
+    "prior_1_350_000_plus_50_000_reserve": "REJECTED_AS_SPLIT_CEILING",
+    "recovery_beyond_ceiling": "NOT_AVAILABLE_AUTOMATICALLY",
+    "train_probe": 1320000
+  },
+  "do_not_launch": true,
+  "entire_search": {
+    "candidates": 4,
+    "committed_train_total": 1200000,
+    "planned_eval_episodes": 480,
+    "policy_curve_collection": "SHARED_UNIFORM_FULL"
+  },
+  "internal_consistency_checks": {
+    "committed_leq_train_ceiling": true,
+    "eval_ceiling_covers_480_episodes_headroom": true,
+    "no_automatic_extra_reserve": true,
+    "total_all_role": 1496000
+  },
+  "measured_anchors_from_prior_calibration": {
+    "committed_training": 1200000,
+    "failed_subset_train_not_added_on_top": {
+      "development": 0,
+      "reconstruction": 236,
+      "train_probe": 78196
+    },
+    "interrupted_upper_not_added_on_top_of_failed_subset": 19424,
+    "non_overlapping_waste_proxy_attempted_minus_committed": 28196,
+    "peak_process_tree_ram_bytes": 6425628672,
+    "physical_training_attempted": 1228196,
+    "proven_committed_updates": 1199600,
+    "worker_wall_seconds_sum": 25722.17030139643
+  },
+  "per_candidate": {
+    "committed_train": 300000,
+    "planned_eval_episodes": 120,
+    "planned_eval_interactions_nominal_cap_share": 40000
+  },
+  "proposed_immutable_ceilings": {
+    "attempted_gradient_updates_ceiling": 1320000,
+    "development": 160000,
+    "reconstruction": 16000,
+    "total_all_role_interactions": 1496000,
+    "train_probe": 1320000
+  },
+  "recovery": {
+    "allowance_included_in_train_probe": 120000,
+    "max_failed_train_attempts": 24,
+    "stopping_conditions": [
+      "train_probe remaining < next block reservation",
+      "refuse_budget_extension always",
+      "host memory/disk BudgetExceeded",
+      "identity or authorization digest mismatch"
+    ]
+  },
+  "status": "PROPOSAL_NOT_AUTHORIZATION",
+  "wall_cpu_ram_disk": {
+    "active_worker_wall_seconds_proposed_cap": 60000,
+    "cpu_seconds_proposed_cap": 55000,
+    "disk_footprint_estimate_bytes": 40000000000,
+    "end_to_end_elapsed_seconds_proposed_cap": 86400,
+    "min_available_ram_bytes": 3221225472,
+    "min_free_disk_bytes": 50000000000,
+    "process_tree_ram_hard_bytes": 8589934592
+  }
+}

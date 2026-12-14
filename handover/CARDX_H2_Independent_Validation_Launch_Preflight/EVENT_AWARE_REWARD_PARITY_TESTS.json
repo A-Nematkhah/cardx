@@ -1,0 +1,5 @@
+{
+  "ONLINE_OFFLINE_REWARD_PARITY": "PASS",
+  "pytest_passed": true,
+  "tests": "tests/test_independent_panel_rewards.py"
+}

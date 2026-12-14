@@ -1,0 +1,8 @@
+{
+  "role": "s2_continue",
+  "returncode": 0,
+  "wall_seconds": 16.38584329999958,
+  "stdout_tail": "{\"role\": \"s2_continue\", \"status\": \"ok\"}\n",
+  "stderr_tail": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n",
+  "pid_note": "child process exited; see role receipt for child pid"
+}

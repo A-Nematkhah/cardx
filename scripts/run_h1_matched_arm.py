@@ -18,11 +18,20 @@ from cardx.checkpoint import (  # noqa: E402
     PilotEnvironment, advance, fingerprint, restore_checkpoint, verified_checkpoint,
 )
 from cardx.event_reward import (  # noqa: E402
-    REWARD_ABI, EpisodeCleanSuccessTracker, event_aware_reward_identity, make_event_aware_reward,
+    CANDIDATE_B_REWARD_ID,
+    CANDIDATE_C_REWARD_ID,
+    REWARD_ABI,
+    EpisodeCleanSuccessTracker,
+    event_aware_reward_identity,
+    make_event_aware_reward,
 )
 from cardx.experience.bank import ExperienceBank  # noqa: E402
 from cardx.experience.checkpoint_ext import restore_shared_checkpoint, verify_shared_checkpoint  # noqa: E402
-from cardx.experience.relabel import RelabelCache, event_aware_candidate_b_spec  # noqa: E402
+from cardx.experience.relabel import (  # noqa: E402
+    RelabelCache,
+    event_aware_candidate_b_spec,
+    event_aware_candidate_c_spec,
+)
 from cardx.experience.sb3_adapter import attach_shared_replay  # noqa: E402
 from cardx.learner import make_sac, resolved_sac  # noqa: E402
 from cardx.recording import (  # noqa: E402
@@ -87,7 +96,7 @@ def summarize_eval(rows: list[dict]) -> dict:
     }
 
 
-def load_donor_bank():
+def load_donor_bank(reward_id: str = CANDIDATE_B_REWARD_ID):
     run = json.loads(RQ2_RUN.read_text(encoding="utf-8"))
     t0 = perf_counter()
     bank = ExperienceBank.from_transition_archive(
@@ -105,7 +114,12 @@ def load_donor_bank():
     build_s = perf_counter() - t0
     if bank.identity.content_digest != EXPECTED_DONOR_DIGEST:
         raise ValueError(f"Donor digest mismatch: {bank.identity.content_digest}")
-    spec = event_aware_candidate_b_spec()
+    if reward_id == CANDIDATE_C_REWARD_ID:
+        spec = event_aware_candidate_c_spec()
+    elif reward_id == CANDIDATE_B_REWARD_ID:
+        spec = event_aware_candidate_b_spec()
+    else:
+        raise ValueError(f"Unsupported H1 recipient reward for donor relabel: {reward_id}")
     return bank, spec, build_s
 
 
@@ -279,19 +293,22 @@ def train_and_reconcile(admission, budget, guard, attempt, *, journal=None, prof
     bank = spec = None
     donor_receipt = None
     if admission.shared_ratio > 0.0:
-        bank, spec, build_s = load_donor_bank()
+        bank, spec, build_s = load_donor_bank(admission.reward_id)
         t0 = perf_counter()
         measure = RelabelCache(spec)
         vals = measure.label_batch(bank, np.arange(0, len(bank), max(1, len(bank) // 500), dtype=np.int64))
         # Stratified cost proxy; full on-demand labeling happens during shared sample.
         spot_s = perf_counter() - t0
+        finite = bool(np.all(np.isfinite(vals)))
         donor_receipt = {
             "count": len(bank),
             "content_digest": bank.identity.content_digest,
             "build_seconds": build_s,
             "spot_relabel_n": int(vals.size),
             "spot_relabel_seconds": spot_s,
-            "b_finite_spot": bool(np.all(np.isfinite(vals))),
+            "b_finite_spot": finite,
+            "recipient_finite_spot": finite,
+            "recipient_reward_id": admission.reward_id,
             "training_cache_policy": "on_demand_during_shared_sample",
         }
         write_json(root / "donor_bank_receipt.json", donor_receipt)

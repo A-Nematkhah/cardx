@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-11T15:19:15.822628+03:30",
+  "control": {
+    "path": "handover/phase_h1_execution_v1/AUTHORIZATION_CONTROL.json",
+    "sha256": "181348f128111c45d786c9520968d17e649d924ea7231db78e55de5bb74a99ed"
+  },
+  "treatment": {
+    "path": "handover/phase_h1_execution_v1/AUTHORIZATION_TREATMENT.json",
+    "sha256": "0b7ae6a60f0a448ab5832cb0f10c41f2347870899b6a4e7100ba68d7e072c14d"
+  },
+  "train_seed": 3400000,
+  "system_conditions": {
+    "available_ram_bytes": 3646316544,
+    "working_set_bytes": 818642944,
+    "disk_free_bytes": 46930530304
+  },
+  "ledger": "runs/h1/.authorization_ledger/seals.jsonl",
+  "does_not_reuse_failed_seals": true
+}

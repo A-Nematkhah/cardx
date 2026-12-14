@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "phase": "RQ-1",
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "amended_at": "2026-12-09T10:19:00+03:30",
+  "status": "complete_claims_corrected_after_independent_review",
+  "acceptance_boundary": "WAIT_AT_RQ1_CORRECTED_CLAIMS_AND_DRAFT_AUTH_REQUEST",
+  "correction_record": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
+  "authorized_limits": {
+    "train_probe": 1024,
+    "development": 0,
+    "reconstruction": 640
+  },
+  "budget_used": {
+    "train_probe": 480,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "budget_remaining": {
+    "train_probe": 544,
+    "development": 0,
+    "reconstruction": 640
+  },
+  "active_wall_s": 32.87258590000056,
+  "independent_review": {
+    "archive_integrity": "PASS",
+    "float32_mismatches_on_256": 0,
+    "archive_unsafe": 16,
+    "archive_native_collision": 8,
+    "archive_success": 0,
+    "archive_timeout": 0,
+    "event_aware_within_verified_scope": "ACCEPTED"
+  },
+  "components": {
+    "event_aware_abi": "GO",
+    "fixed_task_composer": "GO",
+    "online_offline_parity": "GO",
+    "legacy_native_numeric_regression": "CONDITIONAL_GO_LIMITED",
+    "sac_target_timeout_mask": "GO",
+    "shared_replay_compatibility": "CONDITIONAL_GO_ENGINEERING_PARTIAL",
+    "checkpoint_transaction": "CONDITIONAL_GO_ORDINARY_PATH_PARTIAL_SHARED",
+    "cross_process_continuation": "NO_GO_AS_EXACT_CONTINUATION",
+    "resource_instrumentation": "CONDITIONAL_GO_PARENT_LEDGER_INCOMPLETE",
+    "scientific_reward_superiority": "NOT_CLAIMED",
+    "h1": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "original_overclaimed_components_preserved_in_evidence": "handover/phase_rq1/evidence/ACCEPTANCE_RAW.json",
+  "evidence": "handover/phase_rq1/evidence/ACCEPTANCE_RAW.json",
+  "notes": [
+    "Engineering qualification corrected after independent review; prior raw evidence preserved",
+    "Event-aware reward accepted within verified scope (incl. independent 256-row recomputation)",
+    "Work Packages A and B remain DRAFT / NOT AUTHORIZED",
+    "Do not infer RQ-2 authorization from Work Package A",
+    "Shared exact-continuation / hash-binding / child accounting remain H1 blockers",
+    "Pre-RQ0 canonical scientific state remains unverified"
+  ]
+}

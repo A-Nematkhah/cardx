@@ -2,9 +2,12 @@
 
 <div dir="rtl" lang="fa">
 
-**مرز:** <code dir="ltr">WAIT_AT_H1_BLOCK2_SCIENTIFIC_REVIEW_BOUNDARY</code>
+**مرز:** <code dir="ltr">WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP</code>
 
-Block 2 کامل شد. Block 3 / Reward C / transfer / Phase 4 را شروع نکنید.
+اپراتور درخواست توقف امن داد. اجرا بعد از تکمیل سگمنت <code dir="ltr">150000:IV_A</code> متوقف شد.
 
-- گزارش: <code dir="ltr">handover/phase_h1_execution_v2/H1_BLOCK2_REPORT_FA.md</code>
+- تکمیل‌شده: ۹ / ۲۴ سگمنت (همه تا ۱۰۰k؛ به‌علاوه IV_A تا ۱۵۰k)
+- ادامه: <code dir="ltr">python scripts/run_h2_independent_validation.py --execute --continue</code>
+- authorization مهرشده بازنویسی نشده است
+
 </div>

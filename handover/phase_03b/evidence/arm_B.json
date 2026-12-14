@@ -1,0 +1,80 @@
+{
+  "arm": "B",
+  "seed": 31002,
+  "steps": 256,
+  "shared_ratio_configured": 0.5,
+  "num_timesteps": 256,
+  "n_updates": 156,
+  "train_probe_used": 256,
+  "reconstruction_used": 0,
+  "wall_seconds": 3.35326540004462,
+  "peak_rss_bytes": 292163584,
+  "gradient_batches_with_shared": 156,
+  "actual_shared_ratio": 0.5,
+  "shared_samples": 19968,
+  "own_samples": 19968,
+  "adapter": {
+    "version": 1,
+    "shared_ratio": 0.5,
+    "env_contract": "crowdnav-h10-obs116-act2",
+    "consumer_replicate_id": "smoke-31002",
+    "allowed_replicate_ids": [
+      "native_seed2",
+      "smoke-31002"
+    ],
+    "bank_content_digest": "1226ad977825b520287b0089420abeb18cc5ebec35d8cb077eaf8f280ecde915",
+    "bank_id": "p03b-donor-seed2-cap256",
+    "reward_id": "ctrl_dense_progress",
+    "reward_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+    "sampler_stats": {
+      "configured_shared_ratio": 0.5,
+      "requested_batches": 156,
+      "requested_samples": 39936,
+      "own_samples": 19968,
+      "shared_samples": 19968,
+      "fallback_own_samples": 0,
+      "fallback_shared_samples": 0,
+      "empty_own_events": 0,
+      "empty_shared_events": 0,
+      "actual_shared_ratio": 0.5
+    },
+    "gradient_batches_with_shared": 156
+  },
+  "bank": {
+    "identity": {
+      "bank_id": "p03b-donor-seed2-cap256",
+      "donor_archive": "D:/Thesis/Implementation/cardx/handover/phase_02a2/evidence/native_seed2/transitions",
+      "donor_archive_sha256": "3faf0f535638d5d403fda31bb53af828b6adac628cbdc606a1ce61c0f624ba6d",
+      "replicate_id": "native_seed2",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 256,
+      "count": 256,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "source_identity": {
+        "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+        "configuration_sha256": "3c524416da6558890d08d7268bf5f14ac645442e20c62877f0df849cdb68679a",
+        "scenario_manifest_sha256": "127ff7072228c8ca25c9666e0544fe3023efdb7abca8e94063b991c7dff4c7f8",
+        "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+        "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+        "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cpu",
+          "numpy": "1.26.4",
+          "torch": "2.11.0",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true
+        }
+      },
+      "content_digest": "1226ad977825b520287b0089420abeb18cc5ebec35d8cb077eaf8f280ecde915"
+    }
+  }
+}

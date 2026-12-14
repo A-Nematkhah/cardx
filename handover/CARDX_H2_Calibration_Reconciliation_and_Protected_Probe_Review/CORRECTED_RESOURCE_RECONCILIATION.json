@@ -1,0 +1,90 @@
+{
+  "interaction_limits_original": {
+    "train_probe": 1208000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "interaction_limits_extended_engineering": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "authorization_compliance": "NONCOMPLIANT",
+  "committed_training": 1200000,
+  "physical_training_charged_attempted": 1228196,
+  "known_gradient_updates_complete_settlements": 1149600,
+  "unknown_gradient_updates_interrupted_upper": 19424,
+  "gradient_updates_sum_known_plus_unknown_upper": 1169024,
+  "development_interactions_attempted": 34093,
+  "development_interactions_committed": 34093,
+  "reconstruction_attempted": 1281,
+  "reconstruction_committed": 1267,
+  "failed_subset_used": {
+    "train_probe": 78196,
+    "development": 0,
+    "reconstruction": 236
+  },
+  "uncommitted_upper": {
+    "train_probe": 28196,
+    "development": 0,
+    "reconstruction": 14
+  },
+  "evaluation_episode_count_from_receipts": 480,
+  "scheduled_evaluation_episodes_nominal": 480,
+  "worker_wall_seconds_sum_settlements": 25722.17030139643,
+  "worker_cpu_seconds_sum_complete_settlements": 23497.640625,
+  "end_to_end_search_wall_seconds": "UNAVAILABLE_NOT_SINGLE_PROCESS",
+  "calibration_complete_wall_seconds_last_segment_only": 1050.119701100004,
+  "peak_process_tree_ram_bytes": 6425628672,
+  "disk_bytes": "UNAVAILABLE_AS_AUTHORITATIVE_TOTAL",
+  "checkpoint_restore_counts": "UNAVAILABLE_IN_JOURNAL_USE_SEARCH_COST_LEDGER_IF_PRESENT",
+  "search_cost_ledger": {
+    "cost": {
+      "donor_train": 0,
+      "recipient_train": 1200000,
+      "protected_probe_train": 0,
+      "evaluation_episodes": 20,
+      "evaluation_interactions": 34093,
+      "verification_episodes": 0,
+      "gradient_updates": 1208372,
+      "checkpoint_persist_ops": 1,
+      "restore_ops": 1,
+      "reconstruction_interactions": 1267,
+      "failed_attempt_interactions": 78196,
+      "scheduler_overhead_seconds": 0.0,
+      "cpu_seconds": 24842.140625,
+      "active_wall_seconds": 25722.17030139643,
+      "peak_ram_bytes": 6425628672,
+      "disk_bytes": 0,
+      "total_train": 1200000
+    },
+    "authority": "BudgetJournal.settlements",
+    "search_id": "h2-shared-50k-cal-v1",
+    "live_search_cost": {
+      "search_id": "h2-shared-50k-cal-v1",
+      "cost": {
+        "donor_train": 0,
+        "recipient_train": 50000,
+        "protected_probe_train": 0,
+        "evaluation_episodes": 20,
+        "evaluation_interactions": 1290,
+        "verification_episodes": 0,
+        "gradient_updates": 50000,
+        "checkpoint_persist_ops": 1,
+        "restore_ops": 1,
+        "reconstruction_interactions": 50,
+        "failed_attempt_interactions": 0,
+        "scheduler_overhead_seconds": 0.0,
+        "cpu_seconds": 0.0,
+        "active_wall_seconds": 1043.3300256999792,
+        "peak_ram_bytes": 2782072832,
+        "disk_bytes": 0,
+        "total_train": 50000
+      },
+      "live_execution_enabled": true,
+      "stopped": false,
+      "stop_reason": ""
+    }
+  },
+  "note": "Do not treat remaining capacity under an extended ceiling as permission under the original authorization."
+}

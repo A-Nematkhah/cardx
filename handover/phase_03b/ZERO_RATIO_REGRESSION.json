@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "test": "test_11_zero_ratio_ordinary_sac_parity",
+  "smoke_arm_A": {
+    "shared_ratio": 0.0,
+    "n_updates": 156,
+    "train_probe": 256
+  },
+  "notes": "shared_ratio=0 uses ReplayBuffer.super().sample; Pendulum parity of update counts; CrowdNav arm A has null shared stats"
+}

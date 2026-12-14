@@ -1,0 +1,27 @@
+{
+  "status": "OFFLINE_PASS",
+  "near_step_frequency": 32,
+  "heavy_probe_minimum_interval_seconds": 1,
+  "native_synthetic_directory_files": 32,
+  "force_probe_mean_seconds": 0.004803929999980028,
+  "hot_guard_per_call_seconds": 2.8230000025359916e-07,
+  "measurements": {
+    "samples": 10,
+    "probe_seconds_subset_of_wall": 0.048001799994381145,
+    "process_tree_sampled_peak_bytes": 830042112,
+    "process_peak_working_set_bytes": 831037440,
+    "sampled_peak_scratch_bytes": 288,
+    "scientific_child_processes": 0
+  },
+  "fixtures": [
+    "wall",
+    "scratch",
+    "disk",
+    "process-tree RSS",
+    "available RAM"
+  ],
+  "retry_seconds": "subset of attempt wall",
+  "scientific_child_processes_in_scout_contract": 0,
+  "shared_historical_child_receipts": "UNAVAILABLE",
+  "scientific_runtime_cost": "NOT_VERIFIED"
+}

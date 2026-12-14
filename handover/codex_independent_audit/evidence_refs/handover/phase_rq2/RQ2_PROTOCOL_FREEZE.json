@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "experiment": "RQ-2-300k-exploratory-reward-scout",
+  "authorized_by": "user Authorize RQ-2 Long-Horizon Scientific Reward Scout",
+  "frozen_at": "2026-12-09T10:36:00+03:30",
+  "reward": {
+    "abi": "event_aware_v1",
+    "reward_id": "fixed_task_v0__progress_clip025_v0",
+    "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "immutable_during_run": true
+  },
+  "training": {
+    "seed": 13,
+    "seed_status": "verified_unused_in_configs_and_handover_grep",
+    "steps": 300000,
+    "device": "cpu",
+    "threads": 1,
+    "sac_profile": "legacy",
+    "shared_replay": false,
+    "donor": false,
+    "actor_critic_transfer": false,
+    "llm": false,
+    "config": "configs/rq2-300k.json"
+  },
+  "evaluation": {
+    "checkpoints": [50000, 100000, 150000, 200000, 250000, 300000],
+    "episodes_per_checkpoint": 20,
+    "validation_seed": 910013,
+    "validation_start_case": 0,
+    "panel_reuse": "same 20-case development panel at every checkpoint",
+    "api": "cardx.run.validate_checkpoint",
+    "mutate_checkpoint_link": false,
+    "policy_only": true,
+    "factual_safety_events": true
+  },
+  "ceilings": {
+    "train_probe": 300000,
+    "development_episodes": 120,
+    "development_interactions": 24000,
+    "reconstruction": 2000,
+    "wall_minutes": 240,
+    "rss_warn_gib": 6,
+    "rss_hard_gib": 8,
+    "min_available_ram_gib": 2,
+    "min_free_disk_gib": 24,
+    "publish_reserve_gib": 2,
+    "llm": 0,
+    "financial_usd": 0
+  },
+  "promising_screen": {
+    "min_clean_successes_per_20": 5,
+    "max_unsafe_per_20": 4,
+    "not_safety_certification": true
+  },
+  "stop_boundary": "WAIT_AT_RQ2_SCIENTIFIC_REVIEW_BOUNDARY"
+}

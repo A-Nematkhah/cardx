@@ -1,0 +1,45 @@
+{
+  "package": "CARDX_H1_Research_Continuation_Review",
+  "generated_at": "2026-12-12T22:30:45.108078+03:30",
+  "git_branch": "refactor/cardx-post-h1-engineering-hardening",
+  "git_head": "248154d3f0012b5a62a45b4388773f12a803a8af",
+  "stop_boundary": "WAIT_AT_H1_TRANSFER_DESIGN_REVIEW_BOUNDARY",
+  "files": {
+    "POST_CODEX_SYNCHRONIZATION.md": {
+      "sha256": "2b803bc899966c5dd1674fa063a50c53dd0ee5018642753e8a1bbe68c9782342",
+      "bytes": 3602
+    },
+    "CURRENT_ENGINEERING_READINESS.md": {
+      "sha256": "b43977701c67e3f418b439b5cb0771d134ca5242fa01d208c986ff0bbf3dad22",
+      "bytes": 5459
+    },
+    "H1_CUMULATIVE_SCIENTIFIC_STATUS.md": {
+      "sha256": "c18fa6d2101b8521530f62acb60e86219503d5a0948766ff26353a22279f3c6a",
+      "bytes": 4538
+    },
+    "H1_DONOR_INCLUSIVE_ECONOMICS.md": {
+      "sha256": "020d740631ac7efdcd68937288a9c4036d10e7923454158c3f6c73253d5bdb9a",
+      "bytes": 7735
+    },
+    "REWARD_C_TRANSFER_PROTOCOL.md": {
+      "sha256": "675e0a307457668a1b92721654aa7101991572dc88cc6624ad5147f2543c236b",
+      "bytes": 6296
+    },
+    "NEXT_EXPERIMENT_COMPARISON.md": {
+      "sha256": "0474b25ece916c916eb209beeea039920af1a2e9b1a766c613551445bf5f1a7a",
+      "bytes": 2971
+    },
+    "PROPOSED_RESOURCE_BUDGET.json": {
+      "sha256": "82d651c727b343bd4130afb4a8db3a10daf3665f7036f48bb9f59699d9dbdebc",
+      "bytes": 3461
+    },
+    "H2_PREPARATION_AND_DEPENDENCIES.md": {
+      "sha256": "39fa4d3b753cf479a6428a62f6b3da3865b71e94cfc90960bb54c5b512327646",
+      "bytes": 6134
+    },
+    "NEXT_RESEARCH_DECISION.md": {
+      "sha256": "85e04d82c3b678e9d9f4857a148d5b85c0916064d15bb01cb6b6764706d49d2e",
+      "bytes": 2493
+    }
+  }
+}

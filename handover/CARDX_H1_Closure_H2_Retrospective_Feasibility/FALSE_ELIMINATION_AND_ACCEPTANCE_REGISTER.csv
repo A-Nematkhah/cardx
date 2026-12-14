@@ -1,0 +1,3 @@
+event_type,scheduler,curve_id,eliminated_at_budget,eventual_confirmed_at,notes
+FALSE_ELIMINATION,C_successive_halving,donor_A_rq2_fresh,50000,250000,Irreversible SH prune removed a curve that later confirms under full-horizon isolated training.
+FALSE_ELIMINATION,C_successive_halving,reward_C_control_O,100000,300000,Irreversible SH prune removed a curve that later confirms under full-horizon isolated training.

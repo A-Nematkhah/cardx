@@ -1,0 +1,88 @@
+{
+  "frozen_at": "2026-12-11T14:56:03.707490+03:30",
+  "experimental_block_id": "h1-matched-block-v0",
+  "execution_order": [
+    "control",
+    "treatment"
+  ],
+  "material_authorization_overrides_vs_prior_proposal": {
+    "quality_target": {
+      "prior_proposal": {
+        "min_clean": 5,
+        "max_unsafe": 4
+      },
+      "authorized_frozen": {
+        "min_clean": 9,
+        "max_unsafe": 3
+      },
+      "reason": "user H1 Scientific Execution authorization section 8"
+    }
+  },
+  "rewards": {
+    "donor_a": "fixed_task_v0__progress_clip025_v0",
+    "recipient_b": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "reward_b_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+  },
+  "matching": {
+    "network_seed": 61001,
+    "learner_seed": 61002,
+    "train_member": "h1-matched-outer",
+    "train_env_seed": 3000000,
+    "development_panel_id": "rq2-fresh-dev",
+    "sac_profile": "legacy",
+    "batch_size": 256
+  },
+  "arms": {
+    "control": {
+      "shared_ratio": 0.0,
+      "attempt": "attempt-control",
+      "auth_sha256": "6508cc2e3c07213b588d7f91f7a81690281095cdbbc98353a38f805fcb979cd0"
+    },
+    "treatment": {
+      "shared_ratio": 0.5,
+      "attempt": "attempt-treatment",
+      "auth_sha256": "9c3cd3895e17beeaba7f2f6b68fd3b552ec93fc4d5420285068a896eff9fe739"
+    }
+  },
+  "horizons": {
+    "train_probe_per_arm": 300000,
+    "boundaries": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "recovery_every": 10000
+  },
+  "ceilings_per_arm": {
+    "train_probe": 300000,
+    "development": 24000,
+    "reconstruction": 2000
+  },
+  "resources_per_arm": {
+    "wall_seconds": 14400,
+    "settle_seconds": 60,
+    "min_free_bytes": 25769803776,
+    "max_scratch_bytes": 8589934592,
+    "publication_reserve_bytes": 2147483648,
+    "min_available_ram_bytes": 2147483648,
+    "max_working_set_bytes": 8589934592
+  },
+  "bindings": {
+    "configuration_sha256": "b10e2d79d44d5b8057caeaee7b69c516512b6a43697511c575bf501a7af16725",
+    "registry_sha256": "9ae5903606ead8566970ad082379b2eeff478d8d6d21b14bf01c4719cd07a5f9",
+    "runner_sha256": "a1fda0a588534d5848115ebe9551b79f7cfb16b76dc8201f93914429ce374d43"
+  },
+  "do_not": [
+    "reuse RQ-3 as control",
+    "actor_critic_transfer",
+    "adaptive_shared_ratio",
+    "llm",
+    "held_out",
+    "automatic_budget_increase",
+    "second_attempt_per_arm"
+  ]
+}

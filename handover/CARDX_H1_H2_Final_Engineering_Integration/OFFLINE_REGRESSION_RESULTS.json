@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-13T10:22:05.605690+03:30",
+  "pytest": {
+    "returncode": 0,
+    "passed": true,
+    "stdout_tail": "........................................................................ [ 46%]\n........................................................................ [ 93%]\n..........                                                               [100%]\n============================== warnings summary ===============================\nC:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246\n  C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)\n    np.bool8: (False, True),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n154 passed, 1 warning in 5.97s\n",
+    "stderr_tail": ""
+  },
+  "astra_parity_matches": 112,
+  "astra_parity_total": 112
+}

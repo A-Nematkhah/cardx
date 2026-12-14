@@ -1,0 +1,12 @@
+{
+  "status": "STOPPED_BY_USER",
+  "stopped_at": "2026-12-09T21:28:30+03:30",
+  "pid_stopped": 13004,
+  "cursor_step": 150000,
+  "evals_present": [50000, 100000, 150000],
+  "checkpoint_pending": false,
+  "result_json": false,
+  "authorization": "handover/phase_rq3_execution/AUTHORIZATION.json",
+  "output": "runs/rq3/scout/attempt-reward-b-unpaired",
+  "resume_command": "python -B -u scripts/run_rq2_300k_scout.py --authorization handover/phase_rq3_execution/AUTHORIZATION.json --resume"
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "kind": "append_only_physical_resource_accounting_correction",
+  "generated_at": "2026-12-11T23:00:19.743514+03:30",
+  "does_not_overwrite_historical_receipts": true,
+  "does_not_retroactively_authorize_excess": true,
+  "policy_learning_results_preserved_separately": true,
+  "scientific_acceptance": "GO_EXPLORATORY_PROMISING",
+  "defect": {
+    "description": "Treatment attempt-treatment-0003 physically executed 617 train_probe interactions and 617 gradient updates after verified checkpoint 40k; these were later excluded from journal train_probe used via WASTED_POST_CHECKPOINT_INTERACTIONS reconciliation so the sealed 300k durable horizon could finish. That downward reconciliation is an accounting defect relative to physical expenditure.",
+    "wasted_receipt": "handover/phase_h1_execution_v1/WASTED_POST_CHECKPOINT_INTERACTIONS.json"
+  },
+  "treatment": {
+    "settlements_as_recorded": [
+      {
+        "attempt_id": "attempt-treatment-0001",
+        "status": "InterruptedByUserStop",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 40000
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 40000
+        },
+        "updates_completed": 39900,
+        "wall_seconds": 967.105228,
+        "cpu_seconds": 967.105228
+      },
+      {
+        "attempt_id": "attempt-treatment-0002",
+        "status": "BudgetExceeded",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "updates_completed": 0,
+        "wall_seconds": 17.56643189999886,
+        "cpu_seconds": 14.71875
+      },
+      {
+        "attempt_id": "attempt-treatment-0003",
+        "status": "BudgetExceeded",
+        "used": {
+          "development": 0,
+          "reconstruction": 23,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "updates_completed": 617,
+        "wall_seconds": 45.154237499999,
+        "cpu_seconds": 43.546875
+      },
+      {
+        "attempt_id": "attempt-treatment-0004",
+        "status": "complete",
+        "used": {
+          "development": 9236,
+          "reconstruction": 23,
+          "train_probe": 260000
+        },
+        "committed": {
+          "development": 9236,
+          "reconstruction": 23,
+          "train_probe": 260000
+        },
+        "updates_completed": 260000,
+        "wall_seconds": 6167.556725099999,
+        "cpu_seconds": 6110.4375
+      }
+    ],
+    "committed_training_horizon": 300000,
+    "journal_train_probe_used_sum": 300000,
+    "known_wasted_physical_train_probe": 617,
+    "known_minimum_physical_training_consumption": 300617,
+    "known_unauthorized_excess_over_300k_ceiling": 617,
+    "total_recorded_gradient_updates": 300517,
+    "physical_reconstruction_interactions": 46,
+    "evaluation_interactions": 9236,
+    "wall_seconds_sum_settlements": 7197.3826224999975,
+    "cpu_seconds_sum_settlements": 7135.808353,
+    "first_hard_stop_attempt_0001": {
+      "note": "At USER_PAUSE, checkpoint_link and transition head both equaled 40000 with no pending publication. Uncommitted post-checkpoint physical work at that pause is therefore bounded as 0 by durable evidence, not assumed from silence alone.",
+      "evidence": "handover/phase_h1_execution_v1/USER_PAUSE_RECEIPT.json",
+      "uncommitted_physical_at_pause_bound": 0,
+      "bound_status": "measured_zero_via_matching_transition_head_and_checkpoint_link"
+    }
+  },
+  "control": {
+    "committed_training_horizon": 300000,
+    "physical_training_consumption": 300000,
+    "unauthorized_excess": 0,
+    "gradient_updates": 299900,
+    "evaluation_interactions": 13434,
+    "reconstruction": 0,
+    "wall_seconds": 6264.375408600001,
+    "cpu_seconds": 6180.71875
+  },
+  "historical_failed_block_v0": {
+    "upper_bound_train_probe_charge": 14200,
+    "status": "upper_bound_accounting_charge_not_directly_measured",
+    "evidence": "handover/phase_h1_execution/"
+  },
+  "corrected_compliance": {
+    "durable_scientific_horizon_completed": true,
+    "physical_budget_compliance": "NONCOMPLIANT_UNAUTHORIZED_EXCESS_617",
+    "excess_not_authorized": true
+  }
+}

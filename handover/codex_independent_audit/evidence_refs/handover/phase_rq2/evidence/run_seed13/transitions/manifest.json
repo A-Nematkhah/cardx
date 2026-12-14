@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "collision_semantics": "crowdnav-pre-integration-v1",
+  "identity": {
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "configuration_sha256": "5aaf09b51a52f25217066bb0c15a518a13ff07efe3f4f233e290a14840ce3693",
+    "scenario_manifest_sha256": "a0e0836fc8122acb5779ec283dbb5f69dd030960fb987de47274832e49927b8a",
+    "runtime_source_sha256": "ac0d9e6e7d12d40401b1680e1d9434463605c6d6b427c75d45d1bfccedb4bfb2",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 8,
+      "deterministic_algorithms": false
+    }
+  },
+  "shards": [
+    {
+      "file": "shard-00000001.npz",
+      "sha256": "fe3c1f2875e96be850c33b920d7dd418d8627c951d289fea317494f460cc5b61",
+      "first": 1,
+      "last": 10000,
+      "parent": null,
+      "active": true,
+      "head": "82be2dce8035ac8624e2865bd5bdc853547dc15dbc08062494c478c26086bf9a"
+    },
+    {
+      "file": "shard-00000002.npz",
+      "sha256": "c6aa6d1bf10de2bbe805c884403869fb38c877313ad4af5a161032b5422bf982",
+      "first": 10001,
+      "last": 20000,
+      "parent": "82be2dce8035ac8624e2865bd5bdc853547dc15dbc08062494c478c26086bf9a",
+      "active": true,
+      "head": "1d223dac911cdc4d6116f6d09d43d431487083780ecfba271bbdf21a02488912"
+    },
+    {
+      "file": "shard-00000004.npz",
+      "sha256": "46590c75f8ec1190cd36a9c89c48f6b0f29a9838717854056ced1de7b4332582",
+      "first": 20001,
+      "last": 30000,
+      "parent": "1d223dac911cdc4d6116f6d09d43d431487083780ecfba271bbdf21a02488912",
+      "active": true,
+      "head": "fa51e0638bdd13edb8ca77ca416002c0d817f9cfb36eaff9e48e62dcb3c96ab6"
+    }
+  ]
+}

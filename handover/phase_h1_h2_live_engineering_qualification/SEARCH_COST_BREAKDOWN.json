@@ -1,0 +1,91 @@
+{
+  "search_total": {
+    "donor_train": 0,
+    "recipient_train": 10000,
+    "protected_probe_train": 0,
+    "evaluation_episodes": 0,
+    "evaluation_interactions": 0,
+    "verification_episodes": 0,
+    "gradient_updates": 9700,
+    "checkpoint_persist_ops": 10,
+    "restore_ops": 2,
+    "reconstruction_interactions": 7,
+    "failed_attempt_interactions": 0,
+    "scheduler_overhead_seconds": 0.0,
+    "cpu_seconds": 241.78125,
+    "active_wall_seconds": 248.15735529999074,
+    "peak_ram_bytes": 4835168256,
+    "disk_bytes": 0,
+    "total_train": 10000
+  },
+  "per_settlement": {
+    "R_A_0_4000": {
+      "train_probe_committed": 4000,
+      "reconstruction_committed": 0,
+      "development_committed": 0,
+      "updates_completed": 3900,
+      "wall_seconds": 97.24373329999798,
+      "cpu_seconds": 94.65625,
+      "peak_working_set_bytes": 2437390336
+    },
+    "S_A_0_2000": {
+      "train_probe_committed": 2000,
+      "reconstruction_committed": 0,
+      "development_committed": 0,
+      "updates_completed": 1900,
+      "wall_seconds": 46.57800809999753,
+      "cpu_seconds": 45.109375,
+      "peak_working_set_bytes": 3436826624
+    },
+    "S_B_0_2000": {
+      "train_probe_committed": 2000,
+      "reconstruction_committed": 0,
+      "development_committed": 0,
+      "updates_completed": 1900,
+      "wall_seconds": 52.26675189999514,
+      "cpu_seconds": 51.109375,
+      "peak_working_set_bytes": 4835168256
+    },
+    "restore-S_A-20272": {
+      "train_probe_committed": 2000,
+      "reconstruction_committed": 7,
+      "development_committed": 0,
+      "updates_completed": 2000,
+      "wall_seconds": 52.06886200000008,
+      "cpu_seconds": 50.90625,
+      "peak_working_set_bytes": 2684231680
+    }
+  },
+  "diagnosis": {
+    "classification": "STALE_IN_MEMORY_SEARCHSTATE_SNAPSHOT",
+    "root_cause": "Parent finish path rebuilt a fresh SearchState on --continue-from restore; only the restore-worker train delta (+2000) and restore_ops were applied. BudgetJournal settlements remained complete and authoritative.",
+    "stale_search_cost": {
+      "donor_train": 0,
+      "recipient_train": 2000,
+      "protected_probe_train": 0,
+      "evaluation_episodes": 0,
+      "evaluation_interactions": 0,
+      "verification_episodes": 0,
+      "gradient_updates": 0,
+      "checkpoint_persist_ops": 0,
+      "restore_ops": 2,
+      "reconstruction_interactions": 0,
+      "failed_attempt_interactions": 0,
+      "scheduler_overhead_seconds": 0.0,
+      "cpu_seconds": 0.0,
+      "active_wall_seconds": 0.0,
+      "peak_ram_bytes": 0,
+      "disk_bytes": 0,
+      "total_train": 2000
+    },
+    "authoritative_journal_committed_train": 10000,
+    "authoritative_journal_gradient_updates": 9700,
+    "authoritative_journal_reconstruction": 7,
+    "peak_rss_parent_field_was_zero": true,
+    "peak_rss_fix": "SmokeWallGuard.peak_rss stayed 0 on the continue-from-restore finish path (no parent training samples). Settlement peak_working_set_bytes remain authoritative.",
+    "authoritative_peak_ram_bytes": 4835168256,
+    "double_count_risk": "avoided_by_using_journal_settlements_only",
+    "planned_gradient_updates": 9700,
+    "gradient_match_planned": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS_E2E",
+  "prior_status": "GO_UNIT_SIDECAR",
+  "qualification": "GO_E2E_EXACT_CONTINUATION",
+  "evidence": {
+    "continuous_vs_interrupted": "handover/phase_03b/evidence/checkpoint_e2e/E2E_CHECKPOINT_RESULT.json",
+    "rejections": "handover/phase_03b/evidence/checkpoint_e2e/E2E_REJECTION_RESULT.json",
+    "checkpoint": "handover/phase_03b/evidence/checkpoint_e2e/ckpt_v3_step_24"
+  },
+  "equality_verified": {
+    "actor_critic_target_parameters": true,
+    "optimizer_and_entropy_state": true,
+    "online_replay_buffer": true,
+    "donor_bank_identity": true,
+    "reward_labels_cache_identity": true,
+    "shared_sampler_rng": true,
+    "actual_sampled_transition_identities": true,
+    "simulator_state": true,
+    "python_numpy_torch_rng": true,
+    "gradient_update_counters": true,
+    "final_snapshot_equal": true,
+    "post_resume_shared_samples_reach_gradients": true
+  },
+  "defects_fixed_during_qualification": [
+    "RelabelCache was unpicklable (blocked save_checkpoint); now rebuilds compile_numeric_reward on unpickle",
+    "Donor bank arrays excluded from replay.pkl.gz via SharedReplayBuffer.__getstate__; restore requires rebind_donor",
+    "shared_ratio>0 with unbound bank no longer silently falls back to own-only sampling",
+    "Sidecar integrity now uses adjacent SHA-256 digest (pickle.load ignores trailing garbage)"
+  ],
+  "rejection_tests": {
+    "missing_sidecar": "PASS:FileNotFoundError",
+    "corrupt_sidecar": "PASS:ValueError",
+    "incompatible_donor": "PASS:ValueError",
+    "unbound_bank_silent_fallback": "PASS:RuntimeError"
+  },
+  "resource_delta_approx": {
+    "train_probe_cumulative_attempted": 704,
+    "reconstruction_cumulative_attempted": 66,
+    "note": "Includes prior smoke 512 train_probe; see budget/attempts.jsonl"
+  },
+  "pilot_checkpoint_schema_unchanged": true,
+  "sidecar_files": [
+    "shared_experience.pkl",
+    "shared_experience.pkl.sha256"
+  ]
+}

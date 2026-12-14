@@ -1,0 +1,467 @@
+diff --git a/src/cardx/cli.py b/src/cardx/cli.py
+index 5e84911..8f6c2a2 100644
+--- a/src/cardx/cli.py
++++ b/src/cardx/cli.py
+@@ -13,14 +13,23 @@ def main():
+     learning.add_argument("--out", type=Path, required=True)
+     learning.add_argument("--config", type=Path)
+     learning.add_argument("--reward-file", type=Path)
++    learning.add_argument("--reward-mode", choices=("native", "numeric", "event_aware_v1"))
++    learning.add_argument("--reward-id", type=str, default=None)
+     learning.add_argument("--until", type=int)
+     learning.add_argument("--resume", action="store_true")
+     validation = commands.add_parser("validate", help="Evaluate a trusted run on separate development cases")
+     validation.add_argument("--out", type=Path, required=True)
+     args = parser.parse_args()
+     if args.command == "train":
+-        result = train(args.out, config_file=args.config, reward_file=args.reward_file,
+-                       until=args.until, resume=args.resume)
++        result = train(
++            args.out,
++            config_file=args.config,
++            reward_file=args.reward_file,
++            until=args.until,
++            resume=args.resume,
++            reward_mode=args.reward_mode,
++            reward_id=args.reward_id,
++        )
+     else:
+         result = validate(args.out)
+     print(json.dumps(result, indent=2, allow_nan=False))
+diff --git a/src/cardx/environment.py b/src/cardx/environment.py
+index 7540cec..4626372 100644
+--- a/src/cardx/environment.py
++++ b/src/cardx/environment.py
+@@ -2,11 +2,13 @@
+ import gymnasium as gym
+ import numpy as np
+ from cardx.crowdnav import make_crowdnav_env
++from cardx.event_reward import EventAwareReward, build_events_from_sim
+ from cardx.reward import _scalar_reward
+ from cardx.safety import event_before, observe_event
+ 
+ DEFAULT_HUMAN_NUM = 10
+ 
++
+ def step_circle_gt(env, action: np.ndarray):
+     """Step with test-case layout but CARD-train circle GT (not future-danger).
+ 
+@@ -32,6 +34,7 @@ class SACEnvironment(gym.Env):
+         self.env.seed(seed)
+         self.reward_fn = reward_fn
+         self.observe_events = False
++        self._clean_tracker = None
+         obs = self.env.observation_space
+         action = self.env.action_space
+         self.observation_space = gym.spaces.Box(obs.low, obs.high, dtype=obs.dtype)
+@@ -45,6 +48,8 @@ class SACEnvironment(gym.Env):
+         if len(self.env.sim.humans) != self.human_num:
+             raise RuntimeError(f"Expected exactly {self.human_num} pedestrians")
+         self.previous_obs = obs
++        if self._clean_tracker is not None:
++            self._clean_tracker.reset()
+         return obs, {}
+ 
+     def step(self, action):
+@@ -54,13 +59,23 @@ class SACEnvironment(gym.Env):
+         else:
+             role = "reconstruction" if getattr(self, "reconstructing", False) else None
+             obs, reward, done, info = self.env.step(action, budget_role=role)
+-        if self.reward_fn is not None:
++        events = None
++        if isinstance(self.reward_fn, EventAwareReward):
++            # Canonical factual events BEFORE reward calculation (RQ-1 contract).
++            events = build_events_from_sim(self.env.sim, info, done)
++            reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs, events))
++            info["cardx_canonical_events_v1"] = events.to_dict()
++            if self._clean_tracker is not None:
++                self._clean_tracker.observe(events)
++                info["episode_clean_success"] = self._clean_tracker.episode_clean_success
++        elif self.reward_fn is not None:
+             reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs))
+         self.previous_obs = obs
+         truncated = done and bool(info["timeout"]) and not (info["success"] or info["collided"])
++        terminated = done and not truncated
+         if before is not None:
+-            info["cardx_event_v1"] = observe_event(before, self.env.sim, info, done and not truncated, truncated)
+-        return obs, reward, done and not truncated, truncated, info
++            info["cardx_event_v1"] = observe_event(before, self.env.sim, info, terminated, truncated)
++        return obs, reward, terminated, truncated, info
+ 
+     def close(self):
+         self.env.close()
+diff --git a/src/cardx/evaluation.py b/src/cardx/evaluation.py
+index c19bcf6..d73d8b9 100644
+--- a/src/cardx/evaluation.py
++++ b/src/cardx/evaluation.py
+@@ -58,8 +58,12 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
+                     "navigation_seconds": steps * dt if info["success"] else None,
+                     "path_efficiency": initial / travel if travel and info["success"] else None,
+                     "steps": steps, "simulator_return": task_return,
+-                    **({"unsafe_episode": unsafe, "clean_success": bool(info["success"]) and not unsafe}
+-                       if env.observe_events else {}),
++                    **({
++                        "unsafe_episode": unsafe,
++                        # EpisodeCleanSuccess: independent of StepSafeSuccess / reward shaping.
++                        "clean_success": bool(info["success"]) and not unsafe,
++                        "episode_clean_success": bool(info["success"]) and not unsafe,
++                    } if env.observe_events else {}),
+                 })
+         finally:
+             env.close()
+diff --git a/src/cardx/learner.py b/src/cardx/learner.py
+index 7d10ebb..c7a41c2 100644
+--- a/src/cardx/learner.py
++++ b/src/cardx/learner.py
+@@ -22,11 +22,19 @@ def explicit_sac_kwargs():
+     }
+ 
+ 
+-def make_sac(env, config):
++def make_sac(env, config, *, replay_buffer_class=None, replay_buffer_kwargs=None):
++    """Construct pinned SAC. Optional replay overrides are Phase 3B Shared Experience hooks."""
+     explicit = config.sac_profile == "explicit-sb3-2.9"
+     if explicit and version("stable-baselines3") != "2.9.0":
+         raise ValueError("Explicit Native SAC profile requires Stable-Baselines3 2.9.0")
+-    return SAC("MlpPolicy", env, seed=config.seed, device="cpu", **(explicit_sac_kwargs() if explicit else {}))
++    kwargs = explicit_sac_kwargs() if explicit else {}
++    if replay_buffer_class is not None:
++        kwargs = {**kwargs, "replay_buffer_class": replay_buffer_class}
++        base = dict(kwargs.get("replay_buffer_kwargs") or {})
++        if replay_buffer_kwargs:
++            base.update(replay_buffer_kwargs)
++        kwargs["replay_buffer_kwargs"] = base
++    return SAC("MlpPolicy", env, seed=config.seed, device="cpu", **kwargs)
+ 
+ 
+ def resolved_sac(config):
+diff --git a/src/cardx/recording.py b/src/cardx/recording.py
+index 011b938..d3f8906 100644
+--- a/src/cardx/recording.py
++++ b/src/cardx/recording.py
+@@ -5,6 +5,7 @@ from cardx.transitions import load_manifest, read_json, verified_bytes, write_js
+ from cardx.checkpoint import save_checkpoint, verified_checkpoint
+ from uuid import uuid4
+ 
++
+ class TrainingObserver:
+     """Capture the reward view before DummyVecEnv replaces a terminal observation."""
+ 
+@@ -36,7 +37,20 @@ class TrainingObserver:
+         self.previous = observation.copy()
+ 
+ 
++def _shared_buffer(model):
++    from cardx.experience.sb3_adapter import SharedReplayBuffer
++    buffer = getattr(model, "replay_buffer", None)
++    if isinstance(buffer, SharedReplayBuffer) and float(buffer.shared_ratio) > 0.0:
++        return buffer
++    return None
++
++
+ def publish_checkpoint(model, root, identity, recorder):
++    """Unified production checkpoint publication (ordinary or shared).
++
++    Shared path: save_checkpoint → sidecar+digest+complete marker → verify → link.
++    Incomplete shared publications never become the active checkpoint_link.
++    """
+     cursor = recorder.flush()
+     if cursor["step"] != model.num_timesteps:
+         raise ValueError("Recorded transition steps disagree with SAC checkpoint")
+@@ -44,10 +58,26 @@ def publish_checkpoint(model, root, identity, recorder):
+     pending = root / "checkpoint_pending.json"
+     if pending.exists():
+         raise ValueError("Pending checkpoint transaction must be recovered before publication")
+-    write_json(pending, {"path": path.relative_to(root).as_posix(), "cursor": cursor})
++    shared = _shared_buffer(model)
++    write_json(pending, {
++        "path": path.relative_to(root).as_posix(),
++        "cursor": cursor,
++        "mode": "shared" if shared is not None else "ordinary",
++        "shared_ratio": None if shared is None else float(shared.shared_ratio),
++        "bank_content_digest": None if shared is None else shared._bank_content_digest,
++        "reward_sha256": (
++            None if shared is None or shared.relabel_cache is None
++            else shared.relabel_cache.reward_sha256
++        ),
++    })
+     manifest = save_checkpoint(model, path, identity)
+     if manifest["training_steps"] != cursor["step"]:
+         raise ValueError("Checkpoint did not preserve the recorder boundary")
++    if shared is not None:
++        from cardx.experience.checkpoint_ext import publish_shared_sidecar, shared_checkpoint_is_complete
++        publish_shared_sidecar(path, shared)
++        if not shared_checkpoint_is_complete(path):
++            raise ValueError("Shared checkpoint publication incomplete after sidecar write")
+     _link(root, path, cursor)
+     pending.unlink()
+     return path
+@@ -85,6 +115,10 @@ def recover_checkpoint_publication(root, identity):
+     for shard in manifest["shards"]:
+         if shard["active"]:
+             verified_bytes(archive, shard)
++    if entry.get("mode") == "shared":
++        from cardx.experience.checkpoint_ext import shared_checkpoint_is_complete
++        if not shared_checkpoint_is_complete(path):
++            raise ValueError("Refusing to promote incomplete shared checkpoint publication")
+     _link(root, path, cursor)
+     pending.unlink()
+     return "promoted_verified_bundle"
+diff --git a/src/cardx/run.py b/src/cardx/run.py
+index f163be9..08193e3 100644
+--- a/src/cardx/run.py
++++ b/src/cardx/run.py
+@@ -1,4 +1,4 @@
+-"""Run and account for a recorded native or numeric-reward SAC experiment."""
++"""Run and account for a recorded native, numeric, or event-aware SAC experiment."""
+ from contextlib import contextmanager
+ from dataclasses import asdict
+ from hashlib import sha256
+@@ -12,6 +12,13 @@ from cardx.checkpoint import (
+ )
+ from cardx.config import Config
+ from cardx.evaluation import evaluate
++from cardx.event_reward import (
++    REWARD_ABI,
++    REFERENCE_REWARD_ID,
++    EpisodeCleanSuccessTracker,
++    make_event_aware_reward,
++    reference_reward_identity,
++)
+ from cardx.files import atomic_write_text
+ from cardx.learner import make_sac, resolved_sac
+ from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint, recover_checkpoint_publication
+@@ -35,22 +42,48 @@ def deterministic_cpu(threads):
+         torch.set_num_threads(previous_threads)
+ 
+ 
+-def _reward_and_identity(config, source):
+-    reward = compile_numeric_reward(source) if source is not None else None
+-    digest = sha256((source if source is not None else "native simulator reward").encode()).hexdigest()
++def _resolve_reward(source, reward_mode, reward_id):
++    """Return (reward_fn, digest, reward_kind, reward_meta)."""
++    if reward_mode == REWARD_ABI or (reward_mode is None and reward_id == REFERENCE_REWARD_ID):
++        rid = reward_id or REFERENCE_REWARD_ID
++        reward = make_event_aware_reward(rid)
++        identity = reference_reward_identity()
++        return reward, identity["composer_sha256"], REWARD_ABI, {
++            "reward_abi": REWARD_ABI,
++            "reward_id": rid,
++            **identity,
++        }
++    if source is not None:
++        reward = compile_numeric_reward(source)
++        digest = sha256(source.encode()).hexdigest()
++        return reward, digest, "numeric", {"reward_abi": "numeric_flat_v1"}
++    digest = sha256(b"native simulator reward").hexdigest()
++    return None, digest, "native", {"reward_abi": "native"}
++
++
++def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None):
++    reward, digest, kind, meta = _resolve_reward(source, reward_mode, reward_id)
+     fields = asdict(config)
+     return reward, resolve_identity(digest, canonical_digest(fields), canonical_digest({
+         "train_seed": config.seed, "train_max_resets": config.steps + 1,
+         "validation_seed": config.validation_seed, "validation_start_case": config.validation_start_case,
+         "validation_episodes": config.validation_episodes,
+-    }))
++    })), kind, meta
+ 
+ 
+ def _settings(root):
+     run = read_json(root / "run.json")
+     config = Config(**run["configuration"])
+-    source = (root / "reward.txt").read_text(encoding="utf-8") if run["reward"] == "numeric" else None
+-    return config, source, run["identity"]
++    kind = run.get("reward", "native")
++    source = None
++    reward_mode = None
++    reward_id = None
++    if kind == "numeric":
++        source = (root / "reward.txt").read_text(encoding="utf-8")
++    elif kind == REWARD_ABI:
++        reward_mode = REWARD_ABI
++        reward_id = run.get("reward_id", REFERENCE_REWARD_ID)
++    return config, source, run["identity"], reward_mode, reward_id
+ 
+ 
+ def _receipt(root, phase, data, clock):
+@@ -64,10 +97,20 @@ def _receipt(root, phase, data, clock):
+     return summary
+ 
+ 
+-def train(root, *, config_file=None, reward_file=None, resume=False, until=None, panels=None):
++def train(
++    root,
++    *,
++    config_file=None,
++    reward_file=None,
++    resume=False,
++    until=None,
++    panels=None,
++    reward_mode=None,
++    reward_id=None,
++):
+     clock = perf_counter(), process_time()
+     if resume:
+-        config, source, expected = _settings(root)
++        config, source, expected, reward_mode, reward_id = _settings(root)
+         if config_file is not None or reward_file is not None:
+             raise ValueError("Resume uses the configuration and reward stored in the run")
+     else:
+@@ -75,6 +118,12 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None,
+             raise ValueError("A new run requires --config")
+         config = Config.load(config_file)
+         source = reward_file.read_text(encoding="utf-8") if reward_file is not None else None
++        if reward_mode == REWARD_ABI and source is not None:
++            raise ValueError("event_aware_v1 does not use a numeric reward source file")
++        if reward_file is not None and reward_mode is None:
++            reward_mode = "numeric"
++        if reward_mode is None and source is None:
++            reward_mode = "native"
+     target = config.steps if until is None else until
+     if not 0 < target <= config.steps:
+         raise ValueError("Training boundary must be positive and within the fixed horizon")
+@@ -82,7 +131,9 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None,
+         panels.authorize("train", config.seed, 0, config.steps + 1)
+ 
+     with deterministic_cpu(config.threads):
+-        reward, identity = _reward_and_identity(config, source)
++        reward, identity, kind, meta = _reward_and_identity(
++            config, source, reward_mode=reward_mode, reward_id=reward_id,
++        )
+         if resume and identity != expected:
+             raise ValueError("Incompatible run identity")
+         if not resume:
+@@ -91,16 +142,25 @@ def train(root, *, config_file=None, reward_file=None, resume=False, until=None,
+             if not resume:
+                 if source is not None:
+                     atomic_write_text(root / "reward.txt", source)
+-                write_json(root / "run.json", {
+-                    "configuration": asdict(config), "identity": identity,
+-                    "reward": "numeric" if source is not None else "native",
+-                })
++                payload = {
++                    "configuration": asdict(config),
++                    "identity": identity,
++                    "reward": kind,
++                    "reward_meta": meta,
++                }
++                if kind == REWARD_ABI:
++                    payload["reward_id"] = meta["reward_id"]
++                    payload["reward_abi"] = REWARD_ABI
++                    write_json(root / "reward_event_aware.json", meta)
++                write_json(root / "run.json", payload)
+                 write_json(root / "sac_resolved.json", resolved_sac(config))
+             return _advance_run(root, config, reward, identity, target, clock, panels)
+ 
+ 
+ def _advance_run(root, config, reward, identity, target, clock, panels=None):
+     env = PilotEnvironment("train", config.seed, reward)
++    if reward is not None and getattr(reward, "abi", None) == REWARD_ABI:
++        env._clean_tracker = EpisodeCleanSuccessTracker()
+     def record_reset(environment, observation):
+         if panels is not None:
+             panels.observe("train", environment, observation)
+@@ -166,13 +226,39 @@ def validate(root, *, frozen=False, panels=None, event_sink=None):
+         restore_rng(state)
+ 
+ 
++def validate_checkpoint(
++    root,
++    checkpoint_dir,
++    *,
++    episodes=None,
++    start_case=None,
++    panels=None,
++    event_sink=None,
++):
++    """Policy-only evaluation of an explicit verified checkpoint directory.
++
++    Does not mutate ``checkpoint_link.json``. Intended for multi-boundary RQ-2
++    evaluation so older policies are not silently replaced by the latest link.
++    """
++    state = rng_state()
++    try:
++        return _validate_checkpoint(
++            root, checkpoint_dir, episodes=episodes, start_case=start_case,
++            panels=panels, event_sink=event_sink,
++        )
++    finally:
++        restore_rng(state)
++
++
+ def _validate(root, *, frozen=False, panels=None, event_sink=None):
+     clock = perf_counter(), process_time()
+-    config, source, expected = _settings(root)
++    config, source, expected, reward_mode, reward_id = _settings(root)
+     if panels is not None:
+         panels.authorize("development", config.validation_seed, config.validation_start_case, config.validation_episodes)
+     with deterministic_cpu(config.threads):
+-        reward, identity = _reward_and_identity(config, source)
++        reward, identity, _, _ = _reward_and_identity(
++            config, source, reward_mode=reward_mode, reward_id=reward_id,
++        )
+         if identity != expected:
+             raise ValueError("Incompatible run identity")
+         path, cursor = checkpoint_link(root)
+@@ -201,3 +287,59 @@ def _validate(root, *, frozen=False, panels=None, event_sink=None):
+     if attempt is not None:
+         attempt.mark_committed(development=steps)
+     return result
++
++
++def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None, panels=None, event_sink=None):
++    from pathlib import Path
++    from cardx.checkpoint import verified_checkpoint
++
++    clock = perf_counter(), process_time()
++    config, source, expected, reward_mode, reward_id = _settings(root)
++    episodes = config.validation_episodes if episodes is None else int(episodes)
++    start_case = config.validation_start_case if start_case is None else int(start_case)
++    if panels is not None:
++        panels.authorize("development", config.validation_seed, start_case, episodes)
++    with deterministic_cpu(config.threads):
++        _, identity, _, _ = _reward_and_identity(
++            config, source, reward_mode=reward_mode, reward_id=reward_id,
++        )
++        if identity != expected:
++            raise ValueError("Incompatible run identity")
++        checkpoint_dir = Path(checkpoint_dir)
++        manifest = verified_checkpoint(checkpoint_dir, identity, model_only=True)
++        # Do not touch checkpoint_link.json.
++        link_before = None
++        link_path = root / "checkpoint_link.json"
++        if link_path.is_file():
++            link_before = link_path.read_bytes()
++        started = perf_counter()
++        model = load_frozen_model(checkpoint_dir, identity)
++        restore_seconds = perf_counter() - started
++        # Force factual safety-event observation for EpisodeCleanSuccess.
++        rows, rollout_seconds = evaluate(
++            model, config.validation_seed, episodes,
++            start_case=start_case, frozen=True, panels=panels,
++            event_sink=event_sink if event_sink is not None else (lambda _e: None),
++        )
++        if link_path.is_file():
++            if link_before != link_path.read_bytes():
++                raise RuntimeError("Checkpoint-specific evaluation mutated checkpoint_link.json")
++    steps = sum(row["steps"] for row in rows)
++    result = _receipt(root, "validation_checkpoint", {
++        "checkpoint_dir": checkpoint_dir.as_posix(),
++        "checkpoint_step": manifest["training_steps"],
++        "checkpoint_updates": manifest["updates"],
++        "rollout_seconds": rollout_seconds,
++        "restore_seconds": restore_seconds,
++        "evaluation_mode": "policy_only_explicit_checkpoint",
++        "environment_steps": steps,
++        "success_rate": sum(row["success"] for row in rows) / len(rows),
++        "collision_rate": sum(row["collision"] for row in rows) / len(rows),
++        "episode_clean_success_rate": sum(row.get("episode_clean_success", row.get("clean_success", False)) for row in rows) / len(rows),
++        "episodes": rows,
++        "checkpoint_link_mutated": False,
++    }, clock)
++    attempt = current_attempt()
++    if attempt is not None:
++        attempt.mark_committed(development=steps)
++    return result

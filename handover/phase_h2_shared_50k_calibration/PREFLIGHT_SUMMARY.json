@@ -1,0 +1,23 @@
+{
+  "experiment_id": "h2-shared-50k-cal-v1",
+  "run_root": "runs/h2/calibration/h2-shared-50k-cal-v1",
+  "evidence_root": "handover/phase_h2_shared_50k_calibration",
+  "checks_passed": true,
+  "blockers": [],
+  "live_execution_permitted": true,
+  "planned_committed_train": 1200000,
+  "interaction_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "artifacts": [
+    "FROZEN_CALIBRATION_PROTOCOL.json",
+    "REWARD_PANEL_PROVENANCE.json",
+    "REWARD_PANEL_DIVERSITY.csv",
+    "DONOR_IDENTITY.json",
+    "H2_SCENARIO_REGISTRY.json",
+    "H2_CONFIG.json",
+    "EXECUTION_AUTHORIZATION.json"
+  ]
+}

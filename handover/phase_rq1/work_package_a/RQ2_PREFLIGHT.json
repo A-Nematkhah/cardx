@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-09T10:29:55.431846+03:30",
+  "status": "PREFLIGHT_PASS_NO_SIMULATOR_SPEND",
+  "simulator_interactions_this_preflight": 0,
+  "checks": {
+    "exact_reward_identity": {
+      "reward_abi": "event_aware_v1",
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "go": true
+    },
+    "sac_hyperparameters_frozen": {
+      "profile": "legacy / explicit-sb3-2.9 unchanged",
+      "go": true
+    },
+    "fresh_training_seed_available": {
+      "proposed_seed": 13,
+      "note": "Unused relative to WPA seed 11 and prior RQ-1 seed 7; finalize on RQ-2 auth",
+      "go": true
+    },
+    "development_panel_isolation": {
+      "val_case_size": 100,
+      "planned_episode_rollouts_total": 120,
+      "planned_per_checkpoint": 20,
+      "panel_plan": "Reuse the same predeclared 20-case development panel (start_case=0, episodes=20) at each of 6 checkpoints — 120 rollouts, no wrap",
+      "start_case": 0,
+      "go": true
+    },
+    "max_episode_length": {
+      "time_limit_s": 50.0,
+      "time_step_s": 0.25,
+      "max_episode_steps": 200,
+      "go": true
+    },
+    "exact_checkpoint_continuation_standalone": {
+      "work_package_a": "GO",
+      "go": true
+    },
+    "checkpoint_specific_policy_only_eval": {
+      "api": "cardx.run.validate_checkpoint(root, checkpoint_dir, ...)",
+      "mutates_checkpoint_link": false,
+      "forces_event_observation": true,
+      "go": true
+    },
+    "episode_clean_success": {
+      "aggregation": "evaluation.clean_success / episode_clean_success when observe_events",
+      "go": true
+    },
+    "resource_guards": {
+      "rss_warn_gib": 6,
+      "rss_hard_gib": 8,
+      "min_available_ram_gib": 2,
+      "enforced_during_execution_via": "cardx.resources.Attempt.guard",
+      "go": true
+    },
+    "disk": {
+      "free_bytes_at_preflight": 58210816000,
+      "free_gib_at_preflight": 54.21304702758789,
+      "required_min_gib": 24,
+      "measured_checkpoint_samples": [
+        {
+          "label": "wpa_a1_128",
+          "path": "D:/Thesis/Implementation/cardx/handover/phase_rq1/work_package_a/evidence/a1_continuous/checkpoints/step_000000000128_3950916cbdd4_5bb76301",
+          "bytes": 8810221,
+          "gib": 0.008205157704651356
+        },
+        {
+          "label": "phase2_100k",
+          "path": "D:/Thesis/Implementation/cardx/handover/phase_02/evidence/native_seed1/checkpoints/step_000000100000_d26bc045d07f_059ab170",
+          "bytes": 49663443,
+          "gib": 0.046252685599029064
+        }
+      ],
+      "estimated_rq2_footprint_gib": 6.9,
+      "go": true
+    },
+    "checkpoint_retention_plan": {
+      "boundaries": [
+        50000,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "retain_all_six_plus_latest_resumable": true,
+      "go": true
+    },
+    "complete_resource_accounting": {
+      "physical_vs_logical_distinguished": true,
+      "shared_child_accounting_still_h1_blocker": true,
+      "standalone_child_receipts_in_wpa": true,
+      "go": true
+    }
+  },
+  "shared_engineering_blockers_unchanged": "handover/phase_rq1/SHARED_ENGINEERING_H1_BLOCKERS.md",
+  "rq2_authorized": false
+}

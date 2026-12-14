@@ -1,0 +1,194 @@
+{
+  "phase": "2A",
+  "status": "completed_horizon",
+  "completed_training_steps": 100000,
+  "eval_boundaries_completed": [
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "learning_curve": [
+    {
+      "training_steps": "10000",
+      "success_rate": "0.0",
+      "native_collision_rate": "0.55",
+      "timeout_rate": "0.45",
+      "unsafe_event_rate": "0.55",
+      "clean_success_rate": "0.0",
+      "environment_steps": "2290"
+    },
+    {
+      "training_steps": "25000",
+      "success_rate": "0.15",
+      "native_collision_rate": "0.2",
+      "timeout_rate": "0.65",
+      "unsafe_event_rate": "0.2",
+      "clean_success_rate": "0.15",
+      "environment_steps": "3277"
+    },
+    {
+      "training_steps": "50000",
+      "success_rate": "0.25",
+      "native_collision_rate": "0.45",
+      "timeout_rate": "0.3",
+      "unsafe_event_rate": "0.45",
+      "clean_success_rate": "0.25",
+      "environment_steps": "2395"
+    },
+    {
+      "training_steps": "100000",
+      "success_rate": "0.4",
+      "native_collision_rate": "0.2",
+      "timeout_rate": "0.4",
+      "unsafe_event_rate": "0.2",
+      "clean_success_rate": "0.4",
+      "environment_steps": "2706"
+    }
+  ],
+  "budget": {
+    "attempted": {
+      "train_probe": 100000,
+      "development": 10668,
+      "reconstruction": 1362
+    },
+    "committed": {
+      "train_probe": 100000,
+      "development": 10668,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 0,
+      "development": 5332,
+      "reconstruction": 638
+    },
+    "settlements": {
+      "P02A-native-seed1": {
+        "attempt_id": "P02A-native-seed1",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "cpu_seconds": 0.015625,
+        "kind": "settle",
+        "peak_working_set_bytes": 215416832,
+        "reset_calls": 0,
+        "scratch_bytes_at_end": null,
+        "status": "FileNotFoundError",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 0.008869900018908083
+      },
+      "P02A-native-seed1-02": {
+        "attempt_id": "P02A-native-seed1-02",
+        "checkpoint_seconds": 2.3233644000138156,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 5000
+        },
+        "cpu_seconds": 330.734375,
+        "kind": "settle",
+        "peak_working_set_bytes": 1237872640,
+        "reset_calls": 68,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 4900,
+        "updates_started": 4900,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 5000
+        },
+        "wall_seconds": 13493.6567353
+      },
+      "P02A-native-seed1-03": {
+        "attempt_id": "P02A-native-seed1-03",
+        "checkpoint_seconds": 36.85706929999287,
+        "committed": {
+          "development": 2290,
+          "reconstruction": 0,
+          "train_probe": 16000
+        },
+        "cpu_seconds": 409.46875,
+        "kind": "settle",
+        "peak_working_set_bytes": 3589316608,
+        "reset_calls": 185,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 16000,
+        "updates_started": 16000,
+        "used": {
+          "development": 2290,
+          "reconstruction": 1000,
+          "train_probe": 16000
+        },
+        "wall_seconds": 414.6393204999913
+      },
+      "P02A-native-seed1-04": {
+        "attempt_id": "P02A-native-seed1-04",
+        "checkpoint_seconds": 44.55936789998668,
+        "committed": {
+          "development": 8378,
+          "reconstruction": 0,
+          "train_probe": 79000
+        },
+        "cpu_seconds": 1516.0,
+        "kind": "settle",
+        "peak_working_set_bytes": 2184683520,
+        "reset_calls": 717,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 79000,
+        "updates_started": 79000,
+        "used": {
+          "development": 8378,
+          "reconstruction": 362,
+          "train_probe": 79000
+        },
+        "wall_seconds": 1525.0179365999938
+      }
+    }
+  },
+  "process_restarts": 1,
+  "resume_operations": 3,
+  "checkpoint_publications": 16,
+  "reconstruction_attempted_total": 1362,
+  "reconstruction_ceiling": 2000,
+  "active_wall_seconds_last_process": 1525.06377909999,
+  "acceptance": {
+    "repository_reproducibility": "CONDITIONAL_GO",
+    "engineering_integrity": "GO",
+    "native_pilot_execution": "GO",
+    "native_learning_performance": "INCONCLUSIVE",
+    "safety_evidence": "NO_GO",
+    "resource_accounting": "GO",
+    "transition_archive_integrity": "GO",
+    "relabeling_readiness": "CONDITIONAL_GO",
+    "scientific_baseline_qualification": "NO_GO",
+    "readiness_for_next_research_phase": "CONDITIONAL_GO",
+    "real_llm_integration": "NOT_VERIFIED"
+  },
+  "scientific_claims_forbidden": true,
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "runtime": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "torch_backend": "2.11.0+cpu",
+    "numpy": "1.26.4",
+    "torch": "2.11.0",
+    "stable-baselines3": "2.9.0",
+    "gym": "0.15.7",
+    "gymnasium": "1.3.0",
+    "pyrvo2": "0.0.0",
+    "threads": 1,
+    "deterministic_algorithms": true
+  }
+}

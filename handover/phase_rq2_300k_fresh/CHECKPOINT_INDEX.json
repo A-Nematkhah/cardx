@@ -1,0 +1,461 @@
+{
+  "generated_at": "2026-12-09T15:34:00.774295+03:30",
+  "recovery_every": 10000,
+  "scientific_boundaries": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "latest_link": {
+    "version": 1,
+    "path": "checkpoints/step_000000300000_1f536bdf2a4c_e452d3da",
+    "cursor": {
+      "step": 300000,
+      "head": "1f536bdf2a4c9f2ef41fe01e64f9dc2240099d7d0499c26c7ebcf2a73743c1d0"
+    },
+    "checkpoint_sha256": "9ca7342df228c47ed5be9a6fde6b580cbefd0a6b21e4d17f696bafb00d2e353f"
+  },
+  "checkpoints": [
+    {
+      "directory": "step_000000010000_6ceefcbb69b1_0c9b1559",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000010000_6ceefcbb69b1_0c9b1559",
+      "training_steps": 10000,
+      "updates": 9900,
+      "files": {
+        "model.zip": "971e0c635e5f0b8e7721317035e967e1c75ffee6ec4b544b5fe21d8f182620f9",
+        "replay.pkl.gz": "27e0154ba4329374fcaf1f5745ffa69af5c0aba24cad19422eee1b4b9dc23db4",
+        "state.pkl": "3024d1c3f7f037bd313df22f7d0cda9edc34e5be34cefccc30638ad92d8e6fd6"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000020000_07bf88173c19_ed05783e",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000020000_07bf88173c19_ed05783e",
+      "training_steps": 20000,
+      "updates": 19900,
+      "files": {
+        "model.zip": "43da9c693644254a4fd20823e25484ba77f75959b170442e208478451c859338",
+        "replay.pkl.gz": "fce462dacb931a1c6d142cfbbab130940ca818a09be8802adabb0f31b60327fc",
+        "state.pkl": "156de1d153c019335c3f40bf4f9261b31756ad087d6b66b5109353bd0241b374"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000030000_42a908ba39b5_fd3dc90d",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000030000_42a908ba39b5_fd3dc90d",
+      "training_steps": 30000,
+      "updates": 29900,
+      "files": {
+        "model.zip": "6671cd5ec8568dce1d3a8e270b9e5129a4572721aa5ceafe972173cde0ba1621",
+        "replay.pkl.gz": "b330c1bfab116baddb8649c1ad09770719ab18b053dc6d46b6d0d20b3cc05f4e",
+        "state.pkl": "bd68d4daf50711a06b33695d04b64105000ac6011739fc9b09e35f4328809aa3"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000040000_ae9069bfc21d_0dcbab58",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000040000_ae9069bfc21d_0dcbab58",
+      "training_steps": 40000,
+      "updates": 39900,
+      "files": {
+        "model.zip": "ce3b593eb7da50916adc626733e7855fbef9d1f8d9ffc1d62c56ed33b6027849",
+        "replay.pkl.gz": "4fc867473ee3c1e0f4529ddfe09397c434d45536510396cb9918de4ba9fa27ec",
+        "state.pkl": "527b6f6a90bebc1d3ac8b6429d909b7d801b80b913273970d4cde9ac73dc3a52"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000050000_5095dfb571ed_95419e1f",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000050000_5095dfb571ed_95419e1f",
+      "training_steps": 50000,
+      "updates": 49900,
+      "files": {
+        "model.zip": "b9be6c75364886a1335018a17efe2c60fd122c93875fe56e87e9a63c74f2d20e",
+        "replay.pkl.gz": "23e801482500cd658e04f899756db10bbb8a21b2ce23d8785fddfc7f9ac774d3",
+        "state.pkl": "1a059f8c9421ce7be90bce1b5f61bdc5151e55b889c0749de9adb54718c70217"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000060000_d76bb16fb44a_3fd68c75",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000060000_d76bb16fb44a_3fd68c75",
+      "training_steps": 60000,
+      "updates": 59900,
+      "files": {
+        "model.zip": "47411179c2986765a91d7d3454ec8117a9580ea81b2f8f4634225114486c4085",
+        "replay.pkl.gz": "79d8324d37a65fb9d2aac507729692d55565116b5f0f916ac64f5719d764ed8e",
+        "state.pkl": "f29f48f8b3ebaf296f962322e41b8d582fd158f9fe146c50e28c6a133bc1aa86"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000070000_ee65f4f98040_d1242f31",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000070000_ee65f4f98040_d1242f31",
+      "training_steps": 70000,
+      "updates": 69900,
+      "files": {
+        "model.zip": "740fb2b9ec26fddc9ad5246adbe3d4b7608eda7487fa349920703145746da6a2",
+        "replay.pkl.gz": "1994c6b5b0f2a9acf23ef86de2afa27ee947e2b18686bfb11cdf48076b512f11",
+        "state.pkl": "165ced69a412dfcef7d21754f281fc805f6788be36f81c2e2a8b350615b1ba4c"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000080000_a61c839bc422_bad31dd8",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000080000_a61c839bc422_bad31dd8",
+      "training_steps": 80000,
+      "updates": 79900,
+      "files": {
+        "model.zip": "93fd7871d67468fc85849b0b7be212faec47f7ec09894e99271c5d5e68242e2a",
+        "replay.pkl.gz": "596a147cdaea311b2775761491cd39b525c0e8e12662f458f13c4000c495b837",
+        "state.pkl": "7d25a07960745f3deeb2cb2aa9e3838c5e0b07ede53f1c16d5c4c1a01fed9927"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000090000_863dd88825fa_e1309665",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000090000_863dd88825fa_e1309665",
+      "training_steps": 90000,
+      "updates": 89900,
+      "files": {
+        "model.zip": "cbfd2220124a3b97fe9750111485fbf29f890a1a9fd6638a0b75575f92ed422a",
+        "replay.pkl.gz": "e36215d674cf81a79a38aa517fd3986082d62cb73ad7132c574855a92a47153b",
+        "state.pkl": "b7d1b4bab7096640383d513ab57f286bd84c20c41ba204cd79d51b6e77cadde0"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000100000_68b1b4dad1cb_650670d3",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000100000_68b1b4dad1cb_650670d3",
+      "training_steps": 100000,
+      "updates": 99900,
+      "files": {
+        "model.zip": "232d7dd4cb0c89edbf690dc3cc729e9ab59d989e48fae96b091a24809a57861d",
+        "replay.pkl.gz": "5d909cae580d009b4baedeb80904e92b2597ac8245d8b16ffe6c3f0626341140",
+        "state.pkl": "a7ce52440e8e3faec7c1df7716327dd7b825356a8b4215cd8fd537ef4b6a3e14"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000110000_940393586148_0960f4a7",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000110000_940393586148_0960f4a7",
+      "training_steps": 110000,
+      "updates": 109900,
+      "files": {
+        "model.zip": "50e65f212a2fd2aecf54c9c1da333361487a84aba8fc5ac436c807ce5427e088",
+        "replay.pkl.gz": "a9c3678fcf5eef2ef88364dd9e85da07d08474438140746a109c39d8f74b4c16",
+        "state.pkl": "28104a1cb1afa80fe42ea38c52eb7535fc2c91811d28e1693dcaa22008801703"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000120000_1d2baf79d4aa_e61f0a73",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000120000_1d2baf79d4aa_e61f0a73",
+      "training_steps": 120000,
+      "updates": 119900,
+      "files": {
+        "model.zip": "9e1b07b935ed98a8aa78c58fff457735bcfa557cc4543400157ae96dff62df35",
+        "replay.pkl.gz": "6b276f29f595554a5337c1556933d9a62aa3636684e8e44b5a37d791c6192471",
+        "state.pkl": "d26a3d044aa9708a4a828d45a37fc9a16d6b8b4ab3d14947e610e76d479aba2b"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000130000_f240cc762cc3_84fb2616",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000130000_f240cc762cc3_84fb2616",
+      "training_steps": 130000,
+      "updates": 129900,
+      "files": {
+        "model.zip": "7c9036ce039ad7ce6e5eeacdfb2c642149f9974209d20bfaef95f14753669ae9",
+        "replay.pkl.gz": "03d9cda557601c4e750a8b29cae04a16a888959adf4d3bbd7d345c965984c205",
+        "state.pkl": "cf1dea11b80bde1f245d3e17aaab01aac63be4e703804cb36ebbb2c7d876c3c6"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000140000_5230297b05d2_1c4c2533",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000140000_5230297b05d2_1c4c2533",
+      "training_steps": 140000,
+      "updates": 139900,
+      "files": {
+        "model.zip": "58e1bebef96323ea82cee15df1e51a219aa1cd3255f114ca02bb9adb22012255",
+        "replay.pkl.gz": "e3b7549a61505f67170f362833047e7c995198c13c8c55794886dbbd3f1ede24",
+        "state.pkl": "9c7783b7fe9b9f56b5cd8243ef2a01a995c2f2163d5114ac34aca238e39fae5e"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000150000_a1c72f7a6e0a_83f9cafc",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000150000_a1c72f7a6e0a_83f9cafc",
+      "training_steps": 150000,
+      "updates": 149900,
+      "files": {
+        "model.zip": "25084bc5b662a98aa3a4a7571f4e216be4003e2e2bb83ac9d3937ff3fa904914",
+        "replay.pkl.gz": "93898e391c560efd17950a6709362eb15cd575a8e2269b407ac6ca78b2bc311b",
+        "state.pkl": "0a3e917094f73383e0200196c42761e6f6fa33a1bbdefbd5c2f255bd96eedccd"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000160000_74b2f5af18f8_2d08055c",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000160000_74b2f5af18f8_2d08055c",
+      "training_steps": 160000,
+      "updates": 159900,
+      "files": {
+        "model.zip": "010b90563f66e2756893e62c71f50675111f4732e31f4c8c9f052cbc6c940c16",
+        "replay.pkl.gz": "1a09baccef52c11a1a343ec24e9b0c15b34c93f1c1e7f8f5f1030f6af529bcbc",
+        "state.pkl": "282ff00bfcf74a70e6e86388ab5731196226d469b308385abb2b15c9cd009890"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000170000_e5082388ceac_75c5da38",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000170000_e5082388ceac_75c5da38",
+      "training_steps": 170000,
+      "updates": 169900,
+      "files": {
+        "model.zip": "df73b610cc3c11530464bf8614ca42f8f88818abdfe9c7e38e37eee930c68e66",
+        "replay.pkl.gz": "ac7982f7ec0ccaaea8c7966b7252507abcb34c28af210f35e6e92c1a3bc55007",
+        "state.pkl": "d0222ab049af4e8a4ec3a940f077009c42337be0e4b0dc43024d7f2ac2590d51"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000180000_dc322d704995_2ca4950f",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000180000_dc322d704995_2ca4950f",
+      "training_steps": 180000,
+      "updates": 179900,
+      "files": {
+        "model.zip": "526e0b4979bf6e8ac6504595bd3b3cff23bab8acffab9c02bec358a2bd0ed213",
+        "replay.pkl.gz": "8364a36bd2a97c881812e1c66767395d9fa20e95f840a85e345f40b4fe98d14f",
+        "state.pkl": "0689fd58e11997aa96f538b5594fe8d9181d52d1344ff4509fcde9b52d7c16c1"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000190000_727899a2c0e7_b057ef1b",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000190000_727899a2c0e7_b057ef1b",
+      "training_steps": 190000,
+      "updates": 189900,
+      "files": {
+        "model.zip": "66cfa584591cc5d43e12d90dda3ae02599c82ed0ef24721d486ddd6627dff4df",
+        "replay.pkl.gz": "4fba51540eaed68ddc8d95599657f021f9eff07aea59762bf276cb0aa03804c0",
+        "state.pkl": "d80cd4fe84bc024026102abf499037b4bd18cdeada37839c52cdc8875e283429"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000200000_38801d3d1f9a_add273f2",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000200000_38801d3d1f9a_add273f2",
+      "training_steps": 200000,
+      "updates": 199900,
+      "files": {
+        "model.zip": "52c19d2b0d1ee2271b96f98b1f3a403835a74a8c162b3af84008ed0eb44f4aa8",
+        "replay.pkl.gz": "832d9d8de03f2dfcce0ce345d4a0a2e5f46f1fb8c43f3fa03cacb336e79fe87f",
+        "state.pkl": "d4101a1b7b59910d5c9700a95de0046226a969fc87a1ff8bdec5a5d15c975304"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000210000_6cd1586866d1_ae3aca7b",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000210000_6cd1586866d1_ae3aca7b",
+      "training_steps": 210000,
+      "updates": 209900,
+      "files": {
+        "model.zip": "3d62d515286279ccf1790f3f9c45fec857bd77009072578c2614a0ac32e2ecfc",
+        "replay.pkl.gz": "a9cfa9f3191ddb9f3fbc086d7bf9c7bd401459aaf210196499f72abc9b36b27f",
+        "state.pkl": "6aca59d605d8c2fec1397a4647c01a7d88dfc1a4e2f6a2a943e330b64f03846b"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000220000_b39fcd4e0809_f966013b",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000220000_b39fcd4e0809_f966013b",
+      "training_steps": 220000,
+      "updates": 219900,
+      "files": {
+        "model.zip": "c4fcf98bc8f667fcd2cbf9ba599154328a6dcad8618d10df0e5eb3572f830cae",
+        "replay.pkl.gz": "9c47a0e3a4d579f11790443987363c1f026d61f4e1e458c37b655684d6d4d763",
+        "state.pkl": "842ac83619827f47087aff5c2351348503e0c64ff1b1e96ba28dfc97c1a5275b"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000230000_7f850a397f6b_f7d4fb99",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000230000_7f850a397f6b_f7d4fb99",
+      "training_steps": 230000,
+      "updates": 229900,
+      "files": {
+        "model.zip": "37d9036ce2d89bb46e2aa99b4cf32edb558157cb91215eb4c461269ad1c8228d",
+        "replay.pkl.gz": "f14b50f413cd2400aeac1ccfc0284d8cd89b1f8c5a923ab8fbef812ebacfb775",
+        "state.pkl": "ac43ef79d323285fa0ba43cf12471029e9095dc95d656f764ea7d05b59bbc649"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000240000_7cccecf7b722_88e11ea9",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000240000_7cccecf7b722_88e11ea9",
+      "training_steps": 240000,
+      "updates": 239900,
+      "files": {
+        "model.zip": "4b70c39623742902eecb8c38c87976dfc45104a0f87d3e9603d934b2d97a3ad7",
+        "replay.pkl.gz": "4703fc7371e6ca1f5e5a0705a7b79bca569b7cf2272261516e69641adbacfb67",
+        "state.pkl": "9125e5b1d649c77256080bf61c68bc28f8c8c8cf7e015462ab095e1d30f23a25"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000250000_db50220cd841_b785375c",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000250000_db50220cd841_b785375c",
+      "training_steps": 250000,
+      "updates": 249900,
+      "files": {
+        "model.zip": "20651bb996fa767e8834a5653082f79b2fd865e096cbb6c8c1510890837190e6",
+        "replay.pkl.gz": "749541515e1a11d19f576c6d555aa81bd1b818418a624fa87ce20f4649402021",
+        "state.pkl": "e84f3bb5e794de829c468c348ec7f1b1102f32a9521e30ed0d537fc50518ed7f"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000260000_e04eb761a6ac_40ea8b58",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000260000_e04eb761a6ac_40ea8b58",
+      "training_steps": 260000,
+      "updates": 259900,
+      "files": {
+        "model.zip": "126371e7b12fa347d53de0826e8cbcddbd27c71dcb8304f4783fd94aca00884f",
+        "replay.pkl.gz": "28373b2c90e999616ec5a0ce1395168bb0690001deefe3eaf887213e9a090b94",
+        "state.pkl": "aa8d2284f5eec5d301cf1817f9869385a210d84b9719f8fbd0f74a3612bf4a78"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000270000_8de80f2e8e2d_e2b4b5b6",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000270000_8de80f2e8e2d_e2b4b5b6",
+      "training_steps": 270000,
+      "updates": 269900,
+      "files": {
+        "model.zip": "f62e1ce940538778bed2f315930a71968c34b2593ad5c5a45059e4214cd6dc2a",
+        "replay.pkl.gz": "5aff68455ee7be63024f8c5e0d643a4e79363f26a01208e0df023bb6023a6aaf",
+        "state.pkl": "d188388511c20908d8f7953c0f4e6fadc511b912c881199b209763dd0c2f63c0"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000280000_f252573458ad_2c55d57e",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000280000_f252573458ad_2c55d57e",
+      "training_steps": 280000,
+      "updates": 279900,
+      "files": {
+        "model.zip": "6584b171c26be82b0057d89b317213251947640c248c098472afbc67bea5f88e",
+        "replay.pkl.gz": "61d78c7da07e6a7365b765e114ebd89db8a641ad2b68456ef32ae1123b84abc1",
+        "state.pkl": "bc93f4ab1b98d31bd8cc22821a13cceabdaf7f75749ec79a5084551c466c3fbd"
+      },
+      "recovery_bundle_state": "pruned",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000290000_a5f621837c14_e25b690e",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000290000_a5f621837c14_e25b690e",
+      "training_steps": 290000,
+      "updates": 289900,
+      "files": {
+        "model.zip": "0c147f33572ceeada5eaa4ef732055254400efeb207113c4dc1f9c0d58727006",
+        "replay.pkl.gz": "0ce2962bcaeb2106df4a363f16d38595ac92ed79947f4ffbcbaef81459dccc22",
+        "state.pkl": "d7628f80766ffbf0272c5b4b912be2fa93e7d324d35f52a56635bc550928c103"
+      },
+      "recovery_bundle_state": "full",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000300000_1f536bdf2a4c_e452d3da",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000300000_1f536bdf2a4c_e452d3da",
+      "training_steps": 300000,
+      "updates": 299900,
+      "files": {
+        "model.zip": "a19f40dc908f4fd1e6fc7989a0f7a663e447aad27ec390a1b01bac2e13e53f3a",
+        "replay.pkl.gz": "4066abc292b74e25139c96599bc2dd4927d900ae7dc03021724c4514ed0b4348",
+        "state.pkl": "286eb4ec866373571e2aeb366726204e6024170696b2924d96dc385cef5a264c"
+      },
+      "recovery_bundle_state": "full",
+      "record_kind": "publication_index_record"
+    }
+  ],
+  "retention_note": "Latest two full recovery checkpoints retained by runner prune; all six scientific policies preserved.",
+  "terminology": {
+    "publication_records_count": 30,
+    "publication_records_meaning": "Historical recovery_index entries at every 10k step (policy publication / recovery index rows). Most corresponding full recovery bundles were pruned after verification.",
+    "full_recovery_checkpoints_retained_count": 2,
+    "full_recovery_checkpoints_retained_steps": [
+      290000,
+      300000
+    ],
+    "full_recovery_meaning": "Complete model+replay+state bundles still present under checkpoints/ for exact recovery.",
+    "scientific_evaluation_boundaries": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "do_not_conflate": "30 publication/index records != 30 retained full recovery checkpoints"
+  },
+  "retained_full_recovery": [
+    {
+      "directory": "step_000000290000_a5f621837c14_e25b690e",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000290000_a5f621837c14_e25b690e",
+      "training_steps": 290000,
+      "updates": 289900,
+      "files": {
+        "model.zip": "0c147f33572ceeada5eaa4ef732055254400efeb207113c4dc1f9c0d58727006",
+        "replay.pkl.gz": "0ce2962bcaeb2106df4a363f16d38595ac92ed79947f4ffbcbaef81459dccc22",
+        "state.pkl": "d7628f80766ffbf0272c5b4b912be2fa93e7d324d35f52a56635bc550928c103"
+      },
+      "recovery_bundle_state": "full",
+      "record_kind": "publication_index_record"
+    },
+    {
+      "directory": "step_000000300000_1f536bdf2a4c_e452d3da",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000300000_1f536bdf2a4c_e452d3da",
+      "training_steps": 300000,
+      "updates": 299900,
+      "files": {
+        "model.zip": "a19f40dc908f4fd1e6fc7989a0f7a663e447aad27ec390a1b01bac2e13e53f3a",
+        "replay.pkl.gz": "4066abc292b74e25139c96599bc2dd4927d900ae7dc03021724c4514ed0b4348",
+        "state.pkl": "286eb4ec866373571e2aeb366726204e6024170696b2924d96dc385cef5a264c"
+      },
+      "recovery_bundle_state": "full",
+      "record_kind": "publication_index_record"
+    }
+  ]
+}

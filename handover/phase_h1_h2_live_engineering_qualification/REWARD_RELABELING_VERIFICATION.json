@@ -1,0 +1,17 @@
+{
+  "R_A": {
+    "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "matches_registered": true
+  },
+  "S_A": {
+    "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "matches_registered": true
+  },
+  "S_B": {
+    "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+    "matches_registered": true
+  }
+}

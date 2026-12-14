@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-11T14:58:44.322261+03:30",
+  "status": "INCOMPLETE_CONTROL_INTERRUPTED_NO_CHECKPOINT",
+  "control_interruption": {
+    "settled_at": "2026-12-11T14:58:17.150942+03:30",
+    "settle": {
+      "kind": "settle",
+      "attempt_id": "attempt-control-0001",
+      "status": "InterruptedByParentProcessExit",
+      "used": {
+        "train_probe": 14200,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "committed": {
+        "train_probe": 0,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "reset_calls": 71,
+      "updates_started": 0,
+      "updates_completed": 0,
+      "checkpoint_seconds": 0.0,
+      "wall_seconds": 120.0,
+      "cpu_seconds": 60.0,
+      "peak_working_set_bytes": 856367104,
+      "scratch_bytes_at_end": null,
+      "publication_retries": 0,
+      "publication_retry_seconds_subset_of_wall": 0.0,
+      "failure": "Parent launcher exited and Windows job/process-tree killed the child before first 10k recovery checkpoint; transition shards empty; exact train spend uncertain; charged conservative upper bound n_scenes*200",
+      "uncertainty": "EXACT_TRAIN_PROBE_UNKNOWN_UPPER_BOUND_FROM_SCENE_RESETS",
+      "durable_evidence": {
+        "n_scene_resets": 71,
+        "transition_shards": 0,
+        "checkpoints": 0,
+        "upper_bound_train_probe": 14200
+      }
+    },
+    "budget_after": {
+      "attempted": {
+        "train_probe": 14200,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "committed": {
+        "train_probe": 0,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 285800,
+        "development": 24000,
+        "reconstruction": 2000
+      },
+      "unknown_reserved": {}
+    },
+    "decision": "DO_NOT_RESTART_FROM_ZERO; DO_NOT_LAUNCH_TREATMENT; MATCHED_BLOCK_INCOMPLETE"
+  },
+  "treatment": "NOT_STARTED"
+}

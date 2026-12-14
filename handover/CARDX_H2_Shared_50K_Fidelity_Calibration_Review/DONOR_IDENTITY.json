@@ -1,0 +1,9 @@
+{
+  "mode": "EXISTING_FROZEN",
+  "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "sealed": true,
+  "shared_ratio": 0.5,
+  "count_verified": true
+}

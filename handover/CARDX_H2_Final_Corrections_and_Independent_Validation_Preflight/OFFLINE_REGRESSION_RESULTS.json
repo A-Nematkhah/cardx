@@ -1,0 +1,23 @@
+{
+  "authorization_negative_tests_ok": true,
+  "feasible_recall_table_ok": true,
+  "protected_probe_accounting_ok": true,
+  "pytest": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=line",
+      "tests/test_h2_feasible_recall.py",
+      "tests/test_h2_protected_probe_accounting.py",
+      "tests/test_h2_auth_seal.py",
+      "tests/test_h2_policy.py",
+      "tests/test_h2_search_accounting.py"
+    ],
+    "passed": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ".......................                                                  [100%]\n23 passed in 0.20s\n"
+  }
+}

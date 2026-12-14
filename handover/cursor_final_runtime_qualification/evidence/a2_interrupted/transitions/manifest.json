@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "collision_semantics": "crowdnav-pre-integration-v1",
+  "identity": {
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "configuration_sha256": "5d92e740e074b0b9253a3cf358f1cce2ce6e259621602a1d6a498437413b648c",
+    "scenario_manifest_sha256": "46989435d747558d999f7ad2f9887b04cadfcaf725f2512f7a0df8ce3591eee0",
+    "runtime_source_sha256": "bc48701bdb1c97aefae66095bbaa2ae4da8677e48d9b80a30347e2f11b96ceda",
+    "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+    "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true,
+      "device": "cpu"
+    }
+  },
+  "shards": [
+    {
+      "file": "shard-00000001.npz",
+      "sha256": "3bf500c05617cd084cbe0c2b5c144adf7fd65ee44165f68bf7235aa253a2fb7d",
+      "first": 1,
+      "last": 16,
+      "parent": null,
+      "active": true,
+      "head": "42e867e295568a0e7c0d308506809fb08a32cbfbec474d92102cfa1ea095f8a4"
+    },
+    {
+      "file": "shard-00000002.npz",
+      "sha256": "5c75be82db6573f122aacb65cb900ad465d832f3816c71e5721cab5ecf318782",
+      "first": 17,
+      "last": 32,
+      "parent": "42e867e295568a0e7c0d308506809fb08a32cbfbec474d92102cfa1ea095f8a4",
+      "active": true,
+      "head": "e652307a88111e0ebce612855c0f54aee16e5851a831a5d458bd4dac3aba7d9a"
+    },
+    {
+      "file": "shard-00000003.npz",
+      "sha256": "9bc498742b3ab0568327a9ae7556b4badfd414fe43f65f90aeb6a52f7bac36df",
+      "first": 33,
+      "last": 48,
+      "parent": "e652307a88111e0ebce612855c0f54aee16e5851a831a5d458bd4dac3aba7d9a",
+      "active": true,
+      "head": "4b74613123236b7bf71457092174c663c57488ea9edeb898a842accf58fce8c9"
+    },
+    {
+      "file": "shard-00000004.npz",
+      "sha256": "e9b3ce96d69e2339bd85def8a58ade43d742ebb7c2e8d0f2698746574b44d925",
+      "first": 49,
+      "last": 64,
+      "parent": "4b74613123236b7bf71457092174c663c57488ea9edeb898a842accf58fce8c9",
+      "active": true,
+      "head": "576676d823e542cf2cfaa149df2f04a94f928e8f3d3ab1b5c10dcee2ed73b94a"
+    },
+    {
+      "file": "shard-00000005.npz",
+      "sha256": "f9392c35784a4cadb797a42a82f65aa6a89427e1d12aa79e28789b3ed65fef11",
+      "first": 65,
+      "last": 80,
+      "parent": "576676d823e542cf2cfaa149df2f04a94f928e8f3d3ab1b5c10dcee2ed73b94a",
+      "active": true,
+      "head": "bb1d11fdc8289c76879da6f8ea41d248494f22cb0ff45913f289344461ce62fd"
+    },
+    {
+      "file": "shard-00000006.npz",
+      "sha256": "93441319c9240c1061f531efc9528c08aa217d351dfd16283c8a47cd5868eda6",
+      "first": 81,
+      "last": 96,
+      "parent": "bb1d11fdc8289c76879da6f8ea41d248494f22cb0ff45913f289344461ce62fd",
+      "active": true,
+      "head": "6aef607f13d09880c2c1be1be01b2a404077c51d068ed3fd612ebe88653b7ccb"
+    },
+    {
+      "file": "shard-00000007.npz",
+      "sha256": "c306c23671d0e56b75b1f7ccfa7e1fff8eb2c07efd4bc361d2b57217817ddfc7",
+      "first": 97,
+      "last": 112,
+      "parent": "6aef607f13d09880c2c1be1be01b2a404077c51d068ed3fd612ebe88653b7ccb",
+      "active": true,
+      "head": "21dae3caa17d2f91a22bfdb47bf9cce22c7475422e6951a958e9782bb432b521"
+    },
+    {
+      "file": "shard-00000008.npz",
+      "sha256": "61ca43a0073cb38070506d0ee63b7cd79b5af551686f46db691fe8fd2ef92d94",
+      "first": 113,
+      "last": 128,
+      "parent": "21dae3caa17d2f91a22bfdb47bf9cce22c7475422e6951a958e9782bb432b521",
+      "active": true,
+      "head": "86cfffde265b94a4bc47290d2c6a422941091da1fa66516b9b0d837c5989772b"
+    }
+  ]
+}

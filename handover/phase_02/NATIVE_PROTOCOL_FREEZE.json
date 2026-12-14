@@ -1,0 +1,66 @@
+{
+  "freeze_id": "phase-02a-native-exploratory-v1",
+  "authorized_by": "user Phase 2A instruction",
+  "reward": "native",
+  "environment": "CrowdNav H10",
+  "sac_profile": "explicit-sb3-2.9",
+  "training_seed": 1,
+  "horizon": 100000,
+  "device": "cpu",
+  "threads": 1,
+  "evaluation": {
+    "boundaries": [
+      10000,
+      25000,
+      50000,
+      100000
+    ],
+    "episodes_per_boundary": 20,
+    "panel_seed": 983117,
+    "start_case": 0,
+    "cases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "mode": "policy_only",
+    "max_interactions": 16000
+  },
+  "independent_unsafe_event": "native_collision OR post_overlap",
+  "event_contract": "cardx-endpoint-events-v1",
+  "limits": {
+    "train_probe": 100000,
+    "development": 16000,
+    "reconstruction": 1000
+  },
+  "wall_seconds": 6000,
+  "rss_warn_bytes": 6442450944,
+  "rss_hard_bytes": 8589934592,
+  "config_sha256": "2d2472b36e29b2eb5993fce9578b4393df5778c01171c40bdba56db5a4cc9166",
+  "preflight_identity": {
+    "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+    "configuration_sha256": "a4a09dbd6d336344016e7a5bd69593143d74cd999ff721b31d648cbaeec6d1de",
+    "scenario_manifest_sha256": "843a2b95fef68e3fc842e4d9186afae547e79f6409d88536dd52642c1a3b8ade",
+    "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a"
+  },
+  "confirmatory_thresholds_frozen": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tests": [
+    "test_01_identical_reward_relabel_parity",
+    "test_02_cross_reward_relabel_correctness",
+    "test_03_invalid_nonfinite_reward_rejection",
+    "test_04_missing_input_rejection",
+    "test_05_native_non_relabelable_rejection"
+  ],
+  "smoke_reward_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+  "notes": "Float32 parity vs stored sac_reward for identical source; Native rejected as REFERENCE_NOT_NUMERIC"
+}

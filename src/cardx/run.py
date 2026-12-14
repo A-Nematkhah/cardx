@@ -51,9 +51,12 @@ def _resolve_reward(source, reward_mode, reward_id):
         raise ValueError("Numeric reward requires a reward file")
     if source is not None and (reward_mode in ("native", REWARD_ABI) or reward_id is not None):
         raise ValueError("Conflicting reward source and mode")
-    if reward_id is not None and (reward_mode in ("native", "numeric") or reward_id not in EVENT_AWARE_REWARD_IDS):
+    from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
+
+    supported_event_ids = EVENT_AWARE_REWARD_IDS | INDEPENDENT_PANEL_REWARD_IDS
+    if reward_id is not None and (reward_mode in ("native", "numeric") or reward_id not in supported_event_ids):
         raise ValueError("Incompatible event reward ID")
-    if reward_mode == REWARD_ABI or (reward_mode is None and reward_id in EVENT_AWARE_REWARD_IDS):
+    if reward_mode == REWARD_ABI or (reward_mode is None and reward_id in supported_event_ids):
         rid = reward_id or REFERENCE_REWARD_ID
         reward = make_event_aware_reward(rid)
         identity = event_aware_reward_identity(rid)

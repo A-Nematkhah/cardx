@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-09T00:07:49.317147+03:30",
+  "publish_checkpoint_path": "src/cardx/recording.py:publish_checkpoint",
+  "publish_shared_sidecar_path": "src/cardx/experience/checkpoint_ext.py:publish_shared_sidecar",
+  "pilot_calls_publish_checkpoint": true,
+  "pilot_calls_publish_shared_sidecar": false,
+  "publish_checkpoint_internally_invokes_sidecar": false,
+  "learner_hooks_sidecar": false,
+  "engineering_cross_process_test": "PASS (phase_03b); does not imply scientific pilot checkpoints are shared-complete",
+  "arms": {
+    "donor": {
+      "shared_ratio_expected": 0.0,
+      "checkpoint_count": 2,
+      "any_sidecar": false,
+      "exact_shared_resume": "N/A_condition_A_or_donor",
+      "policy_zip_present": true,
+      "samples_tail": [
+        {
+          "dir": "step_000000010000_f7d525093da6_60c9bcf4",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        },
+        {
+          "dir": "step_000000025000_8bf665e0db77_d064f775",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        }
+      ]
+    },
+    "goal_A": {
+      "shared_ratio_expected": 0.0,
+      "checkpoint_count": 5,
+      "any_sidecar": false,
+      "exact_shared_resume": "N/A_condition_A_or_donor",
+      "policy_zip_present": true,
+      "samples_tail": [
+        {
+          "dir": "step_000000020000_50d118c3c042_ec9da260",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        },
+        {
+          "dir": "step_000000025000_bd9a73855b6c_7d794baa",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        }
+      ]
+    },
+    "goal_B": {
+      "shared_ratio_expected": 0.5,
+      "checkpoint_count": 5,
+      "any_sidecar": false,
+      "exact_shared_resume": false,
+      "policy_zip_present": true,
+      "samples_tail": [
+        {
+          "dir": "step_000000020000_12718eb4833f_18a47ba9",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        },
+        {
+          "dir": "step_000000025000_9b600f50d06a_7d8dc41a",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        }
+      ]
+    },
+    "safety_A": {
+      "shared_ratio_expected": 0.0,
+      "checkpoint_count": 5,
+      "any_sidecar": false,
+      "exact_shared_resume": "N/A_condition_A_or_donor",
+      "policy_zip_present": true,
+      "samples_tail": [
+        {
+          "dir": "step_000000020000_949e7eb22b56_37e4f5d2",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        },
+        {
+          "dir": "step_000000025000_36fc6a63545b_886546ce",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        }
+      ]
+    },
+    "safety_B": {
+      "shared_ratio_expected": 0.5,
+      "checkpoint_count": 5,
+      "any_sidecar": false,
+      "exact_shared_resume": false,
+      "policy_zip_present": true,
+      "samples_tail": [
+        {
+          "dir": "step_000000020000_4de922961630_cef9fd21",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        },
+        {
+          "dir": "step_000000025000_7c00c6a62279_f2f2fb41",
+          "files": [
+            "checkpoint.json",
+            "model.zip",
+            "replay.pkl.gz",
+            "state.pkl"
+          ],
+          "has_shared_experience_pkl": false,
+          "has_sha256": false,
+          "has_complete_marker": false
+        }
+      ]
+    }
+  },
+  "conclusion": {
+    "policy_only_eval_artifacts_usable": true,
+    "exact_shared_continuation_supported": false,
+    "limitation": "No shared_experience.pkl / completeness marker published for Goal B or Safety B scientific checkpoints"
+  }
+}

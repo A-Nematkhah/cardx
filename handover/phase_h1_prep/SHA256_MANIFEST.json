@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-11T14:06:38.282494+03:30",
+  "purpose": "H1 prep evidence + RQ3 accounting correction",
+  "files": {
+    "handover/phase_h1_prep/DONOR_COMPATIBILITY_VERIFICATION.json": "cd8d9e34af020c8604012c00befc6faf2a1c5f289cf68f1deb122af81210e1b9",
+    "handover/phase_h1_prep/H1_MATCHED_PROTOCOL_PROPOSAL.json": "f621837673baa7b370014611e7f6ede403b37977862e52237e4dcb78091e869f",
+    "handover/phase_h1_prep/H1_PREP_REPORT_FA.md": "c67a920e65d33e8b5cdb61e1072e5ded37da21247b5f54e0aac14fe6f0267470",
+    "handover/phase_h1_prep/SHARED_ENGINEERING_STATUS.md": "1b647f6b38df116514d6701d14e42e95a767c5d120cc0c903141c5ac64f46c7c",
+    "handover/phase_h1_prep/SHARED_RUNTIME_QUALIFICATION_REQUEST.json": "d206af42e3f123d60494d1430fafd605571faa2e4af61b2c02de15785fca2372",
+    "src/cardx/experience/checkpoint_ext.py": "40a7bbc54be7dbef44d1fb9bf3cb5c1db1bc03d442cba993f9398d36dfacd916",
+    "src/cardx/experience/sb3_adapter.py": "1e5ff3934175081f166e09a80f008d0cade4c9d0bf472f72e8cb3c735b6d6500",
+    "src/cardx/experience/bank.py": "49f93664dab600ba824a15780d2c5e779135859de02611f1bef8956cadb27bae",
+    "src/cardx/experience/relabel.py": "719ba217c5274233c528da0923230d632fbeb98f9a1af7fa03f6caf56f9e734b",
+    "src/cardx/event_reward.py": "2516dff8e42722aa20669004c45a7875c7199300691b94ace3661f88f522c2c4",
+    "scripts/verify_h1_donor_and_shared_offline.py": "5a3acfcaf65925d3757cfd4943de796da60557905793ea4cb5a6db4d68a863d9",
+    "tests/test_shared_experience.py": "040c908fc049b3c248efc898b5ac071d00118a01169ec6bb30f79753fae8b17a",
+    "tests/test_post_audit_shared.py": "6c2ab158714efe4bdf33253b287a41a63450d9be4df9c76899a2f5d4fea3246e",
+    "tests/test_rq3_reward_b_offline.py": "3c30962a561a4b187b3e346371c27b24a1f7c08ace93dc7450f689f389586c6f",
+    "handover/phase_rq3_300k/RQ3_RESOURCE_ACCOUNTING.json": "cfa2e4d4dfd32c8f1ea7d10cd091ffe52596be4c71f36cdc7424314ca57f0d5e",
+    "handover/phase_rq3_300k/RESOURCE_PROFILE.csv": "f4a0d0bf7b7720ace919a91a14ff9bb76f8ed4e5b490584c6dfce67ec640417d",
+    "handover/phase_rq3_300k/RQ3_VERIFICATION.json": "9bf6dd8fd429fe3ff1717cba6ccf5ef5a0cb6b4b373a9d953693457bc7684883",
+    "handover/phase_rq3_300k/RQ3_REPORT_FA.md": "e8433fefbd6077dff84f103eb803b9f7dc7ab4b91be5921f1f1d2c3158326efa",
+    "handover/phase_rq1/SHARED_ENGINEERING_H1_BLOCKERS.md": "2bfa92cb23a94502cba63229b5549065d40630afa0a0fdd5fb3a031dd60e1bcc"
+  }
+}

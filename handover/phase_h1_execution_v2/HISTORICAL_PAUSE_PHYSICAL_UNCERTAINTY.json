@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-12T00:44:25.341044+03:30",
+  "block1_known_minimum_physical_train": 300617,
+  "status": "KNOWN_MINIMUM_NOT_EXACT_TOTAL",
+  "note": "Matching checkpoint_link and durable transition heads at the Block 1 40k pause do not alone prove zero uncommitted physical interactions without complete buffer flush and independent physical-counter evidence. Retain unknown additional physical consumption for that historical pause. Do not treat 300617 as an exact total.",
+  "does_not_retroactively_authorize_excess_617": true
+}

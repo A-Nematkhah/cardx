@@ -1,0 +1,41 @@
+{
+  "INDEPENDENT_VALIDATION_AUTHORIZATION_READINESS": "NOT_READY",
+  "do_not_launch": true,
+  "measured_calibration_anchors": {
+    "committed_training": 1200000,
+    "development_committed": 34093,
+    "failed_train_subset": {
+      "development": 0,
+      "reconstruction": 236,
+      "train_probe": 78196
+    },
+    "peak_process_tree_ram_bytes": 6425628672,
+    "physical_training_attempted": 1228196,
+    "proven_committed_gradient_updates_final_ckpts": 1199600,
+    "reconstruction_committed": 1267,
+    "worker_wall_seconds_sum_settlements": 25722.17030139643
+  },
+  "memory_reduction_opportunities": [
+    "Serialize candidate switches more aggressively to avoid multi-learner resident sets.",
+    "Audit restore path for redundant bank reloads (RECON_PER_RESTORE).",
+    "Keep peak RSS monitoring fail-closed rather than retry storms."
+  ],
+  "proposed_hard_ceilings_for_1_2M_complete_curves": {
+    "development": 160000,
+    "gradient_updates_ceiling_accounting": 1350000,
+    "rationale": "1.2M committed + \u2265150k physical waste headroom based on observed ~78k failed + ~19k interrupted plus margin for four-reward switching; not a license to spend if clean.",
+    "reconstruction": 20000,
+    "train_probe": 1350000
+  },
+  "recovery_reserve": {
+    "note": "Separate researcher-authorized reserve only; automatic extension unsupported.",
+    "train_probe": 50000
+  },
+  "status": "PROPOSAL_NOT_AUTHORIZATION",
+  "why_prior_run_exceeded_authorized_physical_training": [
+    "Original train_probe ceiling 1,208,000 assumed near-clean 1.2M committed + small waste.",
+    "Measured failed_subset train_probe 78,196 plus interrupted_upper 19,424 from RAM/restart/BudgetExceeded retries.",
+    "Physical attempted training reached 1,228,196 before engineering ceiling rewrite to 1,250,000 (NONCOMPLIANT).",
+    "Candidate switching + restore reconstruction + mid-block failures were underestimated."
+  ]
+}

@@ -28,5 +28,11 @@
     "final": "sealed and unavailable"
   },
   "confirmatory_thresholds_frozen": false,
-  "freeze_payload_sha256": "40d9fa8d870e4d58fe883b3cda6f76bc759972af51d8715d7bb87b4070572c2a"
+  "freeze_payload_sha256": "9d8dfb37112bbf9551c367b2c2b2e873a60bfc7c13359dab3319540beea6a9bc",
+  "phase_2a_exploratory_authorized": true,
+  "phase_2a_protocol_freeze": "handover/phase_02/evidence/NATIVE_PROTOCOL_FREEZE.json",
+  "phase_2b_authorized": false,
+  "phase_3_plus_authorized": false,
+  "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "reconciliation_note": "Phase 1 engineering freeze retained; Phase 2A exploratory protocol is recorded separately without freezing confirmatory thresholds"
 }

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-13T00:18:36.146804+03:30",
+  "proposed": {
+    "train_env_seed": 4200000,
+    "development_panel_seed": 4300000
+  },
+  "effective": {
+    "train_env_seed": 4500000,
+    "development_panel_seed": 4900000,
+    "network_seed": 73001,
+    "learner_seed": 73002
+  },
+  "reason": "study_panels isolation rejects effective-seed overlap with existing registry train block h1-matched-outer-v2 (seed 4100000, 300001 resets \u21d2 span through ~4402000). Proposed 4200000/4300000 fall inside that span. Remapped to 4500000/4900000 to preserve independence without changing network/learner seeds.",
+  "network_learner_unchanged": true
+}

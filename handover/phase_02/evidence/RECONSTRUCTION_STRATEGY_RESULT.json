@@ -1,0 +1,32 @@
+{
+  "reconstruction_before_strategy_change_attempted": 1000,
+  "reconstruction_after_final": 1362,
+  "reconstruction_used_this_21k_process": 362,
+  "ceiling": 2000,
+  "remaining_reconstruction": 638,
+  "process_restarts": 1,
+  "resume_operations": 3,
+  "checkpoint_publications": 16,
+  "segment_rows_raw": [
+    {
+      "steps": 25000,
+      "recon": "186",
+      "pubs": "1",
+      "resume": "1"
+    },
+    {
+      "steps": 50000,
+      "recon": "11",
+      "pubs": "5",
+      "resume": "2"
+    },
+    {
+      "steps": 100000,
+      "recon": "165",
+      "pubs": "10",
+      "resume": "3"
+    }
+  ],
+  "persistent_training_eliminated_unnecessary_reconstruction": true,
+  "note": "Prior 1k-chunk strategy used 1000 recon across 16 resumes (~62.5/resume). Eval-boundary segments used 3 resumes and 362 recon for 21k→100k."
+}

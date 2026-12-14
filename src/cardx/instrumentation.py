@@ -72,22 +72,23 @@ def process_tree_rss_bytes() -> int | None:
                         members.add(pid)
                         changed = True
             total = 0
+            measured = 0
             PROCESS_QUERY_INFORMATION = 0x0400
             PROCESS_VM_READ = 0x0010
+            # Skip PIDs we cannot open (race with exit); do not fail the whole tree sum.
             for pid in members:
                 handle = kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, pid)
                 if not handle:
-                    return None
+                    continue
                 try:
                     counters = PROCESS_MEMORY_COUNTERS()
                     counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS)
                     if psapi.GetProcessMemoryInfo(ctypes.c_void_p(handle), ctypes.byref(counters), counters.cb):
                         total += int(counters.WorkingSetSize)
-                    else:
-                        return None
+                        measured += 1
                 finally:
                     kernel32.CloseHandle(handle)
-            return total
+            return total if measured else None
         finally:
             kernel32.CloseHandle(snap)
     except Exception:

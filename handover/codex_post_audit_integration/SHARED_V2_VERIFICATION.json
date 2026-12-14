@@ -1,0 +1,14 @@
+{
+  "status": "OFFLINE_AND_SYNTHETIC_PASS",
+  "checks": [
+    "real SharedReplayBuffer cache and reward round trip against synthetic base",
+    "hashes, cursor, reward ABI and donor",
+    "transplanted sidecar rejected",
+    "incomplete pending rollback retains previous link, failed bundle and diagnostic",
+    "immutable NumPy storage and event-aware factual identity"
+  ],
+  "production_path": "scripts/run_phase3c1_pilot.py -> recording.publish_checkpoint",
+  "uninterrupted_vs_restored_shared_sac": "NOT_VERIFIED",
+  "scientific_H1": "NO_GO",
+  "historical_missing_sidecars_created": 0
+}

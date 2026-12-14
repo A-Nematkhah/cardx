@@ -1,0 +1,21 @@
+{
+  "status": "INTERRUPTED_SEGMENT_SETTLED",
+  "settled_at": "2026-12-09T22:00:40.975247+03:30",
+  "attempt_id": "attempt-reward-b-unpaired-0001",
+  "used": {
+    "train_probe": 150000,
+    "development": 7628,
+    "reconstruction": 0
+  },
+  "committed": {
+    "train_probe": 150000,
+    "development": 7628,
+    "reconstruction": 0
+  },
+  "remaining": {
+    "train_probe": 150000,
+    "development": 16372,
+    "reconstruction": 2000
+  },
+  "wall_seconds_recorded": 3000.0
+}

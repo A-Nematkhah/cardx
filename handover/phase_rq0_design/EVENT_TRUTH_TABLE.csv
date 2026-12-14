@@ -1,0 +1,13 @@
+case,success,native_collision,geometric_overlap,timeout,terminated,truncated,unsafe_event,valid_under_current_env,notes,proposed_fixed_task,proposed_shaping
+normal_transition,0,0,0,0,0,0,0,1,else→0,0,F_progress if any
+success_without_unsafe,1,0,0,0,1,0,0,1,success_clean→+10,+10,0 (protected)
+native_collision_without_geo,0,1,0,0,1,0,1,1,unsafe precedence→-20,-20,0 (protected)
+geo_overlap_without_native,0,0,1,0,0,0,1,1,unsafe even if non-terminal→-20,-20,0 (protected)
+both_collision_flags,0,1,1,0,1,0,1,1,unsafe→-20,-20,0 (protected)
+timeout_without_unsafe,0,0,0,1,0,1,0,1,admin truncate; else→0,0,F_progress (not protected by default proposal)
+timeout_with_native_collision,0,1,0,1,0,0,1,0,INVALID under current env split: truncated requires timeout and not success/collided,n/a,n/a
+timeout_with_geo_only,0,0,1,1,0,0,1,1,TENSION: truncate uses info[collided] only; geo-only may truncate while unsafe_event true,design must unify fixed vs truncate,design must unify
+success_with_unsafe,1,1,0,0,1,0,1,1,unsafe precedence over success→-20,-20,0 (protected)
+success_with_timeout_flags,1,0,0,1,0,0,0,0,INVALID under current env: truncated requires timeout and NOT success,n/a,n/a
+terminated_and_truncated_both,0,0,0,1,1,1,0,0,INVALID: mutually exclusive in Gymnasium split,n/a,n/a
+unsafe_nonterminal_repeated,0,0,1,0,0,0,1,1,allowed if dynamics continue; each unsafe step -20,-20/step,0

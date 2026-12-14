@@ -1,0 +1,7 @@
+arm,event,checkpoint_step,physical_attempted_train,committed_train,active_wall_seconds,active_cpu_seconds,quality_status,wasted_train
+control,first_observed,250000,250000,250000,4614.297957899999,4543.296875,REACHED,0
+control,confirmed_consecutive,300000,300000,300000,5573.525612,5488.90625,REACHED,0
+control,final_300k,300000,300000,300000,5573.525612,5488.90625,REACHED,0
+treatment,first_observed,50000,50000,50000,920.8974541999996,908.8125,REACHED,0
+treatment,confirmed_consecutive,100000,100000,100000,1852.6562806000002,1828.171875,REACHED,0
+treatment,final_300k,300000,300000,300000,5801.893212099998,5721.625,REACHED,0

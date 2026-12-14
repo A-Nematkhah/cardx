@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-11T14:58:44.322261+03:30",
+  "files": [
+    {
+      "path": "H1_REPORT_FA.md",
+      "sha256": "6e833ca3a5b9ce099d1ec75bea444d15b45ef25280efb7013966415be6eef699"
+    },
+    {
+      "path": "H1_PROTOCOL_FREEZE.json",
+      "sha256": "4e698b518a99d45ba55478493a942a18237dfc37f6d782a3d14d017303b2caa5"
+    },
+    {
+      "path": "H1_VERIFICATION.json",
+      "sha256": "66fd6ef87753a50e60893fd57c7d2c755af6fa8a5f982ac04da0b7449c0ec514"
+    },
+    {
+      "path": "CONTROL_LEARNING_CURVES.csv",
+      "sha256": "83cf77856536010e9d7d2aab69c0c6bf207428ad3fc03fb5e9a608455cafeef5"
+    },
+    {
+      "path": "TREATMENT_LEARNING_CURVES.csv",
+      "sha256": "02d9f9239a58d1eadcd7cb42fd0a30bb3457ef5b06c237dcc37f5cbb5a8158e1"
+    },
+    {
+      "path": "EPISODE_RESULTS.csv",
+      "sha256": "dfe536aa66180d8081a7b23a95e7a0ca2f22ca45d80c8c23c4a5d421b3ee67d5"
+    },
+    {
+      "path": "SHARED_SAMPLING_DIAGNOSTICS.csv",
+      "sha256": "bb8844433a0dd476f2c6abe38cfa0ba1012e7596f2020d586dcae4e7f598c5f9"
+    },
+    {
+      "path": "COST_TO_QUALITY.csv",
+      "sha256": "5f9a9f1e665ebe9abb8238569049788e8c27ebf8bd8299256e98772e08dbaea0"
+    },
+    {
+      "path": "FIXED_BUDGET_COMPARISON.csv",
+      "sha256": "ca99bfe2a057483bc687b4e239d7f72061d54d951f86cec910d04f6b36481a8d"
+    },
+    {
+      "path": "RESOURCE_PROFILE.csv",
+      "sha256": "8602cb8622c23bf0cbc5f3e42e6d90a623d3ddb5a2b5492af5d1041344e7ae7e"
+    },
+    {
+      "path": "END_TO_END_COST_ANALYSIS.md",
+      "sha256": "dd33205d4ddae986a4b9d359fe7717368eac0cbcd081d0622146b20ae513ecc8"
+    },
+    {
+      "path": "AUTHORIZATION_RECEIPTS.json",
+      "sha256": "9ebd83ae50aaaa317e0f4f1604a6e0d69499e325c349082fcf689d659bb53128"
+    },
+    {
+      "path": "CHECKPOINT_INDEX.json",
+      "sha256": "54423db5625696eda2499524550da95b2f55d87bae41a65de7729c40f7c91ca7"
+    },
+    {
+      "path": "H1_SCIENTIFIC_DECISION.md",
+      "sha256": "494321738a9cb91c403ee2c60b750f56c28e8dc54b5187f43514ede540c4f8f2"
+    },
+    {
+      "path": "NEXT_EXPERIMENT_PROPOSAL.md",
+      "sha256": "0692fee69b17da713a399c9f06e7e87801b9d8d0f18a89c235fbcf77356a6d18"
+    },
+    {
+      "path": "AUTHORIZATION_CONTROL.json",
+      "sha256": "6508cc2e3c07213b588d7f91f7a81690281095cdbbc98353a38f805fcb979cd0"
+    },
+    {
+      "path": "AUTHORIZATION_TREATMENT.json",
+      "sha256": "9c3cd3895e17beeaba7f2f6b68fd3b552ec93fc4d5420285068a896eff9fe739"
+    },
+    {
+      "path": "CONTROL_INTERRUPTION.json",
+      "sha256": "73fee9af3311d50261e0aeeb9a722c31e050724a8f58e65519edc4d9acb9dc57"
+    },
+    {
+      "path": "CONTROL_LAUNCH.json",
+      "sha256": "f02808c3f0c155c1dd89143eebf654b00e444840ca82d3df39722a6397752189"
+    },
+    {
+      "path": "H1_CONFIG.json",
+      "sha256": "b10e2d79d44d5b8057caeaee7b69c516512b6a43697511c575bf501a7af16725"
+    },
+    {
+      "path": "H1_SCENARIO_REGISTRY.json",
+      "sha256": "9ae5903606ead8566970ad082379b2eeff478d8d6d21b14bf01c4719cd07a5f9"
+    },
+    {
+      "path": "../runs/h1/matched/attempt-control/run.json",
+      "sha256": "88cb9d04c8d249539d2fbf4c1e94a38aef5befadad1adba1163999f05ccfcd87"
+    },
+    {
+      "path": "../runs/h1/matched/attempt-control/init_fingerprint.json",
+      "sha256": "0a88858128cc3706d999b229c4c5886fa2433eec04765e4c53b3d1c4cc6dc07f"
+    },
+    {
+      "path": "../runs/h1/matched/attempt-control/budget/attempts.jsonl",
+      "sha256": "79a35e55af34741594afb083b17be26953c399d2109795d004ee5711929339cb"
+    },
+    {
+      "path": "../runs/h1/matched/attempt-control/transitions/manifest.json",
+      "sha256": "00d5529816fd8ef3cf49838d9cb6c5b0a19b73359426b86bb26bb0b3458438cf"
+    }
+  ],
+  "excluded_large_artifacts": []
+}

@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-13T03:43:23.947187+03:30",
+  "files": {
+    "EXECUTIVE_SUMMARY.md": {
+      "sha256": "e7a38fcc0e7243ebd40cb96e1cbc70ad3f1d3e0a2a63dccb5d2db78456bf5f59",
+      "bytes": 1398
+    },
+    "FROZEN_EXPERIMENT_PROTOCOL.md": {
+      "sha256": "24768cc766de824b85cd50406d1cbec647a8bdcf462bef0cdadbf109ec44ea63",
+      "bytes": 1992
+    },
+    "REWARD_AND_DONOR_IDENTITY.json": {
+      "sha256": "7aae6192cf1c39bbf553299d51a072367def0eebf868e1c076ad59ddb6316e98",
+      "bytes": 1024
+    },
+    "AUTHORIZATION_AND_RESOURCE_RECONCILIATION.json": {
+      "sha256": "23050908601fb45e8025ef8f1b11df8e005754a50e33d54c2182f54cb1f3105a",
+      "bytes": 8495
+    },
+    "MATCHED_INITIALIZATION_RECEIPTS.json": {
+      "sha256": "c21daebf294bddee1da91be844cc6bffbb1d9f7a117b238d1d94d5a3ce416a9f",
+      "bytes": 5887
+    },
+    "REWARD_C_LEARNING_CURVES.csv": {
+      "sha256": "8cf2288b16df68f3c6e701cdff3cd570384502611214f71344397b235f9e6818",
+      "bytes": 1984
+    },
+    "REWARD_C_EPISODE_EVALUATIONS.csv": {
+      "sha256": "80bb05fbb452786433054577538bef5c4e366a0b1519771287ed3f87534f5a61",
+      "bytes": 68901
+    },
+    "REWARD_C_COST_TO_QUALITY.csv": {
+      "sha256": "96753107c0c8f1165d43ee9a2fc1e77618faca5ff3bdad1ca444246cebce1b2d",
+      "bytes": 635
+    },
+    "SHARED_REPLAY_SAMPLING_DIAGNOSTICS.json": {
+      "sha256": "cda8f39ac7ac187644e416e3c84aa400931293e93c147e1357a1ad60c9985520",
+      "bytes": 1046
+    },
+    "REWARD_C_TRANSFER_AND_NEGATIVE_TRANSFER_ANALYSIS.md": {
+      "sha256": "9d1c82a8470a98ebb42320691ebb200eea7493a0edd1fadbeba9b46ff269ebee",
+      "bytes": 4747
+    },
+    "SAFETY_AND_STATISTICAL_LIMITATIONS.md": {
+      "sha256": "36aa34af837a57d5532654b0b1f80ba03e310872faaa1809c872795eeca1fc91",
+      "bytes": 578
+    },
+    "DONOR_INCLUSIVE_ECONOMICS.md": {
+      "sha256": "67b62a35abb87a9dea7d59900a819f0c6e356f14bb78a18c3aa4ada881e9ab1c",
+      "bytes": 1096
+    },
+    "CUMULATIVE_H1_EVIDENCE.md": {
+      "sha256": "b36c4871a93406bffe71bf2c68562624dfd304deda35c33e59d1770d3631c920",
+      "bytes": 381
+    },
+    "CHECKPOINT_AND_RECOVERY_RECEIPTS.json": {
+      "sha256": "86fdee6aa5b694c54b46591d08329cba6e03652f15786a91467c5079c1b2616b",
+      "bytes": 1986
+    },
+    "H2_AND_ARCHITECTURAL_IMPLICATIONS.md": {
+      "sha256": "6dbfc7b3aaf351c4812039fb760185ea46121d4d073acbaa0595693090b3a8e7",
+      "bytes": 483
+    },
+    "NEXT_RESEARCH_DECISION.md": {
+      "sha256": "0a685b2875dfaefc9734a882ca4559bf8a47a61a3067c774a656dd5bbf5c15ce",
+      "bytes": 4002
+    },
+    "figure_clean_success.png": {
+      "sha256": "bb276af47279f43d57c0dc3ce3365bc9bf17d9a249b52095e7eda16dfca31799",
+      "bytes": 51024
+    },
+    "figure_unsafe_rate.png": {
+      "sha256": "4d057a885ba3e804cee1e8b004198721cb38414d49901029e5839cad31a5f7fe",
+      "bytes": 58505
+    },
+    "figure_cumulative_interaction_cost.png": {
+      "sha256": "be99bdcc1d49d4cf0b2a76235af9c470eece87929584fe6bcfa31ecfa2e86db5",
+      "bytes": 53619
+    },
+    "figure_cumulative_active_wall.png": {
+      "sha256": "baa3972380deadc6913e865c4c7ee7bfd383efa37454547fcbb54fd4af93d562",
+      "bytes": 54822
+    },
+    "FIGURES_LEARNING_CURVES.md": {
+      "sha256": "18bf2ca49a0d9452a314e1d47b2069ffecfa51cc59b3d8fa38ed4753b67ce0c2",
+      "bytes": 343
+    }
+  },
+  "integrity_checks": {
+    "reward_c_sha_match": true,
+    "donor_digest_and_count": true,
+    "matched_init_fingerprints": true,
+    "shared_sampling_ratio_0_5": true,
+    "preflight": "PASS",
+    "both_arms_result_present": true
+  }
+}

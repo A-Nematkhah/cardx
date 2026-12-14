@@ -1,0 +1,19 @@
+{
+  "authorized_by": "user Phase 2A exact continuation from 21k",
+  "from_checkpoint_steps": 21000,
+  "remaining_interaction_caps_from_journal": true,
+  "new_active_wall_seconds": 7200,
+  "segment_targets": [
+    25000,
+    50000,
+    100000
+  ],
+  "skip_completed_eval": [
+    10000
+  ],
+  "wall_margin_seconds": 300,
+  "protocol_unchanged": "phase-02a-native-exploratory-v1",
+  "reconstruction_ceiling": 2000,
+  "no_budget_reset": true,
+  "strategy": "eval-boundary segments; one restore per train_until; in-segment checkpoint publish without restore"
+}

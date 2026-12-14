@@ -1,0 +1,11 @@
+{
+  "status": "AUTHORIZED",
+  "authorized_at": "2026-12-08T23:18:32.110398+03:30",
+  "authorized_by": "user continue (\u0627\u062f\u0627\u0645\u0647 \u0628\u062f\u0647)",
+  "train_probe_previous": 125000,
+  "train_probe_additional": 10656,
+  "train_probe_new_ceiling": 135656,
+  "counters_reset": false,
+  "scientific_protocol_unchanged": true,
+  "request": "handover/phase_03c1/BUDGET_EXTENSION_REQUEST.json"
+}

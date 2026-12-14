@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-09T13:26:49.146502+03:30",
+  "status": "PREFLIGHT_PASS_NO_SIM_SPEND",
+  "authorized_execution": false,
+  "identity_digest": {
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "configuration_sha256": "6d55d5a9ecc4fb021e14eaa01713f611343b10d883bc0314c4756b1dac1a6ae4",
+    "scenario_manifest_sha256": "88a0aa42ded1c9d5d2b8baf355cea0fc72ddfba38d80cfad0b36c3968faea229",
+    "runtime_source_sha256": "bd304bee3155d073c46c691ef05af08fa7ca3c5c283d4325bf5d31d56f09d905",
+    "runner_sha256": "dcad42cbba2f5a6aacf741bd21ad6752f87cc7c9df388241126ea5054256f252",
+    "scout_sha256": "b3205c0c9914fe63e2dc03433acd7dbc3c79635ef292f6764e731932a58fe49c",
+    "resources_sha256": "570ee4df04730ec567beb348c5d4076f11643d68cf444eb8d0b0493256810743"
+  }
+}

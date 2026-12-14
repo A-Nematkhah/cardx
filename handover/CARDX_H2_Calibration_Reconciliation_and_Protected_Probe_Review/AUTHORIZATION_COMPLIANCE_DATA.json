@@ -1,0 +1,86 @@
+{
+  "original_researcher_limits": {
+    "train_probe": 1208000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "original_total_physical_cap": 1360000,
+  "extended_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "budget_extension_artifact": "handover/phase_h2_shared_50k_calibration/BUDGET_EXTENSION.json",
+  "researcher_authorization_for_extension": {
+    "exists": false,
+    "unrelated_hits": [
+      "handover/phase_03c1/BUDGET_EXTENSION_AUTHORIZATION.json"
+    ],
+    "relevant_hits": [],
+    "classification": "NO_VALID_EXPLICIT_RESEARCHER_AUTHORIZATION_FOUND"
+  },
+  "why_rows_rewritten": "BudgetJournal validates that every reserve event's limits object equals the journal constructor limits. Raising train_probe mid-run therefore required rewriting all prior reserve.limits fields rather than an append-only extension event. This is an engineering mutation of the journal, not an authorized scientific ceiling increase.",
+  "pre_extension_journal": {
+    "source": "runs/h2/calibration/h2-shared-50k-cal-v1/budget/attempts.jsonl.pre_budget_ext_20261214_014158",
+    "n_settlements": 58,
+    "attempted": {
+      "train_probe": 1178196,
+      "development": 32803,
+      "reconstruction": 1231
+    },
+    "committed": {
+      "train_probe": 1150000,
+      "development": 32803,
+      "reconstruction": 1217
+    },
+    "remaining_vs_original_ceiling": {
+      "train_probe": 29804,
+      "development": 111197,
+      "reconstruction": 6769
+    },
+    "failed_subset_used": {
+      "train_probe": 78196,
+      "development": 0,
+      "reconstruction": 236
+    },
+    "exceeds_original_train_ceiling": false
+  },
+  "post_extension_journal": {
+    "attempted": {
+      "train_probe": 1228196,
+      "development": 34093,
+      "reconstruction": 1281
+    },
+    "committed": {
+      "train_probe": 1200000,
+      "development": 34093,
+      "reconstruction": 1267
+    },
+    "remaining": {
+      "train_probe": 21804,
+      "development": 109907,
+      "reconstruction": 6719
+    },
+    "failed_subset": {
+      "train_probe": 78196,
+      "development": 0,
+      "reconstruction": 236
+    },
+    "uncommitted_upper": {
+      "train_probe": 28196,
+      "development": 0,
+      "reconstruction": 14
+    },
+    "wall_seconds_sum_settlements": 25722.17030139643,
+    "n_settlements": 60
+  },
+  "live_authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+  "live_authorization_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "protocol_sha256": "h2-shared-50k-cal-v1",
+  "authorization_compliance": "NONCOMPLIANT",
+  "behavioral_evidence_validity_note": "Exceeding the authorized train_probe ceiling affects compliance accounting; it does not by itself invalidate observed evaluation episodes under the continuation contract if checkpoint/reward/seed identities remain consistent."
+}

@@ -1,0 +1,10 @@
+{
+  "goal_A_vs_B": true,
+  "safety_A_vs_B": true,
+  "fingerprints": {
+    "goal_A": "ce7f1ef8ed12a41986ba13169eee5fbc617554fb2a13cca6c8993368676bab8e",
+    "goal_B": "ce7f1ef8ed12a41986ba13169eee5fbc617554fb2a13cca6c8993368676bab8e",
+    "safety_A": "c80f18b796882b6660a216b39d701660311c384d54d76fabe1e0cebbb7988a90",
+    "safety_B": "c80f18b796882b6660a216b39d701660311c384d54d76fabe1e0cebbb7988a90"
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "document": "Proposal only. Not an authorization or executable manifest.",
+  "authorized": false,
+  "authorized_training": 0,
+  "authorized_updates": 0,
+  "authorized_transitions": 0,
+  "paid_calls": 0,
+  "limits_basis": "per fresh search unless specified. Independent ceilings. Stop on first exhausted dimension. No pooling.",
+  "host": {
+    "RAM_GiB": 16,
+    "workers": 1,
+    "CPU_threads": 1,
+    "min_free_RAM_GiB_before_launch": 6,
+    "min_free_disk_GiB_after_reservation": 12
+  },
+  "engineering_smoke": {
+    "planned_train": 1200,
+    "planned_updates": 900,
+    "physical_train_limit": 1800,
+    "physical_updates_limit": 1500,
+    "evaluation_interactions_limit": 2400,
+    "reconstruction_interactions_limit": 1600,
+    "physical_interactions_limit": 5800,
+    "active_wall_s_limit": 1800,
+    "CPU_s_limit": 2160,
+    "peak_process_tree_GiB_limit": 6,
+    "disk_GiB_limit": 3
+  },
+  "search": {
+    "calibration_uniform_no_lock": {
+      "planned_train": 1200000,
+      "planned_updates": 1199600,
+      "scientific_looks": 24,
+      "development_episodes": 480,
+      "verification_episodes_max": 0,
+      "evaluation_interactions_limit": 96000,
+      "reconstruction_interactions_limit": 5000,
+      "physical_train_limit": 1212000,
+      "physical_updates_limit": 1211600,
+      "physical_interactions_limit": 1313000,
+      "projected_active_wall_s_range": [
+        22800,
+        31200
+      ],
+      "active_wall_s_limit": 36000,
+      "CPU_s_limit": 43200,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "shadow_uniform_four_locks_max": {
+      "planned_train": 1200000,
+      "planned_updates": 1199600,
+      "scientific_looks": 24,
+      "development_episodes": 480,
+      "verification_episodes_max": 400,
+      "evaluation_interactions_limit": 176000,
+      "reconstruction_interactions_limit": 5000,
+      "physical_train_limit": 1212000,
+      "physical_updates_limit": 1211600,
+      "physical_interactions_limit": 1393000,
+      "projected_active_wall_s_range": [
+        22800,
+        31560
+      ],
+      "active_wall_s_limit": 37200,
+      "CPU_s_limit": 44640,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "A": {
+      "planned_train": 1200000,
+      "planned_updates": 1199600,
+      "scientific_looks": 24,
+      "development_episodes": 480,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 116000,
+      "reconstruction_interactions_limit": 5000,
+      "physical_train_limit": 1212000,
+      "physical_updates_limit": 1211600,
+      "physical_interactions_limit": 1333000,
+      "projected_active_wall_s_range": [
+        22800,
+        31290
+      ],
+      "active_wall_s_limit": 36300,
+      "CPU_s_limit": 43560,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "B": {
+      "planned_train": 700000,
+      "planned_updates": 699600,
+      "scientific_looks": 14,
+      "development_episodes": 280,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 76000,
+      "reconstruction_interactions_limit": 3000,
+      "physical_train_limit": 712000,
+      "physical_updates_limit": 711600,
+      "physical_interactions_limit": 791000,
+      "projected_active_wall_s_range": [
+        13300,
+        18290
+      ],
+      "active_wall_s_limit": 21300,
+      "CPU_s_limit": 25560,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "C": {
+      "planned_train": 950000,
+      "planned_updates": 949600,
+      "scientific_looks": 19,
+      "development_episodes": 380,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 96000,
+      "reconstruction_interactions_limit": 4000,
+      "physical_train_limit": 962000,
+      "physical_updates_limit": 961600,
+      "physical_interactions_limit": 1062000,
+      "projected_active_wall_s_range": [
+        18050,
+        24790
+      ],
+      "active_wall_s_limit": 28800,
+      "CPU_s_limit": 34560,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "D": {
+      "planned_train": 950000,
+      "planned_updates": 949600,
+      "scientific_looks": 19,
+      "development_episodes": 380,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 96000,
+      "reconstruction_interactions_limit": 4000,
+      "physical_train_limit": 962000,
+      "physical_updates_limit": 961600,
+      "physical_interactions_limit": 1062000,
+      "projected_active_wall_s_range": [
+        18050,
+        24790
+      ],
+      "active_wall_s_limit": 28800,
+      "CPU_s_limit": 34560,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "D_no_probe": {
+      "planned_train": 900000,
+      "planned_updates": 899600,
+      "scientific_looks": 18,
+      "development_episodes": 360,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 92000,
+      "reconstruction_interactions_limit": 3800,
+      "physical_train_limit": 912000,
+      "physical_updates_limit": 911600,
+      "physical_interactions_limit": 1007800,
+      "projected_active_wall_s_range": [
+        17100,
+        23490
+      ],
+      "active_wall_s_limit": 27300,
+      "CPU_s_limit": 32760,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "U3": {
+      "planned_train": 900000,
+      "planned_updates": 899700,
+      "scientific_looks": 18,
+      "development_episodes": 360,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 92000,
+      "reconstruction_interactions_limit": 3800,
+      "physical_train_limit": 912000,
+      "physical_updates_limit": 911700,
+      "physical_interactions_limit": 1007800,
+      "projected_active_wall_s_range": [
+        17100,
+        23490
+      ],
+      "active_wall_s_limit": 27300,
+      "CPU_s_limit": 32760,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    },
+    "RR19": {
+      "planned_train": 950000,
+      "planned_updates": 949600,
+      "scientific_looks": 19,
+      "development_episodes": 380,
+      "verification_episodes_max": 100,
+      "evaluation_interactions_limit": 96000,
+      "reconstruction_interactions_limit": 4000,
+      "physical_train_limit": 962000,
+      "physical_updates_limit": 961600,
+      "physical_interactions_limit": 1062000,
+      "projected_active_wall_s_range": [
+        18050,
+        24790
+      ],
+      "active_wall_s_limit": 28800,
+      "CPU_s_limit": 34560,
+      "peak_process_tree_GiB_limit": 6,
+      "disk_GiB_limit": 8
+    }
+  },
+  "plans": {
+    "minimum_exploratory": {
+      "units": {
+        "calibration_uniform_no_lock": 1
+      },
+      "planned_train": 1200000,
+      "planned_updates": 1199600,
+      "scientific_looks": 24,
+      "development_episodes": 480,
+      "verification_episodes_max": 0,
+      "evaluation_interactions_limit": 96000,
+      "reconstruction_interactions_limit": 5000,
+      "physical_train_limit": 1212000,
+      "physical_updates_limit": 1211600,
+      "physical_interactions_limit": 1313000,
+      "active_wall_s_limit": 36000,
+      "CPU_s_limit": 43200,
+      "disk_GiB_limit": 8,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "recommended_calibration": {
+      "units": {
+        "calibration_uniform_no_lock": 2
+      },
+      "planned_train": 2400000,
+      "planned_updates": 2399200,
+      "scientific_looks": 48,
+      "development_episodes": 960,
+      "verification_episodes_max": 0,
+      "evaluation_interactions_limit": 192000,
+      "reconstruction_interactions_limit": 10000,
+      "physical_train_limit": 2424000,
+      "physical_updates_limit": 2423200,
+      "physical_interactions_limit": 2626000,
+      "active_wall_s_limit": 72000,
+      "CPU_s_limit": 86400,
+      "disk_GiB_limit": 16,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "independent_shadow": {
+      "units": {
+        "shadow_uniform_four_locks_max": 1
+      },
+      "planned_train": 1200000,
+      "planned_updates": 1199600,
+      "scientific_looks": 24,
+      "development_episodes": 480,
+      "verification_episodes_max": 400,
+      "evaluation_interactions_limit": 176000,
+      "reconstruction_interactions_limit": 5000,
+      "physical_train_limit": 1212000,
+      "physical_updates_limit": 1211600,
+      "physical_interactions_limit": 1393000,
+      "active_wall_s_limit": 37200,
+      "CPU_s_limit": 44640,
+      "disk_GiB_limit": 8,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "limited_paired_pilot": {
+      "units": {
+        "A": 1,
+        "D": 1
+      },
+      "planned_train": 2150000,
+      "planned_updates": 2149200,
+      "scientific_looks": 43,
+      "development_episodes": 860,
+      "verification_episodes_max": 200,
+      "evaluation_interactions_limit": 212000,
+      "reconstruction_interactions_limit": 9000,
+      "physical_train_limit": 2174000,
+      "physical_updates_limit": 2173200,
+      "physical_interactions_limit": 2395000,
+      "active_wall_s_limit": 65100,
+      "CPU_s_limit": 78120,
+      "disk_GiB_limit": 16,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "four_way_if_individually_executed": {
+      "units": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "planned_train": 3800000,
+      "planned_updates": 3798400,
+      "scientific_looks": 76,
+      "development_episodes": 1520,
+      "verification_episodes_max": 400,
+      "evaluation_interactions_limit": 384000,
+      "reconstruction_interactions_limit": 16000,
+      "physical_train_limit": 3848000,
+      "physical_updates_limit": 3846400,
+      "physical_interactions_limit": 4248000,
+      "active_wall_s_limit": 115200,
+      "CPU_s_limit": 138240,
+      "disk_GiB_limit": 32,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "validation_14_pairs": {
+      "units": {
+        "A": 14,
+        "D": 14
+      },
+      "planned_train": 30100000,
+      "planned_updates": 30088800,
+      "scientific_looks": 602,
+      "development_episodes": 12040,
+      "verification_episodes_max": 2800,
+      "evaluation_interactions_limit": 2968000,
+      "reconstruction_interactions_limit": 126000,
+      "physical_train_limit": 30436000,
+      "physical_updates_limit": 30424800,
+      "physical_interactions_limit": 33530000,
+      "active_wall_s_limit": 911400,
+      "CPU_s_limit": 1093680,
+      "disk_GiB_limit": 224,
+      "peak_process_tree_GiB_limit": 6
+    },
+    "confirmation_example_32_pairs": {
+      "units": {
+        "A": 32,
+        "D": 32
+      },
+      "planned_train": 68800000,
+      "planned_updates": 68774400,
+      "scientific_looks": 1376,
+      "development_episodes": 27520,
+      "verification_episodes_max": 6400,
+      "evaluation_interactions_limit": 6784000,
+      "reconstruction_interactions_limit": 288000,
+      "physical_train_limit": 69568000,
+      "physical_updates_limit": 69542400,
+      "physical_interactions_limit": 76640000,
+      "active_wall_s_limit": 2083200,
+      "CPU_s_limit": 2499840,
+      "disk_GiB_limit": 512,
+      "peak_process_tree_GiB_limit": 6
+    }
+  },
+  "additional_limits": {
+    "offline_replay_one_group": {
+      "wall_s": 300,
+      "CPU_s": 360,
+      "disk_GiB": 0.25,
+      "peak_GiB": 1,
+      "interactions": 0,
+      "updates": 0
+    },
+    "conservative_liability": "same ceilings as physical. Include interrupted and unreconciled charges. Do not net lost work against useful work."
+  }
+}

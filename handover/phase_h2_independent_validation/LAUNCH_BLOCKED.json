@@ -1,0 +1,29 @@
+{
+  "reason": "RESOURCE_OR_PREFLIGHT_BLOCKER",
+  "blockers": [
+    "RESOURCE_ADMISSION_FAILED",
+    "INSUFFICIENT_FREE_DISK:30361321472<50000000000"
+  ],
+  "resource_admission": {
+    "checks": {
+      "ram_available_ok": true,
+      "disk_free_ok": false,
+      "train_ceiling_ok": true,
+      "donor_digest_ok": true
+    },
+    "available_ram_bytes": 6009491456,
+    "working_set_bytes": 1132994560,
+    "free_disk_bytes": 30361321472,
+    "required_ram_bytes": 3221225472,
+    "required_disk_bytes": 50000000000,
+    "passed": false
+  },
+  "auth_checks_passed": true,
+  "seeds_frozen": {
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "validation_seed": 8314500
+  },
+  "authorization_sha256": "cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90"
+}

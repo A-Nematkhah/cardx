@@ -1,0 +1,137 @@
+{
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "audit_three_way_compare": [
+    {
+      "path": "research/master_plan/EXPERIMENT_REGISTER.csv",
+      "before_sha256": "f33aa7e55502115012a387f0a703534f0dab7a461df38b9b08fe7ce06ec240a0",
+      "integrated_sha256": "d8ed15323c859332b84ea91af8925c5858bdfe2f3e4d3f09897bba0615be9ed2"
+    },
+    {
+      "path": "research/master_plan/NEXT_ACTION.md",
+      "before_sha256": "23930a3e86ba49f1f7acd33dc3ac6a9ef2f32bbb65c6958c8b8cd875594cb427",
+      "integrated_sha256": "395d86bc41edd025d13c9c064b89ddb7738daa3b099756656b42e2ea66f234bb"
+    },
+    {
+      "path": "research/master_plan/PROJECT_STATE.json",
+      "before_sha256": "a675a5f9e3dc8a4cc3f4cc07288d5fda6c955f6ebe5f22efc4316d133454a5a1",
+      "integrated_sha256": "06c0516007be2e62e94709c2d5237fd9a1a8763a7fe0e26bfe5216d068d82a1e"
+    },
+    {
+      "path": "research/master_plan/RESOURCE_LEDGER.jsonl",
+      "before_sha256": "9fe1a854a8e8a5d724f945b7c118dc4b8d398c0cbf9e82bc9510a85b864d9af4",
+      "integrated_sha256": "63338c8cbcbb660016320193258ab73eb565fb1601ac7b59fc8af9ae77526581"
+    },
+    {
+      "path": "scripts/run_rq2_300k_scout.py",
+      "before_sha256": "1bdcde5132050129b9af1aebb8440069de3c4c1021a56700bbc3347dff5a4511",
+      "integrated_sha256": "5a15bdaf5d1723f48d968234642d816483df8ebf4f947831ed213e7f74b7935a",
+      "audit_reference": {
+        "path": "scripts/run_rq2_300k_scout.py",
+        "before_sha256": "37a5bcfc1d8b9bb8310c93b398c0face6f97d27d2afeed8d5fd88fce58837284",
+        "isolated_after_sha256": "14018ef23ce34fd9678a2d3042db03a0874eeded5e5403a428f14aa482570e97",
+        "main_workspace_sha256_at_packaging": "1bdcde5132050129b9af1aebb8440069de3c4c1021a56700bbc3347dff5a4511"
+      }
+    },
+    {
+      "path": "src/cardx/checkpoint.py",
+      "before_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+      "integrated_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d"
+    },
+    {
+      "path": "src/cardx/experience/bank.py",
+      "before_sha256": "0a6ccb5820a4862eb58460888c65edf0eaa96fbbc2ae794cf4b304b82e66953e",
+      "integrated_sha256": "49f93664dab600ba824a15780d2c5e779135859de02611f1bef8956cadb27bae",
+      "audit_reference": {
+        "path": "src/cardx/experience/bank.py",
+        "before_sha256": "0a6ccb5820a4862eb58460888c65edf0eaa96fbbc2ae794cf4b304b82e66953e",
+        "isolated_after_sha256": "49f93664dab600ba824a15780d2c5e779135859de02611f1bef8956cadb27bae",
+        "main_workspace_sha256_at_packaging": "0a6ccb5820a4862eb58460888c65edf0eaa96fbbc2ae794cf4b304b82e66953e"
+      }
+    },
+    {
+      "path": "src/cardx/experience/checkpoint_ext.py",
+      "before_sha256": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8",
+      "integrated_sha256": "ab59dc408a68e0356b617e300201501bf0618741ce0af2f1dbfe5c2cde647a7a",
+      "audit_reference": {
+        "path": "src/cardx/experience/checkpoint_ext.py",
+        "before_sha256": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8",
+        "isolated_after_sha256": "b5f1d1aa6875bcf820f745858e77d4d1e042d250b337dd2664edf133f183f4ca",
+        "main_workspace_sha256_at_packaging": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8"
+      }
+    },
+    {
+      "path": "src/cardx/files.py",
+      "before_sha256": "70514aed7d718ebc51c4beec3c0528e86337d2b51c8f66e6fcda1f84ba781d33",
+      "integrated_sha256": "0d6607a1478f50ae8bb8e3e4b2715c9317c307ec89a81ca09cb0d83ff9bd6eba",
+      "audit_reference": {
+        "path": "src/cardx/files.py",
+        "before_sha256": "f43709f5937088bc1f56fbff0160f0f49b8c0595842e89ee6f709b7eae5754f6",
+        "isolated_after_sha256": "63aad0d630ca59e762d7f87c6a93d80a9d0090282aa1a0057f2e52b67d3a36c4",
+        "main_workspace_sha256_at_packaging": "70514aed7d718ebc51c4beec3c0528e86337d2b51c8f66e6fcda1f84ba781d33"
+      }
+    },
+    {
+      "path": "src/cardx/instrumentation.py",
+      "before_sha256": "3e68df18385ce01e5403a3703ec1fb6bc58acbe82ee7fff27ecd830ba39f42d4",
+      "integrated_sha256": "8070bcda500601d406ac4729a79ade4b301868b04ed41e6f99633e3540dfe479"
+    },
+    {
+      "path": "src/cardx/recording.py",
+      "before_sha256": "efdf5915b5cba354f213c51bd95a62bfdfb4fd76cb2e3de7d0c625059525ab36",
+      "integrated_sha256": "30d4d0bad766c953b53dbd7afde33f143685c2c76097ca40e1d4bd85c8f9fdf2",
+      "audit_reference": {
+        "path": "src/cardx/recording.py",
+        "before_sha256": "efdf5915b5cba354f213c51bd95a62bfdfb4fd76cb2e3de7d0c625059525ab36",
+        "isolated_after_sha256": "c4b9dfdbf3b6bfecbb071fab00c18ba458b87fadbab24e5214554f6a8ee62c31",
+        "main_workspace_sha256_at_packaging": "efdf5915b5cba354f213c51bd95a62bfdfb4fd76cb2e3de7d0c625059525ab36"
+      }
+    },
+    {
+      "path": "src/cardx/resources.py",
+      "before_sha256": "d3667625f32287840b0b6fd58486dcac9352fa0534eaff58e8961e445743aef4",
+      "integrated_sha256": "39f84f516e115d97ffa4a344e216871ec3e87760c010a7fbe1c378b601e70373"
+    },
+    {
+      "path": "src/cardx/run.py",
+      "before_sha256": "c7f3aa0e5811e35e485d8a2ca44464836011ced49b81e4fbfb37aa5f262a1a7e",
+      "integrated_sha256": "8c137ac11d3d661c84fbf6375afb7f81c1567eb3270361fb53bb536ec85a02cf"
+    },
+    {
+      "path": "src/cardx/scenarios.py",
+      "before_sha256": "51e2faf9730eb9fd849ff8aff2406af2554c3459e2ae6d5867bde25fa4118ab1",
+      "integrated_sha256": "6b30ed9102f750dce3ca5a194756481fc63192cf3c7e78db858e0187288ba6d5"
+    },
+    {
+      "path": "src/cardx/scout.py",
+      "before_sha256": null,
+      "integrated_sha256": "0122f474a9bbf11007647a59b68328e5389353a0bf0618a50fc924399bdd7175"
+    },
+    {
+      "path": "src/cardx/transitions.py",
+      "before_sha256": "5a035cfeb535250d3a69a3f9dcabcbe13f9e960c00832b1b41519acdd18270cf",
+      "integrated_sha256": "cda48d3ae34485a5c3a68e74b42a28fb4dc7e2781b22d6764ee41abc414da7c9"
+    },
+    {
+      "path": "tests/test_post_audit_publication.py",
+      "before_sha256": null,
+      "integrated_sha256": "7ca3acf26cf6e25ce7fbe0ff5366c3b54a5193204e2c4c3905aad1d72c25a351"
+    },
+    {
+      "path": "tests/test_post_audit_scout.py",
+      "before_sha256": null,
+      "integrated_sha256": "855ecd6c78fda2dca873109809fb00d995717c83c10948c0e37b7aa00f9ea68e"
+    },
+    {
+      "path": "tests/test_post_audit_shared.py",
+      "before_sha256": null,
+      "integrated_sha256": "6c2ab158714efe4bdf33253b287a41a63450d9be4df9c76899a2f5d4fea3246e"
+    },
+    {
+      "path": "tests/test_shared_experience.py",
+      "before_sha256": "9c3422b2b9305ffee9345570a6a2be190040ffcf2353bd0c5ac36cc6f1b74ba8",
+      "integrated_sha256": "040c908fc049b3c248efc898b5ac071d00118a01169ec6bb30f79753fae8b17a"
+    }
+  ],
+  "close_boundary": "WAIT_AT_POST_AUDIT_INTEGRATION_REVIEW_BOUNDARY",
+  "historical_source_identity_rewritten": false
+}

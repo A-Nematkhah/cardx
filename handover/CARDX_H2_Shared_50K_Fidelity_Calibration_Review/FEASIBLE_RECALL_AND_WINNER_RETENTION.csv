@@ -1,0 +1,6 @@
+fidelity,reference_winner,winner_rank_at_fidelity,feasible_set_at_fidelity,feasible_set_at_H,false_early_elimination_of_feasible,false_early_acceptance
+50000,R_B,3,"[""R_A"", ""R_B"", ""R_C"", ""R_E""]","[""R_A"", ""R_B"", ""R_C"", ""R_E""]",[],[]
+100000,R_B,2,"[""R_A"", ""R_B""]","[""R_A"", ""R_B"", ""R_C"", ""R_E""]","[""R_C"", ""R_E""]",[]
+150000,R_B,3,"[""R_C""]","[""R_A"", ""R_B"", ""R_C"", ""R_E""]","[""R_A"", ""R_B"", ""R_E""]",[]
+200000,R_B,4,"[""R_C"", ""R_E""]","[""R_A"", ""R_B"", ""R_C"", ""R_E""]","[""R_A"", ""R_B""]",[]
+250000,R_B,3,"[""R_C""]","[""R_A"", ""R_B"", ""R_C"", ""R_E""]","[""R_A"", ""R_B"", ""R_E""]",[]

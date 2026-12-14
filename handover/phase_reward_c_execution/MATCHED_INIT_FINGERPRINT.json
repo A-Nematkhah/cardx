@@ -1,0 +1,7 @@
+{
+  "reference_arm": "control",
+  "parameters": "7cbb2f0397222fc918fca232004351414d94a515303659c1fc9610dd8afb7259",
+  "control_parameters": "7cbb2f0397222fc918fca232004351414d94a515303659c1fc9610dd8afb7259",
+  "network_seed": 73001,
+  "learner_seed": 73002
+}

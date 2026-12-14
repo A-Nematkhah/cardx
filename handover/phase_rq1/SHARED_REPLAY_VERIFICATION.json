@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "amended_at": "2026-12-09T10:19:00+03:30",
+  "gradient_batches_with_shared": 28,
+  "incomplete_rejected": true,
+  "publication_complete_marker": true,
+  "bank_event_columns": true,
+  "actual_shared_samples_in_gradient": true,
+  "go": false,
+  "decision": "CONDITIONAL_GO_ENGINEERING_PARTIAL",
+  "correction": "Shared samples reached gradients and basic sidecar publish/restore advancement were shown; not exact equality vs uninterrupted training; hash/identity binding incomplete.",
+  "blocks_standalone_rq2": false,
+  "mandatory_before_h1_requalification": true,
+  "raw_evidence_preserved": true
+}

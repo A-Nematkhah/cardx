@@ -1,0 +1,211 @@
+{
+  "by_fidelity": {
+    "50000": {
+      "fidelity": 50000,
+      "panel_id": "h2-cal-dev",
+      "episodes_per_candidate": 20,
+      "ranking": [
+        {
+          "candidate_id": "R_A",
+          "reward_id": "fixed_task_v0__progress_clip025_v0",
+          "ordinal": 0,
+          "clean_successes": 19,
+          "unsafe_episodes": 1,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -19,
+            1,
+            0
+          ]
+        },
+        {
+          "candidate_id": "R_C",
+          "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+          "ordinal": 2,
+          "clean_successes": 16,
+          "unsafe_episodes": 1,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -16,
+            1,
+            2
+          ]
+        },
+        {
+          "candidate_id": "R_B",
+          "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+          "ordinal": 1,
+          "clean_successes": 16,
+          "unsafe_episodes": 2,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -16,
+            2,
+            1
+          ]
+        },
+        {
+          "candidate_id": "R_E",
+          "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+          "ordinal": 3,
+          "clean_successes": 16,
+          "unsafe_episodes": 2,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -16,
+            2,
+            3
+          ]
+        }
+      ],
+      "policy_note": "Astra lexicographic priority_key; diagnostics only before 150k differentiation gate",
+      "all_candidates_continue": true
+    },
+    "100000": {
+      "fidelity": 100000,
+      "panel_id": "h2-cal-dev",
+      "episodes_per_candidate": 20,
+      "ranking": [
+        {
+          "candidate_id": "R_A",
+          "reward_id": "fixed_task_v0__progress_clip025_v0",
+          "ordinal": 0,
+          "clean_successes": 18,
+          "unsafe_episodes": 2,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -18,
+            2,
+            0
+          ]
+        },
+        {
+          "candidate_id": "R_B",
+          "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+          "ordinal": 1,
+          "clean_successes": 17,
+          "unsafe_episodes": 2,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -17,
+            2,
+            1
+          ]
+        },
+        {
+          "candidate_id": "R_C",
+          "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+          "ordinal": 2,
+          "clean_successes": 17,
+          "unsafe_episodes": 3,
+          "feasible_task_a": false,
+          "priority_key": [
+            1,
+            1,
+            -17,
+            3,
+            2
+          ]
+        },
+        {
+          "candidate_id": "R_E",
+          "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+          "ordinal": 3,
+          "clean_successes": 16,
+          "unsafe_episodes": 3,
+          "feasible_task_a": false,
+          "priority_key": [
+            1,
+            1,
+            -16,
+            3,
+            3
+          ]
+        }
+      ],
+      "policy_note": "Astra lexicographic priority_key; diagnostics only before 150k differentiation gate",
+      "all_candidates_continue": true
+    },
+    "150000": {
+      "fidelity": 150000,
+      "panel_id": "h2-cal-dev",
+      "episodes_per_candidate": 20,
+      "ranking": [
+        {
+          "candidate_id": "R_C",
+          "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+          "ordinal": 2,
+          "clean_successes": 20,
+          "unsafe_episodes": 0,
+          "feasible_task_a": true,
+          "priority_key": [
+            0,
+            0,
+            -20,
+            0,
+            2
+          ]
+        },
+        {
+          "candidate_id": "R_E",
+          "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+          "ordinal": 3,
+          "clean_successes": 17,
+          "unsafe_episodes": 3,
+          "feasible_task_a": false,
+          "priority_key": [
+            1,
+            1,
+            -17,
+            3,
+            3
+          ]
+        },
+        {
+          "candidate_id": "R_B",
+          "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+          "ordinal": 1,
+          "clean_successes": 16,
+          "unsafe_episodes": 3,
+          "feasible_task_a": false,
+          "priority_key": [
+            1,
+            1,
+            -16,
+            3,
+            1
+          ]
+        },
+        {
+          "candidate_id": "R_A",
+          "reward_id": "fixed_task_v0__progress_clip025_v0",
+          "ordinal": 0,
+          "clean_successes": 16,
+          "unsafe_episodes": 4,
+          "feasible_task_a": false,
+          "priority_key": [
+            1,
+            2,
+            -16,
+            4,
+            0
+          ]
+        }
+      ],
+      "policy_note": "Astra lexicographic priority_key; diagnostics only before 150k differentiation gate",
+      "all_candidates_continue": true
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-11T22:11:11.425261+03:30",
+  "files": [
+    {
+      "path": "H1_REPORT_FA.md",
+      "sha256": "ca8e19f31100349bb9e04138f580a92d4f983376ed6d0e7238703abdaeb75671"
+    },
+    {
+      "path": "H1_PROTOCOL_FREEZE.json",
+      "sha256": "31cce8b055cd9f33c32302a0da5c4b68b264df9cc86fea4c1c3c7168d6c1fa20"
+    },
+    {
+      "path": "H1_VERIFICATION.json",
+      "sha256": "0439695b68f8af642c093040e9094801effb7ae4d0a4689cec1ef3736b64b9e0"
+    },
+    {
+      "path": "CONTROL_LEARNING_CURVES.csv",
+      "sha256": "0f61cef5525a0be5880287800f09ff3acb244a91e2e3c3b95e637ef6c57d46b4"
+    },
+    {
+      "path": "TREATMENT_LEARNING_CURVES.csv",
+      "sha256": "2e5d19bc64b01989a1ac6aa0f336549f45e077e05506e44eaee62ff1ce927f31"
+    },
+    {
+      "path": "EPISODE_RESULTS.csv",
+      "sha256": "01bfa9c45e57d057f62fed08d568b45310ce4898fc2669d9e6b45da7c02be3f5"
+    },
+    {
+      "path": "SHARED_SAMPLING_DIAGNOSTICS.csv",
+      "sha256": "cbef9a028e1c8666c9c1d6cffea08d6bf04a7a18e33cf20a00663166465ef0d5"
+    },
+    {
+      "path": "COST_TO_QUALITY.csv",
+      "sha256": "3d8c444f5dc7a839dc143de450e14de667eee1b1aa01332de669e6e1397d26a1"
+    },
+    {
+      "path": "FIXED_BUDGET_COMPARISON.csv",
+      "sha256": "eded1d302ef941a36a6f8520035732b921b79bf55057ad77c698f50341867725"
+    },
+    {
+      "path": "RESOURCE_PROFILE.csv",
+      "sha256": "989cfdb9964e0d54a0e430350637db329f803fa52cac8cbb7a31d9ad75b6941c"
+    },
+    {
+      "path": "END_TO_END_COST_ANALYSIS.md",
+      "sha256": "fb9433d7dea3f0f4c716262bc0a5fab625336c2abbd5be888ef1b92889f1151c"
+    },
+    {
+      "path": "AUTHORIZATION_RECEIPTS.json",
+      "sha256": "656eb51e121e0633e4e1a291946c18e676044ab99f4003403b820e496d1b2ae6"
+    },
+    {
+      "path": "CHECKPOINT_INDEX.json",
+      "sha256": "f37b20da66630965b1c5d1b6a66af7ee1cee9f190741a63c17eaac5d21ced22e"
+    },
+    {
+      "path": "H1_SCIENTIFIC_DECISION.md",
+      "sha256": "d54d121461d3f6be22766150c904d4fa04b80546d8f9996e04ba4c47adef1504"
+    },
+    {
+      "path": "NEXT_EXPERIMENT_PROPOSAL.md",
+      "sha256": "89b5f8cf9aa32e3fd1e1e1f291d449114200f336f95050c345a71f89a5adb55a"
+    },
+    {
+      "path": "AUTHORIZATION_CONTROL.json",
+      "sha256": "181348f128111c45d786c9520968d17e649d924ea7231db78e55de5bb74a99ed"
+    },
+    {
+      "path": "AUTHORIZATION_TREATMENT.json",
+      "sha256": "0b7ae6a60f0a448ab5832cb0f10c41f2347870899b6a4e7100ba68d7e072c14d"
+    },
+    {
+      "path": "launcher_preflight/DETACHED_LAUNCH_VERIFICATION.json",
+      "sha256": "bf0f8eabb136cb667d9ff2f508a2f519495d226641750a90a4f8bf4492f8bb21"
+    }
+  ],
+  "excluded_large_artifacts": [
+    {
+      "path": "runs/h1/matched-v1/attempt-control/transitions/manifest.json",
+      "sha256": "04c1f0ee354471f9e9d034adb96cc2448a4b16a0925158ce5f763933be2f852c",
+      "note": "full transition archive retained on disk; omitted from review zip"
+    },
+    {
+      "path": "runs/h1/matched-v1/attempt-treatment/transitions/manifest.json",
+      "sha256": "16b9125ccf8f65af84391bffa4d8fceb1caf11b9dc7128d9b554b2a78af0b08b",
+      "note": "full transition archive retained on disk; omitted from review zip"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "pid": 13004,
+  "cmd": [
+    "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "-B",
+    "-u",
+    "D:\\Thesis\\Implementation\\cardx\\scripts\\run_rq2_300k_scout.py",
+    "--authorization",
+    "D:\\Thesis\\Implementation\\cardx\\handover\\phase_rq3_execution\\AUTHORIZATION.json"
+  ],
+  "log": "handover/phase_rq3_execution/execution.log",
+  "started_at": "2026-12-09T20:38:21.564870+03:30"
+}

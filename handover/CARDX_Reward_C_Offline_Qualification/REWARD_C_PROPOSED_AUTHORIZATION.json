@@ -1,0 +1,68 @@
+{
+  "status": "PROPOSAL_NOT_AUTHORIZED",
+  "experiment_id": "h1-reward-c-two-arm-v0",
+  "reward": {
+    "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+    "abi": "event_aware_v1"
+  },
+  "arms": {
+    "O_control": {
+      "shared_ratio": 0.0,
+      "donor": null
+    },
+    "F_treatment": {
+      "shared_ratio": 0.5,
+      "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "donor_archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions"
+    }
+  },
+  "matching": {
+    "network_seed": 73001,
+    "learner_seed": 73002,
+    "train_member": "h1-reward-c-outer-v0",
+    "train_env_seed": 4200000,
+    "development_panel_id": "reward-c-dev",
+    "development_panel_seed": 4300000,
+    "sac_profile": "legacy"
+  },
+  "ceilings_proposed_not_authorized": {
+    "committed_train_probe_total": 600000,
+    "physical_train_probe_ceiling_total": 604000,
+    "development_interactions_ceiling_total": 72000,
+    "reconstruction_ceiling_total": 4000,
+    "physical_interactions_all_roles_ceiling_total": 680000,
+    "sac_gradient_update_ceiling_total": 604000,
+    "active_wall_minutes_hard_total": 360,
+    "per_arm": {
+      "committed_train": 300000,
+      "physical_train": 302000,
+      "recovery_waste_allowance": 2000,
+      "development": 36000,
+      "reconstruction": 2000,
+      "updates_ceiling": 302000,
+      "wall_minutes_hard": 180
+    }
+  },
+  "checkpoint_policy": {
+    "recovery_every": 10000,
+    "scientific_eval_every": 50000,
+    "waste_allowance_per_arm": 2000,
+    "hard_termination_rule": "If a hard kill/crash would require charging more than the remaining waste allowance to resume, FAIL CLOSED: do not resume beyond the authorized physical ceiling. Durable exact continuation from the last verified bundle is allowed only when remaining dual-ceiling budget covers accounted loss. No major checkpoint-system redesign."
+  },
+  "historical_not_in_this_auth": {
+    "rq2_donor_train": 300000,
+    "rq2_donor_wall_s": 5775.746458499998,
+    "note": "Donor not retrained; counterfactual only"
+  },
+  "runner_contract_validation": {
+    "legacy_sac_profile": true,
+    "h1_style_dual_ceiling_compatible": true,
+    "development_ceiling_note": "36000/arm exceeds historical H1 measured development (~9–16k) and covers 6x20 looks with headroom under a 200-step/episode planning cap.",
+    "recovery_10k_vs_waste_2k": "Resolved by fail-closed resume policy; waste allowance not raised to 10000."
+  },
+  "llm_api_calls": 0,
+  "final_held_out_access": false,
+  "donor_retraining": false,
+  "optional_60_episode_panel": false
+}

@@ -1,0 +1,103 @@
+{
+  "canonical_full_path": "handover/phase_h1_h2_live_engineering_qualification/REFERENCE_STATE_FINGERPRINTS.json",
+  "run_paths": {
+    "2000": "runs/h2/smoke/h2-shared-switching-smoke-v1/candidates/R_A/state_fingerprint_000000002000.json",
+    "4000": "runs/h2/smoke/h2-shared-switching-smoke-v1/candidates/R_A/state_fingerprint_000000004000.json"
+  },
+  "fingerprints_slim": {
+    "2000": {
+      "parameters": "c436bc52d187d882c4515698b384f6116bc8cb6e0b5477b32dc276ea5c8bab8e",
+      "actor": "719b0f15d637bc1f1a6ef988c9491e7e0c16771c5f3d8eb497221a769a592a28",
+      "critic": "831cb5f7bc70eab1e83dc151cd6d848cb2dc39ea0720d232af26dd6f61f49e27",
+      "critic_target": "2f674b3263a612a0b523391a617e743c1ffb90dc42ae61831cfbd971a388d620",
+      "actor_optimizer": "dd988794f09fad6d2dc61451b49a8a9e32c3b770342bed089f24812db1047e9e",
+      "critic_optimizer": "578843f4f1ceab0d6be3fcda4f28f39f0d7b4d517d0effd68cd2e04881662870",
+      "log_ent_coef": "c1ec3df1b48bedc5909cb69ddc1ea918193f08c2659258342a6190b448e078bf",
+      "ent_coef_optimizer": "0486f7f415397492a98cb9e13da46b1c0f4e1baed7ed4b2aebd56adb9f7574e1",
+      "learning_starts": 100,
+      "schedule_horizon": 4000,
+      "num_timesteps": 2000,
+      "n_updates": 1900,
+      "own_replay": "88dc4548770c03528a4620b22894dffc1a81cff78a695b2b29ec0abef43383ee",
+      "replay_pos": 2000,
+      "replay_full": false,
+      "learner_rng": "9a92dd1ede7b5244fbb380a2933e6aa231af04ffc0d42a5f9857f7ca7c2200e6",
+      "simulator": "cbce4907d6915fab8750a91f03ced4daf3d439a236e31c8d743cc4f082149075",
+      "last_obs": "19c827d8e61ed0b7022476582cbc9cd5a6eeca66b1d470d5ff5c45d9420ba884",
+      "space_rng": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127",
+      "shared_adapter_summary": {
+        "shared_ratio": 0.5,
+        "bank_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+        "gradient_batches_with_shared": 1900,
+        "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+        "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+        "sampler_stats": {
+          "configured_shared_ratio": 0.5,
+          "requested_batches": 1900,
+          "requested_samples": 486400,
+          "own_samples": 243200,
+          "shared_samples": 243200,
+          "fallback_own_samples": 0,
+          "fallback_shared_samples": 0,
+          "empty_own_events": 0,
+          "empty_shared_events": 0,
+          "actual_shared_ratio": 0.5
+        },
+        "last_batch_meta_summary": {
+          "n_own": 128,
+          "n_shared": 128,
+          "actual_shared_ratio": 0.5,
+          "shared_transition_ids_count": 128
+        },
+        "note": "Full shared_adapter retained under runs/.../state_fingerprint_*.json and phase evidence"
+      }
+    },
+    "4000": {
+      "parameters": "60f8d6d2bfe0d02021e5d6cb65a4e0d6f6117e0bd4f49ad782536d2a155a2dc2",
+      "actor": "c5f0f9fea463bb9f138888572a2c6630ffaec99aa48fa037556c3362fbaff1db",
+      "critic": "c0b72ef4ff030cd431d9ec8ccf5cfaf35c0ab1adb5eac97bfa33696ec89289dc",
+      "critic_target": "57c9b4ae0db43e7ac09786c54d6be279ac1dc730568550198b5a7804fdfae1d7",
+      "actor_optimizer": "606229d4de0081ef46a99ed5b975796bb3574a6b9f1b476498a8badff8972c60",
+      "critic_optimizer": "ba367a4f96dd6c268e2be71e075882ec3c5d7869c5dd6c2f0f5c93148b2813f3",
+      "log_ent_coef": "845c8f9a47fc736b1611a72cef2f28797e4f2ed5a6286390f84d764b01279317",
+      "ent_coef_optimizer": "e3172bc69cbcf406f6bc18fe4f88af98e8d389c54af241633c7fb0486b4567e7",
+      "learning_starts": 100,
+      "schedule_horizon": 4000,
+      "num_timesteps": 4000,
+      "n_updates": 3900,
+      "own_replay": "597fcd3b613095ec952785e77351820ec1d9583b1180fe785e64a0deca6fb23d",
+      "replay_pos": 4000,
+      "replay_full": false,
+      "learner_rng": "1fa51fd06ac4087d99e6e0580408431df6fdfbc8ee2906d7a6b9b2141a7123b7",
+      "simulator": "e8faaff57ccaf14890fa2fd4c7c692e00c2d9682bb458a878a0985cb097bfbdc",
+      "last_obs": "f3f1ba402e42579e09178d69bac81372b2ae85866aada5c89b4cb9b8a7549287",
+      "space_rng": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127",
+      "shared_adapter_summary": {
+        "shared_ratio": 0.5,
+        "bank_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+        "gradient_batches_with_shared": 3900,
+        "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+        "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+        "sampler_stats": {
+          "configured_shared_ratio": 0.5,
+          "requested_batches": 3900,
+          "requested_samples": 998400,
+          "own_samples": 499200,
+          "shared_samples": 499200,
+          "fallback_own_samples": 0,
+          "fallback_shared_samples": 0,
+          "empty_own_events": 0,
+          "empty_shared_events": 0,
+          "actual_shared_ratio": 0.5
+        },
+        "last_batch_meta_summary": {
+          "n_own": 128,
+          "n_shared": 128,
+          "actual_shared_ratio": 0.5,
+          "shared_transition_ids_count": 128
+        },
+        "note": "Full shared_adapter retained under runs/.../state_fingerprint_*.json and phase evidence"
+      }
+    }
+  }
+}

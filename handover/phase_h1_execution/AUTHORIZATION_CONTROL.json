@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "family": "h1",
+  "arm": "control",
+  "experimental_block_id": "h1-matched-block-v0",
+  "experiment_id": "matched",
+  "attempt_id": "attempt-control",
+  "output": "runs/h1/matched/attempt-control",
+  "allow_resume": true,
+  "authorization_reference": "user Authorize H1 Scientific Execution: Shared Experience vs Independent SAC; quality freeze 9/20 clean and 3/20 unsafe; Control then Treatment",
+  "not_before": "2026-12-11T11:26:03.687119+00:00",
+  "expires": "2026-12-25T11:26:03.687119+00:00",
+  "configuration": "handover/phase_h1_execution/H1_CONFIG.json",
+  "configuration_file_sha256": "b10e2d79d44d5b8057caeaee7b69c516512b6a43697511c575bf501a7af16725",
+  "scenario_registry": "handover/phase_h1_execution/H1_SCENARIO_REGISTRY.json",
+  "scenario_registry_sha256": "9ae5903606ead8566970ad082379b2eeff478d8d6d21b14bf01c4719cd07a5f9",
+  "scenario": {
+    "outer_replicate_id": "h1-matched-outer",
+    "member_id": "h1-matched-outer",
+    "development_panel_id": "rq2-fresh-dev",
+    "network_seed": 61001,
+    "learner_seed": 61002
+  },
+  "identity": {
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "configuration_sha256": "52ec24d8f83567b208c9a816baa80ff394dde88a19cc0d12fb244e4fd07ea8fe",
+    "scenario_manifest_sha256": "84df7c7757b3ef2846afa7c7b295844531c170b21396c1abfbe5c48abe639402",
+    "runtime_source_sha256": "f608c6b6381b964a7069971462b2f6416feda135f3f0c0e6b791ce4ae9aed251",
+    "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+    "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true,
+      "device": "cpu"
+    }
+  },
+  "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "shared_ratio": 0.0,
+  "interactions": {
+    "train_probe": 300000,
+    "development": 24000,
+    "reconstruction": 2000
+  },
+  "resources": {
+    "wall_seconds": 14400,
+    "settle_seconds": 60,
+    "min_free_bytes": 25769803776,
+    "max_scratch_bytes": 8589934592,
+    "publication_reserve_bytes": 2147483648,
+    "min_available_ram_bytes": 2147483648,
+    "max_working_set_bytes": 8589934592
+  },
+  "runner_sha256": "a1fda0a588534d5848115ebe9551b79f7cfb16b76dc8201f93914429ce374d43",
+  "quality_target": {
+    "min_clean_successes_per_20": 9,
+    "max_unsafe_episodes_per_20": 3,
+    "supersedes_proposal_screen": "proposal had 5/4; user authorization freezes 9/3"
+  },
+  "donor": null,
+  "execution_order": [
+    "control",
+    "treatment"
+  ]
+}

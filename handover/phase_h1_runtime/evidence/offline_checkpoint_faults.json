@@ -1,0 +1,16 @@
+{
+  "production_publish_verify": {
+    "ok": true,
+    "version": 2,
+    "bank_content_digest": "ae968d38c9012768d9615e1b015d0cda74e993b7ec5223488db5996aac148f3f",
+    "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "has_complete_marker": true
+  },
+  "corrupt_sidecar_digest_rejected": true,
+  "missing_complete_marker_incomplete": true,
+  "wrong_donor_error": "Shared checkpoint donor or reward is incompatible",
+  "wrong_donor_rejected": true,
+  "checkpoint_link_exists": true,
+  "link_points_at_complete_only_when_valid": true,
+  "pass": true
+}

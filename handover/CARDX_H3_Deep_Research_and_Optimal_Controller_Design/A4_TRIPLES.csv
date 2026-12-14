@@ -1,0 +1,9 @@
+﻿triple,advanced,nominal_train,qualified_to_finish,reference,hit,clean_gap
+ABC,2,450000,R_A,R_B,False,1
+ABC,3,500000,R_A,R_B,False,1
+ABE,2,450000,R_A,R_B,False,1
+ABE,3,500000,R_A,R_B,False,1
+ACE,2,450000,R_A,R_A,True,0
+ACE,3,500000,R_A,R_A,True,0
+BCE,2,450000,R_B,R_B,True,0
+BCE,3,500000,R_B,R_B,True,0

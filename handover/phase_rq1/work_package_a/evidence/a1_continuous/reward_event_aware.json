@@ -1,0 +1,10 @@
+{
+  "reward_abi": "event_aware_v1",
+  "reward_id": "fixed_task_v0__progress_clip025_v0",
+  "fixed_task_version": "fixed_task_v0",
+  "unsafe_penalty": "-20.0",
+  "success_reward": "10.0",
+  "progress_scale": "2.0",
+  "progress_clip": "0.25",
+  "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+}

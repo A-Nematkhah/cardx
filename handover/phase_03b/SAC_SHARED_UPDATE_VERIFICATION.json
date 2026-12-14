@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "matched_updates_A_B": true,
+  "n_updates": {
+    "A": 156,
+    "B": 156
+  },
+  "shared_reached_gradients": true,
+  "gradient_batches_with_shared_B": 156,
+  "no_extra_gradient_steps_vs_A": true,
+  "tests": [
+    "test_16_and_17_shared_samples_reach_gradient_without_extra_updates"
+  ]
+}

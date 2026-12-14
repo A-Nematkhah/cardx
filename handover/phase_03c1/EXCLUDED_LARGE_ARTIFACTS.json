@@ -1,0 +1,8 @@
+{
+  "note": "Full transition npz shards and model.zip checkpoints omitted from review ZIP to avoid duplicate bulk; paths retained on disk under evidence/",
+  "omitted_globs": [
+    "evidence/**/transitions/*.npz",
+    "evidence/**/checkpoints/**/model.zip",
+    "evidence/**/checkpoints/**/replay.pkl.gz"
+  ]
+}

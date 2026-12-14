@@ -1,0 +1,25 @@
+{
+  "schema_version": "h2.astra.reference.1",
+  "executable": false,
+  "authorized": false,
+  "admission": "DENY_WITHOUT_SEPARATE_SIGNED_SCOPE",
+  "live_execution_enabled": false,
+  "differential_enabled": false,
+  "evidence_state": "INSUFFICIENT",
+  "production_default": "A",
+  "research_candidate": "D",
+  "immutable": {
+    "K": 4,
+    "horizon": 300000,
+    "block": 50000,
+    "grid": [50000, 100000, 150000, 200000, 250000, 300000],
+    "replay": "ISOLATED_REPLAY",
+    "shared_ratio": 0.0,
+    "device": "cpu",
+    "workers": 1,
+    "learner": "legacy SAC"
+  },
+  "policies_preserved": ["A", "B", "C", "D", "D_no_probe", "RR19", "U3"],
+  "source": "handover/CARDX_H2_Deep_Research_and_Architecture_Design/20_H2_PROPOSED_CONFIG.json",
+  "note": "Versioned Astra baseline reference; do not overwrite protocol hashes."
+}

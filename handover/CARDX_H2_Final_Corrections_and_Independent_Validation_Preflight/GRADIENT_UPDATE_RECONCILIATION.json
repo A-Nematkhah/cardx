@@ -1,0 +1,52 @@
+{
+  "GRADIENT_UPDATE_ACCOUNTING_CORRECTNESS": "EXPLAINED_WITH_BOUNDED_UNCERTAINTY",
+  "authorization_compliance": "NONCOMPLIANT",
+  "best_committed_point_estimate": 1199600,
+  "conservative_unknown_work_bounds": {
+    "conservative_attempted_upper_bound": 1227796,
+    "interrupted_updates_upper": 19424,
+    "overlap_with_final_ckpt": "UNKNOWN_PARTIAL \u2014 do not add interrupted_upper on top of final checkpoint sums"
+  },
+  "do_not_use": [
+    "Sum of all intermediate checkpoint update counters as if incremental",
+    "Ledger 1,208,372 as proven committed updates",
+    "1,149,600 alone as complete four-trajectory committed updates"
+  ],
+  "learner_semantics": {
+    "learning_starts": 100,
+    "nominal_four_complete_trajectories": 1199600,
+    "nominal_updates_per_complete_300k_trajectory": 299900,
+    "update_to_data_after_warmup": 1
+  },
+  "missing_or_unverifiable": [
+    "Per-attempt mapping from failed settlement updates into final learner n_updates is not fully reconstructible without worker RAM traces.",
+    "End-to-end single-process search wall clock unavailable."
+  ],
+  "proven_attempted_updates": {
+    "attempted_settlement_updates_sum": 1208372,
+    "complete_settlement_updates": 1149600,
+    "failed_settlement_updates_completed": 58772,
+    "note": "Failed settlement updates may be discarded on restore-from-earlier-ckpt OR partially retained if restore used a mid-block durable state."
+  },
+  "proven_committed_updates_final_policy_checkpoints": {
+    "authority": "candidates/*/policies/000000300000/checkpoint.json updates field",
+    "per_candidate": {
+      "R_A": 299900,
+      "R_B": 299900,
+      "R_C": 299900,
+      "R_E": 299900
+    },
+    "sum": 1199600
+  },
+  "reported_inconsistencies": {
+    "complete_plus_interrupted_upper": 1169024,
+    "complete_settlement_updates": 1149600,
+    "search_level_ledger_gradient_updates": 1208372
+  },
+  "source_of_discrepancy": [
+    "Search ledger previously summed updates_completed across ALL settlements, including BudgetExceeded retries (58,772).",
+    "1,149,600 + 58,772 = 1,208,372 (ledger figure).",
+    "Complete settlements undercount final trajectories because some mid-block durable progress from interrupted/BudgetExceeded attempts was resumed via shorter complete retries (e.g. R_B 40k completes after partial fails).",
+    "Final published policy checkpoints are cumulative counters, not incremental sums across intermediate checkpoints."
+  ]
+}

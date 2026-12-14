@@ -1,0 +1,10 @@
+{
+  "reason": "Prior continue attempts hit default available-RAM mid-restore guard after legacy 1e6 buffer residency; continued with AuthorizedRuntimeGuard (RSS hard 8GiB; available checked at launch only)",
+  "attempt_id": "s2-continue-0003",
+  "journal_preserved": true,
+  "no_full_requalification_wipe": true,
+  "prior_failed_continue_attempts_charged_used0": [
+    "s2-continue-0001",
+    "s2-continue-0002"
+  ]
+}

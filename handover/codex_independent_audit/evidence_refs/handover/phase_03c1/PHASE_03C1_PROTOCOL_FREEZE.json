@@ -1,0 +1,117 @@
+{
+  "protocol_id": "phase-03c1-shared-experience-exploratory-v1",
+  "authorized_by": "user Phase 3C.1 Exploratory Shared Experience Pilot",
+  "scientific_h1": "NOT_VERIFIED_EXPLORATORY_ONLY",
+  "device": "cpu",
+  "sac_profile": "explicit-sb3-2.9",
+  "shared_ratio": 0.5,
+  "env_contract": "crowdnav-h10-obs116-act2",
+  "rewards": {
+    "donor": "ctrl_dense_progress",
+    "recipients": [
+      "ctrl_goal_oriented",
+      "ctrl_safety_oriented"
+    ],
+    "identities": {
+      "ctrl_dense_progress": {
+        "path": "handover/phase_02b/candidates/ctrl_dense_progress.py",
+        "sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+        "bytes": 214
+      },
+      "ctrl_goal_oriented": {
+        "path": "handover/phase_02b/candidates/ctrl_goal_oriented.py",
+        "sha256": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151",
+        "bytes": 230
+      },
+      "ctrl_safety_oriented": {
+        "path": "handover/phase_02b/candidates/ctrl_safety_oriented.py",
+        "sha256": "c07a0117ea1f411fc12778ea4a414551cf27b1cf9636c6dce72515209d6f96fe",
+        "bytes": 335
+      }
+    },
+    "native": "REFERENCE_NOT_NUMERIC_EXCLUDED"
+  },
+  "seeds": {
+    "donor": 41001,
+    "recipient_goal_ab": 42011,
+    "recipient_safety_ab": 42012
+  },
+  "scenario_reservations": {
+    "donor_train": {
+      "phase": "train",
+      "seed": 41001,
+      "start": 0,
+      "count": 25001
+    },
+    "goal_train": {
+      "phase": "train",
+      "seed": 42011,
+      "start": 0,
+      "count": 25001
+    },
+    "safety_train": {
+      "phase": "train",
+      "seed": 42012,
+      "start": 0,
+      "count": 25001
+    },
+    "eval_panel": {
+      "phase": "val",
+      "seed": 983117,
+      "start_case": 0,
+      "episodes": 20
+    }
+  },
+  "bank": {
+    "ingestion_policy": "complete",
+    "capacity": 25000,
+    "exclude_incomplete_episodes": false,
+    "note": "Prefer complete compatible 25k donor archive; stride fallback only if preflight fails"
+  },
+  "execution_order": [
+    "donor",
+    "goal_A",
+    "goal_B",
+    "safety_A",
+    "safety_B"
+  ],
+  "horizon": 25000,
+  "eval_boundaries": [
+    10000,
+    25000
+  ],
+  "eval_episodes_per_boundary": 20,
+  "eval_arms": 4,
+  "eval_total_episodes": 160,
+  "eval_interaction_ceiling": 32000,
+  "max_episode_steps": 200,
+  "checkpoint_every": 5000,
+  "comparisons": {
+    "matched_fresh": "same fresh steps and gradient updates A vs B per reward",
+    "total_cost": "cold-start charges full donor once to shared system; amortized = donor/(K rewards)"
+  },
+  "exploratory_criteria": {
+    "positive_learning_efficiency": "B improves SR or mean goal progress vs A at 25k without unsafe regression",
+    "negative_transfer": "B worsens unsafe vs A at matched fresh steps",
+    "increased_overhead": "B wall/RSS materially higher without learning benefit after full cost accounting",
+    "no_informative_signal": "both arms near-zero SR and flat progress at 25k",
+    "engineering_failure": "budget/crash/contract breach",
+    "insufficient_evidence": "single block cannot confirm H1"
+  },
+  "limits": {
+    "donor_train": 25000,
+    "recipient_train": 100000,
+    "train_probe": 125000,
+    "development_episodes": 160,
+    "development_interactions": 32000,
+    "reconstruction": 2000,
+    "wall_minutes": 180,
+    "device": "cpu",
+    "rss_hard_gib": 8,
+    "llm": 0,
+    "held_out": false,
+    "calibration": false
+  },
+  "no_actor_critic_transfer": true,
+  "no_auto_extend_50k": true
+}

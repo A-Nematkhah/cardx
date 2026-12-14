@@ -1,0 +1,48 @@
+{
+  "panel_size": 4,
+  "policy": "SHARED_UNIFORM_FULL",
+  "frozen_slots": {
+    "R_A": "fixed_task_v0__progress_clip025_v0",
+    "R_B": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "R_C": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "R_E": "fixed_task_v0__progress_clip025_clear05_velalign01_v0"
+  },
+  "candidates": {
+    "R_A": {
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+    },
+    "R_B": {
+      "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+    },
+    "R_C": {
+      "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2"
+    },
+    "R_E": {
+      "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+      "composer_sha256": "d51fdea86b5137fa5745b32e39b8c5037fe799b31e8b4f40ccc3348e1db37b30"
+    }
+  },
+  "bc_related_family_disclosure": "Candidates B and C are closely related event_aware_fixed_task siblings; not independent lineages for rank-validation inference.",
+  "development_panel": {
+    "panel_id": "h2-cal-dev",
+    "episodes": 20,
+    "reservation": {
+      "phase": "val",
+      "seed": 7200100,
+      "start_case": 0,
+      "resets": 20,
+      "case_size": 100
+    }
+  },
+  "reward_e_adaptation": {
+    "catalog_id": "hist_llm_r27011545",
+    "deviations": [
+      "geometric early success/collision returns replaced by fixed_task_v0 events",
+      "unclipped 2*progress replaced by CARD-X progress_clip025 contract",
+      "clearance@0.5 coeff and vel_align 0.1 retained from historical source"
+    ]
+  }
+}

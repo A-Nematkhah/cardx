@@ -1,0 +1,131 @@
+{
+  "status": "OFFLINE_PASS",
+  "proposal_intervals": {
+    "train": [
+      [
+        2002000,
+        2002000
+      ],
+      [
+        2002001,
+        2302000
+      ]
+    ],
+    "development": [
+      [
+        4000000,
+        4000000
+      ],
+      [
+        4000001,
+        4000019
+      ]
+    ]
+  },
+  "historical_observation_hashes": 2261,
+  "historical_state_hashes": 20,
+  "recorded_outer_overlap": {
+    "native_1/native_2": {
+      "counts": [
+        870,
+        944
+      ],
+      "shared_effective_seeds": 869,
+      "shared_seed_range": [
+        2002,
+        2870
+      ],
+      "equal_initial_observation_at_shared_seed": 869,
+      "shared_initial_observation_hashes": 869
+    },
+    "donor/goal_A": {
+      "counts": [
+        250,
+        1046
+      ],
+      "shared_effective_seeds": 0,
+      "shared_seed_range": [],
+      "equal_initial_observation_at_shared_seed": 0,
+      "shared_initial_observation_hashes": 0
+    },
+    "donor/goal_B": {
+      "counts": [
+        250,
+        996
+      ],
+      "shared_effective_seeds": 0,
+      "shared_seed_range": [],
+      "equal_initial_observation_at_shared_seed": 0,
+      "shared_initial_observation_hashes": 0
+    },
+    "donor/safety_A": {
+      "counts": [
+        250,
+        206
+      ],
+      "shared_effective_seeds": 0,
+      "shared_seed_range": [],
+      "equal_initial_observation_at_shared_seed": 0,
+      "shared_initial_observation_hashes": 0
+    },
+    "donor/safety_B": {
+      "counts": [
+        250,
+        161
+      ],
+      "shared_effective_seeds": 0,
+      "shared_seed_range": [],
+      "equal_initial_observation_at_shared_seed": 0,
+      "shared_initial_observation_hashes": 0
+    },
+    "goal_A/goal_B": {
+      "counts": [
+        1046,
+        996
+      ],
+      "shared_effective_seeds": 996,
+      "shared_seed_range": [
+        44011,
+        45006
+      ],
+      "equal_initial_observation_at_shared_seed": 996,
+      "shared_initial_observation_hashes": 996
+    },
+    "safety_A/safety_B": {
+      "counts": [
+        206,
+        161
+      ],
+      "shared_effective_seeds": 161,
+      "shared_seed_range": [
+        44012,
+        44172
+      ],
+      "equal_initial_observation_at_shared_seed": 161,
+      "shared_initial_observation_hashes": 161
+    },
+    "goal_A/safety_A": {
+      "counts": [
+        1046,
+        206
+      ],
+      "shared_effective_seeds": 206,
+      "shared_seed_range": [
+        44012,
+        44217
+      ],
+      "equal_initial_observation_at_shared_seed": 206,
+      "shared_initial_observation_hashes": 206
+    }
+  },
+  "rq2_prior_effective_seed_overlap": {
+    "native_1": 281,
+    "native_2": 281
+  },
+  "tests": [
+    "study registry overlap/wrap/matched members",
+    "durable cross-role receipts",
+    "separate NumPy stream"
+  ],
+  "new_initial_state_observations": "NOT_VERIFIED"
+}

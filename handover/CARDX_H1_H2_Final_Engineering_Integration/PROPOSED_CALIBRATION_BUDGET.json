@@ -1,0 +1,13 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "reuse_first": true,
+  "minimum_new_if_needed": {
+    "rewards": 4,
+    "seeds": 1,
+    "regime": "FROZEN_SHARED_REPLAY",
+    "horizon": 300000,
+    "nominal_train": 1200000,
+    "optional_isolated_controls_extra": 1200000
+  },
+  "decision_gate": "Authorize only if existing-curve inventory cannot answer 50k ranking reliability"
+}

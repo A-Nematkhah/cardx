@@ -1,0 +1,79 @@
+{
+  "profile": "legacy",
+  "stable_baselines3": "2.9.0",
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "threads": 1,
+  "deterministic_algorithms": true,
+  "policy": "MlpPolicy",
+  "seed": 13,
+  "fixed_horizon": 300000,
+  "environment_count": 1,
+  "update_to_data_after_warmup": 1,
+  "target_entropy_resolved": -2.0,
+  "entropy_temperature_initial": 1.0,
+  "replay_buffer_resolved": "ReplayBuffer",
+  "feature_extractor": "FlattenExtractor",
+  "actor_distribution": "squashed diagonal Gaussian",
+  "actor_log_std_bounds": [
+    -20,
+    2
+  ],
+  "optimizer_defaults": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": null,
+    "capturable": false,
+    "differentiable": false,
+    "fused": null,
+    "decoupled_weight_decay": false
+  },
+  "normalization": null,
+  "reward_scale": 1,
+  "kwargs": {
+    "learning_rate": 0.0003,
+    "buffer_size": 1000000,
+    "learning_starts": 100,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": [
+      1,
+      "step"
+    ],
+    "gradient_steps": 1,
+    "action_noise": null,
+    "replay_buffer_class": null,
+    "replay_buffer_kwargs": {
+      "handle_timeout_termination": true
+    },
+    "optimize_memory_usage": false,
+    "n_steps": 1,
+    "ent_coef": "auto",
+    "target_update_interval": 1,
+    "target_entropy": "auto",
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "use_sde_at_warmup": false,
+    "stats_window_size": 100,
+    "tensorboard_log": null,
+    "verbose": 0,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ],
+      "activation_fn": "torch.nn.ReLU",
+      "optimizer_class": "torch.optim.Adam",
+      "n_critics": 2,
+      "share_features_extractor": false,
+      "normalize_images": true
+    }
+  }
+}

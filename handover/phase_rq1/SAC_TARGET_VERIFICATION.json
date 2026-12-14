@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "terminated": 0,
+  "truncated": 1,
+  "reward": -20,
+  "effective_replay_done": 0.0,
+  "continuation_mask": 1.0,
+  "gamma": 0.99,
+  "soft_continuation_value": 5.0,
+  "expected_target": -15.05,
+  "computed_target": -15.05,
+  "go": true,
+  "formulas": {
+    "effective_replay_done": "raw_done * (1 - TimeLimit.truncated)",
+    "bootstrap_continuation_mask": "1 - effective_replay_done",
+    "TimeLimit.truncated": "truncated (not raw timeout)"
+  }
+}

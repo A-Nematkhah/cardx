@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-12-11T14:43:04.789955+03:30",
+  "pass": true,
+  "authorization_sha256": "25e04a9b21f637172fc582a2a1fb0dd4612a58eacfbfcd9348bb14833e18b5d5",
+  "authorization_ledger": "handover/phase_h1_runtime/authorization_ledger/seals.jsonl",
+  "durable_budget": "handover/phase_h1_runtime/durable_budget",
+  "limits": {
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 200
+  },
+  "snapshot": {
+    "attempted": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 23
+    },
+    "committed": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 23
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 177
+    },
+    "settlements": {
+      "s1-continuous-0001": {
+        "attempt_id": "s1-continuous-0001",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 128
+        },
+        "cpu_seconds": 4.109375,
+        "kind": "settle",
+        "peak_working_set_bytes": 2167586816,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 3,
+        "scratch_bytes_at_end": 0,
+        "status": "complete",
+        "updates_completed": 28,
+        "updates_started": 28,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 128
+        },
+        "wall_seconds": 4.49833609999996
+      },
+      "s2-publish-0001": {
+        "attempt_id": "s2-publish-0001",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 112
+        },
+        "cpu_seconds": 4.0,
+        "kind": "settle",
+        "peak_working_set_bytes": 2169217024,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 3,
+        "scratch_bytes_at_end": 0,
+        "status": "complete",
+        "updates_completed": 12,
+        "updates_started": 12,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 112
+        },
+        "wall_seconds": 4.188781800000015
+      },
+      "s2-continue-0001": {
+        "attempt_id": "s2-continue-0001",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "cpu_seconds": 0.0,
+        "failure": "Host memory guard",
+        "kind": "settle",
+        "peak_working_set_bytes": 1978068992,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 0,
+        "scratch_bytes_at_end": 0,
+        "status": "BudgetExceeded",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 0.0013119999998707499
+      },
+      "s2-continue-0002": {
+        "attempt_id": "s2-continue-0002",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "cpu_seconds": 6.875,
+        "failure": "Host memory guard",
+        "kind": "settle",
+        "peak_working_set_bytes": 2590134272,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 1,
+        "scratch_bytes_at_end": 0,
+        "status": "BudgetExceeded",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 7.0946773999999095
+      },
+      "s2-continue-0003": {
+        "attempt_id": "s2-continue-0003",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 23,
+          "train_probe": 16
+        },
+        "cpu_seconds": 8.078125,
+        "kind": "settle",
+        "peak_working_set_bytes": 2589413376,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 1,
+        "runtime_measurements": {
+          "available_checked_at_launch_only": true,
+          "launch_available_ram_bytes": 3364126720,
+          "rss_hard_bytes": 8589934592,
+          "rss_warn_bytes": 6442450944,
+          "warnings": []
+        },
+        "scratch_bytes_at_end": 0,
+        "status": "complete",
+        "updates_completed": 16,
+        "updates_started": 16,
+        "used": {
+          "development": 0,
+          "reconstruction": 23,
+          "train_probe": 16
+        },
+        "wall_seconds": 8.46533479999971
+      }
+    },
+    "wall_seconds": 24.248442099999465
+  },
+  "wall_seconds_total": 0.028594299999895156,
+  "wall_limit_s": 1200,
+  "rss_warn_bytes": 6442450944,
+  "rss_hard_bytes": 8589934592,
+  "never_deleted_journal": true,
+  "no_automatic_retry_of_failed_full_qualification": true,
+  "rq3_physical_cost_status": "RQ3_PHYSICAL_COST_NOT_FULLY_VERIFIED"
+}

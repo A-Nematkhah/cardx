@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T10:19:00+03:30",
+  "document_status": "DRAFT_AWAITING_SEPARATE_EXPLICIT_USER_AUTHORIZATION",
+  "packages": {
+    "A": {
+      "title": "Standalone exact-continuation qualification",
+      "status": "NOT_AUTHORIZED",
+      "proposed_ceilings": {
+        "train_probe": 256,
+        "reconstruction": 128,
+        "development": 0,
+        "wall_minutes": 15,
+        "device": "cpu",
+        "llm": 0,
+        "financial_usd": 0
+      },
+      "stop_boundary_if_only_A_authorized_and_complete": "WAIT_AT_RQ2_EXECUTION_AUTHORIZATION"
+    },
+    "B": {
+      "title": "RQ-2 300k scientific reward scout",
+      "status": "NOT_AUTHORIZED",
+      "must_not_infer_from_A": true,
+      "requires": [
+        "A_PASS",
+        "STANDALONE_PREFLIGHT_PASS",
+        "SEPARATE_EXPLICIT_USER_AUTHORIZATION_FOR_B"
+      ],
+      "proposed_ceilings": {
+        "train_probe": 300000,
+        "development_episodes": 120,
+        "development_interactions": 24000,
+        "reconstruction": 2000,
+        "wall_minutes": 240,
+        "device": "cpu",
+        "rss_warn_gib": 6,
+        "rss_hard_gib": 8,
+        "min_available_ram_gib": 2,
+        "min_free_disk_gib_at_launch": 24,
+        "llm": 0,
+        "financial_usd": 0
+      },
+      "stop_boundary_if_B_complete": "WAIT_AT_RQ2_SCIENTIFIC_REVIEW_BOUNDARY"
+    }
+  },
+  "explicitly_not_started": [
+    "Work Package A execution",
+    "RQ-2 training",
+    "RQ-3",
+    "H1 requalification",
+    "Actor/Critic transfer",
+    "Phase 4"
+  ]
+}

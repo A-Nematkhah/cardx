@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-09T10:29:55.431846+03:30",
+  "zip": "handover/phase_rq1/work_package_a/CARDX_WorkPackageA_Review.zip",
+  "zip_sha256": "a218d8cabf9b6deb914fbc65f1993fbf456cb4213bade82d4adf47362316b7ce",
+  "files": {
+    "handover/phase_rq1/work_package_a/WORK_PACKAGE_A_VERIFICATION.json": "cc1ebfcf9b57f5839bac6910ed4539261c2b7dfba95652e79cf85a11059f43ae",
+    "handover/phase_rq1/work_package_a/STANDALONE_EXACT_CONTINUATION.json": "aef35bfd7e24ba9cd2a7e49098a711642acc1da1f4db96cb56e04b6bc19be34a",
+    "handover/phase_rq1/work_package_a/RESOURCE_ACCOUNTING_VERIFICATION.json": "d9f2cf13af0d21bfbacf0e866bac9f3c762ce948fa71c85a2b8b6bcc770e571b",
+    "handover/phase_rq1/work_package_a/RQ2_PREFLIGHT.json": "194e0c40641b5efb6edc36a61867174e8468961ed6f5a4b2ed2155f30e20c5d3",
+    "handover/phase_rq1/work_package_a/RQ2_300K_EXECUTION_PROTOCOL.md": "6465b5e41db991c7494caa32152607d72b9132866d766a68029ca9ca94cde802",
+    "handover/phase_rq1/work_package_a/WORK_PACKAGE_A_REPORT_FA.md": "0927da94fcb13d6915591037589509a5723c24f7445fdf6ef035e7b9abc2d874",
+    "handover/phase_rq1/work_package_a/evidence/WPA_RAW.json": "935c62131ee97425994e6f6e5d131f6d2d4b9bbef94453383d8f5d1d39ca60fd",
+    "handover/phase_rq1/work_package_a/evidence/snapshot_a1.json": "4083803d3e2c259460556f71986b0fb5af2af5f37c1a9d5433871913ab9ed7cb",
+    "handover/phase_rq1/work_package_a/evidence/snapshot_a2.json": "4083803d3e2c259460556f71986b0fb5af2af5f37c1a9d5433871913ab9ed7cb",
+    "handover/phase_rq1/work_package_a/evidence/receipt_a1.json": "cb69f79692b63ca65527be8c3445dc4579a38c06cd6e58b5de71c4937e93b1f8",
+    "handover/phase_rq1/work_package_a/evidence/receipt_a2_phase1.json": "54d6c78c4bf68306acecf86ba0f5b518f9aa51d86d365a4e0ecf4b61476d54d9",
+    "handover/phase_rq1/work_package_a/evidence/receipt_a2_phase2.json": "526c1067aa126a547372e2e464644acf1495afc6a9ca0e76dc42932a6f37f1ce",
+    "handover/phase_rq1/work_package_a/evidence/budget/attempts.jsonl": "82586289b999c50e0b113a2c3f9b988008ec45cad2f7069465ee420090df5bbb",
+    "configs/wpa-standalone.json": "4812b3625da8a8a7a47ab8364766f8a05855680884fa1e038e5272c059a078ed",
+    "scripts/run_work_package_a.py": "c8cff8c7439ab310f6e1296084f65494f3037ceb3718aa295d8281cf581ae2a4",
+    "src/cardx/run.py": "c7f3aa0e5811e35e485d8a2ca44464836011ced49b81e4fbfb37aa5f262a1a7e",
+    "handover/phase_rq1/SHARED_ENGINEERING_H1_BLOCKERS.md": "2bfa92cb23a94502cba63229b5549065d40630afa0a0fdd5fb3a031dd60e1bcc",
+    "handover/phase_rq1/work_package_a/evidence/a1_continuous/transitions/shard-00000001.npz": "3aee9c3b5be35d540262fcacefa38ed02a6a409eea450dead683efe355779b1b",
+    "handover/phase_rq1/work_package_a/evidence/a1_continuous/run.json": "1d9c057af52b328f4043177d81677a4e7708fc4808e24b55c28760d26e27f785",
+    "handover/phase_rq1/work_package_a/evidence/a2_interrupted/transitions/shard-00000001.npz": "3aee9c3b5be35d540262fcacefa38ed02a6a409eea450dead683efe355779b1b",
+    "handover/phase_rq1/work_package_a/evidence/a2_interrupted/run.json": "1d9c057af52b328f4043177d81677a4e7708fc4808e24b55c28760d26e27f785"
+  },
+  "excluded_large_artifacts": [
+    {
+      "pattern": "work_package_a/evidence/*/checkpoints/**",
+      "reason": "Full model/replay bundles retained on disk for resume; hashes available via checkpoint.json"
+    }
+  ]
+}

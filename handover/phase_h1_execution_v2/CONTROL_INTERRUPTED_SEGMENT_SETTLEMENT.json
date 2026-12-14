@@ -1,0 +1,24 @@
+{
+  "status": "INTERRUPTED_SEGMENT_SETTLED",
+  "settled_at": "2026-12-12T20:05:09.951247+03:30",
+  "attempt_id": "attempt-control-0001",
+  "used": {
+    "train_probe": 240000,
+    "development": 10823,
+    "reconstruction": 0
+  },
+  "committed": {
+    "train_probe": 240000,
+    "development": 10823,
+    "reconstruction": 0
+  },
+  "remaining": {
+    "train_probe": 62000,
+    "development": 13177,
+    "reconstruction": 2000
+  },
+  "wall_seconds_recorded": 4895.662138,
+  "resume_from_step": 240000,
+  "resume_command": "python -B -u scripts/run_h1_matched_arm.py --authorization handover/phase_h1_execution_v2/AUTHORIZATION_CONTROL.json --resume",
+  "preferred_production_path": "scripts/supervise_h1_block2_detached.py (skips Treatment; resumes Control)"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "UNAPPROVED_PROPOSAL",
+  "proposal_id": "H1-MATCHED-BLOCK-V0",
+  "generated_at": "2026-12-11T14:43:04.798965+03:30",
+  "requires": "WAIT_AT_H1_SCIENTIFIC_EXECUTION_AUTHORIZATION cleared by explicit user authorization",
+  "do_not_execute": true,
+  "protocol": "H1_MATCHED_PROTOCOL_PROPOSAL.json",
+  "runtime_qualification": {
+    "shared_gradient_path": "GO",
+    "exact_shared_continuation": "GO",
+    "donor_compatibility": "GO",
+    "production_shared_checkpoint": "GO",
+    "child_process_accounting": "GO",
+    "cumulative_budget_enforcement": "GO",
+    "h1_execution_readiness": "GO_RUNTIME_ONLY",
+    "h1_scientific": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "requested_ceilings": {
+    "train_probe_total": 600000,
+    "development_total": 48000,
+    "reconstruction_total": 4000,
+    "wall_minutes_total": 480,
+    "device": "cpu",
+    "llm": 0,
+    "financial_expenditure_usd": 0,
+    "calibration_and_held_out": false
+  },
+  "bindings": {
+    "reward_b": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "shared_ratio_treatment": 0.5,
+    "control_shared_ratio": 0.0,
+    "experimental_block_id": "h1-matched-block-v0",
+    "network_seed": 61001,
+    "learner_seed": 61002
+  },
+  "explicitly_forbidden_until_authorized": [
+    "300k scientific comparison",
+    "Reward C",
+    "Actor/Critic transfer",
+    "Phase 4",
+    "held-out/calibration",
+    "LLM"
+  ]
+}

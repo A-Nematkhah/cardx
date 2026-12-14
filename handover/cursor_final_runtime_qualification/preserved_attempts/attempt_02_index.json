@@ -1,0 +1,14 @@
+{
+  "attempt_id": "frq_campaign_02_success",
+  "status": "complete",
+  "source": "handover/cursor_final_runtime_qualification/evidence",
+  "budget_journal": "evidence/budget/attempts.jsonl",
+  "raw": "evidence/FRQ_RAW.json",
+  "used": {
+    "train_probe": 256,
+    "reconstruction": 4,
+    "development": 15
+  },
+  "wall_s": 72.36942179999824,
+  "note": "Complete subprocess receipts retained under evidence/; not wiped by this closure."
+}

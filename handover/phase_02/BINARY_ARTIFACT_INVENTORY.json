@@ -1,0 +1,553 @@
+{
+  "generated_at": "2026-12-08T21:05:05+03:30",
+  "excluded_from_zip_reason": "large binary SAC/replay/transition shards; integrity verified separately",
+  "files": [
+    {
+      "path": "handover/phase_02/evidence/native_seed1/checkpoints/step_000000100000_d26bc045d07f_059ab170/model.zip",
+      "bytes": 4303080,
+      "sha256": "9f3447a5c546c5cf49d98939d4cc082e3a4fd215d4f99e5632cfd5e1573396c0"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/checkpoints/step_000000100000_d26bc045d07f_059ab170/replay.pkl.gz",
+      "bytes": 45285092,
+      "sha256": "19bad7a7bbd1f8004ea43e24315f2b103c9722c9563875d3a2bfcbcb1ec9cf74"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/checkpoints/step_000000100000_d26bc045d07f_059ab170/state.pkl",
+      "bytes": 73879,
+      "sha256": "60f0daa83b6c643299fdb48debe9a9f47a58eeaaae93a5f85d1cc6d0e50ff67e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000001.npz",
+      "bytes": 454362,
+      "sha256": "bd223818b3a5edb41715f056a5906fd72224ddc848699f29410fcb8cc1018b09"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000002.npz",
+      "bytes": 454536,
+      "sha256": "8f02441ce249671caa67bc5b8dbae95202f3185c7ea99a93c09a14c0ab29ee54"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000003.npz",
+      "bytes": 454557,
+      "sha256": "d4728c2666341eafa89e2d2d5d4bf6b58eeb882fedf43b1183ce3abd6639e865"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000004.npz",
+      "bytes": 453456,
+      "sha256": "8893eb44dac7fb0b97eb0b120974274f449fd81468ffd9b4e9645b65e12e4adf"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000005.npz",
+      "bytes": 401202,
+      "sha256": "29dd9b2e298a3d0009393224648c5c505881fa924b2a91be9a68192024995b36"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000006.npz",
+      "bytes": 442003,
+      "sha256": "b48be1315a61337a7c721d28d47f472bc047b1965398158ee327a21ec42a26f9"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000007.npz",
+      "bytes": 443225,
+      "sha256": "29efa42b3af1e4b08f8665ec1e6c62ece1d12b4d0db08b75c91f26cb4dd1a4a8"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000008.npz",
+      "bytes": 443153,
+      "sha256": "89daca29882b3df0f14ecd1be40332658cd699c7333d6c09dedf07021a543ded"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000009.npz",
+      "bytes": 443785,
+      "sha256": "df82431ef8c6c01f7d00707bcde5496a45d89dda866a0eb52300ff6856084d0d"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000010.npz",
+      "bytes": 442432,
+      "sha256": "b3fe8a65902a1d43dac6c4fb32c90a6f9a117f470ccc3d4e170f0c832503dd6c"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000011.npz",
+      "bytes": 443402,
+      "sha256": "17dc09f9931bd453285c2fc37ba892f45e20eaa4f8efb8c6f8cebc81abcaf93e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000012.npz",
+      "bytes": 443063,
+      "sha256": "416254bdc1802d65599064af05856947fa5d6428170be1b809fc85e2fa4a9b3f"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000013.npz",
+      "bytes": 441880,
+      "sha256": "41636fefe675de0f41842613d3bf3ff60c61d6f9dd0f6557fb9e3b06515bf3c3"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000014.npz",
+      "bytes": 442240,
+      "sha256": "f944994150941881c79cf8dfdd5d53a634203694856c85afb29e7457479e4941"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000015.npz",
+      "bytes": 441598,
+      "sha256": "b0b0c855cef61188c87858001ab3de6c5a196ecc98200ef72a2876dc5af81620"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000016.npz",
+      "bytes": 442558,
+      "sha256": "a12cfb8060f0ce905296293d099d1404fe10dd3532b47b0b756846fa4fd5031e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000017.npz",
+      "bytes": 442012,
+      "sha256": "0e3956e39ee6bb4b00500c091fd24b4aa9660d404e5dab9182729f6cfe51ea3d"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000018.npz",
+      "bytes": 441766,
+      "sha256": "b9255abcdb3323bd06d2fcfd2211108cefbcccebb3e81892c060b4a2c444722a"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000019.npz",
+      "bytes": 442092,
+      "sha256": "ac64bd14a61239a790d0ebdbaf5cd1f5f2c5b5c42acff9b56ea513d98fccc940"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000020.npz",
+      "bytes": 441758,
+      "sha256": "09d06f63cef3f64426a4d24f21580361c91baabe7d4c07ddf16bd6a6040c1fcc"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000021.npz",
+      "bytes": 441796,
+      "sha256": "f4d9bae6058cacefd9cffcdc28a97a63188cd47ed5a6fbee02cd2979b9ffffd9"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000022.npz",
+      "bytes": 452247,
+      "sha256": "643c1de3b17a56d941c48030c3a925c934a34b891ad628441e3e886f3fdb53fd"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000023.npz",
+      "bytes": 452193,
+      "sha256": "4e22897621f1bf98e95147f8cb8b5eecd57b331b2c59e0eac0a4a583d68ab1a0"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000024.npz",
+      "bytes": 452945,
+      "sha256": "bb430f7ae40e7d513a7594365ddd31b7f60b33956324134d43aea030bb1e9b1d"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000025.npz",
+      "bytes": 410444,
+      "sha256": "af171b38542b6d6b879af0fd2a1d741e3da5c9026a84f0e64bab785bdbfd877e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000026.npz",
+      "bytes": 452651,
+      "sha256": "b60ddbdfb36bb855805fa703e6b5e4361135c7e45efd369045018cfb9938f2c3"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000027.npz",
+      "bytes": 452269,
+      "sha256": "ab090ad17a18c6e87fb613ce194fce4fdafc1bf5caca91e7106c8451c86e9627"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000028.npz",
+      "bytes": 451840,
+      "sha256": "823699b37e42f94e0185000a48621dc9778ab62e7e9c70986e2cf9b16f931cc8"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000029.npz",
+      "bytes": 451687,
+      "sha256": "0c9ff3bdf907579602a1e57be644f94e691ac1c57ba3067ba90163eddae78420"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000030.npz",
+      "bytes": 398979,
+      "sha256": "1d33c09e9e6094564a3a47aabe8621226071daabb95b66aabe79fd3403c1ba21"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000031.npz",
+      "bytes": 451946,
+      "sha256": "465e5bb7f945e35a881dc0aa23da0f42f36a328a22f8bfccd77ed9c8c0b4a8eb"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000032.npz",
+      "bytes": 452332,
+      "sha256": "ca4927bbf71595936aeabe9cedcb34052394c41b79ccaabd29d814b7952a2aec"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000033.npz",
+      "bytes": 452206,
+      "sha256": "a496d7aec892d18638bfe53d7ae3edc60a7b55291887d09e833fbc0fdc065fdd"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000034.npz",
+      "bytes": 452189,
+      "sha256": "a3dde81620052d752cdb93412ff0d6fb23d6837ce11de03d76a2ab8de03dc838"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000035.npz",
+      "bytes": 399696,
+      "sha256": "a09ea74c8d06d7632880527a6af46b97d8a0837a5a713eb3842b109710c001b5"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000036.npz",
+      "bytes": 452602,
+      "sha256": "493b73a7a1a0886d7dd9143f56afcec0eb0eb57343aa741f0c8e28ddceed7c10"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000037.npz",
+      "bytes": 452328,
+      "sha256": "473aac59639002b9dc7b8cacf0cafd6b746fcc23fc5877afddda657388361ff8"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000038.npz",
+      "bytes": 452919,
+      "sha256": "113d07d125050b9c01ea6e5381138504b28d9e306a553d6686564dab794ebfa1"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000039.npz",
+      "bytes": 452527,
+      "sha256": "43f6115667d05ec858226b47c0d3ca03dfca63ff68c28bded741051d912b22af"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000040.npz",
+      "bytes": 400004,
+      "sha256": "ef52d273fa7e9c51731019b44920b89ffbef839c4f3c1aadb3062b46e2e7e131"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000041.npz",
+      "bytes": 452195,
+      "sha256": "b08b0afec43d6c94b7892de189d018b6629d867793e6e792b276b9fac32cbb39"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000042.npz",
+      "bytes": 451968,
+      "sha256": "6037b22f1c63722af7aac19b0a4279cbb71183434e1dace3374170d53381060f"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000043.npz",
+      "bytes": 452923,
+      "sha256": "c5aa70f273a5002af49025b3f9968d1fe4cb95138c4a83b8b3b72ac9f5ed1280"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000044.npz",
+      "bytes": 451990,
+      "sha256": "3ee3b9d2a620a71f09bcd52cacfb828d88baf4a80d5cc108413786ca2521ed74"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000045.npz",
+      "bytes": 398566,
+      "sha256": "70651510b7465df3a0f842a71d2e698b35ac2014dc19d773a3d3010b23f80af7"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000046.npz",
+      "bytes": 452226,
+      "sha256": "2896ff92b0e1942ee65f7dd977fb0e66f24936b3aa33286e833b985a1e817e7b"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000047.npz",
+      "bytes": 452299,
+      "sha256": "12741103bcbf422f8a4075a8b30417b488486dc9d67447ff8a425c69d8e18a6e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000048.npz",
+      "bytes": 452005,
+      "sha256": "2ceb6b26571787318ed2cde6bfcc58b64cb3b1bb4c8e29e28e9aee3d0b71c02b"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000049.npz",
+      "bytes": 451991,
+      "sha256": "f4e2edf08864d48075d183bdbb24473b3a032cd7836ac99aba9c64fb79cb06cd"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000050.npz",
+      "bytes": 399639,
+      "sha256": "4392b8049643f62b4202a88678f80ba85b900aab4eb06189f144673c5c92aa32"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000051.npz",
+      "bytes": 451941,
+      "sha256": "923a3952cf81f2e8ede8778441ccf37c0b84a9affdaecad295f0081895feb146"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000052.npz",
+      "bytes": 452410,
+      "sha256": "0a61ea274e2c0d80fbfc9bc98cfcb200c44c71af0bdaa4ff1e0cefc968fc8539"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000053.npz",
+      "bytes": 452056,
+      "sha256": "5ba92b058d4f55bcf3b25ee30146dafc1115ad2b01bb85b1c010c22f6a8631c6"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000054.npz",
+      "bytes": 452425,
+      "sha256": "3324efd3b224019d5a142fba992bcddea4378ac4bef25c2544dd970415d35319"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000055.npz",
+      "bytes": 400031,
+      "sha256": "ac53758635df235d5ffd124e098624c25573c9f17c09f3225ec1bdb46d1445ad"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000056.npz",
+      "bytes": 451223,
+      "sha256": "b240d0f67f23a8a8ac9e5226c4b9ab9735729f0875f068e03a43143f62228656"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000057.npz",
+      "bytes": 452564,
+      "sha256": "2b93d59e41723f5f174918f106284a3f9c3fa8a398ef41c28d26e83341782c38"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000058.npz",
+      "bytes": 451859,
+      "sha256": "5def7988d493d5f5b56851d6426af6272182aa4543b11d8c158c78f71b70b126"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000059.npz",
+      "bytes": 452035,
+      "sha256": "6ad27d1d849a49a887845465fdd36515afc3156f4638ac2f660739334fe482e5"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000060.npz",
+      "bytes": 399677,
+      "sha256": "2938dff5aa4ddcb07cc86ec2ff0a64dce6ed58626aa500bff417e4e51c72c7e5"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000061.npz",
+      "bytes": 451994,
+      "sha256": "c4e410d87e12964908a2b99319198fa8fb0d48f0babdc9d49113b051d197efde"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000062.npz",
+      "bytes": 452227,
+      "sha256": "9ff3d762f78524ee2101802e534e491f0a9744a71dd20b9bc79f11d5d07ae2c1"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000063.npz",
+      "bytes": 452411,
+      "sha256": "e3197cf24f97ba583911ae08565a10845913f39e6b2ff03ad5aef3466af913a2"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000064.npz",
+      "bytes": 451905,
+      "sha256": "c8fa54cc4948346b18725964aaa142e81bc8450f6a8f6b204111b10f35876018"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000065.npz",
+      "bytes": 399663,
+      "sha256": "03ad45db580e842a7c0ccb4c0261d083b0a4ac7bf42bc77f8173d349d72e772b"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000066.npz",
+      "bytes": 452053,
+      "sha256": "604a641471702e71537047aa101507e86bd7e9d4b203643bffa100e8ed5f31f0"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000067.npz",
+      "bytes": 451618,
+      "sha256": "2259741bac83bf1643df08346ecc3fe2930247e40021c42066d4c699aa661737"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000068.npz",
+      "bytes": 452047,
+      "sha256": "d730b07974515cf55f36da554832927163cdc3041f3c6d3fa9c8ed5fd52a3511"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000069.npz",
+      "bytes": 452448,
+      "sha256": "ebc4d8214c2115414722a672a6be50cb712f658bae7f7927e916b1e830c25827"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000070.npz",
+      "bytes": 399646,
+      "sha256": "12c8af4bcdb25c1f55e3c3706555d83e559f7dc377a5db8a706054c0e01f999e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000071.npz",
+      "bytes": 452710,
+      "sha256": "8235043deb49ef5c2ece3e2d7eaee2268afd06a39c18b77ec7c74ead7a344821"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000072.npz",
+      "bytes": 451594,
+      "sha256": "89e004ac52b7dde7d835a8989b8d7d2b77b179d30724ec8cfcafbb6244e4a591"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000073.npz",
+      "bytes": 451937,
+      "sha256": "0239d6456017aca96d3ac1540be9ddfcdcccbefae7060619fee0eb1bc19bbc2c"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000074.npz",
+      "bytes": 452200,
+      "sha256": "cfa91774dcb10dc4a788e48ec0b6283aed4a7c6234b13b117c830936bc11583e"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000075.npz",
+      "bytes": 399462,
+      "sha256": "fb78ec787847c31c6612e28b68c5f1a1fb044f4d20138bb7d0f9debd6d1d7660"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000076.npz",
+      "bytes": 452567,
+      "sha256": "efc0aaec5f0ca1a9370cd5399989401dd756d4d14ea95eea99ff032be9b7e722"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000077.npz",
+      "bytes": 452316,
+      "sha256": "65fca62a401a963d48a3c9eb982d99428bb1a3c61c5c472cd9863fef8b4b7044"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000078.npz",
+      "bytes": 451404,
+      "sha256": "84d2480826eab47a4f42b90722b41bf3898e88fbaece9339522b9ccc87a08ad6"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000079.npz",
+      "bytes": 451801,
+      "sha256": "4092b25b7f7448fd3a7e4fac02068ac983525e469b14424fa1c677f2b6523751"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000080.npz",
+      "bytes": 399901,
+      "sha256": "e56c192973f196db7ef31537fb8122e840b6fc1e4ded2ae224ac0aecb77ae3b2"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000081.npz",
+      "bytes": 451631,
+      "sha256": "7d2df08ccc972d1339cc7f6290c50a83101b9d14b7e294ee84649b4c68362cf8"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000082.npz",
+      "bytes": 452817,
+      "sha256": "41e30b718cee3f27813a7fcf1bed4e48ea7ce39c4834b17990b478a93c8101ec"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000083.npz",
+      "bytes": 452018,
+      "sha256": "d1092223aa6439e52f0b4a2595799be9ee722d23bbc0e2dfb9cf7443002ff167"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000084.npz",
+      "bytes": 451893,
+      "sha256": "3ecf859c7e7cffed969aca2fda872a3503a7559b7df136b75dbb749f4a068e5a"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000085.npz",
+      "bytes": 399286,
+      "sha256": "b7607ae28ff86fe3f4448ad86d126cdaa4163970ba167fda3a39ccf25d7b3d33"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000086.npz",
+      "bytes": 452588,
+      "sha256": "02af8c08dd38f46e7ecd46a078952801775036aab05318c8caa9234ffadcad0a"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000087.npz",
+      "bytes": 451768,
+      "sha256": "7a72588736630b7051bbe6eeaaef47f4c2d4a955e5273e81cd12fb1f9a436946"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000088.npz",
+      "bytes": 451838,
+      "sha256": "9fec916cfb9286f0f0d1f39a87acb57df69cabd9b28d182e43f662118414b5b6"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000089.npz",
+      "bytes": 452077,
+      "sha256": "3df5015bc9485d36c3928bff5d3047b8261a6fee9d4b4805a2ea5d41451f1695"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000090.npz",
+      "bytes": 399503,
+      "sha256": "d5247f4add242fdfb158125be3bf8fe7c846451150ce51b34145898a4c97a1dd"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000091.npz",
+      "bytes": 452367,
+      "sha256": "a5d25040eb834104bde47a1b996666575aa61317b5093eb47b71f477daa069cf"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000092.npz",
+      "bytes": 451945,
+      "sha256": "f0519332044620d44d1f652868565244f99501c44b8b6876db53bfd4caf06193"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000093.npz",
+      "bytes": 451688,
+      "sha256": "46109faecf92f5030e04bcdba6939ea2c19a4ab1a96877a83357626703bacaa6"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000094.npz",
+      "bytes": 452419,
+      "sha256": "b2829d7dece56b8f103da5ffe49bfcd302eb32ae16764d811a5a3b79d7d81128"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000095.npz",
+      "bytes": 399998,
+      "sha256": "ae9ff17057eed0e4421e78e1ffaf21084c4fd165dc027668548c6cdc4d2f1126"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000096.npz",
+      "bytes": 452159,
+      "sha256": "615b5b57e808f4b226cefe07ea3061aaf57377c4874329295adee1ff4188c501"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000097.npz",
+      "bytes": 452032,
+      "sha256": "23081f47f7f8e210cfa0a9a46ef7643dc846ccc05f22b633d73cc3acb44ea49a"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000098.npz",
+      "bytes": 451240,
+      "sha256": "2b52f770fc9dbc3caa162e74c3082f2814327e8def95d9b8d723c241f685fefe"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000099.npz",
+      "bytes": 451252,
+      "sha256": "571cf28189cf883a99b563b7082440f53e10b2c744ccfb0b3a96de898cbcf49c"
+    },
+    {
+      "path": "handover/phase_02/evidence/native_seed1/transitions/shard-00000100.npz",
+      "bytes": 399165,
+      "sha256": "538457050c84604dbaa688316f0a9a58816de63edd4db4248beaee31f99cb1b3"
+    },
+    {
+      "path": "handover/phase_02/evidence/policies/step_000000010000/model.zip",
+      "bytes": 4303077,
+      "sha256": "e1360269ae91d859b73945d73ec247dbb5792e5b40059a9de06ac06ba349dae0"
+    },
+    {
+      "path": "handover/phase_02/evidence/policies/step_000000025000/model.zip",
+      "bytes": 4303051,
+      "sha256": "be3d193425e0083eeaf7f9d79ec2606173ea94ded5b45b0c9fab95ebe9762a47"
+    },
+    {
+      "path": "handover/phase_02/evidence/policies/step_000000050000/model.zip",
+      "bytes": 4303079,
+      "sha256": "4bc1d8e6b01a466d9bc453da55d847820abd5f834f88a452c0accd4e99ddfa87"
+    },
+    {
+      "path": "handover/phase_02/evidence/policies/step_000000100000/model.zip",
+      "bytes": 4303080,
+      "sha256": "9f3447a5c546c5cf49d98939d4cc082e3a4fd215d4f99e5632cfd5e1573396c0"
+    }
+  ],
+  "total_bytes": 111058829,
+  "run_directory": "handover/phase_02/evidence/native_seed1",
+  "final_checkpoint": "handover/phase_02/evidence/native_seed1/checkpoints/step_000000100000_d26bc045d07f_059ab170",
+  "final_checkpoint_verified": true,
+  "training_steps": 100000,
+  "updates": 99900,
+  "transition_head": {
+    "step": 100000,
+    "head": "d26bc045d07f37aa286f4c2ff7b7afbb055ff4cf8cfb1df0068df9744616c3b1"
+  },
+  "continuation_ready": true,
+  "continuation_note": "Exact resume requires reconstruction budget for episode prefix replay; remaining reconstruction 638 under Phase 2A ceiling 2000. Horizon fixed at 100000 in config; extension needs new config/authorization."
+}

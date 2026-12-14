@@ -1,0 +1,48 @@
+{
+  "status": "GO",
+  "exact_continuation_pass": true,
+  "split_step": 112,
+  "horizon": 128,
+  "mid_episode": true,
+  "state_comparison_all_equal": true,
+  "transition_fields_equal": true,
+  "transition_archive_equal": true,
+  "reward_identity_equal": true,
+  "scenario_identity_equal": true,
+  "seed_effects": {
+    "environment_seed_changes_initial_observation": true,
+    "learner_seed_changes_rng_state": true,
+    "network_seed_changes_parameters": true,
+    "obs_a": "8c77092c72aa002c5f0cab47ab3aee89eb7dff4ff3278bc422b8815fdb0635ec",
+    "obs_b": "700179306d62ca9f1b020cea746eee035fa0d41d811e17ca8190028f22a7d69f",
+    "rng_l1": "4822c282f845ee7d8f1509f55f0cb2597e338fe9185eb97043e2b9f58a3aa6d2",
+    "rng_l2": "6b951ec6ec96b9397ef57d7c7724f91d9d1d4fe2d1e8f62d94a5c7936ec4136e",
+    "params_network": "7177de0484a2bacd0a85db134f8e3be5d6f15d137512346e89e6ca4d1f8a3ded",
+    "params_alt_network": "fa26e7df99928f32a6f7eb64034c6be3207d45d7669e46314a6ae876f26b64cf",
+    "pass": true
+  },
+  "subprocess_pids": {
+    "a1": 13048,
+    "a2_phase1": 15188,
+    "a2_phase2": 16664
+  },
+  "a2_reconstruction_interactions": 4,
+  "snapshot_fields_compared": [
+    "num_timesteps",
+    "n_updates",
+    "parameters",
+    "actor_parameters",
+    "critic_parameters",
+    "log_ent_coef",
+    "optimizers",
+    "replay",
+    "replay_pos",
+    "replay_full",
+    "rng",
+    "last_obs",
+    "simulator",
+    "scenario_rng",
+    "space_rng",
+    "scenario_seed"
+  ]
+}

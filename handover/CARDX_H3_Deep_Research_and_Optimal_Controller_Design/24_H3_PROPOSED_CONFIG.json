@@ -1,0 +1,97 @@
+{
+  "schema": "H3_design_proposal_1",
+  "status": "REVIEW_ONLY",
+  "authorized": false,
+  "live_execution_enabled": false,
+  "protocol": "Task_A_at_H",
+  "policy": "D_rule_only",
+  "baseline": "F0",
+  "K": 3,
+  "generation_control": "external_fixed",
+  "horizon": 300000,
+  "block": 50000,
+  "protected_through": 100000,
+  "pair_extension_target": 150000,
+  "arm_order": "frozen_independent_permutation",
+  "single_finalist": true,
+  "full_seed_cap": 1,
+  "base_episodes": 20,
+  "extra_episodes": 20,
+  "optional_ages": [
+    100000,
+    300000
+  ],
+  "extra_per_policy_max": 1,
+  "extra_per_search_max": 4,
+  "empirical": {
+    "clean_min": [
+      9,
+      20
+    ],
+    "unsafe_max": [
+      2,
+      20
+    ],
+    "harm_stop_per_batch": 16
+  },
+  "close_gap": [
+    1,
+    20
+  ],
+  "delta_near_best": [
+    1,
+    20
+  ],
+  "pivot": "count_valid_single_category_replacements_changing_first_eligible_id",
+  "cost": {
+    "price_version": "A5_calibration_descriptive_v1",
+    "train50k_s": 1039.573239,
+    "eval20_s": 5.1279804,
+    "eval_to_train_max": [
+      1,
+      20
+    ],
+    "scope": "active_wall_seconds",
+    "admission": "independent_componentwise_maxima"
+  },
+  "diagnostics": {
+    "finite_looks": [
+      20,
+      40
+    ],
+    "family_alpha": 0.05,
+    "tail_divisor": 144
+  },
+  "verification": {
+    "role": "reserved_independent_development_only",
+    "attempts": 1,
+    "n": 100,
+    "clean_min": 56,
+    "unsafe_max": 4,
+    "alpha_per_tail": 0.025,
+    "one_shot": true,
+    "allow_replacement": false
+  },
+  "donor": {
+    "mode": "existing_frozen_A",
+    "ratio": 0.5,
+    "digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+  },
+  "disabled": [
+    "ADD_SEED",
+    "forecast",
+    "VOI",
+    "REFINE",
+    "REUSE_TEST",
+    "generation_stopping",
+    "donor_acquisition",
+    "final_panel",
+    "api"
+  ],
+  "resource_proposal": "22_H3_PROPOSED_RESOURCE_BUDGET.json",
+  "reward_manifest": null,
+  "approval_id": null,
+  "scenario_manifest": null,
+  "seed_bundle": null,
+  "default_on_undefined_required_input": "DENY"
+}

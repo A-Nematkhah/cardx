@@ -1,0 +1,25 @@
+{
+  "scope": "design arithmetic and synthetic tables only",
+  "verification_clean_lower": {
+    "55": 0.44728018877393594,
+    "56": 0.4571874970633176
+  },
+  "verification_unsafe_upper": {
+    "4": 0.09925715671265994,
+    "5": 0.11283491110546279
+  },
+  "unsafe_gate_pass": {
+    "0.02": 0.9491695546304981,
+    "0.05": 0.43598130068571006,
+    "0.1": 0.023711082663476823
+  },
+  "zero_unsafe_upper_20": 0.13910834066826516,
+  "verifier_only_remaining_19999_fits": false,
+  "cost_veto_synthetic": {
+    "5": true,
+    "45": true,
+    "300": false
+  },
+  "minimum_high_path_wall_envelope_s": 21335,
+  "paired_power_approx": 488.6283509999999
+}

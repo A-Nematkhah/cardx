@@ -1,0 +1,114 @@
+{
+  "handover\\phase_03c_diagnostic\\DONOR_BEHAVIOR_ANALYSIS.md": {
+    "bytes": 920,
+    "sha256": "1f80355f4f36a7caf7f257aa476362475664fe99b5c132a71c98b5b525ebec04"
+  },
+  "handover\\phase_03c_diagnostic\\EVENT_AWARE_REWARD_CONTRACT_PROPOSAL.md": {
+    "bytes": 1835,
+    "sha256": "98f15db797d02ce2d5a86186bb8987c5a174c2829a7e65c48f7c8e55a4460ee5"
+  },
+  "handover\\phase_03c_diagnostic\\EVIDENCE_PROVENANCE.json": {
+    "bytes": 562,
+    "sha256": "1e55074a620d67c9decc180ac99705d1f9019d5a95d8e465b2fa6a2bc2739fca"
+  },
+  "handover\\phase_03c_diagnostic\\FIXED_TASK_REWARD_ARCHITECTURE_PROPOSAL.md": {
+    "bytes": 2705,
+    "sha256": "2aa589c1fd795a4120c6740bb02f525b03cc99946495a8b7cd78017b64792fa7"
+  },
+  "handover\\phase_03c_diagnostic\\PHASE_03C1_INDEPENDENT_FINDINGS_RESPONSE.md": {
+    "bytes": 1706,
+    "sha256": "01b8d7eca7b9eeec3f8933edb56473ae18afc120772619e7782ba343df3c41ce"
+  },
+  "handover\\phase_03c_diagnostic\\PHASE_03C_DIAGNOSTIC_REPORT_FA.md": {
+    "bytes": 1782,
+    "sha256": "3a223a5d257f74d29ffbb631470aec2b2b17f70392c8897a625cbe522139a315"
+  },
+  "handover\\phase_03c_diagnostic\\RECIPIENT_BEHAVIOR_ANALYSIS.md": {
+    "bytes": 4771,
+    "sha256": "3ce7cd1de22a328796787a7bc364430e7b71a64ed0b44553fcaa3c40e7496228"
+  },
+  "handover\\phase_03c_diagnostic\\RESOURCE_ACCOUNTING_RECONCILIATION.md": {
+    "bytes": 1256,
+    "sha256": "458fea774ffdf9f6f8f727134a7bb0ec990af115cad35e44c4d69326f2b92746"
+  },
+  "handover\\phase_03c_diagnostic\\RESOURCE_RECONCILIATION.json": {
+    "bytes": 541,
+    "sha256": "9f7d62819b10da54f84505340cd8a6c62364a686d41b47fa4baf87f04201182e"
+  },
+  "handover\\phase_03c_diagnostic\\REVISED_RESEARCH_ROADMAP.md": {
+    "bytes": 1362,
+    "sha256": "4cc91a49a4c3ed0e4dd31338c6d447b2011fba3be514f6a320d6c341ff69396f"
+  },
+  "handover\\phase_03c_diagnostic\\REWARD_INCENTIVE_ANALYSIS.md": {
+    "bytes": 1697,
+    "sha256": "922b3feccb4b842dfb087fcb9d55bc932c50630df585e47dba8c309b0047201c"
+  },
+  "handover\\phase_03c_diagnostic\\REWARD_OBJECTIVE_DIAGNOSIS_FA.md": {
+    "bytes": 3040,
+    "sha256": "2bc7d26fdb1618145ef0065c92c52c352231ba1bf2e439802cf602ddd9a716f6"
+  },
+  "handover\\phase_03c_diagnostic\\REWARD_QUALIFICATION_EXPERIMENT_PROPOSAL.md": {
+    "bytes": 2655,
+    "sha256": "561b2a0bc4a445833e9f33faf1a65f7f027740fac116cae9a6852f14d07c2b72"
+  },
+  "handover\\phase_03c_diagnostic\\SCIENTIFIC_CHECKPOINT_COMPLETENESS.json": {
+    "bytes": 5523,
+    "sha256": "a6e1e6989c6acb54a40a141ab0862de1d00c49dd26a7472f9ba824ce48e7960c"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\REWARD_CATALOG.csv": {
+    "bytes": 6379,
+    "sha256": "6a4ad0b606c7cb3ded6e532e49b4d3125797a38c454aa542e144c513e4a5dc37"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\checkpoint_ext.py": {
+    "bytes": 4883,
+    "sha256": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\environment.py": {
+    "bytes": 2767,
+    "sha256": "9b887b6dda008f1f94731864201d9f769ba5432cf946b3339282fc23cf5fb702"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\recording.py": {
+    "bytes": 4588,
+    "sha256": "8dac2ef966e8559e55d97efb09816f5e23141597f8b0303f644d095a082013f6"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\reward.py": {
+    "bytes": 9208,
+    "sha256": "e031e5ae56f2c1d979618bd25ac07a40475486ad73d333e98be4a63e3d0e0480"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\run_phase3c1_pilot.py": {
+    "bytes": 19971,
+    "sha256": "53098c8dec58d1c63fc9749210ed9f85eb784cbac0b45c9ed94c9866625db93e"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\cardx\\transitions.py": {
+    "bytes": 9386,
+    "sha256": "5a035cfeb535250d3a69a3f9dcabcbe13f9e960c00832b1b41519acdd18270cf"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\rewards\\ctrl_dense_progress.py": {
+    "bytes": 214,
+    "sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\rewards\\ctrl_goal_oriented.py": {
+    "bytes": 230,
+    "sha256": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151"
+  },
+  "handover\\phase_03c_diagnostic\\sources\\rewards\\ctrl_safety_oriented.py": {
+    "bytes": 335,
+    "sha256": "c07a0117ea1f411fc12778ea4a414551cf27b1cf9636c6dce72515209d6f96fe"
+  },
+  "handover\\phase_03c_diagnostic\\tables\\ATTEMPT_RESOURCE_RECEIPTS.csv": {
+    "bytes": 2138,
+    "sha256": "23f3e3249c5b72643066b41a11033a136fe066752c47d2999561f67c93117511"
+  },
+  "handover\\phase_03c_diagnostic\\tables\\EVAL_AGGREGATES.csv": {
+    "bytes": 899,
+    "sha256": "989297f61d326394b11f41479461a9ccf61dc4b213bb9a855ad296a4584b9a2b"
+  },
+  "handover\\phase_03c_diagnostic\\tables\\REWARD_IDENTITY_CHECK.csv": {
+    "bytes": 683,
+    "sha256": "0745e68891e194d7479d2b3f0928a5025a4b361bf0428da76d106afbe8f27ec8"
+  },
+  "handover\\phase_03c_diagnostic\\tables\\TRAIN_ARCHIVE_BEHAVIOR.csv": {
+    "bytes": 3067,
+    "sha256": "a0468ebbf09190497d9063b62f7b791cdcf9d5c703d2380bc068ebd05458b316"
+  }
+}

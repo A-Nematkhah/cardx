@@ -1,0 +1,2 @@
+archive_head_step,n_transitions,success_transitions,unsafe_transitions,native_collision_transitions,geometric_overlap_transitions,sac_reward_mean,sac_reward_sum
+30000,30000,5,349,174,322,-0.20701655745506287,-6210.49658203125

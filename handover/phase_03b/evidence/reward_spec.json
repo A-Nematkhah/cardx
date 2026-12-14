@@ -1,0 +1,6 @@
+{
+  "reward_id": "ctrl_dense_progress",
+  "family": "dense_progress_control",
+  "relabelable": true,
+  "source_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d"
+}

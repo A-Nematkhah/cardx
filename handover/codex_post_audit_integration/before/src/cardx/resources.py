@@ -1,0 +1,183 @@
+"""Durable per-attempt admission and cumulative simulator caps."""
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+import json
+import os
+from pathlib import Path
+import shutil
+from time import perf_counter, process_time
+
+from cardx.transitions import writer_lock
+
+
+BUCKETS = ("train_probe", "development", "reconstruction")
+_ATTEMPT = ContextVar("cardx_resource_attempt", default=None)
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+def _counts(values):
+    if set(values) - set(BUCKETS) or any(type(v) is not int or v < 0 for v in values.values()):
+        raise ValueError("Invalid simulator budget")
+    return {key: values.get(key, 0) for key in BUCKETS}
+
+
+def _disk_bytes(path):
+    return sum(item.stat().st_size for item in path.rglob("*") if item.is_file())
+
+
+def memory_bytes():
+    """Return Windows available physical memory and current/peak process working sets."""
+    if os.name != "nt":
+        return None, None, None
+    import ctypes
+
+    class Memory(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [
+            (name, ctypes.c_ulonglong) for name in
+            ("physical", "available", "page", "available_page", "virtual", "available_virtual", "extended")]
+
+    class Process(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("faults", ctypes.c_ulong)] + [
+            (name, ctypes.c_size_t) for name in
+            ("peak", "working", "peak_paged", "paged", "peak_nonpaged", "nonpaged", "pagefile", "peak_pagefile")]
+
+    memory, process = Memory(ctypes.sizeof(Memory)), Process(ctypes.sizeof(Process))
+    ctypes.windll.kernel32.GetCurrentProcess.restype = ctypes.c_void_p
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)):
+        raise OSError("Unable to measure available memory")
+    handle = ctypes.c_void_p(ctypes.windll.kernel32.GetCurrentProcess())
+    if not ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(process), ctypes.sizeof(process)):
+        raise OSError("Unable to measure process working set")
+    return memory.available, process.working, process.peak
+
+
+@dataclass
+class Attempt:
+    reserved: dict
+    scratch: Path | None
+    used: dict = field(default_factory=lambda: _counts({}))
+    committed: dict = field(default_factory=lambda: _counts({}))
+    reset_calls: int = 0
+    update_iterations_started: int = 0
+    update_iterations_completed: int = 0
+    checkpoint_seconds: float = 0.0
+
+    def guard(self):
+        if self.scratch is None:
+            return
+        available, working, _ = memory_bytes()
+        if available is not None and (available < 2 << 30 or working >= 8 << 30):
+            raise BudgetExceeded("Host memory guard")
+        if shutil.disk_usage(self.scratch).free < 10 << 30 or _disk_bytes(self.scratch) >= 1 << 30:
+            raise BudgetExceeded("Host disk guard")
+
+    def mark_committed(self, **buckets):
+        for key, value in _counts(buckets).items():
+            if self.committed[key] + value > self.used[key]:
+                raise ValueError("Cannot commit work outside the current attempt")
+            self.committed[key] += value
+
+
+class BudgetJournal:
+    """A killed process leaves its reservation charged. Successful settlement releases unused work."""
+
+    def __init__(self, root, limits):
+        self.root = Path(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.path = self.root / "attempts.jsonl"
+        self.limits = _counts(limits)
+
+    def _append(self, event):
+        with self.path.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps(event, allow_nan=False, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def snapshot(self):
+        reserved, settled = {}, {}
+        if self.path.is_file():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                event = json.loads(line)
+                key = event["attempt_id"]
+                if event["kind"] == "reserve":
+                    if key in reserved or event["limits"] != self.limits:
+                        raise ValueError("Attempt journal identity or limits differ")
+                    reserved[key] = _counts(event["reserved"])
+                else:
+                    if event["kind"] != "settle" or key not in reserved or key in settled:
+                        raise ValueError("Invalid attempt journal sequence")
+                    for bucket, count in _counts(event["used"]).items():
+                        if not 0 <= event["committed"][bucket] <= count <= reserved[key][bucket]:
+                            raise ValueError("Invalid attempt settlement")
+                    settled[key] = event
+        unknown = {k: v for k, v in reserved.items() if k not in settled}
+        totals = {key: sum(event["used"][key] for event in settled.values()) for key in BUCKETS}
+        committed = {key: sum(event["committed"][key] for event in settled.values()) for key in BUCKETS}
+        remaining = {key: self.limits[key] - totals[key] - sum(v[key] for v in unknown.values()) for key in BUCKETS}
+        if min(remaining.values()) < 0:
+            raise ValueError("Attempt journal exceeds authorization")
+        return {"attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
+                "settlements": settled}
+
+    @contextmanager
+    def reserve(self, attempt_id, *, maxima, metadata, scratch=None):
+        if _ATTEMPT.get() is not None:
+            raise RuntimeError("Nested simulator reservations are unsupported")
+        maxima = _counts(maxima)
+        with writer_lock(self.root):
+            state = self.snapshot()
+            if attempt_id in state["settlements"] or attempt_id in state["unknown_reserved"]:
+                raise ValueError("Attempt already reserved")
+            if any(maxima[key] > state["remaining"][key] for key in BUCKETS):
+                raise BudgetExceeded("Request exceeds remaining simulator budget")
+            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None)
+            self._append({"kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
+                          "limits": self.limits, "metadata": metadata})
+            token = _ATTEMPT.set(attempt)
+            wall, cpu = perf_counter(), process_time()
+            status = "complete"
+            try:
+                attempt.guard()
+                yield attempt
+            except BaseException as error:
+                status = type(error).__name__
+                raise
+            finally:
+                _ATTEMPT.reset(token)
+                _, _, peak = memory_bytes()
+                self._append({
+                    "kind": "settle", "attempt_id": attempt_id, "status": status,
+                    "used": attempt.used, "committed": attempt.committed,
+                    "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
+                    "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
+                    "wall_seconds": perf_counter() - wall, "cpu_seconds": process_time() - cpu, "peak_working_set_bytes": peak,
+                    "scratch_bytes_at_end": _disk_bytes(attempt.scratch) if attempt.scratch else None,
+                })
+
+
+def current_attempt():
+    return _ATTEMPT.get()
+
+
+def account_step(bucket):
+    attempt = current_attempt()
+    if attempt is not None:
+        if bucket not in BUCKETS:
+            raise BudgetExceeded("Simulator role is not authorized by this budget")
+        if attempt.used[bucket] >= attempt.reserved[bucket]:
+            raise BudgetExceeded(f"Simulator reservation exhausted: {bucket}")
+        if sum(attempt.used.values()) % 32 == 0:
+            attempt.guard()
+        attempt.used[bucket] += 1
+
+
+def account_reset(phase):
+    attempt = current_attempt()
+    if attempt is not None:
+        if phase not in {"train", "val"}:
+            raise BudgetExceeded("Simulator reset role is not authorized by this budget")
+        attempt.reset_calls += 1

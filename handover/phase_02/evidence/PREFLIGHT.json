@@ -1,0 +1,160 @@
+{
+  "phase": "2A",
+  "mode": "preflight",
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.11.0+cpu",
+  "cuda_build": null,
+  "config": {
+    "seed": 1,
+    "steps": 100000,
+    "checkpoint_every": 5000,
+    "shard_size": 1024,
+    "threads": 1,
+    "validation_seed": 983117,
+    "validation_episodes": 20,
+    "validation_start_case": 0,
+    "sac_profile": "explicit-sb3-2.9"
+  },
+  "config_sha256": "08b75b18703191ff5ab023f049a1b6c59c5a21f9bbb55e7e99b823af40bb4c1e",
+  "identity_preview": {
+    "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+    "configuration_sha256": "a4a09dbd6d336344016e7a5bd69593143d74cd999ff721b31d648cbaeec6d1de",
+    "scenario_manifest_sha256": "843a2b95fef68e3fc842e4d9186afae547e79f6409d88536dd52642c1a3b8ade",
+    "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a"
+  },
+  "runtime": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "torch_backend": "2.11.0+cpu",
+    "numpy": "1.26.4",
+    "torch": "2.11.0",
+    "stable-baselines3": "2.9.0",
+    "gym": "0.15.7",
+    "gymnasium": "1.3.0",
+    "pyrvo2": "0.0.0",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "source_reconcile": {
+    "snapshot": "handover/phase_01/evidence/SOURCE_SNAPSHOT.json",
+    "files_checked": 99,
+    "matches": 99,
+    "mismatches": [],
+    "missing": [],
+    "ok": true
+  },
+  "sac_resolved": {
+    "profile": "explicit-sb3-2.9",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.11.0+cpu",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "policy": "MlpPolicy",
+    "seed": 1,
+    "fixed_horizon": 100000,
+    "environment_count": 1,
+    "update_to_data_after_warmup": 1,
+    "target_entropy_resolved": -2.0,
+    "entropy_temperature_initial": 1.0,
+    "replay_buffer_resolved": "ReplayBuffer",
+    "feature_extractor": "FlattenExtractor",
+    "actor_distribution": "squashed diagonal Gaussian",
+    "actor_log_std_bounds": [
+      -20,
+      2
+    ],
+    "optimizer_defaults": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": false
+    },
+    "normalization": null,
+    "reward_scale": 1,
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 256,
+      "tau": 0.005,
+      "gamma": 0.99,
+      "train_freq": [
+        1,
+        "step"
+      ],
+      "gradient_steps": 1,
+      "action_noise": null,
+      "replay_buffer_class": null,
+      "replay_buffer_kwargs": {
+        "handle_timeout_termination": true
+      },
+      "optimize_memory_usage": false,
+      "n_steps": 1,
+      "ent_coef": "auto",
+      "target_update_interval": 1,
+      "target_entropy": "auto",
+      "use_sde": false,
+      "sde_sample_freq": -1,
+      "use_sde_at_warmup": false,
+      "stats_window_size": 100,
+      "tensorboard_log": null,
+      "verbose": 0,
+      "policy_kwargs": {
+        "net_arch": [
+          256,
+          256
+        ],
+        "activation_fn": "torch.nn.ReLU",
+        "optimizer_class": "torch.optim.Adam",
+        "n_critics": 2,
+        "share_features_extractor": false,
+        "normalize_images": true
+      }
+    }
+  },
+  "sac_match_phase1": {
+    "profile": true,
+    "stable_baselines3": true,
+    "torch": true,
+    "device": true,
+    "kwargs": true,
+    "target_entropy_resolved": true,
+    "fixed_horizon_note": "phase2a_horizon_100000_vs_phase1_probe_224"
+  },
+  "eval_boundaries": [
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "max_eval_interactions": 16000,
+  "limits": {
+    "train_probe": 100000,
+    "development": 16000,
+    "reconstruction": 2000
+  },
+  "host": {
+    "available_ram_bytes": 5884801024,
+    "working_set_bytes": 269963264,
+    "peak_working_set_bytes": 270929920,
+    "free_disk_bytes": 58956378112,
+    "total_disk_bytes": 807821897728,
+    "run_bytes": 26939254,
+    "phase02_bytes": 32895553
+  },
+  "estimated_artifact_bytes": 4080218931,
+  "blockers": [],
+  "pass": true
+}

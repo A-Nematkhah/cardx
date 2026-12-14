@@ -1,0 +1,25 @@
+{
+  "status": "ZERO_SPEND_UNUSED_SEAL_REMOVED",
+  "reason": "Launcher incorrectly pre-admitted and sealed; production runner then could not admit. Output directory never created; no BudgetJournal reserve occurred; zero simulator interactions.",
+  "removed_seals": [
+    {
+      "attempt_key": "scout/attempt-fresh-postfrq",
+      "authorization_sha256": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+      "interactions": {
+        "development": 24000,
+        "reconstruction": 2000,
+        "train_probe": 300000
+      },
+      "kind": "open",
+      "metadata": {
+        "attempt_id": "attempt-fresh-postfrq",
+        "experiment_id": "scout",
+        "output": "runs/rq2/scout/attempt-fresh-postfrq"
+      }
+    }
+  ],
+  "output_existed": false,
+  "at": "2026-12-09T13:53:53.523285+03:30",
+  "not_a_budget_reset": true,
+  "scientific_spend": 0
+}

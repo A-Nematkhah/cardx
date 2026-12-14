@@ -7,6 +7,16 @@ from cardx.resources import current_attempt
 from cardx.run import train, validate
 
 
+def absolute_train_until(session: "LearnerSession", stop_at: int):
+    """H2-facing absolute-boundary helper.
+
+    Preserves existing LearnerSession.train_until semantics. H1 callers continue to
+    pass their full scientific horizon (config.steps). This helper does not enable
+    live H2 execution by itself and performs no policy decisions.
+    """
+    return session.train_until(stop_at)
+
+
 @dataclass(frozen=True)
 class LearnerSession:
     root: Path

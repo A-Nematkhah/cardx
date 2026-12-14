@@ -1,0 +1,754 @@
+{
+  "n_settlements": 60,
+  "status_counts": {
+    "complete": 48,
+    "ValueError": 3,
+    "BudgetExceeded": 8,
+    "interrupted_upper_bound": 1
+  },
+  "non_complete": [
+    {
+      "attempt_id": "eval_R_A_50000",
+      "status": "ValueError",
+      "failure": "Incompatible run identity",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 0.051760800000920426,
+      "cpu_seconds": 0.03125,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_A_100000",
+      "status": "ValueError",
+      "failure": "Incompatible candidate run identity",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 3.763042400001723,
+      "cpu_seconds": 3.75,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_A_100000_r2",
+      "status": "ValueError",
+      "failure": "Incompatible candidate run identity",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 3.837448999998742,
+      "cpu_seconds": 3.828125,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_A_100000_r3",
+      "status": "BudgetExceeded",
+      "failure": "Simulator reservation exhausted: reconstruction",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 6.379334699995525,
+      "cpu_seconds": 6.375,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_A_100000_r4",
+      "status": "BudgetExceeded",
+      "failure": "Simulator reservation exhausted: reconstruction",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 6.103131099996972,
+      "cpu_seconds": 6.078125,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_B_150000",
+      "status": "interrupted_upper_bound",
+      "failure": null,
+      "used": {
+        "development": 0,
+        "reconstruction": 64,
+        "train_probe": 19424
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 50,
+        "train_probe": 10000
+      },
+      "wall_seconds": 378.86707949638367,
+      "cpu_seconds": null,
+      "updates_completed": null,
+      "updates_upper": 19424,
+      "measured_lower": {
+        "development": 0,
+        "reconstruction": 50,
+        "train_probe": 19393
+      }
+    },
+    {
+      "attempt_id": "train_R_E_150000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 74,
+        "train_probe": 30006
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 74,
+        "train_probe": 30000
+      },
+      "wall_seconds": 665.3788309999945,
+      "cpu_seconds": 653.34375,
+      "updates_completed": 30006,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_A_200000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 8.111209299997427,
+      "cpu_seconds": 7.8125,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_B_200000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 62,
+        "train_probe": 19970
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 62,
+        "train_probe": 10000
+      },
+      "wall_seconds": 475.7555002000008,
+      "cpu_seconds": 465.890625,
+      "updates_completed": 19970,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_E_200000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 6.966303599998355,
+      "cpu_seconds": 6.9375,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_C_250000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "wall_seconds": 7.313432900002226,
+      "cpu_seconds": 7.21875,
+      "updates_completed": 0,
+      "updates_upper": null,
+      "measured_lower": null
+    },
+    {
+      "attempt_id": "train_R_E_250000",
+      "status": "BudgetExceeded",
+      "failure": "Available RAM below minimum",
+      "used": {
+        "development": 0,
+        "reconstruction": 36,
+        "train_probe": 8796
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 36,
+        "train_probe": 0
+      },
+      "wall_seconds": 186.85455590000493,
+      "cpu_seconds": 183.234375,
+      "updates_completed": 8796,
+      "updates_upper": null,
+      "measured_lower": null
+    }
+  ],
+  "classes": {
+    "incompatible_identity": [
+      {
+        "attempt_id": "eval_R_A_50000",
+        "status": "ValueError",
+        "failure": "Incompatible run identity",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 0.051760800000920426,
+        "cpu_seconds": 0.03125,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_A_100000",
+        "status": "ValueError",
+        "failure": "Incompatible candidate run identity",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 3.763042400001723,
+        "cpu_seconds": 3.75,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_A_100000_r2",
+        "status": "ValueError",
+        "failure": "Incompatible candidate run identity",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 3.837448999998742,
+        "cpu_seconds": 3.828125,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      }
+    ],
+    "reconstruction_exhausted": [
+      {
+        "attempt_id": "train_R_A_100000_r3",
+        "status": "BudgetExceeded",
+        "failure": "Simulator reservation exhausted: reconstruction",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 6.379334699995525,
+        "cpu_seconds": 6.375,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_A_100000_r4",
+        "status": "BudgetExceeded",
+        "failure": "Simulator reservation exhausted: reconstruction",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 6.103131099996972,
+        "cpu_seconds": 6.078125,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      }
+    ],
+    "available_ram": [
+      {
+        "attempt_id": "train_R_E_150000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 74,
+          "train_probe": 30006
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 74,
+          "train_probe": 30000
+        },
+        "wall_seconds": 665.3788309999945,
+        "cpu_seconds": 653.34375,
+        "updates_completed": 30006,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_A_200000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 8.111209299997427,
+        "cpu_seconds": 7.8125,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_B_200000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 62,
+          "train_probe": 19970
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 62,
+          "train_probe": 10000
+        },
+        "wall_seconds": 475.7555002000008,
+        "cpu_seconds": 465.890625,
+        "updates_completed": 19970,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_E_200000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 6.966303599998355,
+        "cpu_seconds": 6.9375,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_C_250000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 7.313432900002226,
+        "cpu_seconds": 7.21875,
+        "updates_completed": 0,
+        "updates_upper": null,
+        "measured_lower": null
+      },
+      {
+        "attempt_id": "train_R_E_250000",
+        "status": "BudgetExceeded",
+        "failure": "Available RAM below minimum",
+        "used": {
+          "development": 0,
+          "reconstruction": 36,
+          "train_probe": 8796
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 36,
+          "train_probe": 0
+        },
+        "wall_seconds": 186.85455590000493,
+        "cpu_seconds": 183.234375,
+        "updates_completed": 8796,
+        "updates_upper": null,
+        "measured_lower": null
+      }
+    ],
+    "interrupted_upper_bound": [
+      {
+        "attempt_id": "train_R_B_150000",
+        "status": "interrupted_upper_bound",
+        "failure": null,
+        "used": {
+          "development": 0,
+          "reconstruction": 64,
+          "train_probe": 19424
+        },
+        "committed": {
+          "development": 0,
+          "reconstruction": 50,
+          "train_probe": 10000
+        },
+        "wall_seconds": 378.86707949638367,
+        "cpu_seconds": null,
+        "updates_completed": null,
+        "updates_upper": 19424,
+        "measured_lower": {
+          "development": 0,
+          "reconstruction": 50,
+          "train_probe": 19393
+        }
+      }
+    ]
+  },
+  "counts": {
+    "identity": 3,
+    "reconstruction": 2,
+    "ram": 6,
+    "interrupted": 1
+  },
+  "per_candidate": {
+    "R_A": {
+      "final_checkpoint_step": 300000,
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+      "configuration": {
+        "seed": 7200001,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 7200100,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario_contract": {
+        "outer_replicate_id": "h2-shared-cal-outer-v1",
+        "member_id": "h2-shared-cal-outer-v1",
+        "development_panel_id": "h2-cal-dev",
+        "network_seed": 7200001,
+        "learner_seed": 7200002,
+        "train_env_seed": 7200003,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "shared_ratio": 0.5,
+      "binding_donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "related_attempts": [
+        "train_R_A_50000",
+        "eval_R_A_50000",
+        "eval_R_A_50000_r2",
+        "train_R_A_100000",
+        "train_R_A_100000_r2",
+        "train_R_A_100000_r3",
+        "train_R_A_100000_r4",
+        "train_R_A_100000_r5",
+        "eval_R_A_100000",
+        "train_R_A_150000",
+        "eval_R_A_150000",
+        "train_R_A_200000",
+        "train_R_A_200000_r2",
+        "eval_R_A_200000",
+        "train_R_A_250000",
+        "eval_R_A_250000",
+        "train_R_A_300000",
+        "eval_R_A_300000"
+      ],
+      "failed_attempts": [
+        "eval_R_A_50000",
+        "train_R_A_100000",
+        "train_R_A_100000_r2",
+        "train_R_A_100000_r3",
+        "train_R_A_100000_r4",
+        "train_R_A_200000"
+      ],
+      "learning_curve_points": {
+        "50000": 19,
+        "100000": 18,
+        "150000": 16,
+        "200000": 17,
+        "250000": 17,
+        "300000": 19
+      }
+    },
+    "R_B": {
+      "final_checkpoint_step": 300000,
+      "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+      "configuration": {
+        "seed": 7200001,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 7200100,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario_contract": {
+        "outer_replicate_id": "h2-shared-cal-outer-v1",
+        "member_id": "h2-shared-cal-outer-v1",
+        "development_panel_id": "h2-cal-dev",
+        "network_seed": 7200001,
+        "learner_seed": 7200002,
+        "train_env_seed": 7200003,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "shared_ratio": 0.5,
+      "binding_donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "related_attempts": [
+        "train_R_B_50000",
+        "eval_R_B_50000",
+        "train_R_B_100000",
+        "eval_R_B_100000",
+        "train_R_B_150000",
+        "train_R_B_150000_r2",
+        "eval_R_B_150000",
+        "train_R_B_200000",
+        "train_R_B_200000_r2",
+        "eval_R_B_200000",
+        "train_R_B_250000",
+        "eval_R_B_250000",
+        "train_R_B_300000",
+        "eval_R_B_300000"
+      ],
+      "failed_attempts": [
+        "train_R_B_150000",
+        "train_R_B_200000"
+      ],
+      "learning_curve_points": {
+        "50000": 16,
+        "100000": 17,
+        "150000": 16,
+        "200000": 17,
+        "250000": 17,
+        "300000": 20
+      }
+    },
+    "R_C": {
+      "final_checkpoint_step": 300000,
+      "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "reward_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+      "authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+      "configuration": {
+        "seed": 7200001,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 7200100,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario_contract": {
+        "outer_replicate_id": "h2-shared-cal-outer-v1",
+        "member_id": "h2-shared-cal-outer-v1",
+        "development_panel_id": "h2-cal-dev",
+        "network_seed": 7200001,
+        "learner_seed": 7200002,
+        "train_env_seed": 7200003,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "shared_ratio": 0.5,
+      "binding_donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "related_attempts": [
+        "train_R_C_50000",
+        "eval_R_C_50000",
+        "train_R_C_100000",
+        "eval_R_C_100000",
+        "train_R_C_150000",
+        "eval_R_C_150000",
+        "train_R_C_200000",
+        "eval_R_C_200000",
+        "train_R_C_250000",
+        "train_R_C_250000_r2",
+        "eval_R_C_250000",
+        "train_R_C_300000",
+        "eval_R_C_300000"
+      ],
+      "failed_attempts": [
+        "train_R_C_250000"
+      ],
+      "learning_curve_points": {
+        "50000": 16,
+        "100000": 17,
+        "150000": 20,
+        "200000": 18,
+        "250000": 19,
+        "300000": 19
+      }
+    },
+    "R_E": {
+      "final_checkpoint_step": 300000,
+      "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+      "reward_sha256": "d51fdea86b5137fa5745b32e39b8c5037fe799b31e8b4f40ccc3348e1db37b30",
+      "authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+      "configuration": {
+        "seed": 7200001,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 7200100,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario_contract": {
+        "outer_replicate_id": "h2-shared-cal-outer-v1",
+        "member_id": "h2-shared-cal-outer-v1",
+        "development_panel_id": "h2-cal-dev",
+        "network_seed": 7200001,
+        "learner_seed": 7200002,
+        "train_env_seed": 7200003,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "shared_ratio": 0.5,
+      "binding_donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "related_attempts": [
+        "train_R_E_50000",
+        "eval_R_E_50000",
+        "train_R_E_100000",
+        "eval_R_E_100000",
+        "train_R_E_150000",
+        "train_R_E_150000_r2",
+        "eval_R_E_150000",
+        "train_R_E_200000",
+        "train_R_E_200000_r2",
+        "eval_R_E_200000",
+        "train_R_E_250000",
+        "train_R_E_250000_r2",
+        "eval_R_E_250000",
+        "train_R_E_300000",
+        "eval_R_E_300000"
+      ],
+      "failed_attempts": [
+        "train_R_E_150000",
+        "train_R_E_200000",
+        "train_R_E_250000"
+      ],
+      "learning_curve_points": {
+        "50000": 16,
+        "100000": 16,
+        "150000": 17,
+        "200000": 18,
+        "250000": 17,
+        "300000": 19
+      }
+    }
+  },
+  "continuation_interpretability": "YES_WITH_CAVEATS: final checkpoints reach H for all four candidates; evaluation receipts exist at every GRID fidelity; failed attempts did not mutate sealed evaluation receipts. Interrupt/RAM failures charged upper-bound or partial train that inflated physical accounting but curves remain readable under absolute fidelity continuation."
+}

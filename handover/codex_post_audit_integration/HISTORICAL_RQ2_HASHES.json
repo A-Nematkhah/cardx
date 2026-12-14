@@ -1,0 +1,58 @@
+[
+  {
+    "path": "handover/phase_rq2/evidence/PREFLIGHT.json",
+    "sha256": "b4145304501a8dc4534d047ab2a35315667f8421a6a300d8572a0a790bc34643"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/RQ2_RAW.json",
+    "sha256": "8e857cbc5b14e6898f563287223f7198cb1cbc666c323db91d6f5e8ded489a1a"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/budget/.writer.lock",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/budget/attempts.jsonl",
+    "sha256": "e42a007cfc34a9ce783939da0fb2a1ff3cd7d4ac6c05d3dc6b8372d00c269f2e"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/.writer.lock",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/reward_event_aware.json",
+    "sha256": "e8e3bcbe309677748d1408ef1959016ca99406b3b3c6320a150a5f873985a7ec"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/run.json",
+    "sha256": "6cb6cf1ac9e3d13c89729e3e2eb2fdc772b8a9afbe4ed2406ed45c418580902a"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/sac_resolved.json",
+    "sha256": "8af1e39b80868a27e2c3bff9dbd7a5a1951598832ad09121046ff320e92471ae"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/.writer.lock",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/manifest.json",
+    "sha256": "8c01d44b68f4f876beb4370fb041f365520d41d9c4f876d3b524d8c1fe5aaf01"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/shard-00000001.npz",
+    "sha256": "fe3c1f2875e96be850c33b920d7dd418d8627c951d289fea317494f460cc5b61"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/shard-00000002.npz",
+    "sha256": "c6aa6d1bf10de2bbe805c884403869fb38c877313ad4af5a161032b5422bf982"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/shard-00000003.npz",
+    "sha256": "46590c75f8ec1190cd36a9c89c48f6b0f29a9838717854056ced1de7b4332582"
+  },
+  {
+    "path": "handover/phase_rq2/evidence/run_seed13/transitions/shard-00000004.npz",
+    "sha256": "46590c75f8ec1190cd36a9c89c48f6b0f29a9838717854056ced1de7b4332582"
+  }
+]

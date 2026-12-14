@@ -1,0 +1,79 @@
+{
+  "authorization_compliance_prior_calibration": "NONCOMPLIANT",
+  "behavioral_evidence_caveat": "Prior calibration observations remain interpretable with accounting/continuation caveats; not compliant end-to-end savings claims.",
+  "design": "independent_panel_retrospective_validation",
+  "development_panel": "fresh_common_dev_panel_non_overlapping_final_held_out",
+  "evaluation_schedule": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "fixed_trajectory_replay_limitations": [
+    "Replay evaluates frozen policies on already-collected curves; it does not confirm online scheduler timing, restore, or interruption behavior.",
+    "Cannot detect policy decisions that would have changed physical trajectory collection order under live contention.",
+    "Does not replace Mode B live multi-policy confirmation."
+  ],
+  "frozen_policies": [
+    "SHARED_PPT_V1",
+    "SHARED_PPT_NO_PROBE_V1",
+    "SHARED_100K_TOP2_ADAPT",
+    "SHARED_UNIFORM_FULL"
+  ],
+  "nominal_training_envelope": {
+    "donor": "existing_frozen_H1_donor_not_recharged",
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "per_recipient": 300000,
+    "recipients": 4,
+    "total": 1200000
+  },
+  "not": [
+    "prospective_live_scheduler_confirmation",
+    "replacement_for_all_future_live_comparisons",
+    "3.45M_separate_live_policy_executions"
+  ],
+  "primary_endpoint": {
+    "frozen": true,
+    "policy": "SHARED_PPT_V1",
+    "question": "Does Shared PPT with protected probe retain the reference-horizon operational winner and return an eligible policy?"
+  },
+  "protocol_id": "h2-independent-complete-curve-validation-v1",
+  "reward_panel": {
+    "proposed_catalog_ids": [
+      "ctrl_dense_progress",
+      "ctrl_goal_oriented",
+      "ctrl_safety_oriented",
+      "hist_llm_r94a8d024"
+    ],
+    "readiness": "BLOCKED_EVENT_AWARE_ADAPTER_REQUIRED"
+  },
+  "sac": "frozen_cardx_default_shared_sac_from_calibration_protocol",
+  "secondary_endpoints": [
+    "reference_feasible_set_recall",
+    "clean_success_regret",
+    "unsafe_rate_difference",
+    "abstention",
+    "late_bloomer_exclusions",
+    "protected_probe_contribution",
+    "nominal_training_cost",
+    "evaluation_cost",
+    "donor_inclusive_hypothetical_cost",
+    "satisfactory_currently_trained_policy_vs_best_at_H"
+  ],
+  "seeds": "fresh_network_learner_training_seeds_required",
+  "shared_ppt_rules": {
+    "finalists": 2,
+    "initial_screen": 50000,
+    "promoted_recipients": 2,
+    "protected_probes": 1,
+    "ranking": "safety_aware_lexicographic_priority_key",
+    "reference_horizon": 300000,
+    "rerank_at": 100000,
+    "selection_or_abstention": true
+  },
+  "shared_ratio": 0.5,
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "tie_aware_interpretation": "A one-episode difference must not be presented as statistical superiority."
+}

@@ -1,0 +1,7 @@
+fidelity,operational_order,scientific_avg_ranks,operational_spearman_vs_300k,operational_kendall_tau_b_vs_300k,scientific_spearman_vs_300k,scientific_kendall_tau_b_vs_300k,final_performance_ties_at_H,n_candidates,statistics_role
+50000,R_A>R_C>R_B>R_E,"{""R_A"": 1.0, ""R_B"": 3.5, ""R_C"": 2.0, ""R_E"": 3.5}",0.39999999999999997,0.3333333333333333,-0.5443310539518174,-0.5163977794943222,,4,descriptive_only
+100000,R_A>R_B>R_C>R_E,"{""R_A"": 1.0, ""R_B"": 2.0, ""R_C"": 3.0, ""R_E"": 4.0}",0.7999999999999999,0.6666666666666666,0.2581988897471611,0.23570226039551587,,4,descriptive_only
+150000,R_C>R_E>R_B>R_A,"{""R_A"": 4.0, ""R_B"": 3.0, ""R_C"": 1.0, ""R_E"": 2.0}",-0.6000000000000001,-0.3333333333333333,-0.2581988897471611,-0.23570226039551587,,4,descriptive_only
+200000,R_E>R_C>R_A>R_B,"{""R_A"": 3.5, ""R_B"": 3.5, ""R_C"": 2.0, ""R_E"": 1.0}",-1.0,-1.0,-0.5443310539518174,-0.5163977794943222,,4,descriptive_only
+250000,R_C>R_A>R_B>R_E,"{""R_A"": 3.0, ""R_B"": 3.0, ""R_C"": 1.0, ""R_E"": 3.0}",0.19999999999999998,0.0,-0.3333333333333333,-0.3333333333333333,,4,descriptive_only
+300000,R_B>R_A>R_C>R_E,"{""R_A"": 3.0, ""R_B"": 1.0, ""R_C"": 3.0, ""R_E"": 3.0}",1.0,1.0,1.0,1.0,"R_A=R_C=R_E (19 clean, 1 unsafe); R_B unique best (20,0)",4,descriptive_only

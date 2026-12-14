@@ -1,0 +1,11 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "objective": "Verify existing-donor binding + A/B short shared training + checkpoint switch/restore equivalence",
+  "device": "cpu",
+  "workers": 1,
+  "proposed_steps_per_recipient_segment": 2000,
+  "recipients": 2,
+  "evaluations": "optional_dev_smoke_not_scientific",
+  "estimated_train_interactions": 8000,
+  "requires": "explicit researcher authorization before any simulator entry"
+}

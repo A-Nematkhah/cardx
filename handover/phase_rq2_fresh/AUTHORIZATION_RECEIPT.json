@@ -1,0 +1,88 @@
+{
+  "status": "ADMITTED_AND_SEALED",
+  "admitted_at": "2026-12-09T13:52:08.016128+03:30",
+  "authorization_sha256": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+  "authorization_path": "handover/phase_rq2_fresh/AUTHORIZATION.json",
+  "proposal_sha256": "038bda2facf62d314d30a92e1041cec3a71756be6fdbcd44c584f6d998e04e44",
+  "experiment_id": "scout",
+  "attempt_id": "attempt-fresh-postfrq",
+  "output": "runs/rq2/scout/attempt-fresh-postfrq",
+  "ledger_path": "runs/rq2/.authorization_ledger/seals.jsonl",
+  "ledger_seal": {
+    "attempt_key": "scout/attempt-fresh-postfrq",
+    "authorization_sha256": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+    "interactions": {
+      "development": 24000,
+      "reconstruction": 2000,
+      "train_probe": 300000
+    },
+    "kind": "open",
+    "metadata": {
+      "attempt_id": "attempt-fresh-postfrq",
+      "experiment_id": "scout",
+      "output": "runs/rq2/scout/attempt-fresh-postfrq"
+    }
+  },
+  "preflight": {
+    "hashes": {
+      "configuration_file_sha256": {
+        "path": "handover/cursor_final_runtime_qualification/RQ2_FRESH_CONFIG_PROPOSAL.json",
+        "sha256": "e9d1dca8e5f07bfb539938cf1465ba9f6c178a510b5f41dd9f179b1f1d8c4f68",
+        "ok": true
+      },
+      "registry_file_sha256": {
+        "path": "handover/cursor_final_runtime_qualification/RQ2_SCENARIO_REGISTRY_PROPOSAL.json",
+        "sha256": "9f113af71a63808886dbe234df674a0a9365a9b0ef00ba90cb4a1d08c1bf404d",
+        "ok": true
+      },
+      "runner_sha256": {
+        "path": "scripts/run_rq2_300k_scout.py",
+        "sha256": "dcad42cbba2f5a6aacf741bd21ad6752f87cc7c9df388241126ea5054256f252",
+        "ok": true
+      },
+      "scout": {
+        "path": "src/cardx/scout.py",
+        "sha256": "b3205c0c9914fe63e2dc03433acd7dbc3c79635ef292f6764e731932a58fe49c",
+        "ok": true
+      },
+      "resources": {
+        "path": "src/cardx/resources.py",
+        "sha256": "570ee4df04730ec567beb348c5d4076f11643d68cf444eb8d0b0493256810743",
+        "ok": true
+      }
+    },
+    "panels_intervals": {
+      "train": [
+        [
+          2002000,
+          2002000
+        ],
+        [
+          2002001,
+          2302000
+        ]
+      ],
+      "development": [
+        [
+          4000000,
+          4000000
+        ],
+        [
+          4000001,
+          4000019
+        ]
+      ]
+    },
+    "disk_free_bytes": 57680703488,
+    "available_ram_bytes": 6904127488,
+    "working_set_bytes": 821739520,
+    "peak_working_set_bytes": 822812672,
+    "identity_match": true
+  },
+  "reward_id": "fixed_task_v0__progress_clip025_v0",
+  "reward_abi": "event_aware_v1",
+  "runner": "scripts/run_rq2_300k_scout.py",
+  "owner_lock": "runs/rq2/.execution_owner.lock",
+  "historical_30k_preserved": true,
+  "frq_512_excess_not_retroactively_authorized": true
+}

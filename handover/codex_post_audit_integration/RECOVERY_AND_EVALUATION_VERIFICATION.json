@@ -1,0 +1,23 @@
+{
+  "status": "SYNTHETIC_FAULT_INJECTION_PASS",
+  "recovery_every": 10000,
+  "boundaries": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "checks": [
+    "ordinary before/after-link interruption",
+    "index recovery from verified link",
+    "pending policy-only evaluation",
+    "failed physical work charged",
+    "single logical receipt",
+    "aggregation restored without progress",
+    "latest two full bundles and scientific policy retained"
+  ],
+  "hard_process_exit_with_unknown_budget": "FAIL_CLOSED_PENDING_RECONCILIATION",
+  "live_policy_evaluation_or_training": "NOT_VERIFIED"
+}

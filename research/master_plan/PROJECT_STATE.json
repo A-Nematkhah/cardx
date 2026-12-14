@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-12T20:27:13.587400+03:30",
+  "updated_at": "2026-12-14T14:56:40.952557+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_H1_BLOCK2_SCIENTIFIC_REVIEW_BOUNDARY",
+  "phase_status": "WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP",
   "branch": "feature/vanilla-reward-discovery",
   "source_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
@@ -43,7 +43,105 @@
     "h1_shared_runtime_qualification": "GO_RUNTIME_H1_NOT_VERIFIED",
     "scientific_h1_physical_budget_compliance": "NONCOMPLIANT_UNAUTHORIZED_EXCESS_617",
     "shared_experience_candidate": "RETAINED",
-    "scientific_h1_block2": "COMPLETED_AWAITING_REVIEW"
+    "scientific_h1_block2": "EXPLORATORY_REPLICATED_PROMISING",
+    "h1_research_continuation": "OFFLINE_COMPLETE_EXECUTION_NOT_AUTHORIZED",
+    "reward_c_offline": "PASS",
+    "reward_c_protocol_design": "PROVISIONALLY_ACCEPTED",
+    "reward_c_execution": "COMPLETED_AWAITING_REVIEW",
+    "h1_exploratory_evidence": "REPLICATED_PROMISING",
+    "h1_cross_reward_generalization": "NOT_VERIFIED",
+    "h1_donor_inclusive_savings": "NOT_VERIFIED",
+    "h1_scientific_confirmation": "NOT_VERIFIED",
+    "h2_execution": "NOT_AUTHORIZED",
+    "reward_c_execution_completeness": "COMPLETE",
+    "experiment_integrity": "PASS",
+    "reward_c_learnability": "YES",
+    "h1_reward_c_transfer_effect": "POSITIVE_EXPLORATORY",
+    "negative_transfer": "NOT_OBSERVED",
+    "incremental_recipient_savings": "PROMISING_EXPLORATORY",
+    "donor_inclusive_savings": "NOT_VERIFIED",
+    "h2_readiness": "NOT_AUTHORIZED",
+    "H1_ENGINEERING": "QUALIFIED_WITH_EXISTING_CONDITIONS",
+    "H1_EXPLORATORY": "REPLICATED_PROMISING",
+    "H1_RELATED_FAMILY_TRANSFER": "POSITIVE_EXPLORATORY",
+    "H1_BROAD_GENERALIZATION": "NOT_VERIFIED",
+    "H1_DONOR_INCLUSIVE_SAVINGS": "NOT_VERIFIED",
+    "H1_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+    "H1_ADDITIONAL_EXPLORATORY_TRAINING": "DEFERRED",
+    "H2_RETROSPECTIVE_RANKING_EVIDENCE": "INSUFFICIENT",
+    "h1_exploratory_stage": "CLOSED",
+    "H2_ORIGINAL_POLICY_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+    "H2_ORIGINAL_ASTRA_FIXTURE_PARITY": "PASS_PARTIAL_A_D_D_NO_PROBE_SELECTED_AND_COST",
+    "H2_SHARED_PPT_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+    "H2_SHARED_PPT_NO_PROBE_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+    "H2_DONOR_ACQUISITION_CONTRACT": "IMPLEMENTED_OFFLINE",
+    "H2_DONOR_INCLUSIVE_ACCOUNTING": "IMPLEMENTED_CONTRACT_ONLY",
+    "H2_SHARED_REPLAY_BINDING_CORRECTNESS": "PASS_LIVE_SMOKE",
+    "H2_REGIME_SPECIFIC_CALIBRATION_GATE": "INSUFFICIENT",
+    "H2_H1_REGRESSION_COMPATIBILITY": "PASS_OFFLINE_SHARED_EXPERIENCE_SUITE",
+    "H2_SHARED_CANDIDATE_SWITCHING_EQUIVALENCE": "PASS_EXACT_MODE_A_SMOKE",
+    "H2_50K_SCREENING_RELIABILITY": "NOT_VERIFIED",
+    "H2_ENGINEERING_SMOKE_READINESS": "LIVE_SMOKE_COMPLETE",
+    "H2_LIVE_EXECUTION_READINESS": "MODE_A_SMOKE_GO",
+    "H2_SCIENTIFIC_STATUS": "RESEARCH_CANDIDATE_NOT_QUALIFIED",
+    "H1_H2_INTEGRATED_SAVINGS": "NOT_VERIFIED",
+    "ASTRA_FIXTURE_PARITY": "PASS",
+    "H2_LIVE_ADAPTER_IMPLEMENTATION": "IMPLEMENTED_FAIL_CLOSED",
+    "H1_H2_SHARED_REPLAY_BINDING": "IMPLEMENTED_CONTRACT",
+    "DONOR_MODE_A_INTEGRATION": "IMPLEMENTED_ORCHESTRATION_UNAUTHORIZED",
+    "DONOR_MODE_B_INTEGRATION": "IMPLEMENTED_ORCHESTRATION_UNAUTHORIZED",
+    "SEARCH_LEVEL_RESOURCE_ACCOUNTING": "IMPLEMENTED_OFFLINE_LEDGER_PLUS_SMOKE_PROPOSAL",
+    "OFFLINE_REGRESSION": "PASS",
+    "SHARED_SWITCHING_EQUIVALENCE": "PASS_EXACT",
+    "SMOKE_AUTHORIZATION_READINESS": "AUTHORIZED_AND_EXECUTED",
+    "H1_H2_SCIENTIFIC_STATUS": "ENGINEERING_LIVE_SMOKE_AWAITING_REVIEW",
+    "MODE_A_LIVE_QUALIFICATION": "PASS",
+    "MODE_B_LIVE_QUALIFICATION": "NOT_EXECUTED",
+    "H2_LIVE_ADAPTER_CORRECTNESS": "PASS",
+    "SHARED_REPLAY_ACTUAL_TRAINING": "PASS",
+    "H1_H2_LIVE_SMOKE_COMPLETENESS": "PASS",
+    "SEARCH_LEVEL_ACCOUNTING_CORRECTNESS": "PASS_CORRECTED_OFFLINE",
+    "H2_SHARED_50K_CALIBRATION_EXECUTION": "COMPLETE_AWAITING_REVIEW",
+    "H2_50K_SCREENING_EVIDENCE": "NOT_OBTAINED",
+    "H2_100K_SCREENING_EVIDENCE": "NOT_OBTAINED",
+    "H2_150K_SCREENING_EVIDENCE": "UNSUPPORTED_ON_THIS_PANEL",
+    "H2_RECOMMENDED_INITIAL_FIDELITY": "100k",
+    "AUTHORIZATION_COMPLIANCE": "COMPLIANT_IN_PROGRESS",
+    "BEHAVIORAL_EVIDENCE_VALIDITY": "VALID_WITH_ACCOUNTING_CAVEATS",
+    "RAW_EVALUATION_COMPLETENESS": "PASS",
+    "H2_50K_TOP2_EVIDENCE": "WEAK_DESCRIPTIVE_NEGATIVE_SPEARMAN",
+    "H2_100K_TOP2_EVIDENCE": "WEAK_DESCRIPTIVE_POSITIVE_SPEARMAN",
+    "H2_50K_PROTECTED_PROBE_EVIDENCE": "PROMISING_EXPLORATORY_ON_THIS_PANEL",
+    "H2_RETROSPECTIVE_SCHEDULER_PARITY": "PASS_FROZEN_POLICIES_PLUS_LABELED_ADAPTATIONS",
+    "H2_RECOMMENDED_POLICY": "DEFERRED",
+    "H2_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+    "NEXT_VALIDATION_READINESS": "PROTOCOL_PREPARED_PANEL_BLOCKED_AUTH_NOT_READY",
+    "FEASIBLE_RECALL_CORRECTNESS": "PASS",
+    "PROTECTED_PROBE_ACCOUNTING_CORRECTNESS": "PASS",
+    "GRADIENT_UPDATE_ACCOUNTING_CORRECTNESS": "EXPLAINED_WITH_BOUNDED_UNCERTAINTY",
+    "AUTHORIZATION_IMMUTABILITY": "PASS",
+    "UNAUTHORIZED_EXTENSION_REJECTION": "PASS",
+    "INDEPENDENT_REWARD_PANEL_READINESS": "PASS_ADAPTERS_QUALIFIED",
+    "INDEPENDENT_VALIDATION_PROTOCOL_READINESS": "READY_PENDING_RESEARCHER_AUTHORIZATION",
+    "INDEPENDENT_VALIDATION_AUTHORIZATION_READINESS": "NOT_READY",
+    "INDEPENDENT_REWARD_ADAPTERS": "PASS",
+    "REWARD_FACTUAL_FEATURE_COMPATIBILITY": "PASS",
+    "ONLINE_OFFLINE_REWARD_PARITY": "PASS",
+    "ADAPTED_REWARD_DIVERSITY": "DIAGNOSTICS_COMPLETE",
+    "H2_RUNTIME_REWARD_ADMISSION": "PASS",
+    "AUTHORIZATION_ENFORCEMENT_INTEGRATION": "PASS",
+    "RESOURCE_PROPOSAL_COMPLETENESS": "COMPLETE",
+    "INDEPENDENT_VALIDATION_LAUNCH_READINESS": "AUTHORIZED_AND_EXECUTING",
+    "INDEPENDENT_VALIDATION_COMPLETENESS": "PARTIAL_OPERATOR_SAFE_STOP",
+    "REWARD_PANEL_DIVERSITY": "PRECOMMITTED_NOT_TRAINED",
+    "SHARED_REPLAY_INTEGRITY": "NOT_EXERCISED_THIS_CAMPAIGN",
+    "PROTECTED_PROBE_REPLICATION": "NOT_OBTAINED",
+    "REFERENCE_WINNER_RETENTION": "NOT_OBTAINED",
+    "H2_EXPLORATORY_CLOSURE_READINESS": "NO_GO_PENDING_INDEPENDENT_CURVES",
+    "H3_TRANSITION_RECOMMENDATION": "DO_NOT_IMPLEMENT",
+    "BLOCKED_EVENT_AWARE_ADAPTER_REQUIRED": "CLEARED",
+    "INDEPENDENT_VALIDATION_INTERRUPTION": "RAM_FLOOR_STOP_THEN_RESUME",
+    "INDEPENDENT_VALIDATION_PROGRESS": "9_of_24_segments"
   },
   "current_approved_budget": {
     "phase_0": "closed",
@@ -180,6 +278,25 @@
       "authorized_by": "user Authorize RQ-3 Reward B Scientific Execution",
       "status": "spent_complete",
       "independent_of_prior_allowances": true
+    },
+    "h1_h2_live_smoke": {
+      "status": "CONSUMED",
+      "nominal_committed_training": 10000,
+      "physical_train_ceiling": 12000,
+      "measured_committed_train_probe": 10000,
+      "evaluation_interactions": 0,
+      "mode": "EXISTING_FROZEN_DONOR_MODE_A",
+      "package": "handover/CARDX_H1_H2_Live_Engineering_Qualification.zip"
+    },
+    "h2_shared_50k_calibration": {
+      "status": "COMPLETE_NONCOMPLIANT_AWAITING_INDEPENDENT_VALIDATION_AUTH",
+      "scope": "H2_SHARED_50K_FIDELITY_CALIBRATION_PILOT",
+      "train_probe": 1208000,
+      "development": 144000,
+      "reconstruction": 8000,
+      "wall_seconds": 43200,
+      "candidates": 4,
+      "horizon": 300000
     }
   },
   "counters": {
@@ -437,12 +554,18 @@
     "RQ-2 historical attempt closed: 30000 steps, zero valid checkpoints or development evaluations",
     "H1_BLOCK Shared v2 exact real continuation and full historical child costs NOT_VERIFIED",
     "Historical Shared scientific sidecars unavailable; pre-RQ0 provenance unresolved",
-    "Scientific H1 and computational savings NOT_VERIFIED"
+    "Scientific H1 and computational savings NOT_VERIFIED",
+    "Reward C execution withheld pending independent strategic research review; donor label near-equality (~98.7%) limits cross-reward generalization strength of the proposed C test",
+    "Independent validation not authorized; proposed ceilings are not authorization",
+    "H2 calibration AUTHORIZATION_COMPLIANCE remains NONCOMPLIANT; do not claim compliant integrated savings",
+    "Independent validation launch awaits explicit researcher authorization seal",
+    "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
+    "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_H1_BLOCK2_SCIENTIFIC_REVIEW_BOUNDARY",
-  "report": "handover/phase_h1_execution_v2/H1_BLOCK2_REPORT_FA.md",
+  "next_action": "WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP",
+  "report": "handover/CARDX_H2_Independent_Validation_Launch_Preflight.zip",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
-  "review_zip": "handover/phase_h1_execution_v2/CARDX_H1_Block2_Scientific_Review.zip",
+  "review_zip": "handover/CARDX_H2_Independent_Validation_Scientific_Review.zip",
   "phase_0_acceptance_record": {
     "status": "ACCEPTED",
     "acceptance": {
@@ -476,7 +599,7 @@
     ]
   },
   "baseline_development_revision": "v0.3-pre",
-  "recommended_next": "Authorize H1 matched scientific execution only if runtime gates are GO; do not start 300k automatically",
+  "recommended_next": "Await independent strategic research review before any Reward C execution authorization; do not start H2",
   "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
   "authorization_request": "handover/phase_rq3_execution/AUTHORIZATION.json",
   "active_rq2_execution": {
@@ -539,6 +662,14 @@
       "id": "fixed_task_v0__progress_clip025_clearance025_v0",
       "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
       "status": "FROZEN_REFERENCE"
+    },
+    "reward_c": {
+      "id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+      "status": "OFFLINE_PASS_PROTOCOL_PROVISIONAL_EXECUTION_NOT_AUTHORIZED",
+      "catalog_source": "hist_llm_r60369b51",
+      "protocol_design": "PROVISIONALLY_ACCEPTED_TWO_ARM_O_VS_F",
+      "execution": "NOT_AUTHORIZED"
     }
   },
   "unused_seal_incident_preserved": "handover/phase_rq2_fresh/UNUSED_SEAL_REMEDIATION.json",
@@ -595,22 +726,24 @@
   },
   "active_h1_execution": {
     "status": "completed",
-    "experimental_block_id": "h1-matched-block-v2",
-    "authorized_by": "user Authorize H1 Block 2 Scientific Replication",
+    "experimental_block_id": "h1-reward-c-transfer-v0",
+    "authorized_by": "user Authorize Reward C Transfer Experiment",
+    "classification": "EXPLORATORY_CROSS_REWARD_TRANSFER_SCREEN",
     "execution_order": [
-      "treatment",
-      "control"
+      "control",
+      "treatment"
     ],
     "quality_target": {
       "min_clean_successes_per_20": 9,
       "max_unsafe_episodes_per_20": 3
     },
     "matching": {
-      "network_seed": 72001,
-      "learner_seed": 72002,
-      "train_member": "h1-matched-outer-v2",
-      "train_env_seed": 4100000,
-      "development_panel_id": "rq2-fresh-dev"
+      "network_seed": 73001,
+      "learner_seed": 73002,
+      "train_member": "h1-reward-c-outer-v0",
+      "train_env_seed": 4500000,
+      "development_panel_id": "reward-c-dev",
+      "development_panel_seed": 4900000
     },
     "dual_ceilings": {
       "scientific_committed_horizon": 300000,
@@ -618,53 +751,144 @@
       "physical_training_ceiling": 302000,
       "interactions": {
         "train_probe": 302000,
-        "development": 24000,
+        "development": 36000,
         "reconstruction": 2000
       }
     },
-    "evidence": "handover/phase_h1_execution_v2",
+    "evidence": "handover/phase_reward_c_execution",
     "arms": {
       "treatment": {
-        "authorization_sha256": "009d4681923cbf68ac5f5857f32778f9ddbf0fd1d77db0ae5ab2466f5092b082",
-        "authorization_path": "handover/phase_h1_execution_v2/AUTHORIZATION_TREATMENT.json",
-        "experiment_id": "matched-v2",
+        "authorization_sha256": "e6defd20d328eb262a1167cd7449266c3105a3f0c2d0041e3fd2dbd6b3306311",
+        "authorization_path": "handover/phase_reward_c_execution/AUTHORIZATION_TREATMENT.json",
+        "experiment_id": "reward-c-v0",
         "attempt_id": "attempt-treatment",
-        "output": "runs/h1/matched-v2/attempt-treatment",
-        "shared_ratio": 0.5
+        "output": "runs/h1/reward-c-v0/attempt-treatment",
+        "shared_ratio": 0.5,
+        "label": "F_shared"
       },
       "control": {
-        "authorization_sha256": "fc23a19b36cda1d5136c91ae12bbf9e28f94450640f55cf7c7fb3e276a49fae0",
-        "authorization_path": "handover/phase_h1_execution_v2/AUTHORIZATION_CONTROL.json",
-        "experiment_id": "matched-v2",
+        "authorization_sha256": "7616060e8efe9993f7476838192eda30c4a4842eab603dc9ad9a55146ae53b68",
+        "authorization_path": "handover/phase_reward_c_execution/AUTHORIZATION_CONTROL.json",
+        "experiment_id": "reward-c-v0",
         "attempt_id": "attempt-control",
-        "output": "runs/h1/matched-v2/attempt-control",
-        "shared_ratio": 0.0
+        "output": "runs/h1/reward-c-v0/attempt-control",
+        "shared_ratio": 0.0,
+        "label": "O_independent"
       }
     },
-    "current_arm": "control",
-    "completed_at": "2026-12-12T20:27:13.587400+03:30",
+    "current_arm": "treatment",
+    "heartbeat": {
+      "pid": 20432,
+      "ppid": 20468,
+      "updated_at": "2026-12-13T03:29:58.299393+03:30",
+      "phase": "supervisor_complete"
+    },
+    "completed_at": "2026-12-13T03:43:23.984810+03:30",
     "decisions": {
-      "control_quality": {
-        "min_clean": 9,
-        "max_unsafe": 3,
-        "first_observed_checkpoint": 200000,
-        "next_checkpoint_also_meets": true,
-        "earliest_confirmed_consecutive_checkpoint": 250000,
-        "criteria_satisfied_at_300k": true,
-        "status": "REACHED"
+      "REWARD_C_EXECUTION_COMPLETENESS": "COMPLETE",
+      "EXPERIMENT_INTEGRITY": "PASS",
+      "integrity_checks": {
+        "reward_c_sha_match": true,
+        "donor_digest_and_count": true,
+        "matched_init_fingerprints": true,
+        "shared_sampling_ratio_0_5": true,
+        "preflight": "PASS",
+        "both_arms_result_present": true
       },
-      "treatment_quality": {
-        "min_clean": 9,
-        "max_unsafe": 3,
-        "first_observed_checkpoint": 50000,
-        "next_checkpoint_also_meets": true,
-        "earliest_confirmed_consecutive_checkpoint": 100000,
-        "criteria_satisfied_at_300k": true,
-        "status": "REACHED"
-      },
-      "overall": "SEE_REPORT",
-      "h1_scientific": "NOT_VERIFIED_TWO_BLOCK_EXPLORATORY",
-      "computational_savings": "NOT_VERIFIED"
+      "REWARD_C_LEARNABILITY": "YES",
+      "H1_REWARD_C_TRANSFER_EFFECT": "POSITIVE_EXPLORATORY",
+      "NEGATIVE_TRANSFER": "NOT_OBSERVED",
+      "INCREMENTAL_RECIPIENT_SAVINGS": "PROMISING_EXPLORATORY",
+      "DONOR_INCLUSIVE_SAVINGS": "NOT_VERIFIED",
+      "H1_CROSS_REWARD_GENERALIZATION": "NOT_VERIFIED",
+      "H1_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+      "H2_READINESS": "NOT_AUTHORIZED",
+      "secondary": {
+        "control_100k": {
+          "checkpoint_step": 100000,
+          "episodes": 20,
+          "clean_successes": 5,
+          "unsafe_episodes": 3,
+          "success_rate": 0.25,
+          "episode_clean_success_rate": 0.25,
+          "episode_unsafe_rate": 0.15,
+          "collision_rate": 0.15,
+          "timeout_rate": 0.6,
+          "mean_goal_progress": 0.6953409042039349,
+          "mean_minimum_clearance_m": 0.4808155914872815,
+          "mean_discomfort_steps": 0.7,
+          "mean_geometric_overlap_steps": 0.2,
+          "path_efficiency_mean_success_only": 0.42237293999177455,
+          "navigation_seconds_mean_success_only": 30.15,
+          "total_eval_steps": 3269,
+          "meets_h1_target": false
+        },
+        "treatment_100k": {
+          "checkpoint_step": 100000,
+          "episodes": 20,
+          "clean_successes": 16,
+          "unsafe_episodes": 0,
+          "success_rate": 0.8,
+          "episode_clean_success_rate": 0.8,
+          "episode_unsafe_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.2,
+          "mean_goal_progress": 0.947357348829559,
+          "mean_minimum_clearance_m": 0.5707619139613576,
+          "mean_discomfort_steps": 0.5,
+          "mean_geometric_overlap_steps": 0.0,
+          "path_efficiency_mean_success_only": 0.5906120950215158,
+          "navigation_seconds_mean_success_only": 22.671875,
+          "total_eval_steps": 2239,
+          "meets_h1_target": true
+        },
+        "control_300k": {
+          "checkpoint_step": 300000,
+          "episodes": 20,
+          "clean_successes": 12,
+          "unsafe_episodes": 3,
+          "success_rate": 0.6,
+          "episode_clean_success_rate": 0.6,
+          "episode_unsafe_rate": 0.15,
+          "collision_rate": 0.15,
+          "timeout_rate": 0.25,
+          "mean_goal_progress": 0.8386942694383828,
+          "mean_minimum_clearance_m": 0.4355755103604368,
+          "mean_discomfort_steps": 0.7,
+          "mean_geometric_overlap_steps": 0.2,
+          "path_efficiency_mean_success_only": 0.516026703790985,
+          "navigation_seconds_mean_success_only": 27.895833333333332,
+          "total_eval_steps": 2488,
+          "meets_h1_target": true
+        },
+        "treatment_300k": {
+          "checkpoint_step": 300000,
+          "episodes": 20,
+          "clean_successes": 20,
+          "unsafe_episodes": 0,
+          "success_rate": 1.0,
+          "episode_clean_success_rate": 1.0,
+          "episode_unsafe_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_goal_progress": 0.9792908838824733,
+          "mean_minimum_clearance_m": 0.506357885985661,
+          "mean_discomfort_steps": 1.3,
+          "mean_geometric_overlap_steps": 0.0,
+          "path_efficiency_mean_success_only": 0.6411341026484048,
+          "navigation_seconds_mean_success_only": 18.1375,
+          "total_eval_steps": 1451,
+          "meets_h1_target": true
+        },
+        "control_confirmed": 300000,
+        "treatment_confirmed": 100000,
+        "unsafe_rate_10pct_screen_at_100k": {
+          "control_unsafe_rate": 0.15,
+          "treatment_unsafe_rate": 0.0,
+          "threshold": 0.1,
+          "note": "Exploratory transfer screen only; not population safety certification."
+        }
+      }
     }
   },
   "historical_h1_execution_failed_v0": {
@@ -779,5 +1003,126 @@
       "computational_savings": "NOT_VERIFIED"
     },
     "completed_at": "2026-12-11T22:11:11.560089+03:30"
-  }
+  },
+  "h1_research_continuation": {
+    "status": "frozen_awaiting_strategic_review",
+    "evidence": "handover/CARDX_H1_Research_Continuation_Review",
+    "engineering_readiness": "CONDITIONAL_GO_SERIAL_CPU_FROM_FINAL_QUAL",
+    "scientific_h1": "NOT_VERIFIED_TWO_BLOCK_EXPLORATORY",
+    "computational_savings": "NOT_VERIFIED",
+    "recommended_next_design": "Reward_C_transfer_protocol_no_donor_retrain",
+    "git_head_at_sync": "248154d3f0012b5a62a45b4388773f12a803a8af",
+    "maintenance_branch": "refactor/cardx-post-h1-engineering-hardening",
+    "h1_exploratory_evidence": "REPLICATED_PROMISING",
+    "h1_cross_reward_generalization": "NOT_VERIFIED",
+    "h1_donor_inclusive_savings": "NOT_VERIFIED",
+    "h1_scientific_confirmation": "NOT_VERIFIED",
+    "h2_execution": "NOT_AUTHORIZED",
+    "reward_c_execution": "NOT_AUTHORIZED"
+  },
+  "reward_c_offline_qualification": {
+    "status": "PASS",
+    "protocol_design": "PROVISIONALLY_ACCEPTED",
+    "execution": "NOT_AUTHORIZED",
+    "evidence": "handover/CARDX_Reward_C_Offline_Qualification",
+    "review_zip": "handover/CARDX_Reward_C_Offline_Qualification.zip",
+    "protocol": "two_arm_O_vs_F",
+    "prefix_arm_P": "removed_from_primary",
+    "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+    "catalog_source": "hist_llm_r60369b51",
+    "scientific_limitation_preserved": {
+      "id": "REWARD_C_DONOR_LABEL_NEAR_EQUALITY",
+      "summary": "Stride-sampled donor diagnostics (n=10000) found approximately 98.7% reward-label equality between Reward C and Rewards A/B on the frozen Reward-A bank. Quadratic and stall terms activate rarely (~1.19% / ~0.08%). Therefore Reward C may provide only a limited cross-reward generalization test under this donor; H1_CROSS_REWARD_GENERALIZATION remains NOT_VERIFIED.",
+      "frac_equal_A": 0.9873,
+      "frac_equal_B": 0.9873,
+      "quadratic_activation_frac": 0.0119,
+      "stall_activation_frac": 0.0008,
+      "source": "handover/CARDX_Reward_C_Offline_Qualification/REWARD_C_DONOR_COMPATIBILITY_DIAGNOSTICS.md"
+    }
+  },
+  "frozen_research_state": {
+    "frozen_at": "2026-12-12T23:07:16.617470+03:30",
+    "boundary": "WAIT_AT_REWARD_C_EXECUTION_AUTHORIZATION",
+    "awaiting": "independent_strategic_research_review",
+    "flags": {
+      "REWARD_C_OFFLINE_QUALIFICATION": "PASS",
+      "REWARD_C_PROTOCOL_DESIGN": "PROVISIONALLY_ACCEPTED",
+      "REWARD_C_EXECUTION": "NOT_AUTHORIZED",
+      "H1_EXPLORATORY_EVIDENCE": "REPLICATED_PROMISING",
+      "H1_CROSS_REWARD_GENERALIZATION": "NOT_VERIFIED",
+      "H1_DONOR_INCLUSIVE_SAVINGS": "NOT_VERIFIED",
+      "H1_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+      "H2_EXECUTION": "NOT_AUTHORIZED"
+    },
+    "preserve": [
+      "source_code",
+      "reward_identities",
+      "tests",
+      "donor_hashes",
+      "protocols",
+      "resource_ledgers"
+    ],
+    "no_further_work_until_strategic_review": true
+  },
+  "h1_closure": {
+    "closed_at": "2026-12-13T09:09:52.916237+03:30",
+    "classifications": {
+      "H1_ENGINEERING": "QUALIFIED_WITH_EXISTING_CONDITIONS",
+      "H1_EXPLORATORY": "REPLICATED_PROMISING",
+      "H1_RELATED_FAMILY_TRANSFER": "POSITIVE_EXPLORATORY",
+      "H1_BROAD_GENERALIZATION": "NOT_VERIFIED",
+      "H1_DONOR_INCLUSIVE_SAVINGS": "NOT_VERIFIED",
+      "H1_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+      "H1_ADDITIONAL_EXPLORATORY_TRAINING": "DEFERRED"
+    },
+    "package": "handover/CARDX_H1_Closure_H2_Retrospective_Feasibility.zip"
+  },
+  "h2_retrospective": {
+    "status": "COMPLETED_AWAITING_REVIEW",
+    "ranking_evidence": "INSUFFICIENT",
+    "package": "handover/CARDX_H1_Closure_H2_Retrospective_Feasibility.zip"
+  },
+  "h2_h1_integrated_offline": {
+    "status": "COMPLETED_AWAITING_REVIEW",
+    "verdicts": {
+      "H2_ORIGINAL_POLICY_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+      "H2_ORIGINAL_ASTRA_FIXTURE_PARITY": "PASS_PARTIAL_A_D_D_NO_PROBE_SELECTED_AND_COST",
+      "H2_SHARED_PPT_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+      "H2_SHARED_PPT_NO_PROBE_IMPLEMENTATION": "IMPLEMENTED_OFFLINE",
+      "H2_DONOR_ACQUISITION_CONTRACT": "IMPLEMENTED_OFFLINE",
+      "H2_DONOR_INCLUSIVE_ACCOUNTING": "IMPLEMENTED_CONTRACT_ONLY",
+      "H2_SHARED_REPLAY_BINDING_CORRECTNESS": "CONTRACT_PASS_LIVE_PENDING",
+      "H2_REGIME_SPECIFIC_CALIBRATION_GATE": "INSUFFICIENT",
+      "H2_H1_REGRESSION_COMPATIBILITY": "PASS_OFFLINE_SHARED_EXPERIENCE_SUITE",
+      "H2_SHARED_CANDIDATE_SWITCHING_EQUIVALENCE": "PENDING_LIVE_SMOKE",
+      "H2_50K_SCREENING_RELIABILITY": "NOT_VERIFIED",
+      "H2_ENGINEERING_SMOKE_READINESS": "PROPOSED_NOT_AUTHORIZED",
+      "H2_LIVE_EXECUTION_READINESS": "NOT_READY_DENIED",
+      "H2_SCIENTIFIC_STATUS": "ENGINEERING_OFFLINE_ONLY",
+      "H1_H2_INTEGRATED_SAVINGS": "NOT_VERIFIED"
+    },
+    "package": "handover/CARDX_H2_H1_Integrated_Offline_Implementation.zip",
+    "completed_at": "2026-12-13T10:11:58.656860+03:30"
+  },
+  "h1_h2_final_engineering": {
+    "status": "COMPLETED_AWAITING_SMOKE_AUTHORIZATION",
+    "verdicts": {
+      "ASTRA_FIXTURE_PARITY": "PASS",
+      "H2_LIVE_ADAPTER_IMPLEMENTATION": "IMPLEMENTED_FAIL_CLOSED",
+      "H1_H2_SHARED_REPLAY_BINDING": "IMPLEMENTED_CONTRACT",
+      "DONOR_MODE_A_INTEGRATION": "IMPLEMENTED_ORCHESTRATION_UNAUTHORIZED",
+      "DONOR_MODE_B_INTEGRATION": "IMPLEMENTED_ORCHESTRATION_UNAUTHORIZED",
+      "SEARCH_LEVEL_RESOURCE_ACCOUNTING": "IMPLEMENTED_OFFLINE_LEDGER_PLUS_SMOKE_PROPOSAL",
+      "OFFLINE_REGRESSION": "PASS",
+      "SHARED_SWITCHING_EQUIVALENCE": "PENDING",
+      "SMOKE_AUTHORIZATION_READINESS": "PROPOSAL_READY_NOT_AUTHORIZED",
+      "H2_50K_SCREENING_RELIABILITY": "NOT_VERIFIED",
+      "H1_H2_SCIENTIFIC_STATUS": "ENGINEERING_COMPLETE_AWAITING_SMOKE_AUTH"
+    },
+    "smoke_proposal": "handover/CARDX_H1_H2_Final_Engineering_Integration/EXACT_PROPOSED_SMOKE_AUTHORIZATION.json",
+    "completed_at": "2026-12-13T10:22:05.664238+03:30"
+  },
+  "notes": [
+    "Independent validation launch preflight PASS (40 offline tests); free disk now 11.8 GiB — seal EXACT_PROPOSED ceilings before train"
+  ]
 }

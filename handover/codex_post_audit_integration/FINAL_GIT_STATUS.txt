@@ -1,0 +1,71 @@
+## feature/vanilla-reward-discovery
+ M research/agent_context/CURRENT_STATE.md
+ M research/agent_context/START_HERE.md
+ M research/master_plan/DECISION_REGISTER.md
+ M research/master_plan/EXPERIMENT_REGISTER.csv
+ M research/master_plan/MASTER_IMPLEMENTATION_PLAN.md
+ M research/master_plan/NEXT_ACTION.md
+ M research/master_plan/PROJECT_STATE.json
+ M research/master_plan/PROTOCOL_FREEZE.json
+ M research/master_plan/RESOURCE_LEDGER.jsonl
+ M src/cardx/checkpoint.py
+ M src/cardx/cli.py
+ M src/cardx/environment.py
+ M src/cardx/evaluation.py
+ M src/cardx/files.py
+ M src/cardx/learner.py
+ M src/cardx/recording.py
+ M src/cardx/resources.py
+ M src/cardx/run.py
+ M src/cardx/scenarios.py
+ M src/cardx/transitions.py
+?? CARDX_Master_Implementation_Plan_v1.0.md
+?? configs/native-phase2a.json
+?? configs/native-phase2a2-seed2.json
+?? configs/phase3b-smoke.json
+?? configs/phase3c1-donor.json
+?? configs/phase3c1-goal.json
+?? configs/phase3c1-safety.json
+?? configs/rq1-engineering.json
+?? configs/rq2-300k.json
+?? configs/wpa-standalone.json
+?? handover/codex_independent_audit/
+?? handover/codex_post_audit_integration/
+?? handover/phase_02/
+?? handover/phase_02a2/
+?? handover/phase_02b/
+?? handover/phase_03a/
+?? handover/phase_03b/
+?? handover/phase_03c1/
+?? handover/phase_03c_diagnostic/
+?? handover/phase_rq0_design/
+?? handover/phase_rq1/
+?? handover/phase_rq2/
+?? scripts/_gen_seed2.py
+?? scripts/_phase3b_cross_process_worker.py
+?? scripts/_write_rq0_design_package.py
+?? scripts/finalize_rq2_incomplete.py
+?? scripts/package_phase3c1_handover.py
+?? scripts/package_rq1_handover.py
+?? scripts/package_rq2_handover.py
+?? scripts/package_work_package_a.py
+?? scripts/run_phase2a2_seed2.py
+?? scripts/run_phase2a_native.py
+?? scripts/run_phase3b_checkpoint_e2e.py
+?? scripts/run_phase3b_checkpoint_rejections.py
+?? scripts/run_phase3b_cross_process_recovery.py
+?? scripts/run_phase3b_smoke.py
+?? scripts/run_phase3c1_pilot.py
+?? scripts/run_phase3c1_pilot_continue.py
+?? scripts/run_rq1_acceptance.py
+?? scripts/run_rq2_300k_scout.py
+?? scripts/run_work_package_a.py
+?? src/cardx/event_reward.py
+?? src/cardx/experience/
+?? src/cardx/instrumentation.py
+?? src/cardx/scout.py
+?? tests/test_post_audit_publication.py
+?? tests/test_post_audit_scout.py
+?? tests/test_post_audit_shared.py
+?? tests/test_rq1_event_reward.py
+?? tests/test_shared_experience.py

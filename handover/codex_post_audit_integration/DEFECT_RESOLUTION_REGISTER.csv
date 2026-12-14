@@ -1,0 +1,12 @@
+id,component,status,evidence,remaining
+CX-01,Outer replicate independence,RESERVATION_OFFLINE_PASS,SCENARIO_RESERVATION_VERIFICATION.json,New physical states unobserved and historical overlaps retained
+CX-02,Authorization gate,PRODUCTION_INTEGRATED_OFFLINE_PASS,RQ2_ADMISSION_VERIFICATION.json,No new authorization exists
+CX-03,Runtime identity,PRODUCTION_INTEGRATED_OFFLINE_PASS,RUNTIME_IDENTITY_VERIFICATION.json,Same-runtime learner behavior not rerun
+CX-04,Atomic publication,PRODUCTION_INTEGRATED_NATIVE_WINDOWS_PASS,WINDOWS_PUBLICATION_VERIFICATION.json,Historical lock holder unknown
+CX-05,Shared v2 integrity,PRODUCTION_INTEGRATED_SYNTHETIC_PASS,SHARED_V2_VERIFICATION.json,Uninterrupted versus restored Shared SAC equality unverified
+CX-06,Resume full identity comparison,PRODUCTION_INTEGRATED_OFFLINE_PASS,RQ2_ADMISSION_VERIFICATION.json,No migration of original scientific artifacts
+CX-07,Immutable donor and factual digest,PRODUCTION_INTEGRATED_OFFLINE_PASS,SHARED_V2_VERIFICATION.json,Historical donor identity preserved
+CX-08,Evaluation reconciliation,PRODUCTION_INTEGRATED_SYNTHETIC_PASS,RECOVERY_AND_EVALUATION_VERIFICATION.json,Unsettled hard-kill physical work must be reconciled before resuming
+CX-09,Cumulative resource guards,PRODUCTION_INTEGRATED_CONDITIONAL_GO,RESOURCE_GUARD_VERIFICATION.json,Long blocking publication and complete historical Shared child receipts unverified
+CX-10,Duplicate and stale canonical entries,RECONCILED_APPEND_ONLY,CANONICAL_LEDGER_RECONCILIATION.md,Original entries retained
+CX-11,Donor admission and memory scaling,PARTIAL_PROVENANCE_GUARDS,SHARED_V2_VERIFICATION.json,Synthetic factual hash and full checkpoint binding integrated; future authorized donor registry and ingestion scaling remain open

@@ -1,0 +1,52 @@
+{
+  "status": "RQ3_PHYSICAL_COST_NOT_FULLY_VERIFIED",
+  "generated_note": "Corrected after hard-stop/resume review; do not treat reconstructed costs as savings evidence.",
+  "recorded_and_settled_training_interactions": 300000,
+  "segments": {
+    "attempt-reward-b-unpaired-0001": {
+      "status": "InterruptedByUserStop",
+      "settlement_basis": "durable_archive_and_evaluation_receipts_after_hard_kill",
+      "used_train_probe": 150000,
+      "used_development": 7628,
+      "used_reconstruction": 0,
+      "recorded_updates_completed": 149900,
+      "wall_seconds": 3000.0,
+      "wall_cpu_basis": "RECONSTRUCTED_APPROXIMATION_NOT_PROCESS_MEASURED",
+      "uncommitted_physical_work_before_kill": "UNBOUNDED_BY_AVAILABLE_LOGS",
+      "evidence": [
+        "handover/phase_rq3_execution/INTERRUPTED_SEGMENT_SETTLEMENT.json",
+        "runs/rq3/scout/attempt-reward-b-unpaired/checkpoint_link.json cursor 150000",
+        "runs/rq3/scout/attempt-reward-b-unpaired/transitions head 150000",
+        "evaluation receipts 50k/100k/150k"
+      ],
+      "note": "Settlement charges durable spend only. Process logs do not bound interactions that may have occurred after the last committed checkpoint and before SIGKILL."
+    },
+    "attempt-reward-b-unpaired-0002": {
+      "status": "complete",
+      "settlement_basis": "process_measured_settle_receipt",
+      "used_train_probe": 150000,
+      "used_development": 7736,
+      "used_reconstruction": 10,
+      "recorded_updates_completed": 150000,
+      "wall_seconds": 3126.3413775999943,
+      "wall_cpu_basis": "MEASURED_SECOND_ATTEMPT",
+      "note": "updates_completed on this settle is the second-attempt segment counter as recorded by the settle receipt, not the cumulative 299900 figure by itself."
+    }
+  },
+  "cumulative": {
+    "settled_train_probe": 300000,
+    "settled_development": 15364,
+    "settled_reconstruction": 10,
+    "recorded_gradient_updates_sum_of_segment_counters": 299900,
+    "journal_wall_seconds_sum": 6126.341377599994,
+    "first_attempt_wall_included_as": "reconstructed_3000s",
+    "second_attempt_wall_included_as": "measured_3126.34s"
+  },
+  "terminology_correction": {
+    "resource_profile_updates_completed_was": "incorrectly readable as cumulative when taken from last settle only (150000)",
+    "resource_profile_updates_completed_means_now": "second_attempt_segment_updates_completed",
+    "cumulative_recorded_updates_field": "cumulative_recorded_gradient_updates"
+  },
+  "evaluation_results_status": "NOT_INVALIDATED_BY_COST_ACCOUNTING_GAP",
+  "computational_savings": "NOT_VERIFIED"
+}

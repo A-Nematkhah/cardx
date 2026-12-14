@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "amended_at": "2026-12-09T10:19:00+03:30",
+  "start": 128,
+  "end": 160,
+  "shared_grads": 60,
+  "wall_s": 11.655429799999183,
+  "observed_advancement": true,
+  "go": false,
+  "decision": "NO_GO_AS_EXACT_CONTINUATION",
+  "correction": "Prior GO overclaimed. Test verifies restore then advance 128→160, not equality with uninterrupted training under the deterministic CPU contract.",
+  "production_restore": "restore_shared_checkpoint via subprocess",
+  "required_for_standalone_rq2_gate": "Work Package A A1-vs-A2 exact equality (ordinary SAC path)",
+  "raw_evidence_preserved": "handover/phase_rq1/evidence/ACCEPTANCE_RAW.json"
+}

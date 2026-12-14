@@ -1,0 +1,26 @@
+{
+  "experiment": "H2_MIN_INDEPENDENT_VALIDATION",
+  "policies": [
+    "SHARED_PPT_V1",
+    "SHARED_PPT_NO_PROBE_V1",
+    "SHARED_100K_TOP2_ADAPT",
+    "SHARED_UNIFORM_FULL"
+  ],
+  "panel": "NEW_INDEPENDENT_REWARD_PANEL",
+  "seeds": "NEW_INDEPENDENT_SEED_BLOCK",
+  "nominal_recipient_train_envelopes": {
+    "SHARED_PPT_V1": 750000,
+    "SHARED_PPT_NO_PROBE_V1": 700000,
+    "SHARED_100K_TOP2_ADAPT": 800000,
+    "SHARED_UNIFORM_FULL": 1200000
+  },
+  "evaluation": "dev_eval20_at_decision_fidelities_only",
+  "authorization_required": true,
+  "execution_authorized": false,
+  "mode_b": "NOT_EXECUTED",
+  "notes": [
+    "Budgets are nominal envelopes pending researcher authorization.",
+    "Include accounting headroom for restore reconstruction and failed attempts.",
+    "Do not reuse calibration panel as independent validation."
+  ]
+}

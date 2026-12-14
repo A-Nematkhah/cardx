@@ -1,0 +1,15 @@
+{
+  "completed_training_steps": 21000,
+  "eval_boundaries_completed": [
+    10000
+  ],
+  "stop_reason": "Simulator reservation exhausted: reconstruction",
+  "remaining": {
+    "train_probe": 79000,
+    "development": 13710,
+    "reconstruction": 0
+  },
+  "checkpoint_verified": true,
+  "checkpoint_step": 21000,
+  "proposed_next": "authorize additional reconstruction interactions and resume with larger train_until segments to eval boundaries"
+}

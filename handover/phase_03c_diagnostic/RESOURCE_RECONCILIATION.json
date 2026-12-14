@@ -1,0 +1,16 @@
+{
+  "successful_scientific_training_interactions": 125000,
+  "failed_goal_A_interactions": 9632,
+  "total_attempted_train_probe": 134632,
+  "development_interactions": 15637,
+  "gradient_updates_including_failed": 134032,
+  "total_recorded_attempt_wall_seconds": 2506.22830040002,
+  "review_claimed": {
+    "successful_scientific_training": 125000,
+    "failed_goal_A": 9632,
+    "total_attempted_training": 134632,
+    "development": 15637,
+    "gradient_updates_including_failed": 134032,
+    "wall_seconds": 2506.23
+  }
+}

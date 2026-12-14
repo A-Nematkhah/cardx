@@ -1,0 +1,85 @@
+{
+  "package": "CARDX_Independent_Strategic_Research_Review",
+  "review_date_Tehran": "2026-12-13",
+  "scientific_boundary": "WAIT_AT_REWARD_C_SCIENTIFIC_REVIEW_BOUNDARY",
+  "scope": "All 19 review documents. Manifest excludes itself. ZIP digest supplied separately.",
+  "algorithm": "SHA-256",
+  "files": {
+    "00_EXECUTIVE_RECOMMENDATION_FA.md": {
+      "sha256": "e6952e8c5cee74f84e17cbd1f4594dc70c420fd19ab47abe22a441a904a66dad",
+      "bytes": 10371
+    },
+    "01_RESEARCH_HISTORY_AND_EVIDENCE_MAP.md": {
+      "sha256": "58896d92eeeef5fd029d356871dbb6962ebae65cdf7ef2e2582e626dca3c70c6",
+      "bytes": 8476
+    },
+    "02_CURRENT_ARCHITECTURE_AND_IMPLEMENTATION_STATUS.md": {
+      "sha256": "2063c4d11fb57996236fc9c1718de457c37fa03e529cd9f5130f56336444b435",
+      "bytes": 6302
+    },
+    "03_LITERATURE_AND_NEAREST_COMPETITOR_AUDIT.md": {
+      "sha256": "bb7b2d9b5b03b49f4cbe1c0549f36a880f6112c97f0a2aa0db771d6bb9ae6398",
+      "bytes": 13378
+    },
+    "04_NOVELTY_MATRIX.csv": {
+      "sha256": "9072d0b96dffd2a7d1735ca49ac7172766a969c128be39970c79a695436ce5a7",
+      "bytes": 3951
+    },
+    "05_SCIENTIFIC_RED_TEAM.md": {
+      "sha256": "9d2d38cc74098b689c9c7819bfed13567a19e55860c1a3ccfce1d69009cb0ef0",
+      "bytes": 5331
+    },
+    "06_ALTERNATIVE_RESEARCH_DIRECTIONS.md": {
+      "sha256": "fe7d9f310ba0ae4fa00ec7f40f58f96056a04f880717c247af66188196821d24",
+      "bytes": 9549
+    },
+    "07_ARCHITECTURE_DESIGN_COMPARISON.md": {
+      "sha256": "cb6cbdad4bbc7868a42d4c1918ba001db478e04a55827887b6f33ecce5e4e9df",
+      "bytes": 5177
+    },
+    "08_MATHEMATICAL_PROBLEM_FORMULATION.md": {
+      "sha256": "11cd27ad2f6318d92186a75c5efa2b7d0b6c930c04b941971bd24dd839c876e0",
+      "bytes": 7341
+    },
+    "09_H1_CAUSAL_AND_ECONOMIC_INTERPRETATION.md": {
+      "sha256": "bf4daa42ebbe2a2f61a99a8cc88169ae5b51c013d7a1ff8f4f921539cec395d0",
+      "bytes": 9318
+    },
+    "10_EXPERIMENTAL_DESIGN_AND_STATISTICAL_PROTOCOL.md": {
+      "sha256": "41eb63587392bfa85e9b4fa6a4e49256bb431ffb256ecdf133f334596fd66363",
+      "bytes": 13891
+    },
+    "11_RESOURCE_BUDGET_AND_FEASIBILITY.md": {
+      "sha256": "2dadf978d6a36b3508ba196e87f28663423f53c380f248c18242a5fa6a19bc5d",
+      "bytes": 6289
+    },
+    "12_RESEARCH_DIRECTION_DECISION_MATRIX.csv": {
+      "sha256": "9d5736186ed81b791848c4d70f6452e6aa6d6c768b7b5f186ec0e3dad0674526",
+      "bytes": 1083
+    },
+    "13_RESEARCH_DIRECTION_SENSITIVITY_ANALYSIS.md": {
+      "sha256": "39d87f5f2d7efb52a4f3825038ac584d314d4901cab24406cd6860f341ea14ad",
+      "bytes": 3801
+    },
+    "14_PROPOSED_MASTER_PLAN_v2.0.md": {
+      "sha256": "a0b03b67a479bfb80f14465a243daaad7606c5dbb93d0672ef10f250caf1719c",
+      "bytes": 6453
+    },
+    "15_THESIS_AND_JOURNAL_STRATEGY.md": {
+      "sha256": "eda19aeb1cdd5a0ca8628ec1ad5e7ac4fd5d6512149dbc659fc9d7448f495578",
+      "bytes": 7123
+    },
+    "16_NEXT_EXPERIMENT_RECOMMENDATION.md": {
+      "sha256": "5f3cf0cdb8ba3f03afbff8327944cfc08aceb81c0f3f160afc98179f2e7cda34",
+      "bytes": 7386
+    },
+    "17_INDEPENDENT_REVIEWER_FINAL_VERDICT.md": {
+      "sha256": "9b422815c86aa029082d963d319ef04a45a56542cd48ebf75a93766a8f4cd4ec",
+      "bytes": 5924
+    },
+    "18_EVIDENCE_AND_SOURCE_REGISTER.csv": {
+      "sha256": "6089acd69bb8663e48e12a548179f9433b00fb2eced990dbd044646b4028a82a",
+      "bytes": 50295
+    }
+  }
+}

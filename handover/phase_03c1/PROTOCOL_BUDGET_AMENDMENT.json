@@ -1,0 +1,12 @@
+{
+  "amendment_id": "phase-03c1-train-probe-topup-v1",
+  "at": "2026-12-08T23:18:32.110398+03:30",
+  "changes": {
+    "limits.train_probe": {
+      "from": 125000,
+      "to": 135656
+    }
+  },
+  "reason": "Replace charged failed goal_A host-memory attempt + reserve headroom",
+  "scientific_fields_unchanged": true
+}

@@ -1,0 +1,1213 @@
+{
+  "SHARED_UNIFORM_FULL": {
+    "selected": "R_B",
+    "committed_train": 1200000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 150000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 200000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 200000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 14,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 200000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 15,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 200000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 16,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 250000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 17,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 250000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 18,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 250000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 19,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 250000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 20,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 21,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 300000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 22,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 23,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 300000,
+        "reason": "shared-uniform"
+      },
+      {
+        "revision": 24,
+        "action": "LOCK",
+        "candidate_id": "R_B",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 300000,
+      "R_B": 300000,
+      "R_C": 300000,
+      "R_E": 300000
+    },
+    "close_reason": {
+      "R_A": "",
+      "R_B": "",
+      "R_C": "",
+      "R_E": ""
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_PPT_V1": {
+    "selected": "R_B",
+    "committed_train": 750000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "shared-continue-100k"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "shared-continue-100k"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "shared-continue-100k"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 200000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 200000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 250000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 250000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 14,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 300000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 15,
+        "action": "LOCK",
+        "candidate_id": "R_B",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 300000,
+      "R_B": 300000,
+      "R_C": 100000,
+      "R_E": 50000
+    },
+    "close_reason": {
+      "R_A": "",
+      "R_B": "",
+      "R_C": "SHARED_PPT_paused_after_100k",
+      "R_E": "SHARED_PPT_paused_after_50k"
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_PPT_NO_PROBE_V1": {
+    "selected": "R_A",
+    "committed_train": 700000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "shared-screen-50k"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "shared-continue-100k"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "shared-continue-100k"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 200000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 200000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 250000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 250000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "shared-finish"
+      },
+      {
+        "revision": 14,
+        "action": "LOCK",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 300000,
+      "R_B": 50000,
+      "R_C": 300000,
+      "R_E": 50000
+    },
+    "close_reason": {
+      "R_A": "",
+      "R_B": "SHARED_PPT_paused_after_50k",
+      "R_C": "",
+      "R_E": "SHARED_PPT_paused_after_50k"
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "B": {
+    "selected": "R_A",
+    "committed_train": 700000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "promote"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "promote"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 250000,
+        "reason": "finish"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "finish"
+      },
+      {
+        "revision": 14,
+        "action": "LOCK",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 300000,
+      "R_B": 200000,
+      "R_C": 100000,
+      "R_E": 100000
+    },
+    "close_reason": {
+      "R_A": "",
+      "R_B": "B_eliminated",
+      "R_C": "B_eliminated",
+      "R_E": "B_eliminated"
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "C": {
+    "selected": "R_A",
+    "committed_train": 950000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "balance"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "balance"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "balance"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "balance"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "balance"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "balance"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "balance"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 150000,
+        "reason": "balance"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 200000,
+        "reason": "balance"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 200000,
+        "reason": "balance"
+      },
+      {
+        "revision": 14,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 200000,
+        "reason": "balance"
+      },
+      {
+        "revision": 15,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 200000,
+        "reason": "balance"
+      },
+      {
+        "revision": 16,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 250000,
+        "reason": "balance"
+      },
+      {
+        "revision": 17,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 250000,
+        "reason": "balance"
+      },
+      {
+        "revision": 18,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "balance"
+      },
+      {
+        "revision": 19,
+        "action": "LOCK",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 300000,
+      "R_B": 250000,
+      "R_C": 200000,
+      "R_E": 200000
+    },
+    "close_reason": {
+      "R_A": "",
+      "R_B": "",
+      "R_C": "",
+      "R_E": ""
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "D": {
+    "selected": "R_C",
+    "committed_train": 950000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 14,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 200000,
+        "reason": "protected-probe"
+      },
+      {
+        "revision": 15,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 250000,
+        "reason": "finish"
+      },
+      {
+        "revision": 16,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 250000,
+        "reason": "finish"
+      },
+      {
+        "revision": 17,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "finish"
+      },
+      {
+        "revision": 18,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 300000,
+        "reason": "finish"
+      },
+      {
+        "revision": 19,
+        "action": "LOCK",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 150000,
+      "R_B": 200000,
+      "R_C": 300000,
+      "R_E": 300000
+    },
+    "close_reason": {
+      "R_A": "D_paused_no_probe",
+      "R_B": "D_paused_after_second_gate",
+      "R_C": "",
+      "R_E": ""
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "D_no_probe": {
+    "selected": "R_C",
+    "committed_train": 900000,
+    "adaptation_label": "FROZEN_POLICY",
+    "decisions": [
+      {
+        "revision": 0,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 1,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 2,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 3,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 50000,
+        "reason": "warm"
+      },
+      {
+        "revision": 4,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 5,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 6,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 7,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "warm"
+      },
+      {
+        "revision": 8,
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 9,
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 10,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 11,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 150000,
+        "reason": "warm"
+      },
+      {
+        "revision": 12,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 13,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 200000,
+        "reason": "promote"
+      },
+      {
+        "revision": 14,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 250000,
+        "reason": "finish"
+      },
+      {
+        "revision": 15,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 250000,
+        "reason": "finish"
+      },
+      {
+        "revision": 16,
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "finish"
+      },
+      {
+        "revision": 17,
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 300000,
+        "reason": "finish"
+      },
+      {
+        "revision": 18,
+        "action": "LOCK",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": null,
+    "top2": null,
+    "omitted": null,
+    "ages": {
+      "R_A": 150000,
+      "R_B": 150000,
+      "R_C": 300000,
+      "R_E": 300000
+    },
+    "close_reason": {
+      "R_A": "D_paused_no_probe",
+      "R_B": "D_no_probe_paused",
+      "R_C": "",
+      "R_E": ""
+    },
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_100K_TOP2_ADAPT": {
+    "selected": "R_B",
+    "committed_train": 800000,
+    "adaptation_label": "PANEL_SIZE_ADAPTATION_TOP2_AT_100000",
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 100000,
+        "reason": "SHARED_100K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 100000,
+        "reason": "SHARED_100K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 100000,
+        "reason": "SHARED_100K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 100000,
+        "reason": "SHARED_100K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 300000,
+        "reason": "SHARED_100K_TOP2-finish"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 300000,
+        "reason": "SHARED_100K_TOP2-finish"
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "R_B",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": [
+      "R_A",
+      "R_B",
+      "R_C",
+      "R_E"
+    ],
+    "top2": [
+      "R_A",
+      "R_B"
+    ],
+    "omitted": [
+      "R_C",
+      "R_E"
+    ],
+    "ages": {
+      "R_A": 300000,
+      "R_B": 300000,
+      "R_C": 100000,
+      "R_E": 100000
+    },
+    "close_reason": null,
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_150K_TOP2_ADAPT": {
+    "selected": "R_C",
+    "committed_train": 900000,
+    "adaptation_label": "PANEL_SIZE_ADAPTATION_TOP2_AT_150000",
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_A",
+        "target": 150000,
+        "reason": "SHARED_150K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_B",
+        "target": 150000,
+        "reason": "SHARED_150K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 150000,
+        "reason": "SHARED_150K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 150000,
+        "reason": "SHARED_150K_TOP2-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_C",
+        "target": 300000,
+        "reason": "SHARED_150K_TOP2-finish"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "R_E",
+        "target": 300000,
+        "reason": "SHARED_150K_TOP2-finish"
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "R_C",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "ranked_at_screen": [
+      "R_C",
+      "R_E",
+      "R_B",
+      "R_A"
+    ],
+    "top2": [
+      "R_C",
+      "R_E"
+    ],
+    "omitted": [
+      "R_B",
+      "R_A"
+    ],
+    "ages": {
+      "R_A": 150000,
+      "R_B": 150000,
+      "R_C": 300000,
+      "R_E": 300000
+    },
+    "close_reason": null,
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  }
+}

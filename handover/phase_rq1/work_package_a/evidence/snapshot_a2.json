@@ -1,0 +1,16 @@
+{
+  "num_timesteps": 128,
+  "n_updates": 28,
+  "parameters": "bd32ea98572acb0dd14e080e123ec6734ab643a7c2aa77db476f2959176ff82e",
+  "log_ent_coef": "1599e75e786b2b607bc42aab2bed1a08cc260a8331de5b0394f9d8af76801fea",
+  "optimizers": "886674f794d972fccc8546d4b49e9e88af6cc5fdd1e91bdad36ac2865528cf1e",
+  "replay": "55624d2198569afe3f89e40a6fc533c92f069cd54ba6504830ce9235661228b5",
+  "replay_pos": 128,
+  "replay_full": false,
+  "rng": "2e6c98d831c4bbe2d1db264d4c62f211306e82e3783a449ff6f1f7b177b97612",
+  "last_obs": "93f629f24aeb0ad5464e4c630e900d4973aef60c83527a8117ef6f74dbcbd4cf",
+  "simulator": "79633f797f69e60caa1189ddcdb2d60b8aaf9e5f4583249450b1ce825879c5a9",
+  "space_rng": "b64b5bc34dc303b2b7ba1ee5cd05e5bb1ec85a573de3a41ca6d68f0712d5fc69",
+  "prefix_len": 116,
+  "start_case": 1
+}

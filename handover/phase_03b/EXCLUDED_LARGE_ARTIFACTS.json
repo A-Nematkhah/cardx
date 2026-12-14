@@ -1,0 +1,20 @@
+{
+  "excluded": {
+    "handover/phase_03b/evidence/checkpoint_e2e/ckpt_v3_step_24/model.zip": {
+      "sha256": "10c8c63cf45e170e6779cde4917f3b4a0938b75079d8341fbfce73c640b14991",
+      "bytes": 4297903,
+      "reason": "large binary; path+hash only"
+    },
+    "handover/phase_03b/evidence/checkpoint_e2e/ckpt_v3_step_24/replay.pkl.gz": {
+      "sha256": "27e08524caa5f14ce5c3f5f00e756e30733ba22a5bdf95055592c71a47c24866",
+      "bytes": 16764,
+      "reason": "large binary; path+hash only"
+    },
+    "handover/phase_03b/evidence/checkpoint_e2e/ckpt_v3_step_24/state.pkl": {
+      "sha256": "a8ec3673fb9735a7e3144610d77c30fad8a8c8e19870041f98752a6e70da33a7",
+      "bytes": 30503,
+      "reason": "large binary; path+hash only"
+    }
+  },
+  "note": "Full donor 100k archives also excluded; digest referenced in bank identity"
+}

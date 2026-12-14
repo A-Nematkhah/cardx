@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-11T14:56:03.713793+03:30",
+  "control": {
+    "path": "handover/phase_h1_execution/AUTHORIZATION_CONTROL.json",
+    "sha256": "6508cc2e3c07213b588d7f91f7a81690281095cdbbc98353a38f805fcb979cd0"
+  },
+  "treatment": {
+    "path": "handover/phase_h1_execution/AUTHORIZATION_TREATMENT.json",
+    "sha256": "9c3cd3895e17beeaba7f2f6b68fd3b552ec93fc4d5420285068a896eff9fe739"
+  },
+  "quality_target_frozen": {
+    "min_clean": 9,
+    "max_unsafe": 3
+  },
+  "execution_order": [
+    "control",
+    "treatment"
+  ],
+  "dev_panel": "rq2-fresh-dev",
+  "train_seed": 3000000,
+  "system_conditions": {
+    "available_ram_bytes": 2454106112,
+    "working_set_bytes": 820895744,
+    "disk_free_bytes": 47335694336
+  },
+  "ledger": "runs/h1/.authorization_ledger/seals.jsonl",
+  "block_status": "INCOMPLETE_CONTROL_INTERRUPTED_NO_CHECKPOINT",
+  "updated_at": "2026-12-11T14:58:44.322261+03:30"
+}

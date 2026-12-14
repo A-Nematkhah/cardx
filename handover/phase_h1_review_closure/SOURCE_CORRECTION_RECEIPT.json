@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-11T23:01:37.505408+03:30",
+  "added": [
+    "src/cardx/accounting_integrity.py",
+    "tests/test_accounting_integrity.py"
+  ],
+  "purpose": "Prevent downward reconciliation of physical attempted spend; keep waste charged",
+  "does_not_modify_SAC_reward_shared_semantics": true,
+  "does_not_rerun_H1_block": true
+}

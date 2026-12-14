@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-12T22:48:01.114107+03:30",
+  "status": "OFFLINE_QUALIFIED",
+  "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+  "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "reward_a_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "reward_b_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+  "reward_a_b_unchanged": true,
+  "tests": {
+    "file": "tests/test_reward_c_offline.py",
+    "passed": 14,
+    "failed": 0,
+    "also_regression_checked": [
+      "tests/test_rq3_reward_b_offline.py",
+      "tests/test_rq1_event_reward.py"
+    ],
+    "coverage": [
+      "identity binding",
+      "fixed_task precedence",
+      "safe success gating",
+      "progress +/- and clip boundaries",
+      "quadratic magnitude and boundaries",
+      "B vs C magnitude correction checks",
+      "stall threshold boundaries",
+      "timeout continuation masks",
+      "non-finite rejection",
+      "determinism",
+      "relabel cache serialization",
+      "A/B untouched",
+      "donor schema stride sample n=512"
+    ]
+  },
+  "clearance_reference_values": {
+    "B_at_0": -0.25,
+    "C_at_0": -0.072,
+    "B_at_0_1": -0.15,
+    "C_at_0_1": -0.032
+  },
+  "donor_diagnostic_sample": {
+    "sample_size": 10000,
+    "ingestion_policy": "stride",
+    "donor_digest_expected": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+    "total_reward": {
+      "A": {
+        "n": 10000,
+        "mean": 0.029211727423843967,
+        "std": 1.3707599332348952,
+        "min": -20.0,
+        "p05": -0.45004015415906906,
+        "p50": 0.1381237432360649,
+        "p95": 0.49064731448888776,
+        "max": 10.0
+      },
+      "B": {
+        "n": 10000,
+        "mean": 0.02838514483443605,
+        "std": 1.370792046587792,
+        "min": -20.0,
+        "p05": -0.45055408477783204,
+        "p50": 0.13783982396125793,
+        "p95": 0.4905109107494353,
+        "max": 10.0
+      },
+      "C": {
+        "n": 10000,
+        "mean": 0.0289949221985883,
+        "std": 1.370760386710118,
+        "min": -20.0,
+        "p05": -0.4502490535378456,
+        "p50": 0.13801242411136627,
+        "p95": 0.4905109107494353,
+        "max": 10.0
+      }
+    },
+    "C_minus_A": {
+      "n": 10000,
+      "mean": -0.0002168052252556663,
+      "std": 0.0028169368991593008,
+      "min": -0.06683287024497986,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "C_minus_B": {
+      "n": 10000,
+      "mean": 0.0006097773641522508,
+      "std": 0.00838239839026049,
+      "min": -0.05000000260770321,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.17220190167427063
+    },
+    "sign_changes_vs_A": 8,
+    "sign_changes_vs_B": 13,
+    "frac_equal_A": 0.9873,
+    "frac_equal_B": 0.9873,
+    "quadratic_activation_count": 119,
+    "quadratic_activation_frac": 0.0119,
+    "quadratic_when_active": {
+      "n": 119,
+      "mean": -0.014857580993459274,
+      "std": 0.01679145462281586,
+      "min": -0.06683287947891943,
+      "p05": -0.05235186435176357,
+      "p50": -0.008755643983324143,
+      "p95": -0.00016036653599367585,
+      "max": -3.6620765014936612e-06
+    },
+    "stall_activation_count": 8,
+    "stall_activation_frac": 0.0008,
+    "progress_shaping": {
+      "n": 10000,
+      "mean": 0.09121172738421426,
+      "std": 0.30251700836920487,
+      "min": -0.49999997489714687,
+      "p05": -0.44466743298058015,
+      "p50": 0.13645224005347245,
+      "p95": 0.49002615553789225,
+      "max": 0.5
+    },
+    "near_human_clearance_0_to_0_3_frac": 0.012,
+    "near_goal_dist_lt_1_frac": 0.0609,
+    "unsafe_rows_frac": 0.004,
+    "success_rows_frac": 0.0018
+  },
+  "limitations": [
+    "Offline fixtures and stride-sampled donor labels only; no policy quality claim",
+    "No new simulator interactions",
+    "Composer identity is new; scientific execution not authorized",
+    "Selection not fully blinded to historical catalog text"
+  ]
+}

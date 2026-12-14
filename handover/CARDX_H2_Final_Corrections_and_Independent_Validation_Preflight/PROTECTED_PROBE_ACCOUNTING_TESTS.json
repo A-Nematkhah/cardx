@@ -1,0 +1,19 @@
+{
+  "PROTECTED_PROBE_ACCOUNTING_CORRECTNESS": "PASS",
+  "SHARED_PPT_NO_PROBE_V1": {
+    "committed_train": 700000,
+    "protected_probe_train": 0,
+    "recipient_train": 700000,
+    "selected": "R_A"
+  },
+  "SHARED_PPT_V1": {
+    "committed_train": 750000,
+    "protected_probe_train": 50000,
+    "recipient_train": 700000,
+    "selected": "R_B"
+  },
+  "classification_rule": "reason containing 'probe' \u2192 protected_probe_train; else recipient/donor",
+  "note": "Scheduler decisions unchanged; only accounting labels corrected.",
+  "policy_label_fix": "SHARED_PPT_V1 gate50 uses reason shared-protected-probe for the probe recipient only",
+  "tests": "tests/test_h2_protected_probe_accounting.py"
+}

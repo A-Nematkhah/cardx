@@ -1,0 +1,112 @@
+{
+  "experiment_id": "h2-independent-validation-v1",
+  "classification": "H2_INDEPENDENT_VALIDATION_SCIENTIFIC",
+  "policy": "SHARED_UNIFORM_FULL",
+  "task": "A_BEST_FEASIBLE_AT_H",
+  "horizon_h": 300000,
+  "fidelity_grid": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "early_ranking_fidelities": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "candidate_order": [
+    "IV_A",
+    "IV_B",
+    "IV_C",
+    "IV_D"
+  ],
+  "tie_break_ordinals_precommitted": {
+    "IV_A": 0,
+    "IV_B": 1,
+    "IV_C": 2,
+    "IV_D": 3
+  },
+  "recipients": {
+    "IV_A": {
+      "reward_id": "event_aware_v1__iv_a_ctrl_dense_progress_v0",
+      "composer_sha256": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+      "ordinal": 0,
+      "lineage": "L_IV_A_ctrl_dense_progress"
+    },
+    "IV_B": {
+      "reward_id": "event_aware_v1__iv_b_ctrl_goal_oriented_v0",
+      "composer_sha256": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+      "ordinal": 1,
+      "lineage": "L_IV_B_ctrl_goal_oriented"
+    },
+    "IV_C": {
+      "reward_id": "event_aware_v1__iv_c_ctrl_safety_oriented_v0",
+      "composer_sha256": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+      "ordinal": 2,
+      "lineage": "L_IV_C_ctrl_safety_oriented"
+    },
+    "IV_D": {
+      "reward_id": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0",
+      "composer_sha256": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+      "ordinal": 3,
+      "lineage": "L_IV_D_hist_llm_r94a8d024"
+    }
+  },
+  "panel_composition": "3 archived human-designed controls + 1 historical LLM-generated reward",
+  "iv_a_iv_d_ordinary_spearman_limitation": 0.993,
+  "donor_mode": "EXISTING_FROZEN_MODE_A",
+  "donor_path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "shared_ratio": 0.5,
+  "sac_profile": "legacy",
+  "learning_starts": 100,
+  "recovery_every": 10000,
+  "checkpoint_every": 50000,
+  "validation_episodes": 20,
+  "development_panel_id": "h2-iv-dev",
+  "seeds": {
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "validation_seed": 8314500
+  },
+  "scenario_contract": {
+    "outer_replicate_id": "h2-iv-outer-v1",
+    "member_id": "h2-iv-outer-v1",
+    "development_panel_id": "h2-iv-dev",
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "train_start_case": 0,
+    "evaluation_authorized": true
+  },
+  "interaction_limits": {
+    "train_probe": 1320000,
+    "development": 160000,
+    "reconstruction": 16000
+  },
+  "wall_ceiling_seconds": 86400,
+  "cpu_ceiling_seconds": 55000,
+  "peak_process_tree_ram_bytes": 8589934592,
+  "min_available_ram_bytes": 3221225472,
+  "min_free_disk_bytes": 50000000000,
+  "max_failed_train_attempts": 24,
+  "workers": 1,
+  "device": "cpu",
+  "planned_committed_train": 1200000,
+  "planned_evaluation_episodes": 480,
+  "retrospective_policies": [
+    "SHARED_UNIFORM_FULL",
+    "SHARED_PPT_V1",
+    "SHARED_PPT_NO_PROBE_V1",
+    "SHARED_100K_TOP2_ADAPT"
+  ],
+  "budget_extension": "UNSUPPORTED",
+  "prior_calibration_authorization_compliance": "NONCOMPLIANT"
+}

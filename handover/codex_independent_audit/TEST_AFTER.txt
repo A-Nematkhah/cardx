@@ -1,0 +1,11 @@
+.................................................................        [100%]
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+tests/test_shared_experience.py::test_03_invalid_nonfinite_reward_rejection
+  <numeric reward>:2: RuntimeWarning: invalid value encountered in scalar divide
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+65 passed, 7 deselected, 2 warnings in 68.25s (0:01:08)

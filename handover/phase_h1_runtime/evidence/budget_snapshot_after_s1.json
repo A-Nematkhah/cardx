@@ -1,0 +1,46 @@
+{
+  "attempted": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "committed": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "unknown_reserved": {},
+  "remaining": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 200
+  },
+  "settlements": {
+    "s1-continuous-0001": {
+      "attempt_id": "s1-continuous-0001",
+      "checkpoint_seconds": 0.0,
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 128
+      },
+      "cpu_seconds": 4.109375,
+      "kind": "settle",
+      "peak_working_set_bytes": 2167586816,
+      "publication_retries": 0,
+      "publication_retry_seconds_subset_of_wall": 0.0,
+      "reset_calls": 3,
+      "scratch_bytes_at_end": 0,
+      "status": "complete",
+      "updates_completed": 28,
+      "updates_started": 28,
+      "used": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 128
+      },
+      "wall_seconds": 4.49833609999996
+    }
+  },
+  "wall_seconds": 4.49833609999996
+}

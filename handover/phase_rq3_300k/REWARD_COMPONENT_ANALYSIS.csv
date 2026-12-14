@@ -1,0 +1,2 @@
+n_transitions,reward_id,fixed_task_sum,fixed_task_mean,progress_shaping_sum,progress_shaping_mean,clearance_shaping_sum,clearance_shaping_mean,total_reward_mean,total_reward_std,frac_negative_total,frac_away_from_goal,max_consecutive_unsafe,mean_consecutive_unsafe_when_present,n_unsafe_streaks
+300000,fixed_task_v0__progress_clip025_clearance025_v0,-24630.0,-0.0821,24459.598983498126,0.08153199661166043,-257.59695558723064,-0.0008586565186241022,-0.0014266599069637119,1.4905757786173843,0.38926666666666665,0.38747333333333334,4,2.008174386920981,734

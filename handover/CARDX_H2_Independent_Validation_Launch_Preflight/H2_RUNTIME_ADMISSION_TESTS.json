@@ -1,0 +1,6 @@
+{
+  "H2_RUNTIME_REWARD_ADMISSION": "PASS",
+  "reward_spec_for": "cardx.h2.live_train.reward_spec_for \u2192 event_aware_spec_for",
+  "shared_ratio": 0.5,
+  "tests": "tests/test_h2_independent_panel_admission.py"
+}

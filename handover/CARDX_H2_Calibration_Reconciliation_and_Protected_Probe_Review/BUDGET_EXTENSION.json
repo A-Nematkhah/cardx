@@ -1,0 +1,25 @@
+{
+  "extended_at": "2026-12-14T01:42:04.058824+03:30",
+  "reason": "Recover R_E final 50k after interrupt/RAM-fail train_probe waste",
+  "old_train_probe_limit": 1208000,
+  "new_interaction_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "journal_backup": "runs\\h2\\calibration\\h2-shared-50k-cal-v1\\budget\\attempts.jsonl.pre_budget_ext_20261214_014158",
+  "reserve_rows_rewritten": 58,
+  "remaining_after_extension": {
+    "train_probe": 71804,
+    "development": 111197,
+    "reconstruction": 6769
+  },
+  "authorization_sha256": "192e7467ac856065011803241aa81004456be0cced41624769786fdc48a21b9c",
+  "aligned_candidates": [
+    "R_A",
+    "R_B",
+    "R_C",
+    "R_E"
+  ],
+  "needed_for_R_E_300k": 50000
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "method": "breakaway_popen",
+  "pid": 14804,
+  "creationflags": 150995464,
+  "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v1\\launcher_preflight\\dummy_worker.log",
+  "launched_at": "2026-12-11T15:16:03.607184+03:30",
+  "ephemeral_parent_pid": 19984,
+  "ephemeral_parent_exit_at": "2026-12-11T15:16:03.608184+03:30"
+}

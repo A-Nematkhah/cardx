@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-09T12:41:11+03:30",
+  "reference": "handover/codex_post_audit_integration/HISTORICAL_RQ2_HASHES.json",
+  "manifest_files": {"total": 14, "ok": 14, "bad": 0, "missing": 0},
+  "transition_shards": {
+    "base": "handover/phase_rq2/evidence/run_seed13/transitions",
+    "verified": [
+      {
+        "path": "shard-00000001.npz",
+        "sha256": "fe3c1f2875e96be850c33b920d7dd418d8627c951d289fea317494f460cc5b61",
+        "status": "OK"
+      },
+      {
+        "path": "shard-00000002.npz",
+        "sha256": "c6aa6d1bf10de2bbe805c884403869fb38c877313ad4af5a161032b5422bf982",
+        "status": "OK"
+      },
+      {
+        "path": "shard-00000003.npz",
+        "sha256": "46590c75f8ec1190cd36a9c89c48f6b0f29a9838717854056ced1de7b4332582",
+        "status": "OK",
+        "note": "unindexed historical shard preserved unchanged"
+      },
+      {
+        "path": "shard-00000004.npz",
+        "sha256": "46590c75f8ec1190cd36a9c89c48f6b0f29a9838717854056ced1de7b4332582",
+        "status": "OK"
+      }
+    ]
+  },
+  "historical_cost": {
+    "train_probe": 30000,
+    "updates_completed": 29899,
+    "reset_calls": 281,
+    "wall_seconds": 566.4922719,
+    "complete_scientific_checkpoints": 0,
+    "development_evaluations": 0,
+    "resumable": false,
+    "reuse_as_training_experience": false
+  }
+}

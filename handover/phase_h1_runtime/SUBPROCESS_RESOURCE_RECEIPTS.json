@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-11T14:43:04.786952+03:30",
+  "pass": true,
+  "subprocesses": {
+    "s1": {
+      "role": "s1",
+      "returncode": 0,
+      "wall_seconds": 37.40721480000002,
+      "stdout_tail": "{\"role\": \"s1\", \"status\": \"ok\"}\n",
+      "stderr_tail": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n",
+      "pid_note": "child process exited; see role receipt for child pid"
+    },
+    "s2_publish": {
+      "role": "s2_publish",
+      "returncode": 0,
+      "wall_seconds": 18.27689139999984,
+      "stdout_tail": "{\"role\": \"s2_publish\", \"status\": \"ok\"}\n",
+      "stderr_tail": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n",
+      "pid_note": "child process exited; see role receipt for child pid"
+    },
+    "s2_continue": {
+      "role": "s2_continue",
+      "returncode": 0,
+      "wall_seconds": 16.38584329999958,
+      "stdout_tail": "{\"role\": \"s2_continue\", \"status\": \"ok\"}\n",
+      "stderr_tail": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n",
+      "pid_note": "child process exited; see role receipt for child pid"
+    }
+  },
+  "s1_receipt": {
+    "attempt_id": "s1-continuous-0001",
+    "until": 128,
+    "resume": false,
+    "wall_seconds": 4.507683599999837,
+    "cpu_seconds": 4.109375,
+    "used": {
+      "train_probe": 128,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 128,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "updates_completed": 28,
+    "resources_end": {
+      "available_ram_bytes": 1622585344,
+      "working_set_bytes": 2165493760,
+      "peak_working_set_bytes": 2167586816,
+      "process_tree_rss_bytes": 2165493760
+    },
+    "snapshot_path": "D:/Thesis/Implementation/cardx/handover/phase_h1_runtime/evidence/s1_continuous/final_snapshot.json",
+    "pid": 18768
+  },
+  "s2_publish_receipt": {
+    "attempt_id": "s2-publish-0001",
+    "until": 112,
+    "resume": false,
+    "wall_seconds": 4.2218017999998665,
+    "cpu_seconds": 4.0,
+    "used": {
+      "train_probe": 112,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 112,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "updates_completed": 12,
+    "resources_end": {
+      "available_ram_bytes": 1303760896,
+      "working_set_bytes": 2167119872,
+      "peak_working_set_bytes": 2169217024,
+      "process_tree_rss_bytes": 2167119872
+    },
+    "snapshot_path": "D:/Thesis/Implementation/cardx/handover/phase_h1_runtime/evidence/s2_interrupted/final_snapshot.json",
+    "pid": 8340,
+    "bank_build_seconds": 4.808026200000313
+  },
+  "s2_continue_receipt": {
+    "attempt_id": "s2-continue-0003",
+    "until": 128,
+    "resume": true,
+    "wall_seconds": 8.591335099999924,
+    "cpu_seconds": 8.203125,
+    "used": {
+      "train_probe": 16,
+      "development": 0,
+      "reconstruction": 23
+    },
+    "committed": {
+      "train_probe": 16,
+      "development": 0,
+      "reconstruction": 23
+    },
+    "updates_completed": 16,
+    "resources_end": {
+      "available_ram_bytes": 2032234496,
+      "working_set_bytes": 2167005184,
+      "peak_working_set_bytes": 2589413376,
+      "process_tree_rss_bytes": 2167005184
+    },
+    "snapshot_path": "D:/Thesis/Implementation/cardx/handover/phase_h1_runtime/evidence/s2_interrupted/final_snapshot.json",
+    "pid": 18836
+  }
+}

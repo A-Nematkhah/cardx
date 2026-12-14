@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-11T14:05:11.869872+03:30",
+  "stop_condition": "WAIT_AT_H1_SHARED_RUNTIME_AUTHORIZATION",
+  "reward_a": {
+    "id": "fixed_task_v0__progress_clip025_v0",
+    "sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+  },
+  "reward_b": {
+    "id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+  },
+  "archive_chain": {
+    "archive": "D:/Thesis/Implementation/cardx/runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "n_active_shards": 30,
+    "n_transitions": 300000,
+    "head_step": 300000,
+    "schema_version": 1,
+    "collision_semantics": "crowdnav-pre-integration-v1",
+    "gap_count": 0,
+    "gaps": [],
+    "event_columns_ok": true,
+    "timeout_mask_spot_ok": true,
+    "terminal_obs_finite_spot_ok": true,
+    "chain_continuous": true,
+    "manifest_sha256": "9231f30033b4f2c47ca174ab807a66913367a7e729cafb1aed7efd43f2d1307a"
+  },
+  "donor": {
+    "bank_id": "rq2-reward-a-donor-v0",
+    "count": 300000,
+    "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "donor_archive_sha256": "c1d3ed4abbf16e72a1961a628822fe3c389b986587cbe2c807df14271d7284db",
+    "source_identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "source_identity_runtime_source_sha256": "bd304bee3155d073c46c691ef05af08fa7ca3c5c283d4325bf5d31d56f09d905",
+    "expected_source_identity_matched_archive_run_json": true,
+    "compatibility": {
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "partition": "training",
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "has_event_columns": true,
+      "training_only": true,
+      "eval_ingestion_rejected": false,
+      "immutable_arrays": true,
+      "note": "Archive source_identity is the historical RQ-2 Reward A run identity. Current tree includes Reward B / RQ-3 scout changes; compatibility is established by schema/env/event-column/dim checks + expected_source_identity binding to the archive's own identity, not by equating live runtime_source_sha256 to the archive.",
+      "live_runtime_source_not_required_equal_to_archive": true
+    },
+    "relabel": {
+      "reward_a_id": "fixed_task_v0__progress_clip025_v0",
+      "reward_a_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "reward_b_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "reward_b_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "a_vs_stored_sac_float32_parity_spot_n": 2000,
+      "a_vs_stored_sac_float32_parity_ok": true,
+      "b_full_relabel_n": 300000,
+      "b_finite": true,
+      "b_cache_sha_distinct_from_a": true,
+      "fixed_task_precedence_spot_ok": true,
+      "b_minus_a_equals_clearance_spot_ok": true,
+      "b_mean": 0.030704541131854057,
+      "b_frac_nonzero_clearance_proxy": 0.008313333333333334
+    },
+    "costs": {
+      "bank_build_seconds": 3.8411552999999685,
+      "full_b_relabel_seconds": 11.544066900000018,
+      "resident_array_bytes": 293400000,
+      "resident_array_gib": 0.2732500433921814,
+      "disclaimer": "Offline construction/relabel costs only; not predictive of policy quality"
+    },
+    "bank_export_sidecar_keys": [
+      "identity"
+    ]
+  },
+  "shared_fixtures": {
+    "status": "OK",
+    "checks": {
+      "zero_share_sample": {
+        "ok": true,
+        "meta": {
+          "n_own": 16,
+          "n_shared": 0,
+          "actual_shared_ratio": 0.0,
+          "own_indices": null,
+          "shared_indices": null,
+          "shared_transition_ids": null,
+          "notes": [
+            "zero_ratio"
+          ]
+        },
+        "batch_size": 16
+      },
+      "mixed_batch": {
+        "n_own": 16,
+        "n_shared": 16,
+        "actual_shared_ratio": 0.5,
+        "batch_size": 32,
+        "ok": true
+      },
+      "timeout_mask_truncated_done_zero": {
+        "index": 256,
+        "done": 0.0,
+        "ok": true
+      },
+      "collision_timeout_done_one": {
+        "index": 59,
+        "done": 1.0,
+        "ok": true
+      },
+      "cache_grows_only_on_miss": {
+        "misses": 300000,
+        "hits": 66,
+        "cache_size": 300000
+      },
+      "donor_digest_bound": {
+        "buffer_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+        "bank_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+        "ok": true
+      }
+    },
+    "blockers_remaining": [
+      {
+        "id": "shared_exact_continuation_equality",
+        "status": "NOT_VERIFIED",
+        "requires": "minimal authorized Shared runtime qualification with simulator"
+      },
+      {
+        "id": "shared_child_process_resource_accounting",
+        "status": "NOT_VERIFIED_FOR_H1_PATH",
+        "note": "Standalone RQ-2/RQ-3 recorded scientific_child_processes=0; Shared path must still prove ledger transfer if children appear"
+      },
+      {
+        "id": "historical_3c1_incomplete_shared_checkpoints",
+        "status": "UNSUPPORTED_NOT_REPAIRED"
+      }
+    ]
+  }
+}

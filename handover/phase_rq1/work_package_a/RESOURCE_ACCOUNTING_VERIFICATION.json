@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-09T10:29:55.431846+03:30",
+  "authorized_ceilings": {
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 128
+  },
+  "physical": {
+    "train_probe": 256,
+    "reconstruction": 100,
+    "development": 0
+  },
+  "logical_learner_counters": {
+    "environment_steps_sum_across_arms": 256,
+    "gradient_updates_sum_across_arms": 56,
+    "note": "A1 and A2 each reach 28 updates; sum 56 counts both independent arms"
+  },
+  "child_receipts": {
+    "a1": "evidence/receipt_a1.json",
+    "a2_phase1": "evidence/receipt_a2_phase1.json",
+    "a2_phase2": "evidence/receipt_a2_phase2.json"
+  },
+  "a2_phase2_reconstruction_interactions": 100,
+  "inferred_from_step_deltas_only": false,
+  "unknown_consumption": 0,
+  "within_ceilings": true,
+  "active_wall_s": 61.114155199999004,
+  "wall_limit_s": 900,
+  "budget_snapshot": {
+    "attempted": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 100
+    },
+    "committed": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 100
+    },
+    "remaining": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 28
+    }
+  },
+  "decision": "GO"
+}

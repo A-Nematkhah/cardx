@@ -1,0 +1,17 @@
+pair,scope,n,label_equality_rate,mean_abs_diff,p50_abs_diff,p90_abs_diff,sign_disagreement_rate,spearman,slot,reward_id,mean_label,std_label,protected_fraction_sample,component_activation_freq_json,catalog_family,panel_description
+IV_A_vs_IV_B,all_sampled,10000,0.0058,0.5712322449202971,0.5353527870029211,1.0761307813227177,0.6229,-0.03743184657831847,,,,,,,,
+IV_A_vs_IV_B,ordinary_non_protected,9942,0.0,0.5745647202980256,0.5399260222911835,1.0784224309027193,0.6265338966002816,-0.055694522592270125,,,,,,,,
+IV_A_vs_IV_C,all_sampled,10000,0.0058,0.13970931768810455,0.14442265033721924,0.23988823294639589,0.9902,-0.03306660493866605,,,,,,,,
+IV_A_vs_IV_C,ordinary_non_protected,9942,0.0,0.14052435897013132,0.14532727003097534,0.23999741673469543,0.995976664654999,-0.051533899833158085,,,,,,,,
+IV_A_vs_IV_D,all_sampled,10000,0.0058,0.07210508511545499,0.07262077182531357,0.12018440514802933,0.0055,0.9929554881415549,,,,,,,,
+IV_A_vs_IV_D,ordinary_non_protected,9942,0.0,0.07252573437482901,0.07303299009799957,0.12023352086544037,0.005532086099376383,0.9928315657769852,,,,,,,,
+IV_B_vs_IV_C,all_sampled,10000,0.0058,0.5191579420191236,0.4567359387874603,0.9911268115043641,0.986,-0.1801024502770245,,,,,,,,
+IV_B_vs_IV_C,ordinary_non_protected,9942,0.0,0.5221866244408807,0.4594017267227173,0.991736888885498,0.9917521625427479,-0.20077536341351077,,,,,,,,
+IV_B_vs_IV_D,all_sampled,10000,0.0058,0.6030779147760605,0.5682535991072655,1.1436615899205211,0.6174,-0.03590924824709248,,,,,,,,
+IV_B_vs_IV_D,ordinary_non_protected,9942,0.0,0.6065961725770072,0.5714848339557648,1.144954177737236,0.6210018105009053,-0.054145118582643786,,,,,,,,
+IV_C_vs_IV_D,all_sampled,10000,0.0058,0.2080664531159352,0.21593119204044342,0.35937295854091644,0.987,-0.018531710405317103,,,,,,,,
+IV_C_vs_IV_D,ordinary_non_protected,9942,0.0,0.2092802787325842,0.217128187417984,0.3595220625400543,0.9927579963789982,-0.036744014401153845,,,,,,,,
+,,,,,,,,,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,-0.01639413626721639,1.3433876068364585,0.0058,"{""iv_a_progress_shaping"": 0.988}",dense_progress_control,3 archived controls + 1 historical LLM-generated (not 4 independent LLM families)
+,,,,,,,,,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,-0.5827775998253375,1.352396685859486,0.0058,"{""iv_b_distance_shaping"": 0.988}",goal_oriented_control,3 archived controls + 1 historical LLM-generated (not 4 independent LLM families)
+,,,,,,,,,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,-0.06406645647799596,1.3328951599572099,0.0058,"{""iv_c_discomfort_shaping"": 0.002}",safety_oriented_control,3 archived controls + 1 historical LLM-generated (not 4 independent LLM families)
+,,,,,,,,,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,0.0029324653392320214,1.3556407265053376,0.0058,"{""iv_d_clearance_shaping"": 0.002, ""iv_d_progress_shaping"": 0.988, ""iv_d_stall_shaping"": 0.006}",historical_llm_generated,3 archived controls + 1 historical LLM-generated (not 4 independent LLM families)

@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "training_steps": 25000,
+    "episodes": 20,
+    "success_rate": 0.15,
+    "native_collision_rate": 0.2,
+    "timeout_rate": 0.65,
+    "unsafe_event_rate": 0.2,
+    "clean_success_rate": 0.15,
+    "geometric_overlap_episode_rate": 0.2,
+    "mean_minimum_clearance_m": 0.35833765767329534,
+    "mean_discomfort_seconds": 0.325,
+    "mean_normalized_goal_progress": 0.662596057843254,
+    "mean_navigation_seconds_success_only": 32.25,
+    "mean_path_efficiency_success_only": 0.4588301284514596,
+    "environment_steps": 3277,
+    "rollout_seconds": 10.78793439999572,
+    "wall_seconds": 10.85703340001055,
+    "checkpoint_step": 25000,
+    "evaluation_mode": "policy_only"
+  },
+  "receipt": {
+    "phase": "validation",
+    "wall_seconds": 10.85703340001055,
+    "process_cpu_seconds": 10.796875,
+    "checkpoint_step": 25000,
+    "rollout_seconds": 10.78793439999572,
+    "environment_steps": 3277,
+    "restore_seconds": 0.05357330001424998,
+    "evaluation_mode": "policy_only",
+    "success_rate": 0.15,
+    "collision_rate": 0.2
+  },
+  "policy": {
+    "training_steps": 25000,
+    "source_checkpoint": "checkpoints/step_000000025000_0849b86aebba_7675e1cf",
+    "model_sha256": "be3d193425e0083eeaf7f9d79ec2606173ea94ded5b45b0c9fab95ebe9762a47",
+    "checkpoint_json_sha256": "76e7b4b30fdb6b776a15af65643100234f9d81b283ec2f3aec251aa44d151206",
+    "cursor": {
+      "step": 25000,
+      "head": "0849b86aebba9ba4ae0d8ff7d27fd91a7bef00e967fafedff1b5a44f8007f8d5"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment_id": "h2-independent-validation-v1",
+  "rewards": {
+    "IV_A": {
+      "reward_id": "event_aware_v1__iv_a_ctrl_dense_progress_v0",
+      "composer_sha256": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+      "expected": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+      "ok": true
+    },
+    "IV_B": {
+      "reward_id": "event_aware_v1__iv_b_ctrl_goal_oriented_v0",
+      "composer_sha256": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+      "expected": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+      "ok": true
+    },
+    "IV_C": {
+      "reward_id": "event_aware_v1__iv_c_ctrl_safety_oriented_v0",
+      "composer_sha256": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+      "expected": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+      "ok": true
+    },
+    "IV_D": {
+      "reward_id": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0",
+      "composer_sha256": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+      "expected": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+      "ok": true
+    }
+  },
+  "seeds": {
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "validation_seed": 8314500
+  },
+  "scenario": {
+    "outer_replicate_id": "h2-iv-outer-v1",
+    "member_id": "h2-iv-outer-v1",
+    "development_panel_id": "h2-iv-dev",
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "train_start_case": 0,
+    "evaluation_authorized": true
+  },
+  "resource_admission": {
+    "checks": {
+      "ram_available_ok": true,
+      "disk_free_ok": true,
+      "train_ceiling_ok": true,
+      "donor_digest_ok": true
+    },
+    "available_ram_bytes": 6100553728,
+    "working_set_bytes": 1132064768,
+    "free_disk_bytes": 52272508928,
+    "required_ram_bytes": 3221225472,
+    "required_disk_bytes": 50000000000,
+    "passed": true
+  },
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "panels_ok": true,
+  "blockers": [],
+  "live_execution_permitted": true,
+  "development_panel_digest": "805da3a1ea272e81a217dbb842c0eb95dd62d3b5ff827dc0996b4a700580b346",
+  "scenario_registry_sha256": "d41cd0c1bd8066765a12f7da3da0fca35d7c6b331fdba07ea555e32b429bdc78"
+}

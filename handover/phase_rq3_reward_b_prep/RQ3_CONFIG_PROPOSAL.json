@@ -1,0 +1,11 @@
+{
+  "seed": 14001,
+  "steps": 300000,
+  "checkpoint_every": 50000,
+  "shard_size": 10000,
+  "threads": 1,
+  "validation_seed": 4000000,
+  "validation_episodes": 20,
+  "validation_start_case": 0,
+  "sac_profile": "legacy"
+}

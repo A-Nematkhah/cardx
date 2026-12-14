@@ -1,0 +1,10 @@
+{
+  "training_steps": 50000,
+  "source_checkpoint": "checkpoints/step_000000050000_859d87c45824_f87d1885",
+  "model_sha256": "9efd76b5ff352fb331f36606c13509097426c54ae4ce466c256bf1591cdf8bcf",
+  "checkpoint_json_sha256": "b81ca128cb3600e243aee17f4c9ea25c3ac3f3016facf067193db402403839bd",
+  "cursor": {
+    "step": 50000,
+    "head": "859d87c45824471df37b4bd7f3c670b48519f1eaf7a0916e22d1656c11e0fc57"
+  }
+}

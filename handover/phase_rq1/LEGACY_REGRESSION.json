@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "amended_at": "2026-12-09T10:19:00+03:30",
+  "native_steps": 64,
+  "native_receipt_end": 64,
+  "numeric_finite": true,
+  "go": false,
+  "decision": "CONDITIONAL_GO_LIMITED",
+  "correction": "Native evidence is a 64-step short train only; numeric evidence is compile/finite-check of ctrl_dense_progress, not a full legacy numeric training regression suite.",
+  "notes": [
+    "Native short train unchanged within limited scope",
+    "Numeric compile of ctrl_dense_progress remains finite",
+    "No generated shaping retroactively added to Vanilla baseline"
+  ],
+  "raw_evidence_preserved": true
+}

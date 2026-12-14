@@ -1,0 +1,214 @@
+{
+  "timestamp": "2026-12-14T10:45:03.335352+03:30",
+  "before_free_gib": 47.918190002441406,
+  "after_free_gib": 49.811798095703125,
+  "freed_tracked_gib": 1.89355980604887,
+  "n_deleted": 41,
+  "deleted": [
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000050000.json",
+      "bytes": 44886815,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000100000.json",
+      "bytes": 44886788,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000150000.json",
+      "bytes": 44886849,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000200000.json",
+      "bytes": 44886922,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000250000.json",
+      "bytes": 44886911,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\state_fingerprint_000000300000.json",
+      "bytes": 44886914,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000050000.json",
+      "bytes": 44886878,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000100000.json",
+      "bytes": 44886851,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000150000.json",
+      "bytes": 44886912,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000200000.json",
+      "bytes": 44886985,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000250000.json",
+      "bytes": 44886974,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\state_fingerprint_000000300000.json",
+      "bytes": 44886977,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000050000.json",
+      "bytes": 44886799,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000100000.json",
+      "bytes": 44886772,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000150000.json",
+      "bytes": 44886833,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000200000.json",
+      "bytes": 44886906,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000250000.json",
+      "bytes": 44886895,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\state_fingerprint_000000300000.json",
+      "bytes": 44886898,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000050000.json",
+      "bytes": 44858428,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000100000.json",
+      "bytes": 44858401,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000150000.json",
+      "bytes": 44858462,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000200000.json",
+      "bytes": 44858535,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000250000.json",
+      "bytes": 44858524,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\state_fingerprint_000000300000.json",
+      "bytes": 44858527,
+      "reason": "h2_cal_state_fingerprint_dump"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\checkpoints\\step_000000300000_8cdaf680c358_c837d060\\replay.pkl.gz",
+      "bytes": 134416871,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\checkpoints\\step_000000300000_8cdaf680c358_c837d060\\shared_experience.pkl",
+      "bytes": 38008408,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\checkpoints\\step_000000300000_8cdaf680c358_c837d060\\shared_experience.pkl.sha256",
+      "bytes": 66,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\checkpoints\\step_000000300000_cf624f9fbcde_0896a393\\replay.pkl.gz",
+      "bytes": 134457606,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\checkpoints\\step_000000300000_cf624f9fbcde_0896a393\\shared_experience.pkl",
+      "bytes": 38008421,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\checkpoints\\step_000000300000_cf624f9fbcde_0896a393\\shared_experience.pkl.sha256",
+      "bytes": 66,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\checkpoints\\step_000000300000_537cd4f2418a_de016756\\replay.pkl.gz",
+      "bytes": 134447058,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\checkpoints\\step_000000300000_537cd4f2418a_de016756\\shared_experience.pkl",
+      "bytes": 38008429,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\checkpoints\\step_000000300000_537cd4f2418a_de016756\\shared_experience.pkl.sha256",
+      "bytes": 66,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\checkpoints\\step_000000300000_28f1f835065f_473bb733\\replay.pkl.gz",
+      "bytes": 134478057,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\checkpoints\\step_000000300000_28f1f835065f_473bb733\\shared_experience.pkl",
+      "bytes": 38008427,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\checkpoints\\step_000000300000_28f1f835065f_473bb733\\shared_experience.pkl.sha256",
+      "bytes": 66,
+      "reason": "h2_cal_final_strip_heavy_keep_model"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_h2_live_engineering_qualification\\SWITCHED_STATE_FINGERPRINTS.json",
+      "bytes": 63058267,
+      "reason": "handover_fingerprint_dump_keep_receipts"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_h2_live_engineering_qualification\\REFERENCE_STATE_FINGERPRINTS.json",
+      "bytes": 62212186,
+      "reason": "handover_fingerprint_dump_keep_receipts"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02\\evidence\\native_seed1\\checkpoints\\step_000000100000_d26bc045d07f_059ab170\\replay.pkl.gz",
+      "bytes": 45285092,
+      "reason": "early_phase_evidence_replay_buffer"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02a2\\evidence\\native_seed2\\checkpoints\\step_000000100000_ffedb589ee59_1e28e387\\replay.pkl.gz",
+      "bytes": 45291935,
+      "reason": "early_phase_evidence_replay_buffer"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\Raise\\raise_env\\domains\\crowdnav\\data\\stage1_dataset\\trajectories.jsonl",
+      "bytes": 50398583,
+      "reason": "non_cardx_large_dataset_dump"
+    }
+  ]
+}

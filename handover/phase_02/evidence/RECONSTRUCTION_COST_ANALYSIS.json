@@ -1,0 +1,22 @@
+{
+  "prior_ceiling": 1000,
+  "authorized_ceiling": 2000,
+  "attempted_before_amendment": 1000,
+  "remaining_after_amendment": 1000,
+  "cause": "Each LearnerSession.train_until resume calls restore_checkpoint, which replays the live episode action prefix with reconstructing=True; those simulator steps are charged to the reconstruction bucket. Checkpoint publication itself does not reconstruct.",
+  "attempt_P02A_native_seed1_03": {
+    "train_span": "5000→21000",
+    "chunk_steps": 1000,
+    "resume_operations": 16,
+    "reconstruction_used": 1000,
+    "average_reconstruction_steps_per_resume": 62.5,
+    "note": "Exact per-resume lengths vary with episode prefix; 21k checkpoint prefix_len observed at analysis time was 186."
+  },
+  "strategy_change": {
+    "segments": [25000, 50000, 100000],
+    "expected_resume_operations_this_process": 3,
+    "expected_process_restarts": 1,
+    "skip_eval": [10000],
+    "persistent_within_segment": "publish_checkpoint during train_until does not restore; only segment entry restores"
+  }
+}

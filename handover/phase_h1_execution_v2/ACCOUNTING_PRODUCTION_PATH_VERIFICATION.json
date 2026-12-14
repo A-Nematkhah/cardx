@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-12T00:44:02.942268+03:30",
+  "pytest": "tests/test_h1_block2_production_accounting.py + tests/test_accounting_integrity.py",
+  "result": "PASS",
+  "verified": [
+    "dual ceiling binding 300k scientific + 2k waste = 302k physical",
+    "physical attempted monotonic / no downward settlement edit",
+    "uncommitted train remains charged in journal used",
+    "waste ledger documents without requiring double-count when already in journal",
+    "resume remaining physical must cover scientific horizon from committed cursor",
+    "legacy LIMITS check_budget path unchanged for non-dual authorizations"
+  ],
+  "integration_call_sites": [
+    "src/cardx/scout.py:admit_h1 dual_ceiling_interactions + check_budget dual path",
+    "src/cardx/accounting_integrity.py:CheckpointCostProfiler, PhysicalWasteLedger, dual ceilings",
+    "scripts/run_h1_matched_arm.py:BudgetJournal(physical limits), CheckpointCostProfiler snapshots before/after eval"
+  ],
+  "source_sha256": {
+    "accounting_integrity.py": "a1ee1aa25d666b083bacf301711a0f7f0cbe2d801a015cba83df1ea56301184a",
+    "scout.py": "5276eb8b7cb193d1d323d08036dce704dd025b04bb97770675af591302055e67",
+    "run_h1_matched_arm.py": "181766eb1985f7821f07a444d5e5b884c96798955e37f3f09ec3c005334ba4ff"
+  }
+}

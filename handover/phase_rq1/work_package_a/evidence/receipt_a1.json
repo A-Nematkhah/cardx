@@ -1,0 +1,37 @@
+{
+  "phase": "a_segment",
+  "resume": false,
+  "recon_note": "fresh",
+  "start_step": 0,
+  "end_step": 128,
+  "environment_steps_logical": 128,
+  "optimizer_updates_logical": 28,
+  "wall_seconds": 18.26553630000126,
+  "process_cpu_seconds": 17.203125,
+  "attempt_used": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "peak_working_set_bytes": 1800531968,
+  "working_set_bytes": 1796796416,
+  "peak_tree_rss_bytes": 1796796416,
+  "resource_profile": {
+    "bank_construction_s": "UNAVAILABLE",
+    "relabel_s": "UNAVAILABLE",
+    "cache_hits": "UNAVAILABLE",
+    "cache_misses": "UNAVAILABLE",
+    "sampler_overhead_s": "UNAVAILABLE",
+    "gradient_updates": 28,
+    "env_interaction_s": 16.073206000000937,
+    "checkpoint_publish_s": 15.115775600001143,
+    "reconstruction_interactions": "UNAVAILABLE",
+    "failed_attempts": 0,
+    "peak_rss_bytes": 1800531968,
+    "peak_tree_rss_bytes": 1796796416,
+    "active_wall_s": 18.265462999999727,
+    "calibration_overhead_s": "UNAVAILABLE"
+  },
+  "identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "pid": 14620
+}

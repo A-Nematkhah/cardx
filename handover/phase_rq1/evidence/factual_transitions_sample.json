@@ -1,0 +1,141 @@
+{
+  "n": 8,
+  "rows": [
+    {
+      "transition_id": "rq1_online:step:1:ac2302d624fd5075",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 2.0716311641321807
+      },
+      "online_sac_reward": 0.2816542387008667,
+      "offline_relabel": 0.2816542387008667,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:2:b762d9e2e346d2b3",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 1.7178034987982005
+      },
+      "online_sac_reward": 0.13255780935287476,
+      "offline_relabel": 0.13255780935287476,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:3:ec4db0d1b13a3948",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 1.6469225367736864
+      },
+      "online_sac_reward": -0.022636013105511665,
+      "offline_relabel": -0.022636013105511665,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:4:7ea5fbbd52bb4756",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 1.5426796034410628
+      },
+      "online_sac_reward": -0.27514466643333435,
+      "offline_relabel": -0.27514466643333435,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:5:40823fae6ed1374e",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 1.298084642221201
+      },
+      "online_sac_reward": 0.2605423331260681,
+      "offline_relabel": 0.2605423331260681,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:6:7d4151abeeefcd20",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 0.9742213526303931
+      },
+      "online_sac_reward": -0.2692435383796692,
+      "offline_relabel": -0.2692435383796692,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:7:e4ed970b771febe2",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 0.7714795971205997
+      },
+      "online_sac_reward": -0.24649009108543396,
+      "offline_relabel": -0.24649009108543396,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    },
+    {
+      "transition_id": "rq1_online:step:8:ca02424db5985418",
+      "events": {
+        "success": false,
+        "native_collision": false,
+        "geometric_overlap": false,
+        "timeout": false,
+        "terminated": false,
+        "truncated": false,
+        "minimum_clearance": 0.6125962198600863
+      },
+      "online_sac_reward": 0.025575874373316765,
+      "offline_relabel": 0.025575874373316765,
+      "terminated": false,
+      "truncated": false,
+      "timeout": false
+    }
+  ]
+}

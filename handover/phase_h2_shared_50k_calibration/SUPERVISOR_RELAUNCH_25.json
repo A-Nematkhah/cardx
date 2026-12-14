@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "method": "breakaway_popen",
+  "pid": 5860,
+  "creationflags": 150995464,
+  "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h2_shared_50k_calibration\\supervisor.log",
+  "launched_at": "2026-12-14T01:32:36.321679+03:30"
+}

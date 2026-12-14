@@ -1,0 +1,86 @@
+{
+  "handover/phase_rq0_design/CHECKPOINT_TRANSACTION_DESIGN.md": {
+    "bytes": 807,
+    "sha256": "2aac9aecee8c32ec252ebe074410ada1f0e7b0ffbbabc6488d881ba6bf3fcb7b"
+  },
+  "handover/phase_rq0_design/EVENT_AWARE_ABI_DESIGN.md": {
+    "bytes": 1470,
+    "sha256": "7a5ad7a8de346ab0f8ecabd9b7baeef9fc7193b4e5121646a41a36cb714e20ec"
+  },
+  "handover/phase_rq0_design/EVENT_TRUTH_TABLE.csv": {
+    "bytes": 1413,
+    "sha256": "9c2e79adb368b8311f673aa29328173270f6a46378a1b6eb7cdc74ba9f5c57f1"
+  },
+  "handover/phase_rq0_design/FIXED_TASK_REWARD_SPEC_PROPOSAL.md": {
+    "bytes": 1063,
+    "sha256": "3c06748ad163d810f75ae75b5d185655ff7bdd1b7cf1e5083de3195116e43de0"
+  },
+  "handover/phase_rq0_design/MINIMUM_AUTHORIZATION_REQUEST.json": {
+    "bytes": 1448,
+    "sha256": "94d199b4dbacf12271b96f4396af631c59fb6c5b488432fec3d0e6d7d77baf24"
+  },
+  "handover/phase_rq0_design/OFFLINE_REWARD_INCENTIVE_ANALYSIS.md": {
+    "bytes": 1040,
+    "sha256": "fda8fe21d46bb39b0b88ec443a75ddbadcd836994b51f88c5f3a21a86176cf41"
+  },
+  "handover/phase_rq0_design/README.md": {
+    "bytes": 170,
+    "sha256": "65a85a4dd0c788896b50e3d3adbfd4e65ad555385da09519af775d75448e9418"
+  },
+  "handover/phase_rq0_design/RESOURCE_INSTRUMENTATION_DESIGN.md": {
+    "bytes": 453,
+    "sha256": "71c120ea93dc7b19efd430cb5b3ff88997f3b3d7b041ac0f0e337677806b1505"
+  },
+  "handover/phase_rq0_design/REVISED_H1_EXPERIMENT_DESIGN.md": {
+    "bytes": 440,
+    "sha256": "d920226fd13ec2e97f636cfbd33a71a4588e4cd252ee426676fab95af73deb73"
+  },
+  "handover/phase_rq0_design/RQ0_REVIEW_REPORT_FA.md": {
+    "bytes": 2298,
+    "sha256": "6d457b0fd20bb4d52e26db354b77a6728792618d1187b512c7b435abfa60f0bd"
+  },
+  "handover/phase_rq0_design/RQ0_SOURCE_AND_CONTRACT_AUDIT.md": {
+    "bytes": 3536,
+    "sha256": "6bdb3bf50d28514984f37e8024d08f69e36cdac4588e867aa1653d4baba68be7"
+  },
+  "handover/phase_rq0_design/RQ1_ENGINEERING_IMPLEMENTATION_PROPOSAL.md": {
+    "bytes": 653,
+    "sha256": "f916d392e695d55c43c8a4675195c95bd661dae2aff1ff0fe8c0858a1e6b3ef0"
+  },
+  "handover/phase_rq0_design/RQ2_SCIENTIFIC_SCOUT_PROPOSAL.md": {
+    "bytes": 850,
+    "sha256": "8e796f4300048f9a5b2c536e166e541a552ef820fe7732f530771213419be47d"
+  },
+  "handover/phase_rq0_design/SOURCE_IDENTITIES.json": {
+    "bytes": 2728,
+    "sha256": "751a7925a4c73509c7a9ea92cd9a0caa8c24229042fbed76f77df823813ed89f"
+  },
+  "handover/phase_rq0_design/UPSTREAM_NOTES.md": {
+    "bytes": 844,
+    "sha256": "9b71a1f972606f0232a9f47118be7e0d6841159d9919e16aa105e262f3bd1fa8"
+  },
+  "handover/phase_rq0_design/source_snapshots/checkpoint_ext.py": {
+    "bytes": 4883,
+    "sha256": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8"
+  },
+  "handover/phase_rq0_design/source_snapshots/environment.py": {
+    "bytes": 2767,
+    "sha256": "9b887b6dda008f1f94731864201d9f769ba5432cf946b3339282fc23cf5fb702"
+  },
+  "handover/phase_rq0_design/source_snapshots/recording.py": {
+    "bytes": 4588,
+    "sha256": "8dac2ef966e8559e55d97efb09816f5e23141597f8b0303f644d095a082013f6"
+  },
+  "handover/phase_rq0_design/source_snapshots/safety.py": {
+    "bytes": 1168,
+    "sha256": "075c711a485cdb565c33f86cd4cfa7e1ceff5b2d1bdfb06e12e2e03d4eb6c2f8"
+  },
+  "handover/phase_rq0_design/source_snapshots/transitions.py": {
+    "bytes": 9386,
+    "sha256": "5a035cfeb535250d3a69a3f9dcabcbe13f9e960c00832b1b41519acdd18270cf"
+  },
+  "handover/phase_rq0_design/tables/OFFLINE_PROPOSED_REWARD_CASES.csv": {
+    "bytes": 5243,
+    "sha256": "2e446e60a2e04988cfcff64aead9a1a7ea47205fd98e0140b70144db6f95e196"
+  }
+}

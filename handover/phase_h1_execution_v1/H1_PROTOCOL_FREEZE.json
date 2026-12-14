@@ -1,0 +1,51 @@
+{
+  "frozen_at": "2026-12-11T15:19:15.818896+03:30",
+  "experimental_block_id": "h1-matched-block-v1",
+  "execution_order": [
+    "control",
+    "treatment"
+  ],
+  "preserves_failed_block": "handover/phase_h1_execution",
+  "failed_control_resource_charge_upper_bound": 14200,
+  "launcher_preflight": "handover/phase_h1_execution_v1/launcher_preflight/DETACHED_LAUNCH_VERIFICATION.json",
+  "detached_launch_method": {
+    "method": "breakaway_popen",
+    "prefer": "breakaway",
+    "child_pid": 14804,
+    "verified_at": "2026-12-11T15:16:13.734624+03:30"
+  },
+  "rewards": {
+    "recipient_b": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "reward_b_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+  },
+  "matching": {
+    "network_seed": 71001,
+    "learner_seed": 71002,
+    "train_member": "h1-matched-outer-v1",
+    "train_env_seed": 3400000,
+    "development_panel_id": "rq2-fresh-dev"
+  },
+  "arms": {
+    "control": {
+      "shared_ratio": 0.0,
+      "attempt": "attempt-control",
+      "auth_sha256": "181348f128111c45d786c9520968d17e649d924ea7231db78e55de5bb74a99ed"
+    },
+    "treatment": {
+      "shared_ratio": 0.5,
+      "attempt": "attempt-treatment",
+      "auth_sha256": "0b7ae6a60f0a448ab5832cb0f10c41f2347870899b6a4e7100ba68d7e072c14d"
+    }
+  },
+  "bindings": {
+    "configuration_sha256": "1a4267bef96625d7b3fff804d0f7e1aa056b454cd57881b62e168af8de8f7254",
+    "registry_sha256": "48c1032ac9b2805d23b91ad5fa8258592e68a21298a42689970e1938f6bfee1c",
+    "runner_sha256": "ae305eef8c4d77d5afbd477ccf374e9d53c9ef8488432a9b04f9878254aca3e7",
+    "supervisor_sha256": "5e25b6d2296c2fdb342142f70995f38222adebd1ef30732c5f2ef31cb2cfd526"
+  },
+  "quality_target": {
+    "min_clean": 9,
+    "max_unsafe": 3
+  }
+}

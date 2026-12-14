@@ -1,0 +1,2566 @@
+diff --git a/research/master_plan/EXPERIMENT_REGISTER.csv b/research/master_plan/EXPERIMENT_REGISTER.csv
+--- a/research/master_plan/EXPERIMENT_REGISTER.csv
++++ b/research/master_plan/EXPERIMENT_REGISTER.csv
+@@ -15,3 +15,5 @@
+ P03C1-DONOR,exploratory shared-experience donor bank,SAC donor,ctrl_dense_progress,41001,CrowdNav H10,,25000,0,donor 25k complete; bank frozen; recipients blocked on budget,BLOCKED_BUDGET_TOPUP,../../handover/phase_03c1/BUDGET_EXTENSION_REQUEST.json
+ P03C1-BLOCK1,exploratory shared-experience A/B pilot,SAC A vs shared_ratio=0.5,ctrl_goal+ctrl_safety,41001/42011/42012,CrowdNav H10,,125000+10656 topup,32000,4 arms complete; near-zero SR@25k; H1 NOT_VERIFIED,EXPLORATORY_COMPLETE_H1_NOT_VERIFIED,../../handover/phase_03c1/PHASE_03C1_VERIFICATION.json
+ P03C-DIAG,offline reward-objective diagnosis after 3C.1,archive+source audit,ctrl_* trio,n/a,CrowdNav H10,,0 new train,0 new eval,reward mismatch documented; shared sidecar absent; H1 NOT_VERIFIED,DIAGNOSTIC_COMPLETE,../../handover/phase_03c_diagnostic/PHASE_03C_DIAGNOSTIC_REPORT_FA.md
++P03C1-DONOR-RECONCILED,Historical blocker superseded by P03C1-BLOCK1,Ledger reconciliation,historical,41001,CrowdNav H10,,,,Donor complete and pilot complete; count prior settlement only,H1_NOT_VERIFIED,../../handover/codex_post_audit_integration/CANONICAL_LEDGER_RECONCILIATION.md
++RQ2-300K-INCOMPLETE-RECONCILED,Failed infrastructure attempt,Standalone SAC,fixed_task_v0__progress_clip025_v0,13,CrowdNav H10,,300000,24000,30000 attempted; 0 committed learner; 0 evaluations; authorization closed,NO_GO,../../handover/codex_post_audit_integration/HISTORICAL_RQ2_PRESERVATION.json
+diff --git a/research/master_plan/NEXT_ACTION.md b/research/master_plan/NEXT_ACTION.md
+--- a/research/master_plan/NEXT_ACTION.md
++++ b/research/master_plan/NEXT_ACTION.md
+@@ -13,3 +13,9 @@
+ هر اجرای مجدد RQ-2 نیازمند مجوز صریح جدید است. RQ-3 / H1 / انتقال / Phase 4 را شروع نکنید.
+ 
+ </div>
++
++## مرز جاری پس از ادغام
++
++**WAIT_AT_POST_AUDIT_INTEGRATION_REVIEW_BOUNDARY**
++
++مرز بالا وضعیت تاریخی تلاش ناقص را حفظ می‌کند. مسیر یکپارچه منتظر بازبینی است. RQ‑2 و H1 هر دو NO_GO و هر تعامل تازه نیازمند مجوز جداگانه است. [گزارش ادغام](../../handover/codex_post_audit_integration/INTEGRATION_REPORT_FA.md)
+diff --git a/research/master_plan/PROJECT_STATE.json b/research/master_plan/PROJECT_STATE.json
+--- a/research/master_plan/PROJECT_STATE.json
++++ b/research/master_plan/PROJECT_STATE.json
+@@ -1,9 +1,9 @@
+ {
+   "schema_version": 1,
+   "project": "CARD-X",
+-  "updated_at": "2026-12-09T10:50:19.706174+03:30",
++  "updated_at": "2026-12-09T12:01:38.564732+03:30",
+   "phase": 3,
+-  "phase_status": "RQ2_300K_INCOMPLETE_ENGINEERING_DEFECT_REVIEW",
++  "phase_status": "POST_AUDIT_INTEGRATION_AWAITING_REVIEW",
+   "branch": "feature/vanilla-reward-discovery",
+   "source_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+@@ -334,15 +334,14 @@
+     }
+   },
+   "blockers": [
+-    "RQ-2 incomplete: WinError 5 at ~30k; no verified checkpoint; remaining train 270k < 300k for fresh restart",
+-    "New explicit authorization required for any RQ-2 re-run",
+-    "H1_BLOCK shared checkpoint hash/identity binding UNRESOLVED",
+-    "H1_BLOCK shared exact continuation equality UNRESOLVED",
+-    "H1_BLOCK shared child-process resource accounting UNRESOLVED",
+-    "Scientific H1 NOT_VERIFIED",
+-    "Computational savings NOT_VERIFIED"
++    "RQ-2 historical attempt closed: 30000 steps, zero valid checkpoints or development evaluations",
++    "RQ-2 fresh execution requires a new bound approval; old residual allowance is inactive",
++    "Post-audit standalone runtime verification NOT_VERIFIED",
++    "H1_BLOCK Shared v2 exact real continuation and full historical child costs NOT_VERIFIED",
++    "Historical Shared scientific sidecars unavailable; pre-RQ0 provenance unresolved",
++    "Scientific H1 and computational savings NOT_VERIFIED"
+   ],
+-  "next_action": "WAIT_AT_RQ2_SCIENTIFIC_REVIEW_BOUNDARY",
++  "next_action": "WAIT_AT_POST_AUDIT_INTEGRATION_REVIEW_BOUNDARY",
+   "report": "handover/phase_rq2/RQ2_REPORT_FA.md",
+   "review_zip": "handover/phase_rq2/CARDX_RQ2_300K_Review.zip",
+   "phase_0_acceptance_record": {
+@@ -378,7 +377,18 @@
+     ]
+   },
+   "baseline_development_revision": "v0.3-pre",
+-  "recommended_next": "Authorize fresh RQ-2 re-run with recovery checkpoints + hardened atomic IO, or revise protocol; no RQ-3/H1/transfer",
++  "recommended_next": "Review production integration and separately consider bounded runtime verification",
+   "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
+-  "authorization_request": "handover/phase_rq1/AUTHORIZATION_REQUEST_A_AND_B.json"
++  "authorization_request": "handover/phase_rq1/AUTHORIZATION_REQUEST_A_AND_B.json",
++  "active_rq2_execution": {
++    "status": "closed_for_review"
++  },
++  "post_audit_integration": {
++    "production_integration": "OFFLINE_AND_SYNTHETIC_PASS_RUNTIME_NOT_VERIFIED",
++    "rq2": "NO_GO",
++    "h1": "NO_GO",
++    "new_interactions_authorized": 0,
++    "historical_rq2_cost_reference": "CARDX-POSTAUDIT-RQ2-HISTORY",
++    "report": "handover/codex_post_audit_integration/INTEGRATION_REPORT_FA.md"
++  }
+ }
+diff --git a/research/master_plan/RESOURCE_LEDGER.jsonl b/research/master_plan/RESOURCE_LEDGER.jsonl
+--- a/research/master_plan/RESOURCE_LEDGER.jsonl
++++ b/research/master_plan/RESOURCE_LEDGER.jsonl
+@@ -21,3 +21,5 @@
+ {"attempt_id": "P02A-native-seed1-04", "checkpoint_publications": 16, "evidence": "handover/phase_02/evidence/budget/attempts.jsonl", "kind": "settle", "paid_provider_requests": 0, "phase": 2, "reconstruction_ceiling": 2000, "resume_operations": 3, "status": "completed_horizon", "usd": 0, "used": {"development": 10668, "reconstruction": 1362, "train_probe": 100000}, "wall_seconds": 1525.06377909999}
+ {"attempt_id": "P02A2-native-seed2-01", "cpu_seconds": 1874.828125, "evidence": "handover/phase_02a2/evidence/budget/attempts.jsonl", "kind": "settle", "paid_provider_requests": 0, "phase": "2A.2", "seed": 2, "status": "completed_horizon", "usd": 0, "used": {"development": 8815, "reconstruction": 244, "train_probe": 100000}, "wall_seconds": 1886.2485930999974}
+ {"attempt_id": "P02A2-native-seed2-01", "cpu_seconds": 1874.828125, "evidence": "handover/phase_02a2/evidence/budget/attempts.jsonl", "kind": "settle", "paid_provider_requests": 0, "phase": "2A.2", "seed": 2, "status": "completed_horizon", "usd": 0, "used": {"development": 8815, "reconstruction": 244, "train_probe": 100000}, "wall_seconds": 1886.2485930999974}
++{"attempt_id": "CARDX-POSTAUDIT-NATIVE2-LEDGER", "count_settlement_once": true, "duplicate_attempt_id": "P02A2-native-seed2-01", "historical_lines": [22, 23], "kind": "reconcile", "source": "handover/phase_02a2/evidence/budget/attempts.jsonl"}
++{"attempt_id": "CARDX-POSTAUDIT-RQ2-HISTORY", "attempt_wall_s": 566.4922719000006, "attempted_physical": {"development": 0, "reconstruction": 0, "train_probe": 30000}, "committed_learner": {"development": 0, "reconstruction": 0, "train_probe": 0}, "gradient_updates": 29899, "historical_attempt_id": "rq2_seed13_main", "historical_unused_train": 270000, "kind": "reconcile", "remaining_active_authorization": 0, "resets": 281, "resumable_checkpoints": 0, "source": "handover/phase_rq2/evidence/budget/attempts.jsonl", "valid_evaluations": 0}
+diff --git a/scripts/run_rq2_300k_scout.py b/scripts/run_rq2_300k_scout.py
+--- a/scripts/run_rq2_300k_scout.py
++++ b/scripts/run_rq2_300k_scout.py
+@@ -1,148 +1,42 @@
+-"""RQ-2 authorized 300k exploratory reward scout (standalone event_aware_v1).
+-
+-One persistent learner; checkpoint every 50k; policy-only eval via validate_checkpoint
+-without mutating checkpoint_link. No SharedReplay / donor / transfer / LLM.
+-"""
++"""Authorized standalone RQ-2 exploratory scout."""
+ from __future__ import annotations
+ 
+-import csv
+-import json
+-import os
++import argparse
++from dataclasses import asdict
++from pathlib import Path
+ import sys
+-import traceback
+-from dataclasses import asdict
+-from hashlib import sha256
+-from pathlib import Path
+ from time import perf_counter, process_time
+ 
+ import numpy as np
+-import torch
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-sys.path[:0] = [str(ROOT / "src")]
+-
+-from cardx.checkpoint import PilotEnvironment, advance, restore_checkpoint  # noqa: E402
+-from cardx.config import Config  # noqa: E402
+-from cardx.event_reward import (  # noqa: E402
+-    REWARD_ABI,
+-    REFERENCE_REWARD_ID,
+-    EpisodeCleanSuccessTracker,
+-    compose_total_reward,
+-    events_from_archive_row,
+-    reference_reward_identity,
++sys.path.insert(0, str(ROOT / "src"))
++
++from cardx.checkpoint import PilotEnvironment, advance, restore_checkpoint, verified_checkpoint
++from cardx.event_reward import (
++    REWARD_ABI, REFERENCE_REWARD_ID, EpisodeCleanSuccessTracker, compose_total_reward,
++    events_from_archive_row, make_event_aware_reward, reference_reward_identity,
+ )
+-from cardx.files import file_sha256  # noqa: E402
+-from cardx.instrumentation import ResourceProfile, process_tree_rss_bytes  # noqa: E402
+-from cardx.learner import make_sac, resolved_sac  # noqa: E402
+-from cardx.recording import (  # noqa: E402
+-    TrainingObserver,
+-    checkpoint_link,
+-    publish_checkpoint,
+-    recover_checkpoint_publication,
++from cardx.learner import make_sac, resolved_sac
++from cardx.recording import (
++    TrainingObserver, checkpoint_link, publish_checkpoint, recover_checkpoint_publication,
+ )
+-from cardx.resources import BudgetExceeded, BudgetJournal, current_attempt, memory_bytes  # noqa: E402
+-from cardx.run import _reward_and_identity, deterministic_cpu, validate_checkpoint  # noqa: E402
+-from cardx.scenarios import PanelRegistry, Reservation, CASE_SIZES  # noqa: E402
+-from cardx.transitions import EMPTY, iter_shards, open_recorder, read_json, write_json, writer_lock  # noqa: E402
+-
+-OUT = ROOT / "handover" / "phase_rq2"
+-EVIDENCE = OUT / "evidence"
+-RUN = EVIDENCE / "run_seed13"
+-CONFIG_PATH = ROOT / "configs" / "rq2-300k.json"
+-EXPECTED_REWARD_SHA = "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+-BOUNDARIES = [50000, 100000, 150000, 200000, 250000, 300000]
+-LIMITS = {"train_probe": 300000, "development": 24000, "reconstruction": 2000}
+-WALL_LIMIT_S = 240 * 60
+-RSS_WARN = 6 << 30
+-RSS_HARD = 8 << 30
+-MIN_FREE_DISK = 24 << 30
+-PUBLISH_RESERVE = 2 << 30
+-
+-
+-def _jsonable(obj):
+-    if isinstance(obj, dict):
+-        return {str(k): _jsonable(v) for k, v in obj.items()}
+-    if isinstance(obj, (list, tuple)):
+-        return [_jsonable(v) for v in obj]
+-    if isinstance(obj, (np.bool_,)):
+-        return bool(obj)
+-    if isinstance(obj, (np.integer,)):
+-        return int(obj)
+-    if isinstance(obj, (np.floating,)):
+-        return float(obj)
+-    if isinstance(obj, Path):
+-        return str(obj)
+-    return obj
+-
+-
+-def preflight() -> dict:
+-    import shutil
+-
+-    identity = reference_reward_identity()
+-    if identity["composer_sha256"] != EXPECTED_REWARD_SHA:
+-        raise RuntimeError(f"Reward identity mismatch: {identity['composer_sha256']}")
+-    free = shutil.disk_usage(str(ROOT)).free
+-    if free < MIN_FREE_DISK:
+-        raise BudgetExceeded(f"Free disk {free} < 24 GiB")
+-    if free < MIN_FREE_DISK + PUBLISH_RESERVE:
+-        # Still allow if >=24 but warn in record; hard require 24+2 preferred
+-        pass
+-    avail, working, _ = memory_bytes()
+-    if avail is not None and avail < (2 << 30):
+-        raise BudgetExceeded("Available RAM < 2 GiB")
+-    config = Config.load(CONFIG_PATH)
+-    if config.seed != 13:
+-        raise RuntimeError("Config seed must be 13 unless documented substitute")
+-    # Seed registry check: rejected if appears as prior training seed in configs/handover indexes
+-    # (already grepped unused); freeze here.
+-    panels = PanelRegistry({
+-        "train": [Reservation("train", config.seed, 0, config.steps + 1, CASE_SIZES["train"])],
+-        "development": [Reservation(
+-            "val", config.validation_seed, config.validation_start_case,
+-            config.validation_episodes, CASE_SIZES["val"],
+-        )],
+-    })
+-    return {
+-        "reward_sha256": identity["composer_sha256"],
+-        "reward_id": REFERENCE_REWARD_ID,
+-        "reward_abi": REWARD_ABI,
+-        "seed": config.seed,
+-        "validation_seed": config.validation_seed,
+-        "validation_episodes": config.validation_episodes,
+-        "validation_start_case": config.validation_start_case,
+-        "free_disk_gib": free / (1 << 30),
+-        "available_ram_gib": None if avail is None else avail / (1 << 30),
+-        "torch_threads_requested": config.threads,
+-        "device": "cpu",
+-        "boundaries": BOUNDARIES,
+-        "panels_ok": True,
+-    }
+-
+-
+-def guard_runtime(profile: ResourceProfile):
+-    profile.sample_memory()
+-    avail, working, peak = memory_bytes()
+-    tree = process_tree_rss_bytes()
+-    if working is not None and working >= RSS_HARD:
+-        raise BudgetExceeded(f"Process RSS hard stop: {working}")
+-    if tree is not None and tree >= RSS_HARD:
+-        raise BudgetExceeded(f"Process-tree RSS hard stop: {tree}")
+-    if working is not None and working >= RSS_WARN:
+-        profile.notes["rss_warning"] = True
+-    if tree is not None and tree >= RSS_WARN:
+-        profile.notes["tree_rss_warning"] = True
+-    if avail is not None and avail < (2 << 30):
+-        raise BudgetExceeded("Available RAM dropped below 2 GiB")
+-    import shutil
+-    free = shutil.disk_usage(str(ROOT)).free
+-    if free < PUBLISH_RESERVE:
+-        raise BudgetExceeded("Free disk below publication reserve")
++from cardx.resources import BudgetExceeded, BudgetJournal
++from cardx.run import deterministic_cpu, validate_checkpoint
++from cardx.scout import (
++    BOUNDARIES, LIMITS, RECOVERY_EVERY, ScoutGuard, admit_scout, check_budget,
++    index_checkpoint, prune_recovery, reconcile_evaluations, restore_scene_receipts, save_scene_receipt,
++)
++from cardx.transitions import iter_shards, open_recorder, read_json, write_json, writer_lock
+ 
+ 
+ def summarize_eval(rows: list[dict]) -> dict:
+     n = len(rows)
+     def rate(key, default=False):
+         return sum(bool(r.get(key, default)) for r in rows) / n if n else 0.0
++    def successful_mean(key):
++        values = [r[key] for r in rows if r.get(key) is not None]
++        return float(np.mean(values)) if values else None
+     return {
+         "episodes": n,
+         "success_rate": rate("success"),
+@@ -156,12 +50,8 @@
+         "mean_minimum_clearance_m": float(np.mean([r.get("minimum_clearance_m", 0.0) for r in rows])),
+         "mean_discomfort_steps": float(np.mean([r.get("discomfort_steps", 0) for r in rows])),
+         "mean_geometric_overlap_steps": float(np.mean([r.get("geometric_overlap_steps", 0) for r in rows])),
+-        "path_efficiency_mean_success_only": float(np.nanmean([
+-            r["path_efficiency"] if r.get("path_efficiency") is not None else np.nan for r in rows
+-        ])),
+-        "navigation_seconds_mean_success_only": float(np.nanmean([
+-            r["navigation_seconds"] if r.get("navigation_seconds") is not None else np.nan for r in rows
+-        ])),
++        "path_efficiency_mean_success_only": successful_mean("path_efficiency"),
++        "navigation_seconds_mean_success_only": successful_mean("navigation_seconds"),
+         "total_eval_steps": int(sum(r.get("steps", 0) for r in rows)),
+     }
+ 
+@@ -224,294 +114,157 @@
+     }
+ 
+ 
+-def main():
+-    OUT.mkdir(parents=True, exist_ok=True)
+-    EVIDENCE.mkdir(parents=True, exist_ok=True)
+-    wall0 = perf_counter()
+-    profile = ResourceProfile()
+-    status = "complete"
+-    results = {"phase": "RQ-2", "authorized": True}
++def execute(admission, *, started=None):
++    if started is None:
++        started = perf_counter(), process_time()
++    root = admission.root
++    config, identity, panels = admission.config, admission.identity, admission.panels
++    guard = ScoutGuard(root if admission.resume else ROOT, admission.limits)
++    guard(initial=True)
++    if not admission.resume:
++        root.mkdir(parents=True, exist_ok=False)
++    with writer_lock(root):
++        journal = BudgetJournal(root / "budget", LIMITS, create=not admission.resume)
++        if admission.resume:
++            stored = read_json(root / "run.json")
++            if (stored["identity"] != identity or stored["authorization_sha256"] != admission.authorization_sha256
++                    or stored["configuration"] != asdict(config) or stored["scenario_contract"] != admission.scenario):
++                raise ValueError("Incompatible run identity on resume")
++        else:
++            write_json(root / "run.json", {
++                "configuration": asdict(config), "identity": identity,
++                "reward": REWARD_ABI, "reward_id": REFERENCE_REWARD_ID,
++                "scenario_contract": admission.scenario, "attempt_id": admission.attempt_id,
++                "authorization_sha256": admission.authorization_sha256,
++                "recovery_every": RECOVERY_EVERY, "scientific_boundaries": list(BOUNDARIES),
++            })
++            write_json(root / "sac_resolved.json", resolved_sac(config))
++            write_json(root / "reward_event_aware.json", reference_reward_identity())
++
++        budget = journal.snapshot()
++        check_budget(budget, admission.limits)
++        startup_wall, startup_cpu = perf_counter() - started[0], process_time() - started[1]
++        guard = ScoutGuard(root, admission.limits, spent_wall=budget["wall_seconds"] + startup_wall)
++        segment = f"{admission.attempt_id}-{len(budget['settlements']) + 1:04}"
++        with journal.reserve(segment, maxima=budget["remaining"],
++                             metadata={"attempt": admission.attempt_id, "resume": admission.resume},
++                             scratch=root, runtime_guard=guard, startup_wall=startup_wall,
++                             startup_cpu=startup_cpu) as attempt:
++            train_and_reconcile(admission, budget, guard, attempt)
++            # A summary can be regenerated from immutable receipts after interruption.
++            guard(publication=True)
++            completed = reconcile_evaluations(
++                root, identity, config.steps, _missing_receipt, development=panels.partitions["development"][0]
++            )
++            episodes = completed[-1]["episodes"]
++            clean = sum(bool(row["episode_clean_success"]) for row in episodes)
++            unsafe = sum(bool(row["unsafe_episode"]) for row in episodes)
++            result = {
++                "kind": "exploratory_development_scout",
++                "promising_screen": {"clean_successes": clean, "unsafe_episodes": unsafe,
++                                     "pass": clean >= 5 and unsafe <= 4,
++                                     "scope": "exploratory development"},
++                "curves": [{"checkpoint_step": r["checkpoint_step"], **summarize_eval(r["episodes"])}
++                           for r in completed],
++                "episodes": [{"checkpoint_step": r["checkpoint_step"], **row}
++                             for r in completed for row in r["episodes"]],
++                "training_archive_diagnostics": analyze_archive(root / "transitions"),
++            }
++        write_json(root / "result.json", {**result, "resources": journal.snapshot(),
++                                         "runtime_measurements": guard.receipt()})
++
++
++def _missing_receipt(*args):
++    raise ValueError("A completed scout is missing a durable evaluation receipt")
++
++
++def train_and_reconcile(admission, budget, guard, attempt):
++    root = admission.root
++    config, identity, panels = admission.config, admission.identity, admission.panels
++    reward = make_event_aware_reward(REFERENCE_REWARD_ID)
++    training = panels.partitions["train"][0]
++    development = panels.partitions["development"][0]
++
++    def evaluate(policy, receipt_path, binding):
++        guard(publication=True)
++        def capture(event):
++            if event["episode_step"] == 0:
++                scene = {key: event[key] for key in ("scenario_case", "effective_seed",
++                            "initial_state_sha256", "initial_observation_sha256")}
++                save_scene_receipt(root, "development", scene)
++        validate_checkpoint(root, policy, panels=panels, event_sink=capture, receipt_path=receipt_path,
++                            evaluation_binding=binding)
++
++    if admission.resume:
++        restore_scene_receipts(root, panels)
++        recover_checkpoint_publication(root, identity)
++        directory, cursor = checkpoint_link(root)
++        verified_checkpoint(directory, identity)
++        guard(publication=True)
++        step = index_checkpoint(root, identity)
++        check_budget(budget, admission.limits, step=step)
++        # Evaluation receipts from a previous process are the source of truth for aggregation.
++        reconcile_evaluations(root, identity, step, evaluate, development=development)
++        prune_recovery(root, identity)
++        if step == config.steps:
++            return
++        if attempt.reserved["reconstruction"] == 0:
++            raise BudgetExceeded("No authorized reconstruction interactions remain")
++    else:
++        directory, cursor, step = None, None, 0
++        check_budget(budget, admission.limits, step=0)
++
++    def observe(environment, observation):
++        save_scene_receipt(root, "train", panels.observe("train", environment, observation))
++
++    env = PilotEnvironment("train", config.seed, reward, reset_observer=observe, scenario_seed=training.seed)
++    env.env.sim.case_counter["train"] = training.start_case
++    env._clean_tracker = EpisodeCleanSuccessTracker()
+     try:
+-        pf = preflight()
+-        results["preflight"] = pf
+-        write_json(EVIDENCE / "PREFLIGHT.json", _jsonable(pf))
+-
+-        config = Config.load(CONFIG_PATH)
+-        # Capture scientific identity under the same deterministic CPU contract used for training.
+-        with deterministic_cpu(config.threads):
+-            reward, identity, kind, meta = _reward_and_identity(
+-                config, None, reward_mode=REWARD_ABI, reward_id=REFERENCE_REWARD_ID,
+-            )
+-        if identity["reward_sha256"] != EXPECTED_REWARD_SHA:
+-            raise RuntimeError("Run identity reward SHA mismatch")
+-
+-        panels = PanelRegistry({
+-            "train": [Reservation("train", config.seed, 0, config.steps + 1, CASE_SIZES["train"])],
+-            "development": [Reservation(
+-                "val", config.validation_seed, config.validation_start_case,
+-                config.validation_episodes, CASE_SIZES["val"],
+-            )],
+-        })
+-
+-        journal = BudgetJournal(EVIDENCE / "budget", LIMITS)
+-        curves = []
+-        episode_rows = []
+-        checkpoint_index = []
+-        progress_path = EVIDENCE / "PROGRESS.json"
+-        if progress_path.is_file():
+-            prior = read_json(progress_path)
+-            curves = list(prior.get("curves") or [])
+-            if (OUT / "CHECKPOINT_INDEX.json").is_file():
+-                checkpoint_index = list(read_json(OUT / "CHECKPOINT_INDEX.json").get("checkpoints") or [])
+-
+-        # Resume support: if run exists with checkpoint_link, continue
+-        resume = (RUN / "checkpoint_link.json").is_file()
+-        snap = journal.snapshot()
+-        with journal.reserve(
+-            "rq2_seed13_main" if not resume else f"rq2_seed13_resume_{int(perf_counter() * 1000)}",
+-            maxima={
+-                "train_probe": snap["remaining"]["train_probe"],
+-                "development": snap["remaining"]["development"],
+-                "reconstruction": snap["remaining"]["reconstruction"],
+-            },
+-            metadata={"rq2": True, "seed": 13, "resume": resume},
+-            scratch=EVIDENCE,
+-        ) as attempt:
+-            with deterministic_cpu(config.threads):
+-                results["torch_num_threads_effective"] = torch.get_num_threads()
+-                results["deterministic_algorithms"] = torch.are_deterministic_algorithms_enabled()
+-                if not resume:
+-                    RUN.mkdir(parents=True, exist_ok=False)
+-                with writer_lock(RUN):
+-                    if not resume:
+-                        write_json(RUN / "run.json", {
+-                            "configuration": asdict(config),
+-                            "identity": identity,
+-                            "reward": kind,
+-                            "reward_id": REFERENCE_REWARD_ID,
+-                            "reward_abi": REWARD_ABI,
+-                            "reward_meta": meta,
+-                            "experiment": "RQ-2-300k-scout",
+-                            "recovery_checkpoint_every": 10000,
+-                            "eval_boundaries": BOUNDARIES,
+-                        })
+-                        write_json(RUN / "reward_event_aware.json", meta)
+-                        write_json(RUN / "sac_resolved.json", resolved_sac(config))
+-                    else:
+-                        stored = read_json(RUN / "run.json")
+-                        identity = stored["identity"]
+-                        if identity.get("reward_sha256") != EXPECTED_REWARD_SHA:
+-                            raise ValueError("Stored reward identity mismatch on resume")
+-
+-                    env = PilotEnvironment("train", config.seed, reward)
+-                    env._clean_tracker = EpisodeCleanSuccessTracker()
+-
+-                    def record_reset(environment, observation):
+-                        panels.observe("train", environment, observation)
+-
+-                    env.reset_observer = record_reset
+-                    recover_checkpoint_publication(RUN, identity)
+-                    if (RUN / "checkpoint_link.json").is_file():
+-                        parent, cursor = checkpoint_link(RUN)
+-                        model = restore_checkpoint(parent, env, identity)
+-                    else:
+-                        cursor = EMPTY if (RUN / "transitions" / "manifest.json").is_file() else None
+-                        model = make_sac(env, config)
+-
+-                    with open_recorder(
+-                        RUN / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor,
+-                    ) as recorder:
+-                        observer = TrainingObserver(recorder)
+-                        if model.num_timesteps:
+-                            observer.reset(env, env.previous_obs)
+-
+-                        def on_reset(environment, observation):
+-                            record_reset(environment, observation)
+-                            observer.reset(environment, observation)
+-
+-                        env.reset_observer = on_reset
+-                        env.step_observer = observer.step
+-
+-                        start_updates = model._n_updates
+-                        while model.num_timesteps < config.steps:
+-                            if perf_counter() - wall0 > WALL_LIMIT_S:
+-                                raise BudgetExceeded("Active wall time ceiling")
+-                            guard_runtime(profile)
+-                            # Recovery pubs every 10k; scientific eval only at BOUNDARIES.
+-                            recovery_every = 10000
+-                            next_boundary = min(
+-                                config.steps,
+-                                ((model.num_timesteps // recovery_every) + 1) * recovery_every,
+-                            )
+-                            while next_boundary <= model.num_timesteps and next_boundary < config.steps:
+-                                next_boundary = min(config.steps, next_boundary + recovery_every)
+-                            if next_boundary <= model.num_timesteps:
+-                                break
+-
+-                            t_train0 = perf_counter()
+-                            advance(model, next_boundary, horizon=config.steps)
+-                            train_slice_s = perf_counter() - t_train0
+-                            profile.env_interaction_s = (profile.env_interaction_s or 0.0) + train_slice_s
+-
+-                            t_ckpt0 = perf_counter()
+-                            ckpt_path = publish_checkpoint(model, RUN, identity, recorder)
+-                            ckpt_s = perf_counter() - t_ckpt0
+-                            profile.checkpoint_publish_s = (profile.checkpoint_publish_s or 0.0) + ckpt_s
+-                            attempt.checkpoint_seconds += ckpt_s
+-                            train_delta = attempt.used["train_probe"] - attempt.committed["train_probe"]
+-                            if train_delta > 0:
+-                                attempt.mark_committed(train_probe=train_delta)
+-                            recon_delta = attempt.used["reconstruction"] - attempt.committed["reconstruction"]
+-                            if recon_delta > 0:
+-                                attempt.mark_committed(reconstruction=recon_delta)
+-
+-                            model_hash = file_sha256(ckpt_path / "model.zip")
+-                            checkpoint_index.append({
+-                                "step": next_boundary,
+-                                "path": ckpt_path.relative_to(ROOT).as_posix(),
+-                                "model_zip_sha256": model_hash,
+-                                "checkpoint_json_sha256": file_sha256(ckpt_path / "checkpoint.json"),
+-                                "training_steps": next_boundary,
+-                                "scientific_eval": next_boundary in BOUNDARIES,
+-                            })
+-                            write_json(OUT / "CHECKPOINT_INDEX.json", _jsonable({
+-                                "checkpoints": checkpoint_index,
+-                                "latest": next_boundary,
+-                            }))
+-
+-                            if next_boundary in BOUNDARIES and not any(
+-                                c.get("checkpoint_step") == next_boundary for c in curves
+-                            ):
+-                                link_before = (RUN / "checkpoint_link.json").read_bytes()
+-                                t_eval0 = perf_counter()
+-                                eval_result = validate_checkpoint(
+-                                    RUN, ckpt_path,
+-                                    episodes=config.validation_episodes,
+-                                    start_case=config.validation_start_case,
+-                                    panels=panels,
+-                                )
+-                                eval_s = perf_counter() - t_eval0
+-                                if (RUN / "checkpoint_link.json").read_bytes() != link_before:
+-                                    raise RuntimeError("checkpoint_link mutated during eval")
+-                                summary = summarize_eval(eval_result["episodes"])
+-                                curve_row = {
+-                                    "checkpoint_step": next_boundary,
+-                                    "requested_step": next_boundary,
+-                                    "actual_checkpoint_step": eval_result["checkpoint_step"],
+-                                    "reward_sha256": identity["reward_sha256"],
+-                                    "configuration_sha256": identity["configuration_sha256"],
+-                                    "model_zip_sha256": model_hash,
+-                                    "n_updates": int(model._n_updates),
+-                                    "train_slice_wall_s": train_slice_s,
+-                                    "checkpoint_publish_s": ckpt_s,
+-                                    "eval_wall_s": eval_s,
+-                                    "cumulative_wall_s": perf_counter() - wall0,
+-                                    "physical_train_probe_used": attempt.used["train_probe"],
+-                                    "physical_development_used": attempt.used["development"],
+-                                    "physical_reconstruction_used": attempt.used["reconstruction"],
+-                                    **summary,
+-                                }
+-                                curves.append(curve_row)
+-                                write_json(EVIDENCE / f"eval_{next_boundary:09d}.json", _jsonable(eval_result))
+-                                for ep in eval_result["episodes"]:
+-                                    episode_rows.append({"checkpoint_step": next_boundary, **ep})
+-                                print(json.dumps({
+-                                    "progress": True,
+-                                    "step": next_boundary,
+-                                    "clean_sr": summary["episode_clean_success_rate"],
+-                                    "unsafe_sr": summary["episode_unsafe_rate"],
+-                                    "success_sr": summary["success_rate"],
+-                                    "wall_s": perf_counter() - wall0,
+-                                    "used": dict(attempt.used),
+-                                }), flush=True)
+-                            else:
+-                                print(json.dumps({
+-                                    "recovery_checkpoint": True,
+-                                    "step": next_boundary,
+-                                    "wall_s": perf_counter() - wall0,
+-                                    "used": dict(attempt.used),
+-                                }), flush=True)
+-
+-                            write_json(EVIDENCE / "PROGRESS.json", _jsonable({
+-                                "step": next_boundary,
+-                                "curves": curves,
+-                                "wall_s": perf_counter() - wall0,
+-                                "used": attempt.used,
+-                            }))
+-                            guard_runtime(profile)
+-
+-                    profile.gradient_updates = int(model._n_updates - start_updates)
+-                    env.close()
+-
+-        # Post: archive analysis (no extra sim)
+-        archive_stats = analyze_archive(RUN / "transitions")
+-        results["archive_analysis"] = archive_stats
+-        results["learning_curves"] = curves
+-        results["checkpoint_index"] = checkpoint_index
+-        results["budget_snapshot"] = journal.snapshot()
+-        profile.active_wall_s = perf_counter() - wall0
+-        profile.sample_memory()
+-        results["resource_profile"] = profile.to_row()
+-        results["status"] = status
+-
+-        # PROMISING screen at final
+-        final = curves[-1] if curves else {}
+-        promising = (
+-            final.get("episode_clean_success_rate", 0) * 20 >= 5 - 1e-9
+-            and final.get("episode_unsafe_rate", 1) * 20 <= 4 + 1e-9
+-            and identity["reward_sha256"] == EXPECTED_REWARD_SHA
+-            and len(curves) == 6
+-        )
+-        results["promising_screen"] = {
+-            "clean_successes_per_20": final.get("episode_clean_success_rate", 0) * 20,
+-            "unsafe_per_20": final.get("episode_unsafe_rate", 1) * 20,
+-            "pass": bool(promising),
+-            "note": "Exploratory minimum only; not safety certification",
+-        }
+-
+-        # Persist tables
+-        with (OUT / "LEARNING_CURVES.csv").open("w", newline="", encoding="utf-8") as f:
+-            if curves:
+-                w = csv.DictWriter(f, fieldnames=list(curves[0].keys()))
+-                w.writeheader()
+-                w.writerows(curves)
+-        with (OUT / "EPISODE_RESULTS.csv").open("w", newline="", encoding="utf-8") as f:
+-            if episode_rows:
+-                # flatten keys union
+-                keys = sorted({k for row in episode_rows for k in row.keys()})
+-                w = csv.DictWriter(f, fieldnames=keys)
+-                w.writeheader()
+-                for row in episode_rows:
+-                    w.writerow({k: row.get(k) for k in keys})
+-        write_json(EVIDENCE / "RQ2_RAW.json", _jsonable(results))
+-        write_json(OUT / "CHECKPOINT_INDEX.json", _jsonable({
+-            "generated_at_wall_s": profile.active_wall_s,
+-            "checkpoints": checkpoint_index,
+-            "latest_link": read_json(RUN / "checkpoint_link.json") if (RUN / "checkpoint_link.json").is_file() else None,
+-        }))
+-
+-    except BudgetExceeded as exc:
+-        status = "BudgetExceeded"
+-        results["fatal"] = str(exc)
+-        results["status"] = status
+-        write_json(EVIDENCE / "RQ2_RAW.json", _jsonable(results))
+-    except Exception as exc:
+-        status = type(exc).__name__
+-        results["fatal"] = str(exc)
+-        results["traceback"] = traceback.format_exc()
+-        results["status"] = status
+-        write_json(EVIDENCE / "RQ2_RAW.json", _jsonable(results))
+-
+-    print(json.dumps({
+-        "status": results.get("status"),
+-        "steps": (results.get("learning_curves") or [{}])[-1].get("checkpoint_step"),
+-        "wall_s": results.get("resource_profile", {}).get("active_wall_s"),
+-        "promising": (results.get("promising_screen") or {}).get("pass"),
+-        "fatal": results.get("fatal"),
+-    }, indent=2, allow_nan=False))
+-    return 0 if results.get("status") == "complete" and len(results.get("learning_curves") or []) == 6 else 1
++        if directory is not None:
++            model = restore_checkpoint(directory, env, identity)
++        else:
++            model = make_sac(env, config)
++            model.set_random_seed(admission.scenario["learner_seed"])
++        with open_recorder(root / "transitions", identity, shard_size=config.shard_size,
++                           resume_cursor=cursor) as recorder:
++            observer = TrainingObserver(recorder)
++            if step:
++                observer.reset(env, env.previous_obs)
++
++            def reset(environment, observation):
++                observe(environment, observation)
++                observer.reset(environment, observation)
++
++            env.reset_observer, env.step_observer = reset, observer.step
++            while step < config.steps:
++                guard()
++                boundary = min(config.steps, (step // RECOVERY_EVERY + 1) * RECOVERY_EVERY)
++                advance(model, boundary, horizon=config.steps)
++                guard(publication=True)
++                started = perf_counter()
++                try:
++                    publish_checkpoint(model, root, identity, recorder)
++                    attempt.mark_committed(train_probe=boundary - step)
++                    step = index_checkpoint(root, identity)
++                finally:
++                    attempt.checkpoint_seconds += perf_counter() - started
++                reconcile_evaluations(root, identity, step, evaluate, development=development)
++                prune_recovery(root, identity)
++    finally:
++        env.close()
++
++
++def main(argv=None):
++    started = perf_counter(), process_time()
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--authorization", type=Path)
++    parser.add_argument("--resume", action="store_true")
++    args = parser.parse_args(argv)
++    admission = admit_scout(ROOT, args.authorization, Path(__file__), resume=args.resume)
++    with deterministic_cpu(admission.config.threads):
++        execute(admission, started=started)
+ 
+ 
+ if __name__ == "__main__":
+-    # Fix mark_committed False branch leftover — use clean commit
+-    raise SystemExit(main())
++    main()
+diff --git a/src/cardx/checkpoint.py b/src/cardx/checkpoint.py
+--- a/src/cardx/checkpoint.py
++++ b/src/cardx/checkpoint.py
+@@ -1,5 +1,6 @@
+ """Exact CPU checkpoints for the single-environment Phase 0.6 SAC pilot."""
+ 
++from contextlib import contextmanager
+ from copy import deepcopy
+ import gzip
+ import hashlib
+@@ -21,7 +22,7 @@
+ from stable_baselines3.common.vec_env import DummyVecEnv
+ import torch
+ 
+-from cardx.files import file_sha256
++from cardx.files import file_sha256, publish_path
+ from cardx.environment import SACEnvironment
+ from cardx.scenarios import canonical_digest
+ from cardx.resources import current_attempt
+@@ -118,8 +119,11 @@
+ class PilotEnvironment(SACEnvironment):
+     """The deployed H10 environment with an action prefix for reconstructing hidden ORCA state."""
+ 
+-    def __init__(self, phase, seed, reward_fn=None, *, reset_observer=None, step_observer=None):
+-        super().__init__(phase, seed, reward_fn)
++    def __init__(self, phase, seed, reward_fn=None, *, reset_observer=None, step_observer=None,
++                 scenario_seed=None):
++        super().__init__(phase, seed if scenario_seed is None else scenario_seed, reward_fn)
++        self.scenario_seed = scenario_seed
++        self._scenario_rng = None if scenario_seed is None else np.random.RandomState(scenario_seed).get_state()
+         self.reset_observer = reset_observer
+         self.step_observer = step_observer
+         self.prefix = []
+@@ -127,10 +131,26 @@
+         self.start_case = None
+         self.reconstructing = False
+ 
++    @contextmanager
++    def _simulator_randomness(self):
++        if self._scenario_rng is None:
++            yield
++            return
++        learner_rng = np.random.get_state()
++        np.random.set_state(self._scenario_rng)
++        try:
++            yield
++        finally:
++            self._scenario_rng = np.random.get_state()
++            np.random.set_state(learner_rng)
++
+     def reset(self, *, seed=None, options=None):
+         sim = self.env.sim
+         self.start_case = int(sim.case_counter[sim.phase])
+-        result = super().reset(seed=seed, options=options)
++        with self._simulator_randomness():
++            result = super().reset(seed=seed if self.scenario_seed is None else (
++                None if seed is None else self.scenario_seed
++            ), options=options)
+         self.prefix.clear()
+         self.prefix_numpy_rng.clear()
+         if self.reset_observer is not None:
+@@ -139,8 +159,9 @@
+ 
+     def step(self, action):
+         # Global NumPy draws by SAC replay sampling interleave simulator steps.
+-        before = np.random.get_state()
+-        result = super().step(action)
++        with self._simulator_randomness():
++            before = np.random.get_state()
++            result = super().step(action)
+         self.prefix_numpy_rng.append(before)
+         self.prefix.append(np.asarray(action, dtype=np.float32).copy())
+         if self.step_observer is not None:
+@@ -236,7 +257,7 @@
+         for file in staging.iterdir():
+             with file.open("r+b") as stream:
+                 os.fsync(stream.fileno())
+-        staging.rename(directory)
++        publish_path(staging, directory, replace=os.rename)
+         return manifest
+     finally:
+         restore_rng(state)
+@@ -272,6 +293,8 @@
+     manifest = verified_checkpoint(directory, identity)
+     with (directory / "state.pkl").open("rb") as stream:
+         payload = pickle.load(stream)
++    if env.scenario_seed is not None and payload["this_seed"] != env.scenario_seed:
++        raise ValueError("Checkpoint environment seed disagrees with scenario reservation")
+     vec = DummyVecEnv([lambda: Monitor(env)])
+     model = SAC.load(directory / "model.zip", env=vec, device="cpu", force_reset=False)
+     _, monitor, _ = components(model)
+@@ -294,7 +317,10 @@
+             raise ValueError("Checkpoint action and NumPy prefixes disagree")
+         for index, action in enumerate(payload["prefix"]):
+             if states is not None:
+-                np.random.set_state(states[index])
++                if env.scenario_seed is None:
++                    np.random.set_state(states[index])
++                else:
++                    env._scenario_rng = states[index]
+             _, _, terminated, truncated, _ = env.step(action)
+             if terminated or truncated:
+                 raise ValueError("Unexpected termination during pilot checkpoint reconstruction")
+diff --git a/src/cardx/experience/bank.py b/src/cardx/experience/bank.py
+--- a/src/cardx/experience/bank.py
++++ b/src/cardx/experience/bank.py
+@@ -135,9 +135,7 @@
+ 
+ 
+ def _freeze_array(array: np.ndarray) -> np.ndarray:
+-    out = np.ascontiguousarray(array)
+-    out.setflags(write=False)
+-    return out
++    return np.frombuffer(array.tobytes(order="C"), dtype=array.dtype).reshape(array.shape)
+ 
+ 
+ def _select_indices(n_total: int, capacity: int, policy: IngestionPolicy, seed: int | None) -> np.ndarray:
+@@ -205,10 +203,10 @@
+         self.simulator_reward = _freeze_array(np.asarray(simulator_reward, dtype=np.float64))
+         self.training_step = _freeze_array(np.asarray(training_step, dtype=np.int64))
+         self.episode_id = _freeze_array(np.asarray(episode_id, dtype=np.int64))
+-        self.fingerprints = list(fingerprints)
+-        self.record_keys = list(record_keys) if record_keys is not None else [
++        self.fingerprints = tuple(fingerprints)
++        self.record_keys = tuple(record_keys) if record_keys is not None else tuple(
+             f"step:{int(self.training_step[i])}" for i in range(n)
+-        ]
++        )
+         self.success = None if success is None else _freeze_array(np.asarray(success, dtype=np.bool_))
+         self.sim_collision = None if sim_collision is None else _freeze_array(np.asarray(sim_collision, dtype=np.bool_))
+         self.geometric_overlap = (
+@@ -357,7 +355,18 @@
+         ]
+         if not allow_content_duplicates and len(set(fingerprints)) != n:
+             raise BankIngestError("Duplicate factual transition content detected")
+-        content_digest = canonical_digest({"fingerprints": fingerprints, "record_keys": record_keys, "n": n})
++        fact_columns = (
++            (success, "?"), (sim_collision, "?"), (geometric_overlap, "?"),
++            (minimum_clearance, "<f8"), (original_sac_reward, "<f4"),
++            (simulator_reward, "<f8"), (episode_id, "<i8"),
++        )
++        content_digest = canonical_digest({
++            "fingerprints": fingerprints, "record_keys": record_keys, "n": n,
++            "extra_facts": [
++                None if values is None else sha256(np.asarray(values, dtype=dtype).tobytes()).hexdigest()
++                for values, dtype in fact_columns
++            ],
++        })
+         prov = dict(provenance or {
+             "experiment_id": bank_id,
+             "archive_root": donor_archive,
+diff --git a/src/cardx/experience/checkpoint_ext.py b/src/cardx/experience/checkpoint_ext.py
+--- a/src/cardx/experience/checkpoint_ext.py
++++ b/src/cardx/experience/checkpoint_ext.py
+@@ -2,12 +2,12 @@
+ 
+ from __future__ import annotations
+ 
+-import json
++import os
+ from pathlib import Path
+ from typing import Any
+ from uuid import uuid4
+ 
+-from cardx.checkpoint import restore_checkpoint
++from cardx.checkpoint import restore_checkpoint, verified_checkpoint
+ from cardx.experience.bank import ExperienceBank
+ from cardx.experience.relabel import RelabelCache, RewardSpec
+ from cardx.experience.sb3_adapter import (
+@@ -15,17 +15,23 @@
+     load_adapter_sidecar,
+     save_adapter_sidecar,
+ )
++from cardx.files import file_sha256, publish_path
++from cardx.transitions import read_json, write_json
+ 
+ 
+ SIDECAR_NAME = "shared_experience.pkl"
+ COMPLETE_NAME = "shared_checkpoint_complete.json"
+ 
+ 
+-def publish_shared_sidecar(checkpoint_dir: Path | str, buffer: SharedReplayBuffer) -> Path:
++def publish_shared_sidecar(checkpoint_dir: Path | str, buffer: SharedReplayBuffer, *, cursor=None) -> Path:
+     """Atomically publish sidecar(+digest)+completeness marker. Partial pubs are invalid."""
+     checkpoint_dir = Path(checkpoint_dir)
+-    if not (checkpoint_dir / "checkpoint.json").is_file():
+-        raise FileNotFoundError("Cannot publish shared sidecar without checkpoint.json")
++    base = read_json(checkpoint_dir / "checkpoint.json")
++    cache = buffer.relabel_cache
++    if cache is None or cache.reward_sha256 != base["identity"]["reward_sha256"]:
++        raise ValueError("Shared sidecar reward does not match the base checkpoint")
++    if cursor is not None and cursor["step"] != base["training_steps"]:
++        raise ValueError("Shared sidecar cursor does not match the base checkpoint")
+     path = checkpoint_dir / SIDECAR_NAME
+     digest = path.with_suffix(path.suffix + ".sha256")
+     marker = checkpoint_dir / COMPLETE_NAME
+@@ -37,19 +43,24 @@
+         staged = staging / SIDECAR_NAME
+         save_adapter_sidecar(staged, buffer)
+         staged_digest = staged.with_suffix(staged.suffix + ".sha256")
+-        staged.replace(path)
+-        staged_digest.replace(digest)
++        for artifact in (staged, staged_digest):
++            with artifact.open("r+b") as stream:
++                os.fsync(stream.fileno())
++        publish_path(staged, path)
++        publish_path(staged_digest, digest)
+         complete = {
+-            "version": 1,
+-            "sidecar": SIDECAR_NAME,
+-            "sidecar_sha256_file": digest.name,
++            "version": 2,
++            "files": {
++                **base["files"], "checkpoint.json": file_sha256(checkpoint_dir / "checkpoint.json"),
++                SIDECAR_NAME: file_sha256(path), digest.name: file_sha256(digest),
++            },
++            "cursor": cursor,
+             "bank_content_digest": buffer._bank_content_digest,
+             "shared_ratio": float(buffer.shared_ratio),
+-            "reward_sha256": None if buffer.relabel_cache is None else buffer.relabel_cache.reward_sha256,
++            "reward_sha256": cache.reward_sha256,
++            "reward_abi": cache.spec.reward_abi,
+         }
+-        tmp_marker = staging / COMPLETE_NAME
+-        tmp_marker.write_text(json.dumps(complete, indent=2) + "\n", encoding="utf-8")
+-        tmp_marker.replace(marker)
++        write_json(marker, complete)
+     finally:
+         for leftover in staging.glob("*"):
+             leftover.unlink(missing_ok=True)
+@@ -57,18 +68,42 @@
+     return path
+ 
+ 
+-def shared_checkpoint_is_complete(checkpoint_dir: Path | str) -> bool:
++def verify_shared_checkpoint(checkpoint_dir: Path | str, *, identity=None, transaction=None):
++    """Validate the entire bundle before linking it or reconstructing a simulator."""
+     checkpoint_dir = Path(checkpoint_dir)
+-    marker = checkpoint_dir / COMPLETE_NAME
++    meta = read_json(checkpoint_dir / COMPLETE_NAME)
++    if meta["version"] != 2:
++        raise ValueError("Unsupported shared checkpoint marker")
++    base_path = checkpoint_dir / "checkpoint.json"
++    if identity is None:
++        identity = read_json(base_path)["identity"]
++    base = verified_checkpoint(checkpoint_dir, identity)
+     side = checkpoint_dir / SIDECAR_NAME
+     digest = side.with_suffix(side.suffix + ".sha256")
+-    if not (marker.is_file() and side.is_file() and digest.is_file()):
++    side_hash = file_sha256(side)
++    files = {
++        **base["files"], base_path.name: file_sha256(base_path),
++        side.name: side_hash, digest.name: file_sha256(digest),
++    }
++    if meta["files"] != files or digest.read_text(encoding="utf-8").strip() != side_hash:
++        raise ValueError("Shared checkpoint artifact digest mismatch")
++    if meta["reward_sha256"] != identity["reward_sha256"]:
++        raise ValueError("Shared checkpoint reward differs from the base reward")
++    if meta["cursor"] is not None and meta["cursor"]["step"] != base["training_steps"]:
++        raise ValueError("Shared checkpoint cursor differs from the base step")
++    if transaction is not None and any(meta[k] != transaction[k] for k in (
++        "cursor", "reward_sha256", "reward_abi", "shared_ratio", "bank_content_digest",
++    )):
++        raise ValueError("Shared checkpoint does not match the pending transaction")
++    return meta
++
++
++def shared_checkpoint_is_complete(checkpoint_dir: Path | str) -> bool:
++    try:
++        verify_shared_checkpoint(checkpoint_dir)
++    except (OSError, ValueError, KeyError, TypeError):
+         return False
+-    try:
+-        meta = json.loads(marker.read_text(encoding="utf-8"))
+-    except json.JSONDecodeError:
+-        return False
+-    return meta.get("version") == 1 and meta.get("sidecar") == SIDECAR_NAME
++    return True
+ 
+ 
+ def restore_shared_sidecar(
+@@ -109,8 +144,18 @@
+     4) restore sampler/cache sidecar.
+     """
+     directory = Path(directory)
+-    if not shared_checkpoint_is_complete(directory):
+-        raise ValueError("Refusing resume from incomplete shared checkpoint publication")
++    metadata = verify_shared_checkpoint(directory, identity=identity)
++    if (metadata["bank_content_digest"] != bank.identity.content_digest
++            or metadata["reward_sha256"] != reward_spec.source_sha256
++            or metadata["reward_abi"] != reward_spec.reward_abi):
++        raise ValueError("Shared checkpoint donor or reward is incompatible")
++    state = load_adapter_sidecar(directory / SIDECAR_NAME)
++    if (state["bank_content_digest"] != metadata["bank_content_digest"]
++            or state["shared_ratio"] != metadata["shared_ratio"]
++            or state["reward"]["reward_sha256"] != metadata["reward_sha256"]):
++        raise ValueError("Shared adapter payload does not match completeness marker")
++    cache = RelabelCache(reward_spec)
++    cache.load_state(state["reward"]["cache"])
+     model = restore_checkpoint(directory, env, identity)
+     buffer = model.replay_buffer
+     if not isinstance(buffer, SharedReplayBuffer):
+@@ -118,8 +163,8 @@
+             f"Expected SharedReplayBuffer after shared checkpoint restore, got {type(buffer).__name__}"
+         )
+     if float(buffer.shared_ratio) > 0.0:
+-        buffer.rebind_donor(bank, relabel_cache=RelabelCache(reward_spec))
+-        restore_shared_sidecar(directory, buffer, reward_spec=reward_spec)
++        buffer.rebind_donor(bank, relabel_cache=cache)
++        buffer.load_adapter_state(state, relabel_cache=cache)
+         if buffer.shared_bank is None:
+             raise RuntimeError("Donor bank unbound after shared checkpoint restore")
+     return model
+diff --git a/src/cardx/files.py b/src/cardx/files.py
+--- a/src/cardx/files.py
++++ b/src/cardx/files.py
+@@ -6,45 +6,62 @@
+ import os
+ import time
+ from contextlib import contextmanager
++from contextvars import ContextVar
+ from pathlib import Path
+ from tempfile import NamedTemporaryFile
+ from typing import Union
+ 
+ PathLike = Union[str, Path]
++_PUBLICATION = ContextVar("cardx_publication_account", default=None)
+ 
+ 
+ @contextmanager
+-def atomic_output(path: PathLike, *, replace_retries: int = 12, replace_backoff_s: float = 0.05):
+-    """Publish a binary stream to its target only after a successful write.
++def track_publication(account):
++    token = _PUBLICATION.set(account)
++    try:
++        yield
++    finally:
++        _PUBLICATION.reset(token)
+ 
+-    On Windows, transient WinError 5 (Access denied) can occur when another
+-    scanner holds the destination briefly; retry replace before failing closed.
+-    """
++
++def publish_path(source, target, *, replace=None):
++    """Retry the same staged artifact on specific transient Windows errors."""
++    if replace is None:
++        replace = os.replace
++    for attempt in range(6):
++        try:
++            replace(source, target)
++            return
++        except PermissionError as error:
++            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == 5:
++                raise
++            start = time.perf_counter()
++            time.sleep(0.05 * 2**attempt)
++            account = _PUBLICATION.get()
++            if account is not None:
++                account.publication_retries += 1
++                account.publication_retry_seconds += time.perf_counter() - start
++
++
++@contextmanager
++def atomic_output(path: PathLike):
++    """Publish a binary stream to its target only after a successful write."""
+     target = Path(path)
+     stream = NamedTemporaryFile(
+         mode="wb", dir=target.parent, prefix=f".{target.name}.", suffix=".tmp", delete=False
+     )
+     temporary = Path(stream.name)
++    flushed = False
+     try:
+         with stream:
+             yield stream
+             stream.flush()
+             os.fsync(stream.fileno())
+-        delay = replace_backoff_s
+-        last_error = None
+-        for attempt in range(replace_retries):
+-            try:
+-                os.replace(temporary, target)
+-                last_error = None
+-                break
+-            except PermissionError as exc:
+-                last_error = exc
+-                time.sleep(delay)
+-                delay = min(delay * 1.5, 1.0)
+-        if last_error is not None:
+-            raise last_error
++            flushed = True
++        publish_path(temporary, target)
+     finally:
+-        temporary.unlink(missing_ok=True)
++        if not flushed:
++            temporary.unlink(missing_ok=True)
+ 
+ 
+ def atomic_write_bytes(path: PathLike, content: bytes) -> None:
+diff --git a/src/cardx/instrumentation.py b/src/cardx/instrumentation.py
+--- a/src/cardx/instrumentation.py
++++ b/src/cardx/instrumentation.py
+@@ -21,6 +21,9 @@
+ 
+         kernel32 = ctypes.windll.kernel32
+         psapi = ctypes.windll.psapi
++        kernel32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
++        kernel32.OpenProcess.restype = wintypes.HANDLE
++        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+         TH32CS_SNAPPROCESS = 0x00000002
+ 
+         class PROCESSENTRY32(ctypes.Structure):
+@@ -53,11 +56,11 @@
+             entry = PROCESSENTRY32()
+             entry.dwSize = ctypes.sizeof(PROCESSENTRY32)
+             parent = {}
+-            if not kernel32.Process32First(snap, ctypes.byref(entry)):
++            if not kernel32.Process32First(ctypes.c_void_p(snap), ctypes.byref(entry)):
+                 return None
+             while True:
+                 parent[int(entry.th32ProcessID)] = int(entry.th32ParentProcessID)
+-                if not kernel32.Process32Next(snap, ctypes.byref(entry)):
++                if not kernel32.Process32Next(ctypes.c_void_p(snap), ctypes.byref(entry)):
+                     break
+             root = int(kernel32.GetCurrentProcessId())
+             members = {root}
+@@ -74,12 +77,14 @@
+             for pid in members:
+                 handle = kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, pid)
+                 if not handle:
+-                    continue
++                    return None
+                 try:
+                     counters = PROCESS_MEMORY_COUNTERS()
+                     counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS)
+-                    if psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
++                    if psapi.GetProcessMemoryInfo(ctypes.c_void_p(handle), ctypes.byref(counters), counters.cb):
+                         total += int(counters.WorkingSetSize)
++                    else:
++                        return None
+                 finally:
+                     kernel32.CloseHandle(handle)
+             return total
+diff --git a/src/cardx/recording.py b/src/cardx/recording.py
+--- a/src/cardx/recording.py
++++ b/src/cardx/recording.py
+@@ -1,6 +1,6 @@
+ """Connect native transition recording to exact checkpoints."""
+ from cardx.safety import clearance
+-from cardx.files import file_sha256
++from cardx.files import file_sha256, publish_path
+ from cardx.transitions import load_manifest, read_json, verified_bytes, write_json
+ from cardx.checkpoint import save_checkpoint, verified_checkpoint
+ from uuid import uuid4
+@@ -59,7 +59,7 @@
+     if pending.exists():
+         raise ValueError("Pending checkpoint transaction must be recovered before publication")
+     shared = _shared_buffer(model)
+-    write_json(pending, {
++    transaction = {
+         "path": path.relative_to(root).as_posix(),
+         "cursor": cursor,
+         "mode": "shared" if shared is not None else "ordinary",
+@@ -69,25 +69,33 @@
+             None if shared is None or shared.relabel_cache is None
+             else shared.relabel_cache.reward_sha256
+         ),
+-    })
++        "reward_abi": (
++            None if shared is None or shared.relabel_cache is None
++            else shared.relabel_cache.spec.reward_abi
++        ),
++    }
++    write_json(pending, transaction)
+     manifest = save_checkpoint(model, path, identity)
+     if manifest["training_steps"] != cursor["step"]:
+         raise ValueError("Checkpoint did not preserve the recorder boundary")
+     if shared is not None:
+-        from cardx.experience.checkpoint_ext import publish_shared_sidecar, shared_checkpoint_is_complete
+-        publish_shared_sidecar(path, shared)
+-        if not shared_checkpoint_is_complete(path):
+-            raise ValueError("Shared checkpoint publication incomplete after sidecar write")
++        from cardx.experience.checkpoint_ext import publish_shared_sidecar, verify_shared_checkpoint
++        publish_shared_sidecar(path, shared, cursor=cursor)
++        verify_shared_checkpoint(path, identity=identity, transaction=transaction)
+     _link(root, path, cursor)
+     pending.unlink()
+     return path
+ 
+ 
+ def _link(root, path, cursor):
+-    write_json(root / "checkpoint_link.json", {
++    link = {
+         "version": 1, "path": path.relative_to(root).as_posix(), "cursor": cursor,
+         "checkpoint_sha256": file_sha256(path / "checkpoint.json"),
+-    })
++    }
++    marker = path / "shared_checkpoint_complete.json"
++    if marker.is_file():
++        link["shared_manifest_sha256"] = file_sha256(marker)
++    write_json(root / "checkpoint_link.json", link)
+ 
+ 
+ def recover_checkpoint_publication(root, identity):
+@@ -101,6 +109,9 @@
+         raise ValueError("Invalid pending checkpoint transaction")
+     previous = checkpoint_link(root) if (root / "checkpoint_link.json").is_file() else None
+     if previous is not None and previous == (path, cursor):
++        if entry.get("mode") == "shared":
++            from cardx.experience.checkpoint_ext import verify_shared_checkpoint
++            verify_shared_checkpoint(path, identity=identity, transaction=entry)
+         pending.unlink()
+         return "already_linked"
+     if not path.exists():
+@@ -116,9 +127,21 @@
+         if shard["active"]:
+             verified_bytes(archive, shard)
+     if entry.get("mode") == "shared":
+-        from cardx.experience.checkpoint_ext import shared_checkpoint_is_complete
+-        if not shared_checkpoint_is_complete(path):
+-            raise ValueError("Refusing to promote incomplete shared checkpoint publication")
++        from cardx.experience.checkpoint_ext import COMPLETE_NAME, verify_shared_checkpoint
++        if not (path / COMPLETE_NAME).exists():
++            if previous is not None:
++                # The prior bundle remains the recovery cursor. Keep the failed transaction.
++                prior = previous[0]
++                if (prior / COMPLETE_NAME).exists():
++                    verify_shared_checkpoint(prior, identity=identity)
++                else:
++                    verified_checkpoint(prior, identity)
++            diagnostic = root / f"checkpoint_rollback_{path.name}.json"
++            if diagnostic.exists():
++                raise ValueError("Rollback diagnostic already exists")
++            publish_path(pending, diagnostic)
++            return "incomplete_shared_bundle_retained_for_diagnostics"
++        verify_shared_checkpoint(path, identity=identity, transaction=entry)
+     _link(root, path, cursor)
+     pending.unlink()
+     return "promoted_verified_bundle"
+@@ -131,4 +154,9 @@
+             or file_sha256(path / "checkpoint.json") != link["checkpoint_sha256"]
+             or read_json(path / "checkpoint.json")["training_steps"] != link["cursor"]["step"]):
+         raise ValueError("Invalid recorder/checkpoint link")
++    if "shared_manifest_sha256" in link:
++        marker = path / "shared_checkpoint_complete.json"
++        if (file_sha256(marker) != link["shared_manifest_sha256"]
++                or read_json(marker)["cursor"] != link["cursor"]):
++            raise ValueError("Invalid recorder/shared checkpoint link")
+     return path, link["cursor"]
+diff --git a/src/cardx/resources.py b/src/cardx/resources.py
+--- a/src/cardx/resources.py
++++ b/src/cardx/resources.py
+@@ -8,6 +8,7 @@
+ import shutil
+ from time import perf_counter, process_time
+ 
++from cardx.files import track_publication
+ from cardx.transitions import writer_lock
+ 
+ 
+@@ -65,8 +66,14 @@
+     update_iterations_started: int = 0
+     update_iterations_completed: int = 0
+     checkpoint_seconds: float = 0.0
++    publication_retries: int = 0
++    publication_retry_seconds: float = 0.0
++    runtime_guard: object = None
+ 
+     def guard(self):
++        if self.runtime_guard is not None:
++            self.runtime_guard()
++            return
+         if self.scratch is None:
+             return
+         available, working, _ = memory_bytes()
+@@ -85,9 +92,10 @@
+ class BudgetJournal:
+     """A killed process leaves its reservation charged. Successful settlement releases unused work."""
+ 
+-    def __init__(self, root, limits):
++    def __init__(self, root, limits, *, create=True):
+         self.root = Path(root)
+-        self.root.mkdir(parents=True, exist_ok=True)
++        if create:
++            self.root.mkdir(parents=True, exist_ok=True)
+         self.path = self.root / "attempts.jsonl"
+         self.limits = _counts(limits)
+ 
+@@ -121,10 +129,11 @@
+         if min(remaining.values()) < 0:
+             raise ValueError("Attempt journal exceeds authorization")
+         return {"attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
+-                "settlements": settled}
++                "settlements": settled, "wall_seconds": sum(row["wall_seconds"] for row in settled.values())}
+ 
+     @contextmanager
+-    def reserve(self, attempt_id, *, maxima, metadata, scratch=None):
++    def reserve(self, attempt_id, *, maxima, metadata, scratch=None, runtime_guard=None,
++                startup_wall=0.0, startup_cpu=0.0):
+         if _ATTEMPT.get() is not None:
+             raise RuntimeError("Nested simulator reservations are unsupported")
+         maxima = _counts(maxima)
+@@ -134,28 +143,42 @@
+                 raise ValueError("Attempt already reserved")
+             if any(maxima[key] > state["remaining"][key] for key in BUCKETS):
+                 raise BudgetExceeded("Request exceeds remaining simulator budget")
+-            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None)
++            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None,
++                              runtime_guard=runtime_guard)
+             self._append({"kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
+                           "limits": self.limits, "metadata": metadata})
+             token = _ATTEMPT.set(attempt)
+             wall, cpu = perf_counter(), process_time()
+             status = "complete"
++            failure = None
+             try:
+-                attempt.guard()
+-                yield attempt
++                with track_publication(attempt):
++                    attempt.guard()
++                    yield attempt
+             except BaseException as error:
+                 status = type(error).__name__
++                failure = str(error)
+                 raise
+             finally:
+                 _ATTEMPT.reset(token)
+-                _, _, peak = memory_bytes()
++                try:
++                    _, _, peak = memory_bytes()
++                    end_bytes = _disk_bytes(attempt.scratch) if attempt.scratch else None
++                except OSError:
++                    peak, end_bytes = None, None
++                runtime_measurements = getattr(runtime_guard, "receipt", None)
+                 self._append({
+                     "kind": "settle", "attempt_id": attempt_id, "status": status,
+                     "used": attempt.used, "committed": attempt.committed,
+                     "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
+                     "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
+-                    "wall_seconds": perf_counter() - wall, "cpu_seconds": process_time() - cpu, "peak_working_set_bytes": peak,
+-                    "scratch_bytes_at_end": _disk_bytes(attempt.scratch) if attempt.scratch else None,
++                    "wall_seconds": startup_wall + perf_counter() - wall,
++                    "cpu_seconds": startup_cpu + process_time() - cpu, "peak_working_set_bytes": peak,
++                    "scratch_bytes_at_end": end_bytes,
++                    "publication_retries": attempt.publication_retries,
++                    "publication_retry_seconds_subset_of_wall": attempt.publication_retry_seconds,
++                    **({"failure": failure} if failure is not None else {}),
++                    **({"runtime_measurements": runtime_measurements()} if runtime_measurements else {}),
+                 })
+ 
+ 
+diff --git a/src/cardx/run.py b/src/cardx/run.py
+--- a/src/cardx/run.py
++++ b/src/cardx/run.py
+@@ -61,14 +61,20 @@
+     return None, digest, "native", {"reward_abi": "native"}
+ 
+ 
+-def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None):
++def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None, scenario_contract=None):
+     reward, digest, kind, meta = _resolve_reward(source, reward_mode, reward_id)
+     fields = asdict(config)
+-    return reward, resolve_identity(digest, canonical_digest(fields), canonical_digest({
++    default_scenario = {
+         "train_seed": config.seed, "train_max_resets": config.steps + 1,
+         "validation_seed": config.validation_seed, "validation_start_case": config.validation_start_case,
+         "validation_episodes": config.validation_episodes,
+-    })), kind, meta
++    }
++    identity = resolve_identity(digest, canonical_digest(fields), canonical_digest(
++        default_scenario if scenario_contract is None else scenario_contract
++    ))
++    if scenario_contract is not None:
++        identity["runtime"]["device"] = "cpu"
++    return reward, identity, kind, meta
+ 
+ 
+ def _settings(root):
+@@ -86,14 +92,16 @@
+     return config, source, run["identity"], reward_mode, reward_id
+ 
+ 
+-def _receipt(root, phase, data, clock):
++def _receipt(root, phase, data, clock, *, path=None):
+     summary = {
+         "phase": phase, "wall_seconds": perf_counter() - clock[0],
+         "process_cpu_seconds": process_time() - clock[1], **data,
+     }
+-    folder = root / "resources"
+-    folder.mkdir(exist_ok=True)
+-    write_json(folder / f"{phase}-{uuid4().hex}.json", summary)
++    if path is None:
++        folder = root / "resources"
++        folder.mkdir(exist_ok=True)
++        path = folder / f"{phase}-{uuid4().hex}.json"
++    write_json(path, summary)
+     return summary
+ 
+ 
+@@ -234,6 +242,8 @@
+     start_case=None,
+     panels=None,
+     event_sink=None,
++    receipt_path=None,
++    evaluation_binding=None,
+ ):
+     """Policy-only evaluation of an explicit verified checkpoint directory.
+ 
+@@ -244,7 +254,8 @@
+     try:
+         return _validate_checkpoint(
+             root, checkpoint_dir, episodes=episodes, start_case=start_case,
+-            panels=panels, event_sink=event_sink,
++            panels=panels, event_sink=event_sink, receipt_path=receipt_path,
++            evaluation_binding=evaluation_binding,
+         )
+     finally:
+         restore_rng(state)
+@@ -289,12 +300,16 @@
+     return result
+ 
+ 
+-def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None, panels=None, event_sink=None):
++def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None, panels=None, event_sink=None,
++                         receipt_path=None, evaluation_binding=None):
+     from pathlib import Path
+     from cardx.checkpoint import verified_checkpoint
+ 
+     clock = perf_counter(), process_time()
++    if receipt_path is not None and receipt_path.exists():
++        raise FileExistsError(receipt_path)
+     config, source, expected, reward_mode, reward_id = _settings(root)
++    scenario_contract = read_json(root / "run.json").get("scenario_contract")
+     episodes = config.validation_episodes if episodes is None else int(episodes)
+     start_case = config.validation_start_case if start_case is None else int(start_case)
+     if panels is not None:
+@@ -302,11 +317,18 @@
+     with deterministic_cpu(config.threads):
+         _, identity, _, _ = _reward_and_identity(
+             config, source, reward_mode=reward_mode, reward_id=reward_id,
++            scenario_contract=scenario_contract,
+         )
+         if identity != expected:
+             raise ValueError("Incompatible run identity")
+         checkpoint_dir = Path(checkpoint_dir)
+         manifest = verified_checkpoint(checkpoint_dir, identity, model_only=True)
++        if evaluation_binding is not None and evaluation_binding != {
++            "policy_sha256": manifest["files"]["model.zip"],
++            "checkpoint_step": manifest["training_steps"],
++            "scenario_manifest_sha256": identity["scenario_manifest_sha256"],
++        }:
++            raise ValueError("Evaluation journal binding differs from the verified checkpoint")
+         # Do not touch checkpoint_link.json.
+         link_before = None
+         link_path = root / "checkpoint_link.json"
+@@ -338,7 +360,8 @@
+         "episode_clean_success_rate": sum(row.get("episode_clean_success", row.get("clean_success", False)) for row in rows) / len(rows),
+         "episodes": rows,
+         "checkpoint_link_mutated": False,
+-    }, clock)
++        **({"evaluation_binding": evaluation_binding} if evaluation_binding is not None else {}),
++    }, clock, path=receipt_path)
+     attempt = current_attempt()
+     if attempt is not None:
+         attempt.mark_committed(development=steps)
+diff --git a/src/cardx/scenarios.py b/src/cardx/scenarios.py
+--- a/src/cardx/scenarios.py
++++ b/src/cardx/scenarios.py
+@@ -135,6 +135,13 @@
+         self.authorize(role, sim.thisSeed, row["scenario_case"], 1)
+         if sim.phase != expected_phase or row["effective_seed"] != OFFSETS[expected_phase] + sim.thisSeed + row["scenario_case"]:
+             raise ValueError("Observed scenario seed differs from the reservation")
++        self.remember(role, row)
++        return row
++
++    def remember(self, role, row):
++        phase = "train" if role == "train" else "val"
++        seed = row["effective_seed"] - OFFSETS[phase] - row["scenario_case"]
++        self.authorize(role, seed, row["scenario_case"], 1)
+         seed_key = (role, row["effective_seed"])
+         if self.identities.get(seed_key, row) != row:
+             raise ValueError("Scenario identity changed for an effective seed")
+@@ -153,3 +160,55 @@
+                                 if record_role == role]}
+             for role in ROLES}}
+ 
++
++def study_panels(registry, contract, config):
++    """Validate a pinned study registry and select exactly one pair of reservations."""
++    if registry["version"] != 1:
++        raise ValueError("Unsupported study scenario registry")
++    blocks = registry["blocks"]
++    spans = []
++    for block, entry in blocks.items():
++        role = entry["role"]
++        if role not in {"train", "development"}:
++            raise ValueError("Only training and development blocks may be opened")
++        reservation = Reservation(**entry["reservation"])
++        panel = PanelRegistry({role: [reservation]})
++        spans.extend((start, stop, block) for start, stop in panel.intervals[role])
++        members = entry.get("matched_members", [])
++        if len(set(members)) != len(members) or (members and role != "train"):
++            raise ValueError("Invalid matched scenario block")
++    for left, right in combinations(spans, 2):
++        if left[2] != right[2] and max(left[0], right[0]) <= min(left[1], right[1]):
++            raise ValueError(f"Unintended effective scenario overlap: {left[2]} / {right[2]}")
++    for start, stop in registry["historical_intervals"]:
++        if not 0 <= start <= stop <= MAX_SEED:
++            raise ValueError("Invalid historical effective seed interval")
++        if any(max(start, a) <= min(stop, b) for a, b, _ in spans):
++            raise ValueError("Reserved scenarios overlap historical consumption")
++
++    train = blocks[contract["outer_replicate_id"]]
++    development = blocks[contract["development_panel_id"]]
++    if train["role"] != "train" or development["role"] != "development":
++        raise ValueError("Scenario reservation role mismatch")
++    members = train.get("matched_members", [])
++    if members and contract["member_id"] not in members:
++        raise ValueError("Run is not an explicitly matched member of the training block")
++    if not members and contract["member_id"] != contract["outer_replicate_id"]:
++        raise ValueError("Independent block cannot be reused by an undeclared member")
++    seeds = [contract["network_seed"], contract["learner_seed"], train["reservation"]["seed"]]
++    if any(type(seed) is not int or not 0 <= seed <= MAX_SEED for seed in seeds):
++        raise ValueError("Invalid network, learner or environment seed")
++    if len(set(seeds)) != 3 or seeds[0] != config.seed:
++        raise ValueError("Network, learner and environment seed declarations disagree")
++    training = Reservation(**train["reservation"])
++    validation = Reservation(**development["reservation"])
++    if (training.resets != config.steps + 1
++            or (validation.seed, validation.start_case, validation.resets) != (
++                config.validation_seed, config.validation_start_case, config.validation_episodes,
++            )):
++        raise ValueError("Configured horizon or development panel differs from the reserved block")
++    panels = PanelRegistry({"train": [training], "development": [validation]})
++    for field in ("initial_observation_sha256", "initial_state_sha256"):
++        panels.owners.update({(field, value): "historical" for value in registry.get(field, [])})
++    return panels
++
+diff --git a/src/cardx/scout.py b/src/cardx/scout.py
+--- /dev/null
++++ b/src/cardx/scout.py
+@@ -0,0 +1,325 @@
++"""Admission, resource limits and durable outputs for the standalone RQ-2 scout."""
++from dataclasses import dataclass
++from datetime import datetime, timezone
++import hashlib
++import json
++import re
++import shutil
++from pathlib import Path
++from time import perf_counter
++
++from cardx.checkpoint import verified_checkpoint
++from cardx.config import Config
++from cardx.event_reward import REWARD_ABI, REFERENCE_REWARD_ID
++from cardx.files import atomic_output, file_sha256
++from cardx.instrumentation import process_tree_rss_bytes
++from cardx.recording import checkpoint_link
++from cardx.resources import BudgetExceeded, BudgetJournal, memory_bytes, _disk_bytes
++from cardx.run import _reward_and_identity, deterministic_cpu
++from cardx.scenarios import study_panels
++from cardx.transitions import read_json, write_json
++
++
++BOUNDARIES = tuple(range(50_000, 300_001, 50_000))
++RECOVERY_EVERY = 10_000
++LIMITS = {"train_probe": 300_000, "development": 24_000, "reconstruction": 2_000}
++GIB = 1 << 30
++
++
++@dataclass(frozen=True)
++class ScoutLimits:
++    wall_seconds: int
++    settle_seconds: int
++    min_free_bytes: int
++    max_scratch_bytes: int
++    publication_reserve_bytes: int
++    min_available_ram_bytes: int
++    max_working_set_bytes: int
++
++    def __post_init__(self):
++        if (any(type(v) is not int or v <= 0 for v in vars(self).values())
++                or not self.settle_seconds < self.wall_seconds <= 240 * 60
++                or self.min_free_bytes < 10 * GIB
++                or self.publication_reserve_bytes < 2 * GIB
++                or self.min_available_ram_bytes < 2 * GIB
++                or self.max_working_set_bytes > 8 * GIB
++                or self.max_scratch_bytes < self.publication_reserve_bytes):
++            raise ValueError("Invalid RQ-2 physical ceilings")
++
++
++@dataclass(frozen=True)
++class ScoutAdmission:
++    attempt_id: str
++    root: Path
++    config: Config
++    scenario: dict
++    panels: object
++    identity: dict
++    authorization_sha256: str
++    limits: ScoutLimits
++    resume: bool
++
++
++def _bound_document(root, location, expected):
++    path = (root / location).resolve()
++    if not path.is_relative_to(root):
++        raise PermissionError("Authorized input identity mismatch")
++    content = path.read_bytes()
++    if hashlib.sha256(content).hexdigest() != expected:
++        raise PermissionError("Authorized input identity mismatch")
++    return json.loads(content)
++
++
++def admit_scout(root, authorization, runner, *, resume, now=None):
++    """Read-only admission anchored to the canonical record's explicit approval digest."""
++    root = root.resolve()
++    canonical = read_json(root / "research/master_plan/PROJECT_STATE.json")
++    active = canonical.get("active_rq2_execution")
++    if not isinstance(active, dict) or active.get("status") != "approved" or authorization is None:
++        raise PermissionError("No current bound RQ-2 execution authorization")
++    approval_bytes = authorization.read_bytes()
++    approval_hash = hashlib.sha256(approval_bytes).hexdigest()
++    if approval_hash != active.get("authorization_sha256"):
++        raise PermissionError("Unregistered or stale RQ-2 authorization")
++    approval = json.loads(approval_bytes)
++    experiment, attempt = approval["experiment_id"], approval["attempt_id"]
++    if (approval["version"] != 1 or attempt != active.get("attempt_id")
++            or experiment != active.get("experiment_id")
++            or any(not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", v) for v in (experiment, attempt))
++            or not isinstance(approval.get("authorization_reference"), str)
++            or not approval["authorization_reference"].strip()
++            or type(approval.get("allow_resume")) is not bool
++            or (resume and not approval["allow_resume"])):
++        raise PermissionError("Unrecognized RQ-2 experiment or attempt")
++    issued = datetime.fromisoformat(approval["not_before"])
++    expires = datetime.fromisoformat(approval["expires"])
++    if (issued.utcoffset() is None or expires.utcoffset() is None
++            or not issued <= (now or datetime.now(timezone.utc)) < expires):
++        raise PermissionError("RQ-2 authorization is outside its validity window")
++    output = root / "runs" / "rq2" / experiment / attempt
++    if approval["output"] != output.relative_to(root).as_posix() or output.resolve() != output:
++        raise PermissionError("Authorization does not bind this output location")
++    if resume != output.is_dir() or (not resume and output.exists()):
++        raise PermissionError("Fresh execution requires unused output; resume requires the approved run")
++    if approval["interactions"] != LIMITS or file_sha256(runner) != approval["runner_sha256"]:
++        raise PermissionError("RQ-2 physical interaction or runner contract differs")
++    limits = ScoutLimits(**approval["resources"])
++    config = Config(**_bound_document(root, approval["configuration"], approval["configuration_file_sha256"]))
++    if (config.steps, config.checkpoint_every, config.shard_size, config.threads,
++            config.validation_episodes, config.sac_profile) != (300_000, 50_000, 10_000, 1, 20, "legacy"):
++        raise ValueError("Configuration differs from the frozen scout contract")
++    registry = _bound_document(root, approval["scenario_registry"], approval["scenario_registry_sha256"])
++    scenario = {**approval["scenario"], "registry_sha256": approval["scenario_registry_sha256"]}
++    panels = study_panels(registry, scenario, config)
++    with deterministic_cpu(config.threads):
++        _, identity, _, _ = _reward_and_identity(
++            config, None, reward_mode=REWARD_ABI, reward_id=REFERENCE_REWARD_ID, scenario_contract=scenario
++        )
++    if approval["identity"] != identity or approval["reward_id"] != REFERENCE_REWARD_ID:
++        raise PermissionError("Effective RQ-2 reward, runtime or configuration differs")
++    if resume:
++        stored = read_json(output / "run.json")
++        if (stored.get("identity") != identity or stored.get("scenario_contract") != scenario
++                or stored.get("attempt_id") != attempt or stored.get("authorization_sha256") != approval_hash):
++            raise PermissionError("Stored RQ-2 identity or authorization varies from current execution")
++        if not any((output / name).is_file() for name in ("checkpoint_link.json", "checkpoint_pending.json")):
++            raise PermissionError("No checkpoint transaction exists for exact resume")
++        if (output / "result.json").exists():
++            raise PermissionError("Completed RQ-2 attempt is closed")
++        budget = BudgetJournal(output / "budget", LIMITS, create=False).snapshot()
++        check_budget(budget, limits)
++        if not (output / "checkpoint_pending.json").exists():
++            path, cursor = checkpoint_link(output)
++            verified_checkpoint(path, identity)
++            check_budget(budget, limits, step=cursor["step"])
++        needed_episodes = 20 * sum(not (output / "evaluation" / f"{step:012}.json").is_file()
++                                   for step in BOUNDARIES)
++        if budget["remaining"]["development"] < needed_episodes:
++            raise BudgetExceeded("The remaining development budget cannot cover the required episodes")
++    return ScoutAdmission(attempt, output, config, scenario, panels, identity, approval_hash, limits, resume)
++
++
++def check_budget(budget, limits, *, step=None):
++    if budget["unknown_reserved"]:
++        raise BudgetExceeded("Unsettled work requires explicit physical budget reconciliation")
++    if (budget["wall_seconds"] >= limits.wall_seconds - limits.settle_seconds
++            or (step is not None and budget["remaining"]["train_probe"] < LIMITS["train_probe"] - step)):
++        raise BudgetExceeded("The remaining physical budget cannot finish this authorized horizon")
++
++
++class ScoutGuard:
++    """Bound the hot-path probe frequency and keep a separate settlement margin."""
++
++    def __init__(self, path, limits, *, spent_wall=0.0, clock=perf_counter):
++        self.path, self.limits, self.clock = path, limits, clock
++        self.start = clock() - spent_wall
++        self.next_probe = 0.0
++        self.samples = 0
++        self.probe_seconds = 0.0
++        self.peak_tree = self.peak_process = self.peak_scratch = None
++
++    def __call__(self, *, publication=False, initial=False):
++        now = self.clock()
++        limits = self.limits
++        if now - self.start >= limits.wall_seconds - limits.settle_seconds:
++            raise BudgetExceeded("Cumulative active wall budget reached the settlement reserve")
++        if not (publication or initial) and now < self.next_probe:
++            return
++        self.next_probe = now + 1
++        free = shutil.disk_usage(self.path).free
++        charged = limits.publication_reserve_bytes if publication or initial else 0
++        scratch = _disk_bytes(self.path)
++        if free < limits.min_free_bytes + charged or scratch + charged > limits.max_scratch_bytes:
++            raise BudgetExceeded("RQ-2 disk or scratch reservation exhausted")
++        available, working, peak = memory_bytes()
++        tree = process_tree_rss_bytes()
++        if available is not None and available < limits.min_available_ram_bytes:
++            raise BudgetExceeded("RQ-2 available memory minimum")
++        if any(value is not None and value >= limits.max_working_set_bytes for value in (working, tree)):
++            raise BudgetExceeded("RQ-2 process or process-tree memory limit")
++        self.samples += 1
++        self.peak_scratch = max(scratch, self.peak_scratch or 0)
++        if peak is not None:
++            self.peak_process = max(peak, self.peak_process or 0)
++        if tree is not None:
++            self.peak_tree = max(tree, self.peak_tree or 0)
++        self.probe_seconds += self.clock() - now
++
++    def receipt(self):
++        return {
++            "samples": self.samples, "probe_seconds_subset_of_wall": self.probe_seconds,
++            "process_tree_sampled_peak_bytes": self.peak_tree if self.peak_tree is not None else "UNAVAILABLE",
++            "process_peak_working_set_bytes": self.peak_process if self.peak_process is not None else "UNAVAILABLE",
++            "sampled_peak_scratch_bytes": self.peak_scratch if self.peak_scratch is not None else "UNAVAILABLE",
++            "scientific_child_processes": 0,
++        }
++
++
++def _entry(root, step):
++    return root / "recovery_index" / f"{step:012}.json"
++
++
++def restore_scene_receipts(root, panels):
++    for path in sorted((root / "scenes").glob("*.json")):
++        record = read_json(path)
++        role, scene = record["role"], record["scene"]
++        if path.name != f"{role}-{scene['effective_seed']:010}.json":
++            raise ValueError("Scene receipt key disagrees with effective seed")
++        panels.remember(role, scene)
++
++
++def save_scene_receipt(root, role, scene):
++    path = root / "scenes" / f"{role}-{scene['effective_seed']:010}.json"
++    record = {"role": role, "scene": scene}
++    if path.exists():
++        if read_json(path) != record:
++            raise ValueError("Observed scenario identity disagrees with durable receipt")
++    else:
++        path.parent.mkdir(exist_ok=True)
++        write_json(path, record)
++
++
++def index_checkpoint(root, identity):
++    """Publish a verified ledger entry even if a process died just after linking."""
++    directory, cursor = checkpoint_link(root)
++    step = cursor["step"]
++    manifest = verified_checkpoint(directory, identity)
++    path = _entry(root, step)
++    policy_path = None
++    if step in BOUNDARIES:
++        policy = root / "policies" / f"{step:012}"
++        policy.mkdir(parents=True, exist_ok=True)
++        # A policy archive contains the original manifest and model only.
++        for name in ("checkpoint.json", "model.zip"):
++            target = policy / name
++            source = directory / name
++            if not target.exists():
++                with source.open("rb") as stream, atomic_output(target) as sink:
++                    shutil.copyfileobj(stream, sink)
++            if file_sha256(target) != file_sha256(source):
++                raise ValueError("Policy archive disagrees with source checkpoint")
++        verified_checkpoint(policy, identity, model_only=True)
++        policy_path = policy.relative_to(root).as_posix()
++    entry = {
++        "state": "full", "step": step, "cursor": cursor,
++        "directory": directory.relative_to(root).as_posix(),
++        "policy_directory": policy_path, "manifest_sha256": file_sha256(directory / "checkpoint.json"),
++        "artifact_sha256": manifest["files"], "updates": manifest["updates"],
++    }
++    if path.exists():
++        if read_json(path) != entry:
++            raise ValueError("Checkpoint index disagrees with verified linked checkpoint")
++    else:
++        path.parent.mkdir(exist_ok=True)
++        write_json(path, entry)
++    return step
++
++
++def prune_recovery(root, identity):
++    """Retain the latest two verified bundles and a digest receipt for every older bundle."""
++    current, _ = checkpoint_link(root)
++    paths = sorted((root / "recovery_index").glob("*.json"))
++    entries = [(p, read_json(p)) for p in paths]
++    recovery_root = (root / "checkpoints").resolve()
++    for path, entry in entries[-2:]:
++        directory = (root / entry["directory"]).resolve()
++        if (directory.parent != recovery_root or entry["state"] != "full"
++                or file_sha256(directory / "checkpoint.json") != entry["manifest_sha256"]):
++            raise ValueError("Latest recovery index entries are not intact")
++        verified_checkpoint(directory, identity)
++    for path, entry in entries[:-2]:
++        if entry["state"] == "pruned":
++            continue
++        directory = (root / entry["directory"]).resolve()
++        if directory == current or directory.parent != recovery_root:
++            raise ValueError("Cannot prune linked or out-of-run checkpoint")
++        if (file_sha256(directory / "checkpoint.json") != entry["manifest_sha256"]
++                or read_json(directory / "checkpoint.json")["identity"] != identity):
++            raise ValueError("Cannot prune a checkpoint with mismatched provenance")
++        if entry["step"] in BOUNDARIES:
++            if not (root / "evaluation" / path.name).is_file():
++                raise ValueError("Cannot prune a checkpoint with pending evaluation")
++            policy = (root / entry["policy_directory"]).resolve()
++            if file_sha256(policy / "checkpoint.json") != entry["manifest_sha256"]:
++                raise ValueError("Policy manifest differs from checkpoint")
++            verified_checkpoint(policy, identity, model_only=True)
++        write_json(path, {**entry, "state": "pruning"})
++        for name in ("model.zip", "state.pkl", "replay.pkl.gz"):
++            (directory / name).unlink(missing_ok=True)
++        write_json(path, {**entry, "state": "pruned"})
++
++
++def reconcile_evaluations(root, identity, step, evaluate, *, development=None):
++    """Recover pending evaluation first; immutable per-boundary receipts drive aggregation."""
++    completed = []
++    for boundary in (n for n in BOUNDARIES if n <= step):
++        entry = read_json(_entry(root, boundary))
++        policy = (root / "policies" / f"{boundary:012}").resolve()
++        if (entry["policy_directory"] != policy.relative_to(root).as_posix()
++                or file_sha256(policy / "checkpoint.json") != entry["manifest_sha256"]):
++            raise ValueError("Scientific checkpoint provenance mismatch")
++        manifest = verified_checkpoint(policy, identity, model_only=True)
++        if manifest["training_steps"] != boundary:
++            raise ValueError("Scientific checkpoint boundary mismatch")
++        path = root / "evaluation" / f"{boundary:012}.json"
++        binding = {
++            "policy_sha256": manifest["files"]["model.zip"],
++            "checkpoint_step": boundary,
++            "scenario_manifest_sha256": identity["scenario_manifest_sha256"],
++        }
++        if not path.is_file():
++            path.parent.mkdir(exist_ok=True)
++            evaluate(policy, path, binding)
++        result = read_json(path)
++        episodes = result["episodes"]
++        seeds = {row["effective_seed"] for row in episodes}
++        if (result["evaluation_binding"] != binding or result["checkpoint_step"] != boundary
++                or len(episodes) != 20 or len(seeds) != 20
++                or (development is not None and seeds != set(range(
++                    development.seed + development.start_case,
++                    development.seed + development.start_case + development.resets,
++                )))
++                or result["environment_steps"] != sum(row["steps"] for row in episodes)):
++            raise ValueError("Invalid scientific evaluation journal receipt")
++        completed.append(result)
++    return completed
+diff --git a/src/cardx/transitions.py b/src/cardx/transitions.py
+--- a/src/cardx/transitions.py
++++ b/src/cardx/transitions.py
+@@ -126,6 +126,7 @@
+         self.cursor = cursor
+         self.shard_size = shard_size
+         self.count = 0
++        self.unindexed_shard = None
+         self.buffer = {key: np.empty((shard_size, *shape), dtype=dtype)
+                        for key, (dtype, shape) in SCHEMA.items()}
+         self.sequence = max((int(path.stem.split("-")[-1]) for path in root.glob("shard-*.npz")
+@@ -136,7 +137,7 @@
+         return self.cursor["step"] + self.count
+ 
+     def append(self, **row):
+-        if row.keys() != SCHEMA.keys() or row["training_step"] != self.step + 1:
++        if self.unindexed_shard is not None or row.keys() != SCHEMA.keys() or row["training_step"] != self.step + 1:
+             raise ValueError("Unexpected transition schema or training step")
+         for key, column in self.buffer.items():
+             column[self.count] = row[key]
+@@ -147,22 +148,28 @@
+     def flush(self):
+         if not self.count:
+             return dict(self.cursor)
+-        stream = BytesIO()
+-        np.savez_compressed(stream, **{key: value[:self.count] for key, value in self.buffer.items()})
+-        data = stream.getvalue()
+-        self.sequence += 1
+-        shard = {
+-            "file": f"shard-{self.sequence:08d}.npz", "sha256": sha256(data).hexdigest(),
+-            "first": self.cursor["step"] + 1, "last": self.step, "parent": self.cursor["head"],
+-            "active": True,
+-        }
+-        shard["head"] = shard_head(shard)
+-        atomic_write_bytes(self.root / shard["file"], data)
++        if self.unindexed_shard is None:
++            stream = BytesIO()
++            np.savez_compressed(stream, **{key: value[:self.count] for key, value in self.buffer.items()})
++            data = stream.getvalue()
++            self.sequence += 1
++            shard = {
++                "file": f"shard-{self.sequence:08d}.npz", "sha256": sha256(data).hexdigest(),
++                "first": self.cursor["step"] + 1, "last": self.step, "parent": self.cursor["head"],
++                "active": True,
++            }
++            shard["head"] = shard_head(shard)
++            atomic_write_bytes(self.root / shard["file"], data)
++            self.unindexed_shard = shard
++        else:
++            shard = self.unindexed_shard
++            verified_bytes(self.root, shard)
+         updated = {**self.manifest, "shards": [*self.manifest["shards"], shard]}
+         write_json(self.root / "manifest.json", updated)
+         self.manifest = updated
+         self.cursor = {"step": shard["last"], "head": shard["head"]}
+         self.count = 0
++        self.unindexed_shard = None
+         return dict(self.cursor)
+ 
+ 
+@@ -202,7 +209,15 @@
+         recorder = TransitionRecorder(root, manifest, cursor, shard_size)
+         try:
+             yield recorder
+-        finally:
++        except Exception as error:
++            try:
++                # Preserve rows still in memory, but do not mask the original failure.
++                recorder.flush()
++            except Exception as flush_error:
++                if hasattr(error, "add_note"):
++                    error.add_note(f"Transition settlement also failed: {flush_error!r}")
++            raise
++        else:
+             recorder.flush()
+ 
+ 
+diff --git a/tests/test_post_audit_publication.py b/tests/test_post_audit_publication.py
+--- /dev/null
++++ b/tests/test_post_audit_publication.py
+@@ -0,0 +1,139 @@
++"""Use real Windows sharing denial and subprocess interruption on synthetic files."""
++import os
++from pathlib import Path
++import subprocess
++import sys
++from time import perf_counter, sleep
++
++import numpy as np
++import pytest
++
++from cardx import files, transitions
++from cardx.resources import BudgetJournal
++
++
++_READER = r"""
++import ctypes
++from ctypes import wintypes
++from pathlib import Path
++import sys
++import time
++target, ready, release = map(Path, sys.argv[1:])
++kernel = ctypes.WinDLL("kernel32", use_last_error=True)
++kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p,
++                               wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
++kernel.CreateFileW.restype = wintypes.HANDLE
++kernel.CloseHandle.argtypes = [wintypes.HANDLE]
++handle = kernel.CreateFileW(str(target), 0x80000000, 3, None, 3, 0x80, None)
++if handle == ctypes.c_void_p(-1).value:
++    raise ctypes.WinError(ctypes.get_last_error())
++ready.touch()
++try:
++    until = time.monotonic() + 15
++    while not release.exists() and time.monotonic() < until:
++        time.sleep(.01)
++finally:
++    kernel.CloseHandle(handle)
++"""
++
++
++@pytest.mark.skipif(os.name != "nt", reason="Native Windows CreateFile sharing flags")
++@pytest.mark.parametrize("release_after_first", [True, False])
++def test_native_windows_publication_with_concurrent_reader(tmp_path, monkeypatch, release_after_first):
++    dest, ready, release = [tmp_path / name for name in ("manifest", "ready", "release")]
++    dest.write_bytes(b"old")
++    journal = BudgetJournal(tmp_path / "budget", {})
++    reader = subprocess.Popen([sys.executable, "-B", "-c", _READER, str(dest), str(ready), str(release)],
++                              creationflags=subprocess.CREATE_NO_WINDOW)
++    replace = os.replace
++    denied = []
++    temp_paths = []
++    def observe(source, target):
++        temp_paths.append(source)
++        try:
++            replace(source, target)
++        except PermissionError as error:
++            denied.append(error.winerror)
++            assert source.read_bytes() == b"new" and target.read_bytes() == b"old"
++            if release_after_first:
++                release.touch()
++                assert reader.wait(timeout=5) == 0
++            raise
++
++    try:
++        end = perf_counter() + 10
++        while not ready.exists() and reader.poll() is None and perf_counter() < end:
++            sleep(.01)
++        assert ready.exists()
++        monkeypatch.setattr(files.os, "replace", observe)
++        with journal.reserve("write", maxima={}, metadata={}):
++            if release_after_first:
++                files.atomic_write_bytes(dest, b"new")
++                assert dest.read_bytes() == b"new" and len(denied) == 1
++            else:
++                with pytest.raises(PermissionError):
++                    files.atomic_write_bytes(dest, b"new")
++                assert dest.read_bytes() == b"old" and len(denied) == 6
++        assert set(denied) <= {5, 32, 33}
++        assert len(set(temp_paths)) == 1
++        receipt = journal.snapshot()["settlements"]["write"]
++        assert receipt["publication_retries"] == (1 if release_after_first else 5)
++        assert receipt["publication_retry_seconds_subset_of_wall"] > 0
++    finally:
++        release.touch()
++        if reader.poll() is None:
++            assert reader.wait(timeout=5) == 0
++    if not release_after_first:
++        orphan, = tmp_path.glob(".manifest.*.tmp")
++        assert orphan.read_bytes() == b"new"
++        files.atomic_write_bytes(dest, b"new")
++        assert dest.read_bytes() == b"new" and orphan.read_bytes() == b"new"
++
++
++def test_interrupted_writer_leaves_previous_target_and_retains_orphan(tmp_path):
++    src = str(Path("src").resolve())
++    target = tmp_path / "document"
++    target.write_bytes(b"old")
++    child = ("import os,sys; sys.path.insert(0,sys.argv[1]); "
++             "from cardx.files import atomic_output\n"
++             "with atomic_output(sys.argv[2]) as output:\n"
++             " output.write(b'incomplete'); output.flush(); os.fsync(output.fileno()); os._exit(87)\n")
++    proc = subprocess.run([sys.executable, "-B", "-c", child, src, str(target)], timeout=15, check=False)
++    assert proc.returncode == 87 and target.read_bytes() == b"old"
++    orphan, = tmp_path.glob(".document.*.tmp")
++    assert orphan.read_bytes() == b"incomplete"
++    files.atomic_write_bytes(target, b"next")
++    assert target.read_bytes() == b"next" and orphan.read_bytes() == b"incomplete"
++
++
++def test_manifest_recovery_uses_same_durable_shard(tmp_path, monkeypatch):
++    row = {name: np.zeros(shape, dtype=dtype) for name, (dtype, shape) in transitions.SCHEMA.items()}
++    real_write = transitions.write_json
++    with transitions.open_recorder(tmp_path, {"probe": True}, shard_size=1) as recorder:
++        def fail_manifest(path, document):
++            if document["shards"]:
++                raise PermissionError("synthetic persistent manifest denial")
++            real_write(path, document)
++
++        with monkeypatch.context() as patch:
++            patch.setattr(transitions, "write_json", fail_manifest)
++            with pytest.raises(PermissionError):
++                recorder.append(**{**row, "training_step": 1})
++        assert transitions.load_manifest(tmp_path)[1] == transitions.EMPTY
++        durable, = tmp_path.glob("shard-*.npz")
++        assert recorder.flush()["step"] == 1
++    assert [durable] == list(tmp_path.glob("shard-*.npz"))
++    assert len(list(transitions.iter_shards(tmp_path))) == 1
++
++
++def test_unrelated_permission_error_is_not_retried(tmp_path, monkeypatch):
++    source, target = tmp_path / "source", tmp_path / "target"
++    source.write_bytes(b"staged")
++    target.write_bytes(b"old")
++    calls = []
++    def deny(*args):
++        calls.append(args)
++        raise PermissionError("ordinary ACL denial")
++    with pytest.raises(PermissionError):
++        files.publish_path(source, target, replace=deny)
++    assert len(calls) == 1 and target.read_bytes() == b"old" and source.read_bytes() == b"staged"
+diff --git a/tests/test_post_audit_scout.py b/tests/test_post_audit_scout.py
+--- /dev/null
++++ b/tests/test_post_audit_scout.py
+@@ -0,0 +1,330 @@
++"""Offline and synthetic fixtures for the production RQ-2 entry point."""
++from dataclasses import asdict
++from datetime import datetime, timezone
++from pathlib import Path
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from cardx import recording, run, scout
++from cardx.checkpoint import PilotEnvironment, SCHEMA_VERSION, verified_checkpoint
++from cardx.config import Config
++from cardx.event_reward import REWARD_ABI, REFERENCE_REWARD_ID
++from cardx.files import file_sha256
++from cardx.resources import BudgetExceeded, BudgetJournal, account_step
++from cardx.scenarios import CASE_SIZES, study_panels
++from cardx.transitions import SCHEMA, open_recorder, read_json, write_json
++
++
++NOW = datetime(2026, 12, 9, tzinfo=timezone.utc)
++RUNNER = Path("scripts/run_rq2_300k_scout.py").resolve()
++IDENTITY = {"reward_sha256": "reward", "scenario_manifest_sha256": "panel"}
++LIMITS = scout.ScoutLimits(14_400, 60, 10 * scout.GIB, 8 * scout.GIB,
++                           2 * scout.GIB, 2 * scout.GIB, 8 * scout.GIB)
++
++
++def _design():
++    config = Config(seed=131, steps=300_000, checkpoint_every=50_000, shard_size=10_000,
++                    threads=1, validation_seed=4_000_000, validation_episodes=20)
++    scenario = {"outer_replicate_id": "outer", "member_id": "outer",
++                "development_panel_id": "dev", "network_seed": 131, "learner_seed": 132}
++    registry = {"version": 1, "historical_intervals": [[2001, 2870]], "blocks": {
++        "outer": {"role": "train", "reservation": {
++            "phase": "train", "seed": 2_000_000, "start_case": 0, "resets": 300_001,
++            "case_size": CASE_SIZES["train"],
++        }},
++        "dev": {"role": "development", "reservation": {
++            "phase": "val", "seed": 4_000_000, "start_case": 0, "resets": 20,
++            "case_size": CASE_SIZES["val"],
++        }},
++    }}
++    return config, scenario, registry
++
++
++def _approval(root):
++    config, scenario, registry = _design()
++    canonical = root / "research/master_plan/PROJECT_STATE.json"
++    canonical.parent.mkdir(parents=True)
++    config_path, registry_path = root / "config.json", root / "scenario.json"
++    write_json(config_path, asdict(config))
++    write_json(registry_path, registry)
++    registry_sha = file_sha256(registry_path)
++    with run.deterministic_cpu(config.threads):
++        _, identity, _, _ = run._reward_and_identity(
++            config, None, reward_mode=REWARD_ABI, reward_id=REFERENCE_REWARD_ID,
++            scenario_contract={**scenario, "registry_sha256": registry_sha},
++        )
++    approval = {
++        "version": 1, "attempt_id": "attempt-one", "experiment_id": "scout", "allow_resume": True,
++        "authorization_reference": "synthetic fixture only",
++        "not_before": "2026-12-01T00:00:00+00:00", "expires": "2026-12-31T00:00:00+00:00",
++        "output": "runs/rq2/scout/attempt-one", "runner_sha256": file_sha256(RUNNER),
++        "configuration": config_path.name, "configuration_file_sha256": file_sha256(config_path),
++        "scenario_registry": registry_path.name, "scenario_registry_sha256": registry_sha,
++        "scenario": scenario, "identity": identity, "reward_id": REFERENCE_REWARD_ID,
++        "interactions": scout.LIMITS, "resources": asdict(LIMITS),
++    }
++    key = root / "approval.json"
++    _authorize(key, canonical, approval)
++    return approval, key, canonical
++
++
++def _authorize(key, state, approval):
++    write_json(key, approval)
++    write_json(state, {"active_rq2_execution": {
++        "status": "approved", "attempt_id": "attempt-one", "experiment_id": "scout",
++        "authorization_sha256": file_sha256(key),
++    }})
++
++
++def _bundle(path, step, identity=IDENTITY):
++    path.mkdir(parents=True, exist_ok=True)
++    for name in ("model.zip", "state.pkl", "replay.pkl.gz"):
++        (path / name).write_bytes(f"{name} at {step}".encode())
++    manifest = {"version": SCHEMA_VERSION, "identity": identity, "training_steps": step,
++                "updates": step - 100, "files": {
++                    name: file_sha256(path / name) for name in ("model.zip", "state.pkl", "replay.pkl.gz")
++                }}
++    write_json(path / "checkpoint.json", manifest)
++    return manifest
++
++
++def _link(root, step, identity=IDENTITY):
++    folder = root / "checkpoints" / f"step-{step}"
++    _bundle(folder, step, identity)
++    recording._link(root, folder, {"step": step, "head": str(step)})
++    return folder
++
++
++def test_scout_admission_positive_and_explicit_resume(tmp_path):
++    approval, key, _ = _approval(tmp_path)
++    admission = scout.admit_scout(tmp_path, key, RUNNER, resume=False, now=NOW)
++    assert not admission.root.exists()
++    assert admission.identity["runtime"]["threads"] == 1
++    assert admission.identity["runtime"]["deterministic_algorithms"]
++    assert admission.identity["runtime"]["device"] == "cpu"
++    admission.root.mkdir(parents=True)
++    write_json(admission.root / "run.json", {
++        "identity": admission.identity, "scenario_contract": admission.scenario,
++        "attempt_id": admission.attempt_id, "authorization_sha256": file_sha256(key),
++    })
++    _link(admission.root, 10_000, admission.identity)
++    budget = BudgetJournal(admission.root / "budget", scout.LIMITS)
++    with budget.reserve("prev", maxima={"train_probe": 10_000}, metadata={}):
++        for _ in range(10_000):
++            account_step("train_probe")
++    assert scout.admit_scout(tmp_path, key, RUNNER, resume=True, now=NOW).resume
++    with pytest.raises(PermissionError, match="unused output"):
++        scout.admit_scout(tmp_path, key, RUNNER, resume=False, now=NOW)
++    run_path = admission.root / "run.json"
++    stored = read_json(run_path)
++    stored["identity"]["runtime"]["threads"] = 8
++    write_json(run_path, stored)
++    with pytest.raises(PermissionError, match="identity"):
++        scout.admit_scout(tmp_path, key, RUNNER, resume=True, now=NOW)
++
++
++@pytest.mark.parametrize("reason", ["missing", "stale", "expired", "runtime", "output", "limits", "config"])
++def test_scout_admission_fail_closed(tmp_path, reason):
++    approval, key, canonical = _approval(tmp_path)
++    if reason == "missing":
++        write_json(canonical, {"acceptance": {"rq2_300k_scout": "AUTHORIZED"}})
++    elif reason == "stale":
++        key.write_text("{}")
++    elif reason == "config":
++        (tmp_path / "config.json").write_text("{}")
++    else:
++        if reason == "expired":
++            approval["expires"] = "2026-12-02T00:00:00+00:00"
++        elif reason == "runtime":
++            approval["identity"]["runtime"]["threads"] = 8
++        elif reason == "limits":
++            approval["interactions"] = {**scout.LIMITS, "train_probe": 300_001}
++        else:
++            approval["output"] = "handover/phase_rq2"
++        _authorize(key, canonical, approval)
++    with pytest.raises(PermissionError):
++        scout.admit_scout(tmp_path, key, RUNNER, resume=False, now=NOW)
++    assert not (tmp_path / "runs").exists()
++
++
++def test_study_scenario_registry_blocks_collisions_wrap_and_unmatched_reuse():
++    import copy
++
++    config, contract, registry = _design()
++    assert study_panels(registry, contract, config).intervals["train"][-1][1] == 2_302_000
++    registry["blocks"]["outer"]["matched_members"] = ["A", "B"]
++    for member in ("A", "B"):
++        study_panels(registry, {**contract, "member_id": member}, config)
++    with pytest.raises(ValueError, match="matched member"):
++        study_panels(registry, contract, config)
++    registry["blocks"]["other"] = copy.deepcopy(registry["blocks"]["outer"])
++    with pytest.raises(ValueError, match="effective scenario overlap"):
++        study_panels(registry, {**contract, "member_id": "A"}, config)
++    del registry["blocks"]["other"]
++    registry["blocks"]["outer"]["reservation"]["start_case"] = CASE_SIZES["train"] - 1
++    with pytest.raises(ValueError, match="wrapping"):
++        study_panels(registry, {**contract, "member_id": "A"}, config)
++    registry["blocks"]["outer"]["reservation"]["start_case"] = 0
++    registry["historical_intervals"].append([2_002_000, 2_002_000])
++    with pytest.raises(ValueError, match="historical"):
++        study_panels(registry, {**contract, "member_id": "A"}, config)
++
++
++def test_scenario_numpy_stream_isolated_without_instantiating_environment():
++    rng = np.random.RandomState(51)
++    env = PilotEnvironment.__new__(PilotEnvironment)
++    env._scenario_rng = rng.get_state()
++    before = np.random.get_state()
++    with env._simulator_randomness():
++        assert np.random.random() == rng.random()
++    assert np.array_equal(before[1], np.random.get_state()[1])
++    assert before[2:] == np.random.get_state()[2:]
++    with env._simulator_randomness():
++        assert np.random.random() == rng.random()
++
++
++def test_scenario_receipts_restore_cross_role_overlap_guard(tmp_path):
++    config, contract, registry = _design()
++    panels = study_panels(registry, contract, config)
++    train = {"effective_seed": 2_002_000, "scenario_case": 0, "initial_state_sha256": "state",
++             "initial_observation_sha256": "observation"}
++    scout.save_scene_receipt(tmp_path, "train", train)
++    scout.restore_scene_receipts(tmp_path, panels)
++    with pytest.raises(ValueError, match="overlaps roles"):
++        panels.remember("development", {**train, "effective_seed": 4_000_000})
++
++
++def test_recovery_evaluation_fault_windows_and_retention(tmp_path, monkeypatch):
++    journal = BudgetJournal(tmp_path / "budget", {"development": 50})
++    calls = []
++
++    def evaluate(_policy, journal_path, binding, *, fail=False):
++        calls.append(binding["checkpoint_step"])
++        account_step("development")
++        if fail:
++            raise RuntimeError("interrupted during evaluation")
++        episodes = [{"effective_seed": 400 + i, "steps": 1} for i in range(20)]
++        for _ in episodes[1:]:
++            account_step("development")
++        write_json(journal_path, {"checkpoint_step": binding["checkpoint_step"], "episodes": episodes,
++                                  "environment_steps": 20, "evaluation_binding": binding})
++
++    for step in (30_000, 40_000):
++        _link(tmp_path, step)
++        scout.index_checkpoint(tmp_path, IDENTITY)
++    linked = _link(tmp_path, 50_000)
++    assert not scout._entry(tmp_path, 50_000).exists()
++    scout.index_checkpoint(tmp_path, IDENTITY)
++    with pytest.raises(ValueError, match="pending evaluation"):
++        # Older full 50k must not be pruned until its receipt is published.
++        original_latest = recording.checkpoint_link(tmp_path)
++        for step in (60_000, 70_000):
++            _link(tmp_path, step)
++            scout.index_checkpoint(tmp_path, IDENTITY)
++        scout.prune_recovery(tmp_path, IDENTITY)
++    assert original_latest[0] == linked and (linked / "state.pkl").is_file()
++    with pytest.raises(RuntimeError, match="interrupted"):
++        with journal.reserve("failed", maxima={"development": 25}, metadata={}):
++            scout.reconcile_evaluations(tmp_path, IDENTITY, 70_000,
++                                        lambda *args: evaluate(*args, fail=True))
++    with journal.reserve("success", maxima={"development": 25}, metadata={}):
++        episodes = scout.reconcile_evaluations(tmp_path, IDENTITY, 70_000, evaluate)[0]["episodes"]
++    # Publication of the evaluation receipt is sufficient even with no progress/aggregate file.
++    output = scout.reconcile_evaluations(tmp_path, IDENTITY, 70_000, lambda *_: pytest.fail("duplicate"))
++    assert output[0]["episodes"] == episodes and len(episodes) == 20
++    assert calls == [50_000, 50_000] and journal.snapshot()["attempted"]["development"] == 21
++    scout.prune_recovery(tmp_path, IDENTITY)
++    scout.prune_recovery(tmp_path, IDENTITY)
++    assert scout._entry(tmp_path, 50_000).is_file()
++    assert not (linked / "replay.pkl.gz").exists()
++    assert (tmp_path / "checkpoints/step-60000/replay.pkl.gz").is_file()
++    assert (tmp_path / "checkpoints/step-70000/replay.pkl.gz").is_file()
++    policy = tmp_path / "policies" / f"{50_000:012}"
++    assert verified_checkpoint(policy, IDENTITY, model_only=True)["training_steps"] == 50_000
++    with pytest.raises(ValueError, match="Missing"):
++        verified_checkpoint(policy, IDENTITY)
++
++
++def test_policy_archive_runs_explicit_validator_without_loading_replay(tmp_path, monkeypatch):
++    config, contract, _ = _design()
++    with run.deterministic_cpu(config.threads):
++        _, identity, _, _ = run._reward_and_identity(config, None, reward_mode=REWARD_ABI,
++                                                     scenario_contract=contract)
++    write_json(tmp_path / "run.json", {"configuration": asdict(config), "identity": identity,
++                                      "reward": REWARD_ABI, "scenario_contract": contract})
++    _link(tmp_path, 50_000, identity)
++    scout.index_checkpoint(tmp_path, identity)
++    policy = tmp_path / "policies" / f"{50_000:012}"
++    monkeypatch.setattr(run, "load_frozen_model", lambda path, expected: (
++        verified_checkpoint(path, expected, model_only=True)
++    ))
++    monkeypatch.setattr(run, "evaluate", lambda *_args, **_kw: ([
++        {"steps": 1, "success": False, "collision": False, "effective_seed": config.validation_seed + i}
++        for i in range(20)
++    ], .01))
++    def evaluate(path, receipt, binding):
++        run.validate_checkpoint(tmp_path, path, receipt_path=receipt, evaluation_binding=binding)
++    result = scout.reconcile_evaluations(tmp_path, identity, 50_000, evaluate)
++    assert len(result[0]["episodes"]) == 20 and not (policy / "state.pkl").exists()
++
++
++@pytest.mark.parametrize("kind", ["wall", "scratch", "rss", "disk", "ram"])
++def test_scout_resource_exhaustion_inside_attempt(tmp_path, monkeypatch, kind):
++    elapsed = [0.0]
++    monkeypatch.setattr(scout, "memory_bytes", lambda: (1 if kind == "ram" else 3 * scout.GIB, 1, 2))
++    monkeypatch.setattr(scout, "process_tree_rss_bytes", lambda: 8 * scout.GIB if kind == "rss" else 1)
++    monkeypatch.setattr(scout, "_disk_bytes", lambda _: 9 * scout.GIB if kind == "scratch" else 1)
++    monkeypatch.setattr(scout.shutil, "disk_usage", lambda _: SimpleNamespace(
++        free=9 * scout.GIB if kind == "disk" else 99 * scout.GIB,
++    ))
++    guard = scout.ScoutGuard(tmp_path, LIMITS, spent_wall=14_330 if kind == "wall" else 0,
++                             clock=lambda: elapsed[0])
++    with pytest.raises(BudgetExceeded):
++        with BudgetJournal(tmp_path, {"train_probe": 100}).reserve(
++            "limit", maxima={"train_probe": 100}, metadata={}, runtime_guard=guard,
++        ):
++            elapsed[0] += 11
++            account_step("train_probe")
++
++
++def test_wall_and_interaction_budgets_survive_reopening(tmp_path):
++    journal = BudgetJournal(tmp_path, scout.LIMITS)
++    with journal.reserve("failed", maxima={"train_probe": 2}, metadata={}, startup_wall=14_350):
++        account_step("train_probe")
++    receipt = BudgetJournal(tmp_path, scout.LIMITS, create=False).snapshot()
++    assert receipt["attempted"]["train_probe"] == 1 and receipt["wall_seconds"] >= 14_350
++    with pytest.raises(BudgetExceeded):
++        scout.check_budget(receipt, LIMITS, step=0)
++
++
++def test_incomplete_shared_pending_rolls_back_without_removing_evidence(tmp_path, monkeypatch):
++    class Interrupted(Exception):
++        pass
++
++    cache = SimpleNamespace(spec=SimpleNamespace(reward_abi="numeric_flat_v1"), reward_sha256="reward")
++    adapter = SimpleNamespace(
++        _bank_content_digest="donor", shared_ratio=.5, relabel_cache=cache,
++        adapter_state=lambda: {"reward": {"reward_sha256": "reward"}},
++    )
++    rows = {name: np.zeros(shape, dtype=dtype) for name, (dtype, shape) in SCHEMA.items()}
++    monkeypatch.setattr(recording, "save_checkpoint", lambda model, path, identity: _bundle(
++        path, model.num_timesteps, identity,
++    ))
++    monkeypatch.setattr(recording, "_shared_buffer", lambda _: adapter)
++    with open_recorder(tmp_path / "transitions", IDENTITY, shard_size=1) as recorder:
++        recorder.append(**{**rows, "training_step": 1})
++        previous = recording.publish_checkpoint(SimpleNamespace(num_timesteps=1), tmp_path, IDENTITY, recorder)
++        recorder.append(**{**rows, "training_step": 2})
++        def partial(*_args, **_kw):
++            raise Interrupted
++        from cardx.experience import checkpoint_ext
++        monkeypatch.setattr(checkpoint_ext, "publish_shared_sidecar", partial)
++        with pytest.raises(Interrupted):
++            recording.publish_checkpoint(SimpleNamespace(num_timesteps=2), tmp_path, IDENTITY, recorder)
++    assert recording.recover_checkpoint_publication(tmp_path, IDENTITY).startswith("incomplete_shared")
++    assert recording.checkpoint_link(tmp_path)[0] == previous
++    assert len(list((tmp_path / "checkpoints").iterdir())) == 2
++    assert len(list(tmp_path.glob("checkpoint_rollback_*.json"))) == 1
++    assert recording.recover_checkpoint_publication(tmp_path, IDENTITY) is None
+diff --git a/tests/test_post_audit_shared.py b/tests/test_post_audit_shared.py
+--- /dev/null
++++ b/tests/test_post_audit_shared.py
+@@ -0,0 +1,87 @@
++"""Verify Shared v2 production serialization without a learner or simulator."""
++from types import SimpleNamespace
++
++from gymnasium import spaces
++import numpy as np
++import pytest
++
++from cardx.experience.bank import ExperienceBank
++from cardx.experience import checkpoint_ext as shared
++from cardx.experience.relabel import RelabelCache, event_aware_reference_spec
++from cardx.experience.sb3_adapter import SharedReplayBuffer
++from cardx.recording import checkpoint_link, publish_checkpoint
++from cardx.transitions import SCHEMA, open_recorder
++from test_post_audit_scout import _bundle
++
++
++ENV = "crowdnav-h10-obs116-act2"
++
++
++def _bank(pre, unsafe):
++    return ExperienceBank.from_arrays(
++        bank_id="bank", replicate_id="rep", partition="training", env_contract=ENV,
++        pre_obs=pre, next_obs=pre, actions=np.zeros((1, 2), np.float32),
++        terminated=np.array([False]), truncated=np.array([False]), timeout=np.array([False]),
++        success=np.array([False]), sim_collision=np.array([unsafe]), geometric_overlap=np.array([False]),
++        minimum_clearance=np.array([1.0]),
++    )
++
++
++def _buffer(bank, cache):
++    return SharedReplayBuffer(
++        4, spaces.Box(-10, 10, (116,), np.float32), spaces.Box(-1, 1, (2,), np.float32), device="cpu",
++        shared_bank=bank, shared_ratio=.5, relabel_cache=cache, allowed_replicate_ids=["rep"],
++    )
++
++
++def test_bank_is_immutable_and_event_fact_identity_drives_cutoff():
++    pre = np.zeros((2, 116), np.float32)
++    safe, unsafe = _bank(pre[:1], False), _bank(pre[:1], True)
++    pre[0, 0] = 50
++    assert safe.pre_obs[0, 0] == 0
++    with pytest.raises(ValueError):
++        unsafe.pre_obs.setflags(write=True)
++    assert safe.identity.content_digest != unsafe.identity.content_digest
++    for bank, expected in ((safe, 0), (unsafe, -20)):
++        cache = RelabelCache(event_aware_reference_spec())
++        assert cache.label_batch(bank, np.array([0])).item() == expected
++
++
++def test_shared_production_link_binds_payload_cache_reward_and_donor(tmp_path, monkeypatch):
++    from cardx import recording
++
++    spec = event_aware_reference_spec()
++    bank = _bank(np.zeros((1, 116), np.float32), True)
++    cache = RelabelCache(spec)
++    cache.label_batch(bank, np.array([0]))
++    buffer = _buffer(bank, cache)
++    identity = {"reward_sha256": spec.source_sha256}
++    cursor_row = {k: np.zeros(shape, dtype=dtype) for k, (dtype, shape) in SCHEMA.items()}
++    monkeypatch.setattr(recording, "save_checkpoint", lambda model, directory, identity: _bundle(
++        directory, model.num_timesteps, identity,
++    ))
++    model = SimpleNamespace(num_timesteps=1, replay_buffer=buffer)
++    with open_recorder(tmp_path / "transitions", identity, shard_size=1) as recorder:
++        recorder.append(**{**cursor_row, "training_step": 1})
++        first = publish_checkpoint(model, tmp_path, identity, recorder)
++    _, cursor = checkpoint_link(tmp_path)
++    meta = shared.verify_shared_checkpoint(first, identity=identity)
++    assert meta["cursor"] == cursor and meta["reward_abi"] == spec.reward_abi
++    second = _buffer(bank, RelabelCache(spec))
++    monkeypatch.setattr(shared, "restore_checkpoint", lambda *_: SimpleNamespace(replay_buffer=second))
++    assert shared.restore_shared_checkpoint(first, None, identity, bank=bank, reward_spec=spec).replay_buffer is second
++    assert second.relabel_cache.export_state() == cache.export_state()
++
++    def forbid_restore(*args):
++        pytest.fail("Changed donor or bundle must be rejected before simulator restoration")
++    monkeypatch.setattr(shared, "restore_checkpoint", forbid_restore)
++    with pytest.raises(ValueError, match="donor or reward"):
++        shared.restore_shared_checkpoint(first, None, identity, bank=_bank(
++            np.zeros((1, 116), np.float32), False,
++        ), reward_spec=spec)
++    wrong = tmp_path / "checkpoints" / "other"
++    _bundle(wrong, 2, identity)
++    for name in (shared.COMPLETE_NAME, shared.SIDECAR_NAME, f"{shared.SIDECAR_NAME}.sha256"):
++        (wrong / name).write_bytes((first / name).read_bytes())
++    with pytest.raises(ValueError, match="digest"):
++        shared.restore_shared_checkpoint(wrong, None, identity, bank=bank, reward_spec=spec)
+diff --git a/tests/test_shared_experience.py b/tests/test_shared_experience.py
+--- a/tests/test_shared_experience.py
++++ b/tests/test_shared_experience.py
+@@ -315,7 +315,9 @@
+ def test_18_checkpoint_interrupt_exact_continuation(tmp_path):
+     gym = pytest.importorskip("gymnasium")
+     from stable_baselines3 import SAC
+-    from cardx.checkpoint import save_checkpoint, restore_checkpoint, resolve_identity
++    from cardx.checkpoint import SCHEMA_VERSION
++    from cardx.files import file_sha256
++    from cardx.transitions import write_json
+     # Use FlatEnv + SharedReplayBuffer sidecar without CrowdNav reconstruction.
+     class FlatEnv(gym.Env):
+         metadata = {"render_modes": []}
+@@ -346,7 +348,14 @@
+     # Sidecar-only continuation for adapter RNG/cache (pilot CrowdNav checkpoint path unchanged).
+     ckpt = tmp_path / "ckpt"
+     ckpt.mkdir()
+-    (ckpt / "checkpoint.json").write_text('{"version": 2}\n', encoding="utf-8")
++    files = {}
++    for name in ("model.zip", "replay.pkl.gz", "state.pkl"):
++        (ckpt / name).write_bytes(name.encode())
++        files[name] = file_sha256(ckpt / name)
++    write_json(ckpt / "checkpoint.json", {
++        "version": SCHEMA_VERSION, "training_steps": model.num_timesteps,
++        "identity": {"reward_sha256": cache.reward_sha256}, "files": files,
++    })
+     publish_shared_sidecar(ckpt, buf)
+     # Mutate then restore
+     buf.sample(16)

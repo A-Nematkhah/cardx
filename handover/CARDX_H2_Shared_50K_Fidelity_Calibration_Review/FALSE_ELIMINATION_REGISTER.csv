@@ -1,0 +1,11 @@
+fidelity,candidate_id,kind
+100000,R_C,false_early_elimination
+100000,R_E,false_early_elimination
+150000,R_A,false_early_elimination
+150000,R_B,false_early_elimination
+150000,R_E,false_early_elimination
+200000,R_A,false_early_elimination
+200000,R_B,false_early_elimination
+250000,R_A,false_early_elimination
+250000,R_B,false_early_elimination
+250000,R_E,false_early_elimination

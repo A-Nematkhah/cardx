@@ -1,0 +1,26 @@
+{
+  "attempt_id": "s2-continue-0003",
+  "until": 128,
+  "resume": true,
+  "wall_seconds": 8.591335099999924,
+  "cpu_seconds": 8.203125,
+  "used": {
+    "train_probe": 16,
+    "development": 0,
+    "reconstruction": 23
+  },
+  "committed": {
+    "train_probe": 16,
+    "development": 0,
+    "reconstruction": 23
+  },
+  "updates_completed": 16,
+  "resources_end": {
+    "available_ram_bytes": 2032234496,
+    "working_set_bytes": 2167005184,
+    "peak_working_set_bytes": 2589413376,
+    "process_tree_rss_bytes": 2167005184
+  },
+  "snapshot_path": "D:/Thesis/Implementation/cardx/handover/phase_h1_runtime/evidence/s2_interrupted/final_snapshot.json",
+  "pid": 18836
+}

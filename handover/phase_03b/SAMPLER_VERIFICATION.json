@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "ratio_0_5_plan": {
+    "batch": 256,
+    "n_own": 128,
+    "n_shared": 128
+  },
+  "smoke_arm_B": {
+    "configured": 0.5,
+    "actual_shared_ratio": 0.5,
+    "shared_samples": 19968,
+    "own_samples": 19968,
+    "gradient_batches_with_shared": 156
+  },
+  "reproducibility_test": "test_10_sampling_reproducibility"
+}

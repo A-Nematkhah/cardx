@@ -10,6 +10,7 @@ import numpy as np
 
 from cardx.event_reward import (
     CANDIDATE_B_REWARD_ID,
+    CANDIDATE_C_REWARD_ID,
     EVENT_AWARE_REWARD_IDS,
     REWARD_ABI,
     REFERENCE_REWARD_ID,
@@ -50,7 +51,9 @@ class RewardSpec:
                 f"Reward {self.reward_id!r} is not relabelable from isolated flat transitions"
             )
         if self.reward_abi == REWARD_ABI:
-            if self.reward_id not in EVENT_AWARE_REWARD_IDS:
+            from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
+
+            if self.reward_id not in (EVENT_AWARE_REWARD_IDS | INDEPENDENT_PANEL_REWARD_IDS):
                 raise RelabelError(f"Unsupported event-aware reward_id: {self.reward_id}")
             return
         if "compute_dense_reward" not in self.source:
@@ -104,6 +107,140 @@ def event_aware_candidate_b_spec() -> RewardSpec:
         notes="Not PBRS; not a safety guarantee; clearance coeff is a research proposal",
         reward_abi=REWARD_ABI,
     )
+
+
+def event_aware_candidate_c_spec() -> RewardSpec:
+    """Reward C: fixed-task + progress + quadratic clearance + stall under event_aware_v1."""
+    _ = event_aware_reward_identity(CANDIDATE_C_REWARD_ID)
+    return RewardSpec(
+        reward_id=CANDIDATE_C_REWARD_ID,
+        source="# EVENT_AWARE_V1 — fixed_task_v0 + progress_clip025 + quadclear03 + stall005_v0\n",
+        family="event_aware_fixed_task",
+        relabelable=True,
+        required_fields=(
+            "pre_obs", "action", "next_obs",
+            "success", "sim_collision", "geometric_overlap",
+            "timeout", "terminated", "truncated", "minimum_clearance",
+        ),
+        notes=(
+            "Adapted from catalog hist_llm_r60369b51; geometric archive terminals excluded; "
+            "not PBRS; not a safety guarantee; coefficients are research proposals"
+        ),
+        reward_abi=REWARD_ABI,
+    )
+
+
+def event_aware_candidate_e_spec() -> RewardSpec:
+    """Reward E: fixed-task + progress + clearance@0.5 + velocity align under event_aware_v1."""
+    from cardx.event_reward import CANDIDATE_E_REWARD_ID
+
+    _ = event_aware_reward_identity(CANDIDATE_E_REWARD_ID)
+    return RewardSpec(
+        reward_id=CANDIDATE_E_REWARD_ID,
+        source="# EVENT_AWARE_V1 — fixed_task_v0 + progress_clip025 + clear05 + velalign01_v0\n",
+        family="event_aware_fixed_task",
+        relabelable=True,
+        required_fields=(
+            "pre_obs", "action", "next_obs",
+            "success", "sim_collision", "geometric_overlap",
+            "timeout", "terminated", "truncated", "minimum_clearance",
+        ),
+        notes=(
+            "Adapted from catalog hist_llm_r27011545; geometric early terminals excluded; "
+            "progress uses CARD-X clip025; not PBRS; not a safety guarantee"
+        ),
+        reward_abi=REWARD_ABI,
+    )
+
+
+def _independent_panel_spec(reward_id: str, source_line: str, notes: str) -> RewardSpec:
+    from cardx.independent_panel_rewards import CATALOG_LINEAGE
+
+    _ = event_aware_reward_identity(reward_id)
+    lineage = CATALOG_LINEAGE[reward_id]
+    return RewardSpec(
+        reward_id=reward_id,
+        source=source_line,
+        family=f"event_aware_independent_panel:{lineage['family']}",
+        relabelable=True,
+        required_fields=(
+            "pre_obs", "action", "next_obs",
+            "success", "sim_collision", "geometric_overlap",
+            "timeout", "terminated", "truncated", "minimum_clearance",
+        ),
+        notes=notes,
+        reward_abi=REWARD_ABI,
+    )
+
+
+def event_aware_iv_a_spec() -> RewardSpec:
+    from cardx.independent_panel_rewards import IV_A_REWARD_ID
+
+    return _independent_panel_spec(
+        IV_A_REWARD_ID,
+        "# EVENT_AWARE_V1 — IV_A ctrl_dense_progress adapted (fixed_task + unclipped progress)\n",
+        "Adapted from catalog ctrl_dense_progress; missing-pre_obs zero removed (reject); not PBRS",
+    )
+
+
+def event_aware_iv_b_spec() -> RewardSpec:
+    from cardx.independent_panel_rewards import IV_B_REWARD_ID
+
+    return _independent_panel_spec(
+        IV_B_REWARD_ID,
+        "# EVENT_AWARE_V1 — IV_B ctrl_goal_oriented adapted (fixed_task + distance shaping)\n",
+        "Adapted from catalog ctrl_goal_oriented; geometric +10 success removed; not PBRS",
+    )
+
+
+def event_aware_iv_c_spec() -> RewardSpec:
+    from cardx.independent_panel_rewards import IV_C_REWARD_ID
+
+    return _independent_panel_spec(
+        IV_C_REWARD_ID,
+        "# EVENT_AWARE_V1 — IV_C ctrl_safety_oriented adapted (fixed_task + discomfort hinge)\n",
+        "Adapted from catalog ctrl_safety_oriented; archived clear<0/-20 removed; not PBRS",
+    )
+
+
+def event_aware_iv_d_spec() -> RewardSpec:
+    from cardx.independent_panel_rewards import IV_D_REWARD_ID
+
+    return _independent_panel_spec(
+        IV_D_REWARD_ID,
+        "# EVENT_AWARE_V1 — IV_D hist_llm_r94a8d024 adapted (fixed_task + progress/clear/stall)\n",
+        "Adapted from catalog hist_llm_r94a8d024; archived geometric +/- terminals removed; not PBRS",
+    )
+
+
+def event_aware_spec_for(reward_id: str) -> RewardSpec:
+    """Resolve RewardSpec for any supported event_aware_v1 reward_id."""
+    from cardx.event_reward import (
+        CANDIDATE_B_REWARD_ID,
+        CANDIDATE_C_REWARD_ID,
+        CANDIDATE_E_REWARD_ID,
+        REFERENCE_REWARD_ID,
+    )
+    from cardx.independent_panel_rewards import (
+        IV_A_REWARD_ID,
+        IV_B_REWARD_ID,
+        IV_C_REWARD_ID,
+        IV_D_REWARD_ID,
+    )
+
+    mapping = {
+        REFERENCE_REWARD_ID: event_aware_reference_spec,
+        CANDIDATE_B_REWARD_ID: event_aware_candidate_b_spec,
+        CANDIDATE_C_REWARD_ID: event_aware_candidate_c_spec,
+        CANDIDATE_E_REWARD_ID: event_aware_candidate_e_spec,
+        IV_A_REWARD_ID: event_aware_iv_a_spec,
+        IV_B_REWARD_ID: event_aware_iv_b_spec,
+        IV_C_REWARD_ID: event_aware_iv_c_spec,
+        IV_D_REWARD_ID: event_aware_iv_d_spec,
+    }
+    if reward_id not in mapping:
+        raise ValueError(f"Unsupported event_aware reward_id for RewardSpec: {reward_id}")
+    return mapping[reward_id]()
 
 
 class RelabelCache:

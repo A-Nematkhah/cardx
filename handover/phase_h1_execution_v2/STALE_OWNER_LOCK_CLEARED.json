@@ -1,0 +1,16 @@
+{
+  "status": "STALE_OWNER_LOCK_CLEARED",
+  "cleared_at": "2026-12-12T20:05:10.113135+03:30",
+  "previous_lock": {
+    "pid": 22788,
+    "started_at": "2026-12-12T00:44:27.898652+03:30"
+  },
+  "pid_alive": true,
+  "pid_identity": "\"conhost.exe\",\"22788\",\"Console\",\"2\",\"1,036 K\"",
+  "reason": "Original Block2 supervisor dead (stale HEARTBEAT wait_control; worker dead). Lock PID was recycled to an unrelated conhost.exe; clearing so a new supervise_h1_block2_detached.py can acquire ownership and resume Control.",
+  "evidence_preserved": [
+    "runs/h1/matched-v2/attempt-control",
+    "runs/h1/matched-v2/attempt-treatment/result.json",
+    "handover/phase_h1_execution_v2"
+  ]
+}

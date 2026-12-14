@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T10:50:19.706174+03:30",
+  "status": "INCOMPLETE_ENGINEERING_DEFECT",
+  "acceptance_boundary": "WAIT_AT_RQ2_SCIENTIFIC_REVIEW_BOUNDARY",
+  "decision": "NO_GO_SCIENTIFIC_SCOUT_INCOMPLETE",
+  "reason": "Windows PermissionError (WinError 5) during atomic manifest replace at ~30k steps; no verified checkpoint published; cannot exact-resume; remaining train budget 270k < 300k required for authorized fresh restart; automatic budget increase forbidden",
+  "reward_sha256_verified": true,
+  "seed": 13,
+  "attempted_train_probe": 30000,
+  "remaining_train_probe": 270000,
+  "checkpoints_completed": [],
+  "promising_screen": {
+    "pass": false,
+    "reason": "no evaluation checkpoints completed"
+  },
+  "partial_archive": {
+    "archive_head_step": 30000,
+    "n_transitions": 30000,
+    "success_transitions": 5,
+    "unsafe_transitions": 349,
+    "native_collision_transitions": 174,
+    "geometric_overlap_transitions": 322,
+    "sac_reward_mean": -0.20701655745506287,
+    "sac_reward_sum": -6210.49658203125
+  },
+  "mitigation_landed": "cardx.files.atomic_output now retries WinError 5 replace",
+  "scientific_claims": {
+    "reward_superiority": "NOT_CLAIMED",
+    "h1": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "restart_policy": "Do not auto-restart; requires new explicit authorization if re-run desired"
+}

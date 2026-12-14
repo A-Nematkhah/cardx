@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-12T20:27:13.390882+03:30",
+  "files": [
+    {
+      "path": "H1_BLOCK2_REPORT_FA.md",
+      "sha256": "615a5343bbd7bac49f3744cdc349ff0ae9b38a68eb9ed5553532b757da3a5e94"
+    },
+    {
+      "path": "H1_BLOCK2_PROTOCOL_FREEZE.json",
+      "sha256": "c901ee22480cf87154a1d6b9a9d488c899a34703a3d6166686f9b8db897f12a2"
+    },
+    {
+      "path": "H1_BLOCK2_VERIFICATION.json",
+      "sha256": "469eaae9fa8c14561d843152e74390e88a2d57fabf07a5ee561e574e99b2f8f4"
+    },
+    {
+      "path": "H1_BLOCK2_EPISODE_RESULTS.csv",
+      "sha256": "3517c53a69f36dc9ece9e6a620680dc8a8168f7991b95562bd2bf11286f484a3"
+    },
+    {
+      "path": "H1_BLOCK2_LEARNING_CURVES.csv",
+      "sha256": "6b70148edcee76373b006a470f6925c6c4daa9edc7bf648db5e4effdce362939"
+    },
+    {
+      "path": "H1_BLOCK2_CHECKPOINT_COST_PROFILE.csv",
+      "sha256": "9bb7521145ccd0a34ff46e727aaca9ec7bb7a8625370189bb977c0bd1a356a8e"
+    },
+    {
+      "path": "H1_BLOCK2_COST_TO_QUALITY.csv",
+      "sha256": "3e34e94c0cefbde9d92212d3c45cf61958f1d3adfc80f209aa9e6c6e982adf71"
+    },
+    {
+      "path": "H1_BLOCK2_PHYSICAL_ACCOUNTING.json",
+      "sha256": "a2b831387d7fe6c2fdd58c23eca5f95e6bbd35c43f4a12563e9cce2e894cc242"
+    },
+    {
+      "path": "H1_TWO_BLOCK_COMPARISON.md",
+      "sha256": "205cad1326805098ca6ae0b074416a2b64efaae0c2268caf96bd408a500e5b87"
+    },
+    {
+      "path": "H1_DONOR_INCLUSIVE_COST_ANALYSIS.md",
+      "sha256": "fc780ae08b4e3cf4768b857090e3d4e718ba5c17c10635588e9e486e6e7f0552"
+    },
+    {
+      "path": "AUTHORIZATION_RECEIPTS.json",
+      "sha256": "c99b7d062cdd26c4edac0f1b843c0cdb6ceb0fa4e4556bee29caa2e02ae9aa23"
+    },
+    {
+      "path": "AUTHORIZATION_CONTROL.json",
+      "sha256": "fc23a19b36cda1d5136c91ae12bbf9e28f94450640f55cf7c7fb3e276a49fae0"
+    },
+    {
+      "path": "AUTHORIZATION_TREATMENT.json",
+      "sha256": "009d4681923cbf68ac5f5857f32778f9ddbf0fd1d77db0ae5ab2466f5092b082"
+    },
+    {
+      "path": "CHECKPOINT_INDEX.json",
+      "sha256": "2a176d06ba02bff55d423654c31604e0456571bed8b9df42139c8ab6d4cb693f"
+    },
+    {
+      "path": "NEXT_RESEARCH_DECISION.md",
+      "sha256": "7da18718bd6a824aea604b5838ad67efe446355f567e75b92ef51d297998bc01"
+    },
+    {
+      "path": "HISTORICAL_PAUSE_PHYSICAL_UNCERTAINTY.json",
+      "sha256": "83d510e54042b2f6bf40e26c881f3ef42669d1d7a280d29959558be3a4134c65"
+    },
+    {
+      "path": "ACCOUNTING_PRODUCTION_PATH_VERIFICATION.json",
+      "sha256": "041658362d2d6a4f298b8f3584a9c968e8b578c2a21c16ce9efbf3fa41a80baf"
+    },
+    {
+      "path": "source/accounting_integrity.py",
+      "sha256": "a1ee1aa25d666b083bacf301711a0f7f0cbe2d801a015cba83df1ea56301184a"
+    },
+    {
+      "path": "source/test_h1_block2_production_accounting.py",
+      "sha256": "978cb960c2c263f03f80b705e4e44c1279305beb8fc436998015e0f8254084b9"
+    },
+    {
+      "path": "source/test_accounting_integrity.py",
+      "sha256": "04a4fca82b6bab1fbaf5812e62d9bed6075fbb9abe183f262577eb77fb56175d"
+    },
+    {
+      "path": "runs/control/result.json",
+      "sha256": "748c9785168b27fe03dc3c3d877ba3ee5d4dc5967ff0f5cafb53bbbec6088192"
+    },
+    {
+      "path": "runs/control/run.json",
+      "sha256": "30f807ad20ee55e2b05761afd1e3375d190c73fbb7da905beea66af6a3089d6e"
+    },
+    {
+      "path": "runs/control/physical_accounting.json",
+      "sha256": "5f64b9fd5c0cb05f3570d0d96224eeb5ca288ed31f65e6d7be7e29c31fee540b"
+    },
+    {
+      "path": "runs/control/checkpoint_cost_profile.jsonl",
+      "sha256": "01131504e5526460d4c6341482c47c39cb3babfd283508e6b784507d8a625cfe"
+    },
+    {
+      "path": "runs/control/init_fingerprint.json",
+      "sha256": "9c32bda8e1d4a7f423493e24a5e8cd6bc189367be159dd083b04811bbd2d267f"
+    },
+    {
+      "path": "runs/control/init_equality.json",
+      "sha256": "d1e4b2a9640bbd7dfb14c656cefbac178046c9426a5ed939eb38f30fd73745d7"
+    },
+    {
+      "path": "runs/control/evaluation/000000050000.json",
+      "sha256": "6b378df9f0c82ad594f60536dad4d82b0a728b8e84d392cbb40f7d7e5a3c5934"
+    },
+    {
+      "path": "runs/control/evaluation/000000100000.json",
+      "sha256": "a0c32df3dc9d45a4fb008e76de4459170e2474530ffe0db413af0523bc7e1e22"
+    },
+    {
+      "path": "runs/control/evaluation/000000150000.json",
+      "sha256": "5688cd51399eb661b5777970f12059dedbddea1b86004c4fe0c8eb033a446544"
+    },
+    {
+      "path": "runs/control/evaluation/000000200000.json",
+      "sha256": "61be65040d85184ac4be3f7a203747a94ed5b0b3b2b083adde3e48b781c8afb9"
+    },
+    {
+      "path": "runs/control/evaluation/000000250000.json",
+      "sha256": "a746fa993fb2f888a6a793d16e44d1cef42720e7b7a97a75f9135a35ac885765"
+    },
+    {
+      "path": "runs/control/evaluation/000000300000.json",
+      "sha256": "2a021e9294782f1b9b7549f42df0dff67aa39bd51e32985855a57e7deda560f0"
+    },
+    {
+      "path": "runs/treatment/result.json",
+      "sha256": "1c51932bec03f20d5b300d6183101cf342f13bb456560e1a327bb6c095345eae"
+    },
+    {
+      "path": "runs/treatment/run.json",
+      "sha256": "c99fbab881d248c17fb050ad3260db6028d6587079ddc67546dc4456905ce5c1"
+    },
+    {
+      "path": "runs/treatment/physical_accounting.json",
+      "sha256": "894603047409b1e9fa4ccb39e7512b33372ec543385e9766252253c11a54e4a0"
+    },
+    {
+      "path": "runs/treatment/donor_bank_receipt.json",
+      "sha256": "b951092ab666a1b3b20d5a2d457c29f8948a4bfc7b5c4a49e3574bcf010bdb76"
+    },
+    {
+      "path": "runs/treatment/checkpoint_cost_profile.jsonl",
+      "sha256": "3c94c5d0edb50aa4d7dc2d67af698d28338cbe81e1586765b214578aeb85a369"
+    },
+    {
+      "path": "runs/treatment/init_fingerprint.json",
+      "sha256": "3c670ede1d02fb9bd69b79f41c3e42e36af824947e8036251752d9f83c223a64"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000050000.json",
+      "sha256": "419d1bff0666d639925218b43f002020b896dafd8bc88c27053a33e06cda8d02"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000100000.json",
+      "sha256": "6a71a818375cdaea35f280141855e591416445128b5c544495df65634dada0d2"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000150000.json",
+      "sha256": "77b8850a5c052f636a13d0bfb8714de73092f3dfc7f8fd3538c0659792c96bfe"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000200000.json",
+      "sha256": "2972885fd6c291d172b1155abe98cde9662d813534ba8b17fa134037641ad827"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000250000.json",
+      "sha256": "65449e1274cdad34a1b4a58e670bcb721533dae644b6a158c13ec8f1ab3c546d"
+    },
+    {
+      "path": "runs/treatment/evaluation/000000300000.json",
+      "sha256": "6c3ff04571df8253a51e873c7fc8a7f339b7ba87034f840dd46c7cabe0b8d184"
+    }
+  ]
+}

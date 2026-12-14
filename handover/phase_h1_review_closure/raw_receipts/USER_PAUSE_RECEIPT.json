@@ -1,0 +1,42 @@
+{
+  "status": "USER_PAUSE_SETTLED_FOR_RESUME",
+  "paused_at": "2026-12-11T17:20:00.550310+03:30",
+  "reason": "user requested stop to continue later",
+  "control": {
+    "status": "complete",
+    "result": "runs/h1/matched-v1/attempt-control/result.json"
+  },
+  "treatment": {
+    "status": "paused",
+    "attempt_id": "attempt-treatment-0001",
+    "verified_cursor_step": 40000,
+    "checkpoint_link": "runs/h1/matched-v1/attempt-treatment/checkpoint_link.json",
+    "output": "runs/h1/matched-v1/attempt-treatment",
+    "authorization": "handover/phase_h1_execution_v1/AUTHORIZATION_TREATMENT.json",
+    "remaining_after_settle": {
+      "train_probe": 260000,
+      "development": 24000,
+      "reconstruction": 2000
+    },
+    "wall_seconds_recorded": 967.105228
+  },
+  "processes_stopped": {
+    "worker": {
+      "pid": 16428,
+      "terminate_ok": true,
+      "alive_after": false
+    },
+    "supervisor": {
+      "pid": 7304,
+      "terminate_ok": true,
+      "alive_after": false
+    }
+  },
+  "resume_command": "python -B -u scripts/run_h1_matched_arm.py --authorization handover/phase_h1_execution_v1/AUTHORIZATION_TREATMENT.json --resume",
+  "after_treatment_complete": "Re-run packaging via scripts/supervise_h1_detached.py only if Control result exists and Treatment result.json is written; or invoke package path after Treatment finishes.",
+  "do_not": [
+    "Do not start a fresh Treatment attempt",
+    "Do not reuse failed v0 seals",
+    "Do not delete runs/h1/matched-v1/attempt-treatment"
+  ]
+}

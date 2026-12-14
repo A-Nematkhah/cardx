@@ -1,0 +1,175 @@
+{
+  "phase": "2A.2",
+  "seed": 2,
+  "from_scratch": true,
+  "status": "completed_horizon",
+  "completed_training_steps": 100000,
+  "target_training_steps": 100000,
+  "stop_reason": null,
+  "eval_boundaries_completed": [
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "learning_curve_rows": [
+    {
+      "training_steps": 10000,
+      "episodes": 20,
+      "success_rate": 0.0,
+      "native_collision_rate": 0.75,
+      "timeout_rate": 0.25,
+      "unsafe_event_rate": 0.75,
+      "clean_success_rate": 0.0,
+      "geometric_overlap_episode_rate": 0.75,
+      "mean_minimum_clearance_m": 0.12650255720558498,
+      "mean_discomfort_seconds": 0.7125,
+      "mean_normalized_goal_progress": 0.16057145087128238,
+      "mean_navigation_seconds_success_only": null,
+      "mean_path_efficiency_success_only": null,
+      "environment_steps": 1710,
+      "rollout_seconds": 6.083405800018227,
+      "wall_seconds": 6.163402200007113,
+      "checkpoint_step": 10000,
+      "evaluation_mode": "policy_only"
+    },
+    {
+      "training_steps": 25000,
+      "episodes": 20,
+      "success_rate": 0.1,
+      "native_collision_rate": 0.45,
+      "timeout_rate": 0.45,
+      "unsafe_event_rate": 0.45,
+      "clean_success_rate": 0.1,
+      "geometric_overlap_episode_rate": 0.45,
+      "mean_minimum_clearance_m": 0.2589903021641549,
+      "mean_discomfort_seconds": 0.6625,
+      "mean_normalized_goal_progress": 0.45770003184998964,
+      "mean_navigation_seconds_success_only": 20.375,
+      "mean_path_efficiency_success_only": 0.642278748986036,
+      "environment_steps": 2446,
+      "rollout_seconds": 8.769639500009362,
+      "wall_seconds": 8.860081099992385,
+      "checkpoint_step": 25000,
+      "evaluation_mode": "policy_only"
+    },
+    {
+      "training_steps": 50000,
+      "episodes": 20,
+      "success_rate": 0.15,
+      "native_collision_rate": 0.5,
+      "timeout_rate": 0.35,
+      "unsafe_event_rate": 0.5,
+      "clean_success_rate": 0.15,
+      "geometric_overlap_episode_rate": 0.5,
+      "mean_minimum_clearance_m": 0.17223347952882645,
+      "mean_discomfort_seconds": 0.525,
+      "mean_normalized_goal_progress": 0.5618380726926474,
+      "mean_navigation_seconds_success_only": 32.916666666666664,
+      "mean_path_efficiency_success_only": 0.34907738090640694,
+      "environment_steps": 2534,
+      "rollout_seconds": 8.657839099992998,
+      "wall_seconds": 8.770658900000853,
+      "checkpoint_step": 50000,
+      "evaluation_mode": "policy_only"
+    },
+    {
+      "training_steps": 100000,
+      "episodes": 20,
+      "success_rate": 0.3,
+      "native_collision_rate": 0.5,
+      "timeout_rate": 0.2,
+      "unsafe_event_rate": 0.5,
+      "clean_success_rate": 0.3,
+      "geometric_overlap_episode_rate": 0.5,
+      "mean_minimum_clearance_m": 0.14031480288654521,
+      "mean_discomfort_seconds": 0.5375,
+      "mean_normalized_goal_progress": 0.6294481118368009,
+      "mean_navigation_seconds_success_only": 37.583333333333336,
+      "mean_path_efficiency_success_only": 0.38842349967630846,
+      "environment_steps": 2125,
+      "rollout_seconds": 6.9601965000038035,
+      "wall_seconds": 7.024754100013524,
+      "checkpoint_step": 100000,
+      "evaluation_mode": "policy_only"
+    }
+  ],
+  "budget_snapshot": {
+    "attempted": {
+      "train_probe": 100000,
+      "development": 8815,
+      "reconstruction": 244
+    },
+    "committed": {
+      "train_probe": 100000,
+      "development": 8815,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 0,
+      "development": 7185,
+      "reconstruction": 1756
+    },
+    "settlements": {
+      "P02A2-native-seed2-01": {
+        "attempt_id": "P02A2-native-seed2-01",
+        "checkpoint_seconds": 51.121480600035284,
+        "committed": {
+          "development": 8815,
+          "reconstruction": 0,
+          "train_probe": 100000
+        },
+        "cpu_seconds": 1874.828125,
+        "kind": "settle",
+        "peak_working_set_bytes": 2634117120,
+        "reset_calls": 1027,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 99900,
+        "updates_started": 99900,
+        "used": {
+          "development": 8815,
+          "reconstruction": 244,
+          "train_probe": 100000
+        },
+        "wall_seconds": 1886.2106956000207
+      }
+    }
+  },
+  "host_final": {
+    "available_ram_bytes": 6669754368,
+    "working_set_bytes": 304582656,
+    "peak_working_set_bytes": 2634117120,
+    "free_disk_bytes": 58752262144,
+    "total_disk_bytes": 807821897728,
+    "run_bytes": 93963857,
+    "phase02_bytes": 117358893
+  },
+  "active_wall_seconds": 1886.2485930999974,
+  "wall_limit_seconds": 6000,
+  "resume_operations": 3,
+  "checkpoint_publications": 20,
+  "process_restarts": 1,
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "identity": {
+    "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+    "configuration_sha256": "3c524416da6558890d08d7268bf5f14ac645442e20c62877f0df849cdb68679a",
+    "scenario_manifest_sha256": "127ff7072228c8ca25c9666e0544fe3023efdb7abca8e94063b991c7dff4c7f8",
+    "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cpu",
+      "numpy": "1.26.4",
+      "torch": "2.11.0",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    }
+  }
+}

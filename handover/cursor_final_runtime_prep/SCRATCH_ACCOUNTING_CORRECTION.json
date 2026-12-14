@@ -1,0 +1,33 @@
+{
+  "defect_id": "SCOUT_SCRATCH_ROOT_CHARGE",
+  "status": "CORRECTED",
+  "corrected_at": "2026-12-09T12:41:11+03:30",
+  "symptom": "Fresh RQ-2 ScoutGuard measured recursive bytes under repository ROOT, charging historical experiments, datasets, venvs and docs against the new attempt scratch ceiling.",
+  "root_cause": "scripts/run_rq2_300k_scout.py passed ROOT when admission.resume was false; ScoutGuard used the same path for both free-space and scratch.",
+  "correction": {
+    "src/cardx/scout.py": [
+      "experiment_scratch_bytes(path): zero when the authorized experiment directory does not exist; otherwise _disk_bytes of that tree only",
+      "volume_path_for_free_space(path): nearest existing ancestor for shutil.disk_usage only",
+      "ScoutGuard always scopes scratch to the experiment path"
+    ],
+    "scripts/run_rq2_300k_scout.py": [
+      "Always construct ScoutGuard(root, limits) for both fresh and resume paths"
+    ],
+    "tests/test_post_audit_scout.py": [
+      "test_fresh_experiment_scratch_ignores_large_unrelated_parent"
+    ]
+  },
+  "limits_unchanged": {
+    "min_free_bytes": "unchanged",
+    "publication_reserve_bytes": "unchanged",
+    "max_scratch_bytes": "unchanged experiment-specific ceiling",
+    "admission_fail_closed": true
+  },
+  "post_correction_hashes": {
+    "src/cardx/scout.py": "f148b8df906e719130a5aa4a5428185d680cbaca7ee062e6802f95aa3c2decb7",
+    "scripts/run_rq2_300k_scout.py": "dcad42cbba2f5a6aacf741bd21ad6752f87cc7c9df388241126ea5054256f252"
+  },
+  "invalidates": [
+    "handover/codex_post_audit_integration/RQ2_PROPOSAL_IDENTITY.json runner_sha256 and any bound runtime_source digest that included the pre-correction scout/runner"
+  ]
+}

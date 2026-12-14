@@ -1,0 +1,189 @@
+{
+  "authorized": true,
+  "status": "AUTHORIZED_SCIENTIFIC_INDEPENDENT_VALIDATION",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "execution_mode": "LIVE_SMOKE",
+  "live_execution_enabled": true,
+  "require_immutable_digest": true,
+  "authorization_id": "h2-independent-validation-researcher-2026-12-14",
+  "attempt_id": "iv-001",
+  "experiment_id": "h2-independent-validation-v1",
+  "classification": "H2_INDEPENDENT_VALIDATION_SCIENTIFIC",
+  "researcher_authorization_scope": "H2_INDEPENDENT_VALIDATION_SCIENTIFIC_CAMPAIGN",
+  "researcher_decision": "Authorized Independent H2 Validation Campaign 2026-12-14",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "recharge_historical_acquisition": false
+  },
+  "interaction_limits": {
+    "train_probe": 1320000,
+    "development": 160000,
+    "reconstruction": 16000
+  },
+  "attempted_gradient_updates_ceiling": 1320000,
+  "total_all_role_interactions": 1496000,
+  "wall_ceiling_seconds": 86400,
+  "cpu_ceiling_seconds": 55000,
+  "peak_process_tree_ram_bytes": 8589934592,
+  "min_available_ram_bytes": 3221225472,
+  "min_free_disk_bytes": 50000000000,
+  "max_failed_train_attempts": 24,
+  "recovery_every": 10000,
+  "candidate_configs": {
+    "IV_A": {
+      "config": {
+        "seed": 8314201,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 8314500,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "outer_replicate_id": "h2-iv-outer-v1",
+        "member_id": "h2-iv-outer-v1",
+        "development_panel_id": "h2-iv-dev",
+        "network_seed": 8314201,
+        "learner_seed": 8314202,
+        "train_env_seed": 8314203,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "horizon": 300000,
+      "reward_id": "event_aware_v1__iv_a_ctrl_dense_progress_v0",
+      "reward_sha256": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+      "fingerprint_steps": [
+        50000,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "recovery_every": 10000,
+      "execution_id": "IV"
+    },
+    "IV_B": {
+      "config": {
+        "seed": 8314201,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 8314500,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "outer_replicate_id": "h2-iv-outer-v1",
+        "member_id": "h2-iv-outer-v1",
+        "development_panel_id": "h2-iv-dev",
+        "network_seed": 8314201,
+        "learner_seed": 8314202,
+        "train_env_seed": 8314203,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "horizon": 300000,
+      "reward_id": "event_aware_v1__iv_b_ctrl_goal_oriented_v0",
+      "reward_sha256": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+      "fingerprint_steps": [
+        50000,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "recovery_every": 10000,
+      "execution_id": "IV"
+    },
+    "IV_C": {
+      "config": {
+        "seed": 8314201,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 8314500,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "outer_replicate_id": "h2-iv-outer-v1",
+        "member_id": "h2-iv-outer-v1",
+        "development_panel_id": "h2-iv-dev",
+        "network_seed": 8314201,
+        "learner_seed": 8314202,
+        "train_env_seed": 8314203,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "horizon": 300000,
+      "reward_id": "event_aware_v1__iv_c_ctrl_safety_oriented_v0",
+      "reward_sha256": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+      "fingerprint_steps": [
+        50000,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "recovery_every": 10000,
+      "execution_id": "IV"
+    },
+    "IV_D": {
+      "config": {
+        "seed": 8314201,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 10000,
+        "threads": 1,
+        "validation_seed": 8314500,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "outer_replicate_id": "h2-iv-outer-v1",
+        "member_id": "h2-iv-outer-v1",
+        "development_panel_id": "h2-iv-dev",
+        "network_seed": 8314201,
+        "learner_seed": 8314202,
+        "train_env_seed": 8314203,
+        "train_start_case": 0,
+        "evaluation_authorized": true
+      },
+      "horizon": 300000,
+      "reward_id": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0",
+      "reward_sha256": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+      "fingerprint_steps": [
+        50000,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "recovery_every": 10000,
+      "execution_id": "IV"
+    }
+  },
+  "seeds": {
+    "network_seed": 8314201,
+    "learner_seed": 8314202,
+    "train_env_seed": 8314203,
+    "validation_seed": 8314500
+  },
+  "protocol_sha256": "1ee3e184e069cf8f2dc3346012b290124bbdf0e58207fe238489c8ba87f96ec5",
+  "preflight_resource_sha256": "4494dcb3cbfcfc6168314395aee7f023dd18a7b6b1f1d487a2387f6cd4bd25a3",
+  "budget_extension": "UNSUPPORTED"
+}

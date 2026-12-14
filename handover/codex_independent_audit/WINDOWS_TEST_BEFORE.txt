@@ -1,0 +1,95 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__ test_windows_replace_retries_transient_denial_preserving_previous[False] ___
+
+tmp_path = WindowsPath('D:/Thesis/Implementation/cardx/.t/audw0/test_windows_replace_retries_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D7FC5B3A00>
+permanent = False
+
+    @pytest.mark.parametrize("permanent", [False, True])
+    def test_windows_replace_retries_transient_denial_preserving_previous(tmp_path, monkeypatch, permanent):
+        dest = tmp_path / "manifest.json"
+        dest.write_bytes(b"previous")
+        replace = files.os.replace
+        calls = []
+    
+        def blocked(source, target):
+            assert Path(target).read_bytes() == b"previous"
+            assert Path(source).read_bytes() == b"new"
+            calls.append(source)
+            if permanent or len(calls) == 1:
+                denial = PermissionError(errno.EACCES, "file sharing conflict")
+                denial.winerror = 5
+                raise denial
+            replace(source, target)
+    
+        monkeypatch.setattr(files.os, "replace", blocked)
+        if permanent:
+            with pytest.raises(PermissionError):
+                files.atomic_write_bytes(dest, b"new")
+            assert dest.read_bytes() == b"previous"
+            assert 1 < len(calls) <= 6
+        else:
+>           files.atomic_write_bytes(dest, b"new")
+
+handover\codex_independent_audit\test_windows_publication.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+handover\codex_independent_audit\isolated\src\cardx\files.py:34: in atomic_write_bytes
+    with atomic_output(path) as stream:
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\contextlib.py:142: in __exit__
+    next(self.gen)
+handover\codex_independent_audit\isolated\src\cardx\files.py:28: in atomic_output
+    os.replace(temporary, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source = WindowsPath('D:/Thesis/Implementation/cardx/.t/audw0/test_windows_replace_retries_t0/.manifest.json.dqmrqbfe.tmp')
+target = WindowsPath('D:/Thesis/Implementation/cardx/.t/audw0/test_windows_replace_retries_t0/manifest.json')
+
+    def blocked(source, target):
+        assert Path(target).read_bytes() == b"previous"
+        assert Path(source).read_bytes() == b"new"
+        calls.append(source)
+        if permanent or len(calls) == 1:
+            denial = PermissionError(errno.EACCES, "file sharing conflict")
+            denial.winerror = 5
+>           raise denial
+E           PermissionError: [WinError 5] file sharing conflict
+
+handover\codex_independent_audit\test_windows_publication.py:23: PermissionError
+___ test_windows_replace_retries_transient_denial_preserving_previous[True] ___
+
+tmp_path = WindowsPath('D:/Thesis/Implementation/cardx/.t/audw0/test_windows_replace_retries_t1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D7FC78F850>
+permanent = True
+
+    @pytest.mark.parametrize("permanent", [False, True])
+    def test_windows_replace_retries_transient_denial_preserving_previous(tmp_path, monkeypatch, permanent):
+        dest = tmp_path / "manifest.json"
+        dest.write_bytes(b"previous")
+        replace = files.os.replace
+        calls = []
+    
+        def blocked(source, target):
+            assert Path(target).read_bytes() == b"previous"
+            assert Path(source).read_bytes() == b"new"
+            calls.append(source)
+            if permanent or len(calls) == 1:
+                denial = PermissionError(errno.EACCES, "file sharing conflict")
+                denial.winerror = 5
+                raise denial
+            replace(source, target)
+    
+        monkeypatch.setattr(files.os, "replace", blocked)
+        if permanent:
+            with pytest.raises(PermissionError):
+                files.atomic_write_bytes(dest, b"new")
+            assert dest.read_bytes() == b"previous"
+>           assert 1 < len(calls) <= 6
+E           AssertionError: assert 1 < 1
+E            +  where 1 = len([WindowsPath('D:/Thesis/Implementation/cardx/.t/audw0/test_windows_replace_retries_t1/.manifest.json.19n52074.tmp')])
+
+handover\codex_independent_audit\test_windows_publication.py:31: AssertionError
+=========================== short test summary info ===========================
+FAILED handover/codex_independent_audit/test_windows_publication.py::test_windows_replace_retries_transient_denial_preserving_previous[False]
+FAILED handover/codex_independent_audit/test_windows_publication.py::test_windows_replace_retries_transient_denial_preserving_previous[True]
+2 failed in 0.18s

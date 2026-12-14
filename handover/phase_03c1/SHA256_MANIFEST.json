@@ -1,0 +1,218 @@
+{
+  "configs/phase3c1-donor.json": {
+    "bytes": 193,
+    "sha256": "819b97596225a4cc21a0dde49f907539085f676989bb71a88ddc64a31afdb561"
+  },
+  "configs/phase3c1-goal.json": {
+    "bytes": 193,
+    "sha256": "92f2237ba37498a7cac6e4687f96a67e967379bcd7538efe4d00ae3d6b2ed25a"
+  },
+  "configs/phase3c1-safety.json": {
+    "bytes": 193,
+    "sha256": "9fc826cbdb10b03ac94bd773625544a41a93c34583866fe6d715d0b9b1ac362b"
+  },
+  "handover/phase_03c1/BANK_VALIDATION.json": {
+    "bytes": 170,
+    "sha256": "b81b301c66824477182edd905a8cc26af92f986717662dc0eb2a5a4528cc5ebc"
+  },
+  "handover/phase_03c1/BUDGET_EXTENSION_AUTHORIZATION.json": {
+    "bytes": 421,
+    "sha256": "4920a19154fddd005ce087792b9f27cb394c9b7d5cb8fb1b573c9511bf339bd0"
+  },
+  "handover/phase_03c1/CROSS_PROCESS_RECOVERY_VERIFICATION.json": {
+    "bytes": 411,
+    "sha256": "c4925b41d4191ed6345460f1449f1fc6d28f8637c5933b1ad0660a397b775373"
+  },
+  "handover/phase_03c1/DONOR_MANIFEST.json": {
+    "bytes": 3484,
+    "sha256": "d1ccf9d4bbb977dc8af221512631990ee44f144036350166eeca242e6f89a3b4"
+  },
+  "handover/phase_03c1/DONOR_RESOURCE_PROFILE.csv": {
+    "bytes": 177,
+    "sha256": "63f9201e031e834f127d8212e21724c1ea1410c26837f9a56fdc42c3c8c47e34"
+  },
+  "handover/phase_03c1/EPISODE_RESULTS.csv": {
+    "bytes": 46597,
+    "sha256": "5bd382e21d77c5d505d6e6ed5458df7bcc7aa4012f8bfb0a8e4444321e563d33"
+  },
+  "handover/phase_03c1/EXCLUDED_LARGE_ARTIFACTS.json": {
+    "bytes": 317,
+    "sha256": "b735917c076fac563d6710a3e85b349e508d0cf081bc3cc32470be5746a347d3"
+  },
+  "handover/phase_03c1/MATCHED_FRESH_COMPARISON.csv": {
+    "bytes": 557,
+    "sha256": "68bb058cd6e417051f1909a9d30933967d66fb2b7b54d885af8f7c897537cf14"
+  },
+  "handover/phase_03c1/NEGATIVE_TRANSFER_ANALYSIS.md": {
+    "bytes": 1221,
+    "sha256": "4431867b18bf35bc25c7c9c194b5719a896f7cc9d22b962eab81a820952e4b44"
+  },
+  "handover/phase_03c1/NEXT_EXPERIMENT_PROPOSAL.md": {
+    "bytes": 704,
+    "sha256": "c0d55dff597b30db7fdb0dbe5d64bbeb2f01e24fd4b8855bd668c0f79f3e286f"
+  },
+  "handover/phase_03c1/PHASE_03B_HARDENING_REPORT.md": {
+    "bytes": 1859,
+    "sha256": "2511735da7b59cd5c4f2f0f7ee173fddeee58eb4ef6a56b1bc17075f2f7305e2"
+  },
+  "handover/phase_03c1/PHASE_03C1_PROTOCOL_FREEZE.json": {
+    "bytes": 3593,
+    "sha256": "fd6cf60623dc697ef49252c87a05e6b7d36b001e0cbd74d7203ed5e1d140abc7"
+  },
+  "handover/phase_03c1/PHASE_03C1_REPORT_FA.md": {
+    "bytes": 2758,
+    "sha256": "391afacf07b359efa064de1a9d64edc7a5208f33d5f40369e0e1564fa08ee446"
+  },
+  "handover/phase_03c1/PHASE_03C1_VERIFICATION.json": {
+    "bytes": 10983,
+    "sha256": "f2fa200ae60ed55daec83b84130238b461a5b24dfb6ceca911153f8f19407346"
+  },
+  "handover/phase_03c1/PROTOCOL_BUDGET_AMENDMENT.json": {
+    "bytes": 328,
+    "sha256": "a14a557b390504a381bde333a4e63441015cf41cc91790c02d568756339a620a"
+  },
+  "handover/phase_03c1/RECIPIENT_LEARNING_CURVES.csv": {
+    "bytes": 1728,
+    "sha256": "2f159192a746660ca8eb1a3d2e72c4dbbf1a7a83c063318e8333b116d5185120"
+  },
+  "handover/phase_03c1/SAMPLING_AND_RELABEL_PROFILE.csv": {
+    "bytes": 252,
+    "sha256": "5a4598c38d0f568d9b1088fa7076cc40529b83d51199687f4c2cffa06c8836fd"
+  },
+  "handover/phase_03c1/TOTAL_COST_ANALYSIS.md": {
+    "bytes": 1405,
+    "sha256": "57bded122711b687ccdcca48d933dab12bdecd929a8e89dd29ff8faa57b99c7f"
+  },
+  "handover/phase_03c1/evidence/EXECUTION_SUMMARY.json": {
+    "bytes": 10514,
+    "sha256": "6f58a626c32894539b334cc8d84f709a96261ec37fd91e62136128abc78df208"
+  },
+  "handover/phase_03c1/evidence/INIT_PARAM_EQUALITY.json": {
+    "bytes": 407,
+    "sha256": "f101a68c68926c349bf35aacaae9eec785bc035da225347ec16d300f63045bd6"
+  },
+  "handover/phase_03c1/evidence/PREFLIGHT.json": {
+    "bytes": 197,
+    "sha256": "eb49ccdc02e5114c1998906100236fdfc72f104e8935bdc6a3f6a161c4d92a05"
+  },
+  "handover/phase_03c1/evidence/RESOURCE_ALL.csv": {
+    "bytes": 1057,
+    "sha256": "b2a8657e2a8ee0d2b49fba8035cde14328ab379042722c6553b81e7dfa0d0b00"
+  },
+  "handover/phase_03c1/evidence/budget/attempts.jsonl": {
+    "bytes": 10299,
+    "sha256": "05100835ae0c8dc4a44d0d48bbba9d2852f1452b9b260b0041488755d0f0c12e"
+  },
+  "handover/phase_03c1/evidence/donor/final_train_summary.json": {
+    "bytes": 156,
+    "sha256": "9b99376a2291f93bd3bcdbc83080adbba3cb8da281f969f0364cedc6ee39a19b"
+  },
+  "handover/phase_03c1/evidence/donor/run.json": {
+    "bytes": 1345,
+    "sha256": "2f13b13ed26a79ec6e09200585f4ae8a5a398d300328b2a193902c862155af32"
+  },
+  "handover/phase_03c1/evidence/goal_A/eval_000000010000.json": {
+    "bytes": 16560,
+    "sha256": "3c23e9b50e9f14d7390be08de4d84cf4f6520ef323f3c150c6ccbb3c8759933a"
+  },
+  "handover/phase_03c1/evidence/goal_A/eval_000000025000.json": {
+    "bytes": 16574,
+    "sha256": "9e0bcdf57cea2d4bb70cfd12e286908571d2b3ae9a1eb7a66defc443a600967e"
+  },
+  "handover/phase_03c1/evidence/goal_A/final_train_summary.json": {
+    "bytes": 156,
+    "sha256": "858009576902c144eba497cc1868c22fdd746782e35fc24a703373ea22708440"
+  },
+  "handover/phase_03c1/evidence/goal_A/run.json": {
+    "bytes": 1343,
+    "sha256": "22ac6a8a2d76fc5c7d61b1b8b9c1d2a67b598b46cc5ad557285128f14584abbf"
+  },
+  "handover/phase_03c1/evidence/goal_B/eval_000000010000.json": {
+    "bytes": 16741,
+    "sha256": "9715efa9b0e595dc3ee161db13c99028369b1213d2ea6c0ad374bc74f85fdced"
+  },
+  "handover/phase_03c1/evidence/goal_B/eval_000000025000.json": {
+    "bytes": 16701,
+    "sha256": "c6244587e579acf051c8dd500419bbdb38c065ad73c753d8dae1c537dcf84b4e"
+  },
+  "handover/phase_03c1/evidence/goal_B/final_train_summary.json": {
+    "bytes": 1047,
+    "sha256": "b712bfa0cc7f6aae6f7d29de028b0456ce75d85b85123b468a60a9bdedcfbcd4"
+  },
+  "handover/phase_03c1/evidence/goal_B/run.json": {
+    "bytes": 1343,
+    "sha256": "190f7ece71218b072d4242a7f7d86d127202f8e4ad72c9f63cb154de39b8c910"
+  },
+  "handover/phase_03c1/evidence/safety_A/eval_000000010000.json": {
+    "bytes": 16540,
+    "sha256": "e494d978bb4d923209b0e22332a966805428ea01341e037f38ff7904b39ab193"
+  },
+  "handover/phase_03c1/evidence/safety_A/eval_000000025000.json": {
+    "bytes": 16557,
+    "sha256": "56afd6c01bc4c00685b01d346b5ee0d1db43bb0ad0b511ef9171eff7ae903da4"
+  },
+  "handover/phase_03c1/evidence/safety_A/final_train_summary.json": {
+    "bytes": 156,
+    "sha256": "91931295366d3c1679afa40a6de9281a22d98723f393b8caa63bc136e7fe2d92"
+  },
+  "handover/phase_03c1/evidence/safety_A/run.json": {
+    "bytes": 1345,
+    "sha256": "779ff8b8907dd61cf3593816ab2321ec4839bb529ecb6f39023d47ce2f35020e"
+  },
+  "handover/phase_03c1/evidence/safety_B/eval_000000010000.json": {
+    "bytes": 16672,
+    "sha256": "f23eac0b32585d2721ce62bf0adf4a283b176d48bc4e074f8d1f882f4f3a049b"
+  },
+  "handover/phase_03c1/evidence/safety_B/eval_000000025000.json": {
+    "bytes": 16659,
+    "sha256": "e1dcd6839113790b54afd4965adf17c1550933336e18875d01491864614d2e7b"
+  },
+  "handover/phase_03c1/evidence/safety_B/final_train_summary.json": {
+    "bytes": 1049,
+    "sha256": "608adbdaf6e3404e14246ef6d6b705cdcf0e9e03754adb42c8929dd9180066d3"
+  },
+  "handover/phase_03c1/evidence/safety_B/run.json": {
+    "bytes": 1345,
+    "sha256": "7a575a0d8fb6e09a3cde2ce4cd836f5e5e2c41641682e181170c9f817675d2d6"
+  },
+  "handover/phase_03c1/figures/learning_curve_goal_sr.svg": {
+    "bytes": 498,
+    "sha256": "f343bee589c9701a88e68de647373572e1cf6f93d5ef5be767cf7947c0f0473f"
+  },
+  "handover/phase_03c1/figures/learning_curve_safety_sr.svg": {
+    "bytes": 500,
+    "sha256": "3207f82653af8e01a0c86615e1b2077dbd5bb8676c113a9e5b7bab4ae3db53c8"
+  },
+  "scripts/run_phase3c1_pilot.py": {
+    "bytes": 19971,
+    "sha256": "53098c8dec58d1c63fc9749210ed9f85eb784cbac0b45c9ed94c9866625db93e"
+  },
+  "scripts/run_phase3c1_pilot_continue.py": {
+    "bytes": 7628,
+    "sha256": "259b0c9c08b3104d3b0cdf29d0f83ccb6865a919b735abc6fe07ad6c1d259563"
+  },
+  "src/cardx/experience/__init__.py": {
+    "bytes": 619,
+    "sha256": "3771262081bf39c41d64652127ab9b3a33b900758aa8c120d9f5428ad2be3191"
+  },
+  "src/cardx/experience/bank.py": {
+    "bytes": 22943,
+    "sha256": "89efa48669dce508ea3eb9d9cc2112ab10dfd36531dad13e905b11fef29dbb8a"
+  },
+  "src/cardx/experience/checkpoint_ext.py": {
+    "bytes": 4883,
+    "sha256": "69259ef5876bcff489afe5347cfb0cca2fd4f130ced4490f8349182c0f4de7d8"
+  },
+  "src/cardx/experience/relabel.py": {
+    "bytes": 6428,
+    "sha256": "169884f3c509ce461c8765b8cffd4303a21e29834a243d8ce89a2dae2bf37dc1"
+  },
+  "src/cardx/experience/sampler.py": {
+    "bytes": 5275,
+    "sha256": "ecdfe923562422b8a863933f8db7252d371273653b1030897cd08f15daa703e8"
+  },
+  "src/cardx/experience/sb3_adapter.py": {
+    "bytes": 15587,
+    "sha256": "6aba1fc327f35c7200f3b6d88f138f2a53d6d32dd63c4f23b226fc1aa598d6f8"
+  }
+}

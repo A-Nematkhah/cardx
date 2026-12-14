@@ -1,0 +1,57 @@
+{
+  "INDEPENDENT_VALIDATION_PROTOCOL_READINESS": "READY_PENDING_RESEARCHER_AUTHORIZATION",
+  "curve_collection_policy": "SHARED_UNIFORM_FULL",
+  "development_episodes_per_candidate_per_checkpoint": 20,
+  "development_panel": "fresh_common_dev_panel_non_overlapping_final_held_out",
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "evaluation_every": 50000,
+  "held_out_overlap": "VERIFIED_ABSENT_AT_AUTHORIZATION_TIME_REQUIRED",
+  "planned_evaluation_episodes": 480,
+  "primary_endpoint": {
+    "include_no_feasible_reference_case": true,
+    "question": "Does frozen SHARED_PPT_V1 retain the operational reference-horizon winner and return an eligible policy?"
+  },
+  "prior_calibration_authorization_compliance": "NONCOMPLIANT",
+  "protocol_id": "h2-independent-validation-v1",
+  "reference_horizon": 300000,
+  "retrospective_policies_after_curves": [
+    "SHARED_PPT_V1",
+    "SHARED_PPT_NO_PROBE_V1",
+    "SHARED_100K_TOP2_ADAPT",
+    "SHARED_UNIFORM_FULL"
+  ],
+  "reward_composer_sha256": {
+    "IV_A": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+    "IV_B": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+    "IV_C": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+    "IV_D": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7"
+  },
+  "reward_panel": {
+    "IV_A": "event_aware_v1__iv_a_ctrl_dense_progress_v0",
+    "IV_B": "event_aware_v1__iv_b_ctrl_goal_oriented_v0",
+    "IV_C": "event_aware_v1__iv_c_ctrl_safety_oriented_v0",
+    "IV_D": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0"
+  },
+  "scientific_confirmation_from_one_panel": false,
+  "secondary_endpoints": [
+    "tie_aware_selection_regret",
+    "reference_feasible_set_recall",
+    "unsafe_rate_difference",
+    "protected_probe_contribution",
+    "late_bloomer_exclusions",
+    "abstention",
+    "hypothetical_donor_inclusive_cost"
+  ],
+  "seeds": "fresh_matched_network_and_learner_seeds_required_at_authorization",
+  "shared_ratio": 0.5,
+  "status": "FROZEN_PREFLIGHT_NOT_AUTHORIZED",
+  "three_candidate_operational_design_preserved": {
+    "continue_100k": 2,
+    "external_frozen_donor_not_counted_as_reward_candidate": true,
+    "finalist_300k": 1,
+    "nominal_recipient_train": 450000,
+    "recipients": 3,
+    "screen_50k": 3
+  },
+  "training_scenario_stream": "fresh_non_held_out"
+}

@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-12-11T15:16:03.505448+03:30",
+  "trials": [
+    {
+      "prefer": "breakaway",
+      "started_at": "2026-12-11T15:16:03.505448+03:30",
+      "spawn": {
+        "ephemeral_parent_pid": 19984,
+        "ephemeral_parent_rc": 0
+      },
+      "launch_receipt": {
+        "ok": true,
+        "method": "breakaway_popen",
+        "pid": 14804,
+        "creationflags": 150995464,
+        "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v1\\launcher_preflight\\dummy_worker.log",
+        "launched_at": "2026-12-11T15:16:03.607184+03:30",
+        "ephemeral_parent_pid": 19984,
+        "ephemeral_parent_exit_at": "2026-12-11T15:16:03.608184+03:30"
+      },
+      "ephemeral_parent_dead_after_wait": true,
+      "heartbeat_after_parent_exit": {
+        "ok": true,
+        "heartbeat": {
+          "pid": 14804,
+          "ppid": 19984,
+          "n": 2,
+          "elapsed_s": 2.0128819942474365,
+          "updated_at": "2026-12-11T15:16:05.686518+03:30",
+          "status": "running"
+        }
+      },
+      "heartbeat_continued": {
+        "n0": 2,
+        "n1": 5,
+        "child_pid": 14804
+      },
+      "child_alive": true,
+      "pass": true,
+      "reason": "ok"
+    }
+  ],
+  "final_heartbeat": {
+    "pid": 14804,
+    "ppid": 19984,
+    "n": 38,
+    "elapsed_s": 76.52251482009888,
+    "updated_at": "2026-12-11T15:17:20.196151+03:30",
+    "status": "complete"
+  },
+  "child_exited_cleanly": true,
+  "pass": true,
+  "chosen_launch": {
+    "method": "breakaway_popen",
+    "prefer": "breakaway",
+    "child_pid": 14804,
+    "verified_at": "2026-12-11T15:16:13.734624+03:30"
+  },
+  "finished_at": "2026-12-11T15:17:22.016258+03:30"
+}

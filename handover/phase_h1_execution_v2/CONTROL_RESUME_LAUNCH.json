@@ -1,0 +1,19 @@
+{
+  "relaunched_at": "2026-12-12T20:05:41.136566+03:30",
+  "reason": "resume_control_from_240k_after_supervisor_death",
+  "supervisor": {
+    "ok": true,
+    "method": "breakaway_popen",
+    "pid": 16420,
+    "creationflags": 150995464,
+    "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v2\\supervisor.log",
+    "launched_at": "2026-12-12T20:05:41.136566+03:30"
+  },
+  "expected": {
+    "skip_treatment": true,
+    "control_resume": true,
+    "from_step": 240000,
+    "then_package": "CARDX_H1_Block2_Scientific_Review.zip",
+    "stop_boundary": "WAIT_AT_H1_BLOCK2_SCIENTIFIC_REVIEW_BOUNDARY"
+  }
+}

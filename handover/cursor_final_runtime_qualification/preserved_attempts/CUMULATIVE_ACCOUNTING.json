@@ -1,0 +1,25 @@
+{
+  "authorized_ceiling": {
+    "train_probe": 256,
+    "development": 200,
+    "reconstruction": 200
+  },
+  "attempt_01_reconstructed": {
+    "train_probe": 256,
+    "reconstruction": 4,
+    "development": 0
+  },
+  "attempt_02_journal": {
+    "train_probe": 256,
+    "reconstruction": 4,
+    "development": 15
+  },
+  "cumulative": {
+    "train_probe": 512,
+    "reconstruction": 8,
+    "development": 15
+  },
+  "excess_train_probe": 256,
+  "retroactive_authorization": false,
+  "generated_at": "2026-12-09T13:26:49.146502+03:30"
+}

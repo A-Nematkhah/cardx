@@ -1,0 +1,27 @@
+def compute_dense_reward(self, action: np.ndarray, obs: np.ndarray) -> Tuple[float, Dict[str, float]]:
+    # progress toward goal using previous observation for delta
+    pre_pos = self.pre_obs[0:2]
+    pre_goal = self.pre_obs[4:6]
+    pre_dist = np.linalg.norm(pre_pos - pre_goal)
+    curr_dist = float(np.linalg.norm(obs[0:2] - obs[4:6]))
+    progress = pre_dist - curr_dist
+    progress_r = 1.5 * progress
+    # penalize only unsafe clearance (threshold 0.25 m); no bonus beyond safe distance
+    safe = 0.25
+    clear_r = 0.0
+    if obs[7] < safe:
+        clear_r = -4.0 * (safe - max(obs[7], -0.1))
+    # terminal collision penalty (min_separation <= 0 indicates contact)
+    coll_r = -15.0 if obs[7] <= 0.0 else 0.0
+    # terminal success when inside robot radius of goal
+    succ_r = 25.0 if curr_dist < obs[6] else 0.0
+    # small penalty on low speed when far from goal to discourage freezing
+    speed_r = -0.05 if (curr_dist > 1.0 and float(np.linalg.norm(obs[2:4])) < 0.1) else 0.0
+    total = progress_r + clear_r + coll_r + succ_r + speed_r
+    return total, {
+        "progress": progress_r,
+        "clearance": clear_r,
+        "collision": coll_r,
+        "success": succ_r,
+        "speed": speed_r
+    }

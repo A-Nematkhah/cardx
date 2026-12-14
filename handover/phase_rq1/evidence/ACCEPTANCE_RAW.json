@@ -1,0 +1,219 @@
+{
+  "authorized_limits": {
+    "train_probe": 1024,
+    "development": 0,
+    "reconstruction": 640
+  },
+  "wall_limit_s": 3300,
+  "offline_pytest": {
+    "returncode": 0,
+    "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\nC:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246\n  C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)\n    np.bool8: (False, True),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 6.07s\n",
+    "stderr": "",
+    "wall_s": 7.479259699999602,
+    "go": true
+  },
+  "legacy_regression": {
+    "native_steps": 64,
+    "native_receipt_end": 64,
+    "numeric_finite": true,
+    "go": true
+  },
+  "online_offline_parity": {
+    "n": 256,
+    "mismatches": 0,
+    "cache_hits": 0,
+    "cache_misses": 256,
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "go": true
+  },
+  "reward_identity": {
+    "reward": "event_aware_v1",
+    "reward_id": "fixed_task_v0__progress_clip025_v0",
+    "identity": {
+      "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "configuration_sha256": "01cdd09ffa1818bc6958959a5e84a3c1afa45b29fb6e350dd5bdca81e9cb327d",
+      "scenario_manifest_sha256": "aaea75c917224813f592c4977f09b627f191d58f742f19ba17a72dac9a140429",
+      "runtime_source_sha256": "77187bbace9cd5b235d46e35ee86a0731ff7390fcf01c1c359bbb3e69c8f5110",
+      "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+      "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+      "runtime": {
+        "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "torch_backend": "2.11.0+cu128",
+        "numpy": "1.26.4",
+        "torch": "2.11.0+cu128",
+        "stable-baselines3": "2.9.0",
+        "gym": "0.15.7",
+        "gymnasium": "1.3.0",
+        "pyrvo2": "0.0.0",
+        "threads": 1,
+        "deterministic_algorithms": true
+      }
+    },
+    "go": true
+  },
+  "sac_target_verification": {
+    "terminated": 0,
+    "truncated": 1,
+    "reward": -20,
+    "effective_replay_done": 0.0,
+    "continuation_mask": 1.0,
+    "gamma": 0.99,
+    "soft_continuation_value": 5.0,
+    "expected_target": -15.05,
+    "computed_target": -15.05,
+    "go": true
+  },
+  "shared_replay": {
+    "gradient_batches_with_shared": 28,
+    "incomplete_rejected": true,
+    "publication_complete": true,
+    "go": true
+  },
+  "checkpoint_transaction": {
+    "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_rq1\\evidence\\shared_consumer\\checkpoints\\step_000000000128_26b0884bcada_f9cfefe6",
+    "complete": true,
+    "link_exists": true,
+    "go": true
+  },
+  "cross_process_continuation": {
+    "start": 128,
+    "end": 160,
+    "shared_grads": 60,
+    "wall_s": 11.655429799999183,
+    "go": true
+  },
+  "resource_instrumentation": {
+    "row": {
+      "bank_construction_s": 0.0,
+      "relabel_s": 0.008930599999075639,
+      "cache_hits": 0,
+      "cache_misses": 256,
+      "sampler_overhead_s": "UNAVAILABLE",
+      "gradient_updates": 28,
+      "env_interaction_s": 11.412441299999045,
+      "checkpoint_publish_s": 2.0948905000004743,
+      "reconstruction_interactions": "UNAVAILABLE",
+      "failed_attempts": 0,
+      "peak_rss_bytes": 1801973760,
+      "peak_tree_rss_bytes": 1799917568,
+      "active_wall_s": 32.857483499999944,
+      "calibration_overhead_s": 0.00020039999981236178
+    },
+    "wall_under_limit": true,
+    "go": true
+  },
+  "budget_snapshot": {
+    "attempted": {
+      "train_probe": 480,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 480,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 544,
+      "development": 0,
+      "reconstruction": 640
+    },
+    "settlements": {
+      "rq1_native_reg": {
+        "attempt_id": "rq1_native_reg",
+        "checkpoint_seconds": 2.032408499999292,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 64
+        },
+        "cpu_seconds": 4.234375,
+        "kind": "settle",
+        "peak_working_set_bytes": 1788129280,
+        "reset_calls": 1,
+        "scratch_bytes_at_end": 6351846,
+        "status": "complete",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 64
+        },
+        "wall_seconds": 4.498240299999452
+      },
+      "rq1_event_online": {
+        "attempt_id": "rq1_event_online",
+        "checkpoint_seconds": 2.025404599999092,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "cpu_seconds": 5.765625,
+        "kind": "settle",
+        "peak_working_set_bytes": 1800806400,
+        "reset_calls": 9,
+        "scratch_bytes_at_end": 15049462,
+        "status": "complete",
+        "updates_completed": 156,
+        "updates_started": 156,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "wall_seconds": 5.859114599999884
+      },
+      "rq1_shared": {
+        "attempt_id": "rq1_shared",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 128
+        },
+        "cpu_seconds": 3.125,
+        "kind": "settle",
+        "peak_working_set_bytes": 1801973760,
+        "reset_calls": 2,
+        "scratch_bytes_at_end": 23772788,
+        "status": "complete",
+        "updates_completed": 28,
+        "updates_started": 28,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 128
+        },
+        "wall_seconds": 3.2734923000007257
+      },
+      "rq1_xproc": {
+        "attempt_id": "rq1_xproc",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 32
+        },
+        "cpu_seconds": 0.03125,
+        "kind": "settle",
+        "peak_working_set_bytes": 1801973760,
+        "reset_calls": 0,
+        "scratch_bytes_at_end": 23775075,
+        "status": "complete",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 32
+        },
+        "wall_seconds": 11.646489100001418
+      }
+    }
+  },
+  "status": "complete",
+  "active_wall_s": 32.87258590000056
+}

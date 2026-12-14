@@ -1,0 +1,377 @@
+{
+  "by_step": {
+    "2000": {
+      "exact_equivalence": true,
+      "first_divergence": null,
+      "comparisons": {
+        "parameters": {
+          "equal": true,
+          "reference": "c436bc52d187d882c4515698b384f6116bc8cb6e0b5477b32dc276ea5c8bab8e",
+          "switched": "c436bc52d187d882c4515698b384f6116bc8cb6e0b5477b32dc276ea5c8bab8e"
+        },
+        "actor": {
+          "equal": true,
+          "reference": "719b0f15d637bc1f1a6ef988c9491e7e0c16771c5f3d8eb497221a769a592a28",
+          "switched": "719b0f15d637bc1f1a6ef988c9491e7e0c16771c5f3d8eb497221a769a592a28"
+        },
+        "critic": {
+          "equal": true,
+          "reference": "831cb5f7bc70eab1e83dc151cd6d848cb2dc39ea0720d232af26dd6f61f49e27",
+          "switched": "831cb5f7bc70eab1e83dc151cd6d848cb2dc39ea0720d232af26dd6f61f49e27"
+        },
+        "critic_target": {
+          "equal": true,
+          "reference": "2f674b3263a612a0b523391a617e743c1ffb90dc42ae61831cfbd971a388d620",
+          "switched": "2f674b3263a612a0b523391a617e743c1ffb90dc42ae61831cfbd971a388d620"
+        },
+        "actor_optimizer": {
+          "equal": true,
+          "reference": "dd988794f09fad6d2dc61451b49a8a9e32c3b770342bed089f24812db1047e9e",
+          "switched": "dd988794f09fad6d2dc61451b49a8a9e32c3b770342bed089f24812db1047e9e"
+        },
+        "critic_optimizer": {
+          "equal": true,
+          "reference": "578843f4f1ceab0d6be3fcda4f28f39f0d7b4d517d0effd68cd2e04881662870",
+          "switched": "578843f4f1ceab0d6be3fcda4f28f39f0d7b4d517d0effd68cd2e04881662870"
+        },
+        "log_ent_coef": {
+          "equal": true,
+          "reference": "c1ec3df1b48bedc5909cb69ddc1ea918193f08c2659258342a6190b448e078bf",
+          "switched": "c1ec3df1b48bedc5909cb69ddc1ea918193f08c2659258342a6190b448e078bf"
+        },
+        "ent_coef_optimizer": {
+          "equal": true,
+          "reference": "0486f7f415397492a98cb9e13da46b1c0f4e1baed7ed4b2aebd56adb9f7574e1",
+          "switched": "0486f7f415397492a98cb9e13da46b1c0f4e1baed7ed4b2aebd56adb9f7574e1"
+        },
+        "learning_starts": {
+          "equal": true,
+          "reference": 100,
+          "switched": 100
+        },
+        "num_timesteps": {
+          "equal": true,
+          "reference": 2000,
+          "switched": 2000
+        },
+        "n_updates": {
+          "equal": true,
+          "reference": 1900,
+          "switched": 1900
+        },
+        "own_replay": {
+          "equal": true,
+          "reference": "88dc4548770c03528a4620b22894dffc1a81cff78a695b2b29ec0abef43383ee",
+          "switched": "88dc4548770c03528a4620b22894dffc1a81cff78a695b2b29ec0abef43383ee"
+        },
+        "replay_pos": {
+          "equal": true,
+          "reference": 2000,
+          "switched": 2000
+        },
+        "replay_full": {
+          "equal": true,
+          "reference": false,
+          "switched": false
+        },
+        "learner_rng": {
+          "equal": true,
+          "reference": "9a92dd1ede7b5244fbb380a2933e6aa231af04ffc0d42a5f9857f7ca7c2200e6",
+          "switched": "9a92dd1ede7b5244fbb380a2933e6aa231af04ffc0d42a5f9857f7ca7c2200e6"
+        },
+        "simulator": {
+          "equal": true,
+          "reference": "cbce4907d6915fab8750a91f03ced4daf3d439a236e31c8d743cc4f082149075",
+          "switched": "cbce4907d6915fab8750a91f03ced4daf3d439a236e31c8d743cc4f082149075"
+        },
+        "last_obs": {
+          "equal": true,
+          "reference": "19c827d8e61ed0b7022476582cbc9cd5a6eeca66b1d470d5ff5c45d9420ba884",
+          "switched": "19c827d8e61ed0b7022476582cbc9cd5a6eeca66b1d470d5ff5c45d9420ba884"
+        },
+        "space_rng": {
+          "equal": true,
+          "reference": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127",
+          "switched": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127"
+        },
+        "shared.shared_ratio": {
+          "equal": true,
+          "reference": 0.5,
+          "switched": 0.5
+        },
+        "shared.bank_content_digest": {
+          "equal": true,
+          "reference": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+          "switched": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+        },
+        "shared.gradient_batches_with_shared": {
+          "equal": true,
+          "reference": 1900,
+          "switched": 1900
+        },
+        "shared.reward": {
+          "equal": true
+        },
+        "shared.sampler": {
+          "equal": true
+        },
+        "schedule_horizon": {
+          "equal": true,
+          "reference": 4000,
+          "switched": 4000,
+          "note": "SB3 _total_timesteps from last advance call; compared but disclosed if mismatched"
+        }
+      },
+      "schedule_horizon_matched": true
+    },
+    "4000": {
+      "exact_equivalence": true,
+      "first_divergence": null,
+      "comparisons": {
+        "parameters": {
+          "equal": true,
+          "reference": "60f8d6d2bfe0d02021e5d6cb65a4e0d6f6117e0bd4f49ad782536d2a155a2dc2",
+          "switched": "60f8d6d2bfe0d02021e5d6cb65a4e0d6f6117e0bd4f49ad782536d2a155a2dc2"
+        },
+        "actor": {
+          "equal": true,
+          "reference": "c5f0f9fea463bb9f138888572a2c6630ffaec99aa48fa037556c3362fbaff1db",
+          "switched": "c5f0f9fea463bb9f138888572a2c6630ffaec99aa48fa037556c3362fbaff1db"
+        },
+        "critic": {
+          "equal": true,
+          "reference": "c0b72ef4ff030cd431d9ec8ccf5cfaf35c0ab1adb5eac97bfa33696ec89289dc",
+          "switched": "c0b72ef4ff030cd431d9ec8ccf5cfaf35c0ab1adb5eac97bfa33696ec89289dc"
+        },
+        "critic_target": {
+          "equal": true,
+          "reference": "57c9b4ae0db43e7ac09786c54d6be279ac1dc730568550198b5a7804fdfae1d7",
+          "switched": "57c9b4ae0db43e7ac09786c54d6be279ac1dc730568550198b5a7804fdfae1d7"
+        },
+        "actor_optimizer": {
+          "equal": true,
+          "reference": "606229d4de0081ef46a99ed5b975796bb3574a6b9f1b476498a8badff8972c60",
+          "switched": "606229d4de0081ef46a99ed5b975796bb3574a6b9f1b476498a8badff8972c60"
+        },
+        "critic_optimizer": {
+          "equal": true,
+          "reference": "ba367a4f96dd6c268e2be71e075882ec3c5d7869c5dd6c2f0f5c93148b2813f3",
+          "switched": "ba367a4f96dd6c268e2be71e075882ec3c5d7869c5dd6c2f0f5c93148b2813f3"
+        },
+        "log_ent_coef": {
+          "equal": true,
+          "reference": "845c8f9a47fc736b1611a72cef2f28797e4f2ed5a6286390f84d764b01279317",
+          "switched": "845c8f9a47fc736b1611a72cef2f28797e4f2ed5a6286390f84d764b01279317"
+        },
+        "ent_coef_optimizer": {
+          "equal": true,
+          "reference": "e3172bc69cbcf406f6bc18fe4f88af98e8d389c54af241633c7fb0486b4567e7",
+          "switched": "e3172bc69cbcf406f6bc18fe4f88af98e8d389c54af241633c7fb0486b4567e7"
+        },
+        "learning_starts": {
+          "equal": true,
+          "reference": 100,
+          "switched": 100
+        },
+        "num_timesteps": {
+          "equal": true,
+          "reference": 4000,
+          "switched": 4000
+        },
+        "n_updates": {
+          "equal": true,
+          "reference": 3900,
+          "switched": 3900
+        },
+        "own_replay": {
+          "equal": true,
+          "reference": "597fcd3b613095ec952785e77351820ec1d9583b1180fe785e64a0deca6fb23d",
+          "switched": "597fcd3b613095ec952785e77351820ec1d9583b1180fe785e64a0deca6fb23d"
+        },
+        "replay_pos": {
+          "equal": true,
+          "reference": 4000,
+          "switched": 4000
+        },
+        "replay_full": {
+          "equal": true,
+          "reference": false,
+          "switched": false
+        },
+        "learner_rng": {
+          "equal": true,
+          "reference": "1fa51fd06ac4087d99e6e0580408431df6fdfbc8ee2906d7a6b9b2141a7123b7",
+          "switched": "1fa51fd06ac4087d99e6e0580408431df6fdfbc8ee2906d7a6b9b2141a7123b7"
+        },
+        "simulator": {
+          "equal": true,
+          "reference": "e8faaff57ccaf14890fa2fd4c7c692e00c2d9682bb458a878a0985cb097bfbdc",
+          "switched": "e8faaff57ccaf14890fa2fd4c7c692e00c2d9682bb458a878a0985cb097bfbdc"
+        },
+        "last_obs": {
+          "equal": true,
+          "reference": "f3f1ba402e42579e09178d69bac81372b2ae85866aada5c89b4cb9b8a7549287",
+          "switched": "f3f1ba402e42579e09178d69bac81372b2ae85866aada5c89b4cb9b8a7549287"
+        },
+        "space_rng": {
+          "equal": true,
+          "reference": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127",
+          "switched": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127"
+        },
+        "shared.shared_ratio": {
+          "equal": true,
+          "reference": 0.5,
+          "switched": 0.5
+        },
+        "shared.bank_content_digest": {
+          "equal": true,
+          "reference": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+          "switched": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+        },
+        "shared.gradient_batches_with_shared": {
+          "equal": true,
+          "reference": 3900,
+          "switched": 3900
+        },
+        "shared.reward": {
+          "equal": true
+        },
+        "shared.sampler": {
+          "equal": true
+        },
+        "schedule_horizon": {
+          "equal": true,
+          "reference": 4000,
+          "switched": 4000,
+          "note": "SB3 _total_timesteps from last advance call; compared but disclosed if mismatched"
+        }
+      },
+      "schedule_horizon_matched": true
+    }
+  },
+  "final": {
+    "exact_equivalence": true,
+    "first_divergence": null,
+    "comparisons": {
+      "parameters": {
+        "equal": true,
+        "reference": "60f8d6d2bfe0d02021e5d6cb65a4e0d6f6117e0bd4f49ad782536d2a155a2dc2",
+        "switched": "60f8d6d2bfe0d02021e5d6cb65a4e0d6f6117e0bd4f49ad782536d2a155a2dc2"
+      },
+      "actor": {
+        "equal": true,
+        "reference": "c5f0f9fea463bb9f138888572a2c6630ffaec99aa48fa037556c3362fbaff1db",
+        "switched": "c5f0f9fea463bb9f138888572a2c6630ffaec99aa48fa037556c3362fbaff1db"
+      },
+      "critic": {
+        "equal": true,
+        "reference": "c0b72ef4ff030cd431d9ec8ccf5cfaf35c0ab1adb5eac97bfa33696ec89289dc",
+        "switched": "c0b72ef4ff030cd431d9ec8ccf5cfaf35c0ab1adb5eac97bfa33696ec89289dc"
+      },
+      "critic_target": {
+        "equal": true,
+        "reference": "57c9b4ae0db43e7ac09786c54d6be279ac1dc730568550198b5a7804fdfae1d7",
+        "switched": "57c9b4ae0db43e7ac09786c54d6be279ac1dc730568550198b5a7804fdfae1d7"
+      },
+      "actor_optimizer": {
+        "equal": true,
+        "reference": "606229d4de0081ef46a99ed5b975796bb3574a6b9f1b476498a8badff8972c60",
+        "switched": "606229d4de0081ef46a99ed5b975796bb3574a6b9f1b476498a8badff8972c60"
+      },
+      "critic_optimizer": {
+        "equal": true,
+        "reference": "ba367a4f96dd6c268e2be71e075882ec3c5d7869c5dd6c2f0f5c93148b2813f3",
+        "switched": "ba367a4f96dd6c268e2be71e075882ec3c5d7869c5dd6c2f0f5c93148b2813f3"
+      },
+      "log_ent_coef": {
+        "equal": true,
+        "reference": "845c8f9a47fc736b1611a72cef2f28797e4f2ed5a6286390f84d764b01279317",
+        "switched": "845c8f9a47fc736b1611a72cef2f28797e4f2ed5a6286390f84d764b01279317"
+      },
+      "ent_coef_optimizer": {
+        "equal": true,
+        "reference": "e3172bc69cbcf406f6bc18fe4f88af98e8d389c54af241633c7fb0486b4567e7",
+        "switched": "e3172bc69cbcf406f6bc18fe4f88af98e8d389c54af241633c7fb0486b4567e7"
+      },
+      "learning_starts": {
+        "equal": true,
+        "reference": 100,
+        "switched": 100
+      },
+      "num_timesteps": {
+        "equal": true,
+        "reference": 4000,
+        "switched": 4000
+      },
+      "n_updates": {
+        "equal": true,
+        "reference": 3900,
+        "switched": 3900
+      },
+      "own_replay": {
+        "equal": true,
+        "reference": "597fcd3b613095ec952785e77351820ec1d9583b1180fe785e64a0deca6fb23d",
+        "switched": "597fcd3b613095ec952785e77351820ec1d9583b1180fe785e64a0deca6fb23d"
+      },
+      "replay_pos": {
+        "equal": true,
+        "reference": 4000,
+        "switched": 4000
+      },
+      "replay_full": {
+        "equal": true,
+        "reference": false,
+        "switched": false
+      },
+      "learner_rng": {
+        "equal": true,
+        "reference": "1fa51fd06ac4087d99e6e0580408431df6fdfbc8ee2906d7a6b9b2141a7123b7",
+        "switched": "1fa51fd06ac4087d99e6e0580408431df6fdfbc8ee2906d7a6b9b2141a7123b7"
+      },
+      "simulator": {
+        "equal": true,
+        "reference": "e8faaff57ccaf14890fa2fd4c7c692e00c2d9682bb458a878a0985cb097bfbdc",
+        "switched": "e8faaff57ccaf14890fa2fd4c7c692e00c2d9682bb458a878a0985cb097bfbdc"
+      },
+      "last_obs": {
+        "equal": true,
+        "reference": "f3f1ba402e42579e09178d69bac81372b2ae85866aada5c89b4cb9b8a7549287",
+        "switched": "f3f1ba402e42579e09178d69bac81372b2ae85866aada5c89b4cb9b8a7549287"
+      },
+      "space_rng": {
+        "equal": true,
+        "reference": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127",
+        "switched": "f8e69cc908764162b481142743474a5288b04edd3678346d9ca31f3daf7f6127"
+      },
+      "shared.shared_ratio": {
+        "equal": true,
+        "reference": 0.5,
+        "switched": 0.5
+      },
+      "shared.bank_content_digest": {
+        "equal": true,
+        "reference": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+        "switched": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+      },
+      "shared.gradient_batches_with_shared": {
+        "equal": true,
+        "reference": 3900,
+        "switched": 3900
+      },
+      "shared.reward": {
+        "equal": true
+      },
+      "shared.sampler": {
+        "equal": true
+      },
+      "schedule_horizon": {
+        "equal": true,
+        "reference": 4000,
+        "switched": 4000,
+        "note": "SB3 _total_timesteps from last advance call; compared but disclosed if mismatched"
+      }
+    },
+    "schedule_horizon_matched": true
+  },
+  "matched_init_equal": true
+}

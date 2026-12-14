@@ -1,0 +1,14 @@
+{
+  "blockers": [
+    "available RAM below 2 GiB (1.67 GiB)"
+  ],
+  "host": {
+    "available_ram_bytes": 1788280832,
+    "working_set_bytes": 214290432,
+    "peak_working_set_bytes": 214290432,
+    "free_disk_bytes": 58978295808,
+    "total_disk_bytes": 807821897728,
+    "run_bytes": 12845946,
+    "phase02_bytes": 12927542
+  }
+}

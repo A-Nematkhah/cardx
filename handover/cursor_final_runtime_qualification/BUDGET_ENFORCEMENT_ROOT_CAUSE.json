@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-09T13:26:49.146502+03:30",
+  "violation": "cumulative train_probe 512 > authorized 256",
+  "root_cause": [
+    "Engineering entry run_parent() called shutil.rmtree(OUT), wiping BudgetJournal attempts.jsonl",
+    "Authorization check only verified PROJECT_STATE status string; no durable cumulative seal",
+    "Retry under the same user authorization reopened a fresh 256 train ceiling"
+  ],
+  "not_causes": [
+    "BudgetJournal itself does charge failed attempts when the journal file is preserved",
+    "RQ-2 ScoutAdmission already refused fresh when output still existed"
+  ],
+  "production_rq2_vulnerability_before_fix": "Deleting runs/rq2/<experiment>/<attempt> allowed the same hash-bound authorization to admit a second fresh run; durable seal was missing outside the attempt tree",
+  "corrections": [
+    "cardx.resources.AuthorizationLedger",
+    "scout.admit_scout seals fresh admissions under runs/rq2/.authorization_ledger/",
+    "FRQ entry refuses wipe/retry when seal or durable_budget exists; uses durable journal path"
+  ],
+  "offline_tests": [
+    "test_scout_fresh_admission_seal_survives_output_deletion",
+    "test_failed_attempt_consumes_budget_and_blocks_exhausted_retry"
+  ]
+}

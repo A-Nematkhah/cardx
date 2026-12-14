@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-11T14:43:04.877486+03:30",
+  "files": [
+    {
+      "path": "SHARED_RUNTIME_QUALIFICATION_REPORT_FA.md",
+      "sha256": "fc404db8f85fb67441fe6667111eabc81c6e65d88ea453d98a91580421005e40"
+    },
+    {
+      "path": "SHARED_EXACT_CONTINUATION.json",
+      "sha256": "ab07a54ce38795f76f67e99046d3c2f402b2e5f805aa7dd743fcc3dc460c89cd"
+    },
+    {
+      "path": "SHARED_GRADIENT_VERIFICATION.json",
+      "sha256": "6d9e78c771e96f5c0f1119d54c067a644a64caa86f3b3ef74ac3e679af7ff55c"
+    },
+    {
+      "path": "SHARED_CHECKPOINT_VERIFICATION.json",
+      "sha256": "be199f4275d321e66d1e33217a176636cd1cfba3e5694f9ed1b82e309cd45ac9"
+    },
+    {
+      "path": "DONOR_BANK_VERIFICATION.json",
+      "sha256": "bc8ddacf174a5f4126a4dbd0c553c308fdfeef0ce303248d200e58c35d9808ee"
+    },
+    {
+      "path": "SUBPROCESS_RESOURCE_RECEIPTS.json",
+      "sha256": "3832ecc9fa0a60a59f523e77e55a2f58bc13eed019aa7604e70d9b4b275c6d01"
+    },
+    {
+      "path": "RESOURCE_ACCOUNTING_VERIFICATION.json",
+      "sha256": "5951c0fddb32d2fb34cf63b93f072f7f895d1fc6f4ed84aeda2876b4f35d08c4"
+    },
+    {
+      "path": "H1_READINESS_DECISION.md",
+      "sha256": "9bb27ffa8f802b8eb2edd737e29fafe71de8eba756f5e4c14c53c1e69c8b2714"
+    },
+    {
+      "path": "H1_MATCHED_PROTOCOL_PROPOSAL.md",
+      "sha256": "bc8801d80d2447936decad7c0ba8054c4414b102d54554648f9cce95804c5b7c"
+    },
+    {
+      "path": "H1_MATCHED_PROTOCOL_PROPOSAL.json",
+      "sha256": "717eed25bafa330f50aa0f291eb7d4c48cb92da44c137ff6834e817e3956f003"
+    },
+    {
+      "path": "H1_AUTHORIZATION_PROPOSAL.json",
+      "sha256": "9b31c471c579250c463dd495503e19a0f3cd01ac0068b736a63f68e37dbc7cc8"
+    },
+    {
+      "path": "AUTHORIZATION.json",
+      "sha256": "df96729ae5c6369e3e34d6f88b7012379c4d90a57c2b421a4ac163ca3f0f193c"
+    },
+    {
+      "path": "authorization_ledger/seals.jsonl",
+      "sha256": "fe3a4e3aab74b62425a349050b6b5e7e8ade20b9ecc3bf17af01876f626661ff"
+    },
+    {
+      "path": "durable_budget/attempts.jsonl",
+      "sha256": "3af6ff7753d10a33c601b0f5fa936ad61ceb26a2d9e8efbed5bf30beda4138fd"
+    },
+    {
+      "path": "evidence/donor_bank_receipt.json",
+      "sha256": "a864eb58b2b247b6a7952fe8925f8b9fcbfa78c689679610bbdd5306afdcdc3e"
+    },
+    {
+      "path": "evidence/s1_receipt.json",
+      "sha256": "eed1407b30ac22e1aa080a9fab9abb09612e1f0fd25ab47888edf4413eb2ff0b"
+    },
+    {
+      "path": "evidence/s2_publish_receipt.json",
+      "sha256": "4b2d5f0219988e14e9560771eec36ba4b46bd025ac064212b57cba52c0fd72dd"
+    },
+    {
+      "path": "evidence/s2_continue_receipt.json",
+      "sha256": "d659d1870f19a9554d034f901ce337740073229ff9ddb207de0708ea46f8fc25"
+    },
+    {
+      "path": "scripts/_shared_runtime_qual_worker.py",
+      "sha256": "5727a5107d200460cc3cc20b4829f898d0e1136580312105c5d99e75875688ef"
+    },
+    {
+      "path": "scripts/run_shared_runtime_qualification.py",
+      "sha256": "de939bf1006a64e3489f2514a77a022667eaa1e85326fc0d582e3b79507e79a5"
+    }
+  ]
+}

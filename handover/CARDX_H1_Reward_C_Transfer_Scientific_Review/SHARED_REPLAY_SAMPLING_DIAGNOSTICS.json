@@ -1,0 +1,28 @@
+{
+  "configured_shared_ratio": 0.5,
+  "latest_after_eval_sampler_stats": {
+    "actual_shared_ratio": 0.5,
+    "configured_shared_ratio": 0.5,
+    "empty_own_events": 0,
+    "empty_shared_events": 0,
+    "fallback_own_samples": 0,
+    "fallback_shared_samples": 0,
+    "own_samples": 38387200,
+    "requested_batches": 299900,
+    "requested_samples": 76774400,
+    "shared_samples": 38387200
+  },
+  "latest_actual_shared_ratio": 0.5,
+  "treatment_donor_receipt": {
+    "count": 300000,
+    "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "build_seconds": 3.5720617000006314,
+    "spot_relabel_n": 500,
+    "spot_relabel_seconds": 0.018758799998977338,
+    "b_finite_spot": true,
+    "recipient_finite_spot": true,
+    "recipient_reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "training_cache_policy": "on_demand_during_shared_sample"
+  },
+  "note": "Full per-boundary shared_sampling payloads remain in treatment checkpoint_cost_profile.jsonl."
+}

@@ -1,0 +1,86 @@
+{
+  "sample_n": 2000,
+  "sampling": "linspace_stratified_over_donor_archive",
+  "per_candidate": {
+    "R_A": {
+      "n": 2000,
+      "mean": 0.06558508825322497,
+      "std": 1.4820882936959259,
+      "min": -20.0,
+      "max": 10.0,
+      "frac_zero": 0.0,
+      "frac_positive": 0.6315,
+      "frac_negative": 0.3685
+    },
+    "R_B": {
+      "n": 2000,
+      "mean": 0.06452981964984793,
+      "std": 1.4821342493901268,
+      "min": -20.0,
+      "max": 10.0,
+      "frac_zero": 0.0,
+      "frac_positive": 0.6315,
+      "frac_negative": 0.3685
+    },
+    "R_C": {
+      "n": 2000,
+      "mean": 0.06528223585544038,
+      "std": 1.482092073267601,
+      "min": -20.0,
+      "max": 10.0,
+      "frac_zero": 0.0,
+      "frac_positive": 0.6305,
+      "frac_negative": 0.3695
+    },
+    "R_E": {
+      "n": 2000,
+      "mean": 0.08187063690085779,
+      "std": 1.4881134509709586,
+      "min": -20.0,
+      "max": 10.0,
+      "frac_zero": 0.0,
+      "frac_positive": 0.649,
+      "frac_negative": 0.351
+    }
+  },
+  "pairwise": {
+    "R_A_vs_R_B": {
+      "label_equality_rate": 0.9895,
+      "sign_disagreement_rate": 0.0,
+      "spearman_rank": 0.9990232072558017,
+      "mean_abs_diff": 0.0010552686033770441
+    },
+    "R_A_vs_R_C": {
+      "label_equality_rate": 0.985,
+      "sign_disagreement_rate": 0.001,
+      "spearman_rank": 0.9998969439742359,
+      "mean_abs_diff": 0.00030285239778459074
+    },
+    "R_A_vs_R_E": {
+      "label_equality_rate": 0.009,
+      "sign_disagreement_rate": 0.0345,
+      "spearman_rank": 0.9764224016056003,
+      "mean_abs_diff": 0.059376063895469997
+    },
+    "R_B_vs_R_C": {
+      "label_equality_rate": 0.985,
+      "sign_disagreement_rate": 0.001,
+      "spearman_rank": 0.9994788533697133,
+      "mean_abs_diff": 0.0009059156393632293
+    },
+    "R_B_vs_R_E": {
+      "label_equality_rate": 0.009,
+      "sign_disagreement_rate": 0.0345,
+      "spearman_rank": 0.979422043855511,
+      "mean_abs_diff": 0.058320795292092956
+    },
+    "R_C_vs_R_E": {
+      "label_equality_rate": 0.009,
+      "sign_disagreement_rate": 0.0355,
+      "spearman_rank": 0.9774233773558442,
+      "mean_abs_diff": 0.05922255439299624
+    }
+  },
+  "note": "Diagnostics characterize diversity/compatibility only; not predictors of SAC performance.",
+  "bc_related_family_disclosure": "B and C share fixed_task + progress_clip025 backbone; treat as related-family pair."
+}

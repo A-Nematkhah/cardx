@@ -1,0 +1,31 @@
+{
+  "phase": "RQ-2",
+  "authorized": true,
+  "preflight": {
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "reward_id": "fixed_task_v0__progress_clip025_v0",
+    "reward_abi": "event_aware_v1",
+    "seed": 13,
+    "validation_seed": 910013,
+    "validation_episodes": 20,
+    "validation_start_case": 0,
+    "free_disk_gib": 54.21300506591797,
+    "available_ram_gib": 5.331256866455078,
+    "torch_threads_requested": 1,
+    "device": "cpu",
+    "boundaries": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "panels_ok": true
+  },
+  "torch_num_threads_effective": 1,
+  "deterministic_algorithms": true,
+  "fatal": "[WinError 5] Access is denied: 'D:\\\\Thesis\\\\Implementation\\\\cardx\\\\handover\\\\phase_rq2\\\\evidence\\\\run_seed13\\\\transitions\\\\.manifest.json.bjsqu2kp.tmp' -> 'D:\\\\Thesis\\\\Implementation\\\\cardx\\\\handover\\\\phase_rq2\\\\evidence\\\\run_seed13\\\\transitions\\\\manifest.json'",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Thesis\\Implementation\\cardx\\scripts\\run_rq2_300k_scout.py\", line 348, in main\n    advance(model, next_boundary, horizon=config.steps)\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\checkpoint.py\", line 174, in advance\n    rollout = model.collect_rollouts(\n  File \"C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\stable_baselines3\\common\\off_policy_algorithm.py\", line 568, in collect_rollouts\n    new_obs, rewards, dones, infos = env.step(actions)\n  File \"C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\stable_baselines3\\common\\vec_env\\base_vec_env.py\", line 222, in step\n    return self.step_wait()\n  File \"C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\stable_baselines3\\common\\vec_env\\dummy_vec_env.py\", line 59, in step_wait\n    obs, self.buf_rews[env_idx], terminated, truncated, self.buf_infos[env_idx] = self.envs[env_idx].step(  # type: ignore[assignment]\n  File \"C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\stable_baselines3\\common\\monitor.py\", line 96, in step\n    observation, reward, terminated, truncated, info = self.env.step(action)\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\checkpoint.py\", line 147, in step\n    self.step_observer(self, action, result)\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\recording.py\", line 26, in step\n    self.recorder.append(\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\transitions.py\", line 145, in append\n    self.flush()\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\transitions.py\", line 162, in flush\n    write_json(self.root / \"manifest.json\", updated)\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\transitions.py\", line 49, in write_json\n    atomic_write_text(path, json.dumps(document, indent=2, allow_nan=False) + \"\\n\")\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\files.py\", line 39, in atomic_write_text\n    atomic_write_bytes(path, content.encode(\"utf-8\"))\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\files.py\", line 34, in atomic_write_bytes\n    with atomic_output(path) as stream:\n  File \"C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\contextlib.py\", line 142, in __exit__\n    next(self.gen)\n  File \"D:\\Thesis\\Implementation\\cardx\\src\\cardx\\files.py\", line 28, in atomic_output\n    os.replace(temporary, target)\nPermissionError: [WinError 5] Access is denied: 'D:\\\\Thesis\\\\Implementation\\\\cardx\\\\handover\\\\phase_rq2\\\\evidence\\\\run_seed13\\\\transitions\\\\.manifest.json.bjsqu2kp.tmp' -> 'D:\\\\Thesis\\\\Implementation\\\\cardx\\\\handover\\\\phase_rq2\\\\evidence\\\\run_seed13\\\\transitions\\\\manifest.json'\n",
+  "status": "PermissionError"
+}

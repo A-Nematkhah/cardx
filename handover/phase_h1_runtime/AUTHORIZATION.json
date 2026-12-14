@@ -1,0 +1,22 @@
+{
+  "authorized_by": "user Authorize Final Shared SAC Runtime Qualification",
+  "key": "h1-shared-runtime-qualification-v0",
+  "ceilings": {
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 200
+  },
+  "wall_minutes": 20,
+  "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+  "donor_archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "donor_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "shared_ratio": 0.5,
+  "horizon": 128,
+  "mid": 112,
+  "worker": "scripts/_shared_runtime_qual_worker.py",
+  "orchestrator": "scripts/run_shared_runtime_qualification.py",
+  "source_commit_hint": "feature/vanilla-reward-discovery",
+  "authorization_sha256": "25e04a9b21f637172fc582a2a1fb0dd4612a58eacfbfcd9348bb14833e18b5d5",
+  "sealed_at": "2026-12-11T14:38:32.190839+03:30"
+}

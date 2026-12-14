@@ -1,0 +1,10 @@
+{
+  "control_final_wall_journal_measured": 6264.375408600001,
+  "control_final_wall_reconstructed": 6269.907,
+  "control_final_wall_abs_diff_seconds": 5.531591399999343,
+  "treatment_pre_resume_wall_measured_sum": 1029.8258973999978,
+  "treatment_final_wall_journal_measured": 7197.3826224999975,
+  "treatment_final_wall_reconstructed_composite": 7206.019,
+  "proportional_division_not_used": true,
+  "first_attempt_reconstructed_timing_limitation_preserved": true
+}

@@ -1,0 +1,55 @@
+{
+  "freeze_id": "phase-02a2-native-seed2-v1",
+  "authorized_by": "user Phase 2A.2",
+  "reward": "native",
+  "environment": "CrowdNav H10",
+  "sac_profile": "explicit-sb3-2.9",
+  "training_seed": 2,
+  "horizon": 100000,
+  "device": "cpu",
+  "threads": 1,
+  "evaluation": {
+    "boundaries": [
+      10000,
+      25000,
+      50000,
+      100000
+    ],
+    "episodes_per_boundary": 20,
+    "panel_seed": 983117,
+    "start_case": 0,
+    "cases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "mode": "policy_only",
+    "max_interactions": 16000
+  },
+  "limits": {
+    "train_probe": 100000,
+    "development": 16000,
+    "reconstruction": 2000
+  },
+  "wall_seconds": 6000,
+  "from_scratch": true,
+  "no_seed1_init": true,
+  "confirmatory_thresholds_frozen": false
+}

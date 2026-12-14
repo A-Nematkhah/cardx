@@ -1,0 +1,17 @@
+# Cursor prompt · proposed future offline implementation only
+
+Use the following prompt only after researcher acceptance of this design and explicit authorization of offline implementation. This document grants nothing.
+
+~~~text
+Work in D:\Thesis\Implementation\cardx on the accepted H3 design. First read AGENTS.md, START_HERE, live PROJECT_STATE.json and NEXT_ACTION.md, plan v1.2 §10, freeze, resource ledger and upstream policy. Verify current branch, dirty working files, source hashes and approval. Respect stricter bounds. Preserve all prior evidence and work. If the offline scope is absent, remains in conflict, or a required identity differs, report the discrepancy and stop without implementation. Never launch H2.
+
+Read handover/CARDX_H3_Deep_Research_and_Optimal_Controller_Design files 08–17 and 19–27. Verify manifest and compare A1 to the actual working tree. Inspect the owning functions. For any literature adaptation satisfy the mandatory paper, supplement, pin, code path and license audit first. Do not import upstream code or treat missing configs as known. Do not implement paper baselines without separate scope. No historical project edits.
+
+Implement only offline rule D and F0 plus threshold A if included in the approval. Use 23's proposed minimal file layout and immutable DTOs. Extract only shared H2 offline transitions needed for deferred looks. Preserve legacy behavior and deny every live code path. No imports of simulator, SAC, provider or heavy live state by the offline policy. No changes to H2 schedules, registries of historical experiments, authorization ceilings, approval documents, seals, frozen panels or historical evidence. Do not add a new learner, replay store or checkpoint system.
+
+Three immutable candidates, external existing frozen Mode A donor at ratio .5, one nontransferable H slot, Task A. Enforce vector admission, separate attempted vs committed charges, outstanding liabilities, completion path, protected independent verifier and closeout. No real verification data. Use synthetic verification only. Reject forbidden actions before dispatch. Implement exact rational comparisons, ordinal ties, valid one-row category replacements, bounded extra batches, paired continuation, single terminal lock and fail-closed behavior per 13–15. No VOI, learned forecasts, extra seed execution, LLM call, refinement, adaptive generation control or new RL work.
+
+Use synthetic arrays and allowlisted completed development evidence only when explicitly approved. No IV outcomes, final data or unrecorded real trajectories. Reject unsupported requests and isolate audit-only futures. Do not synthesize missing real rows. Include provenance, decision and exclusion logs, prices, caps, all rejected alternatives and terminal reason. Test exact same paid-prefix decisions under changed hidden suffixes. Distinguish unsupported evidence, scientific abstention and operational failure.
+
+Follow 17 and 25. Verify legacy H2 parity and negative controls with explicitly offline tests only. Do not run broad suites that include live work. Document changed files, commands, reproducibility, failures, actual design costs, and residual blockers. Report synthetic evidence separately from research outcomes. No remote push, live smoke, training, simulator steps, API, new donor, alteration of H2, automatic authorization, or claim of scientific GO. Produce a new separate offline review handover, preserve this design package and stop for researcher review. No automatic transition.
+~~~

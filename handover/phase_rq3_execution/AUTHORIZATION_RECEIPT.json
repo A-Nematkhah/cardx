@@ -1,0 +1,77 @@
+{
+  "status": "BOUND_PREFLIGHT_OK_AWAITING_RUNNER_ADMISSION",
+  "bound_at": "2026-12-09T20:38:21.552857+03:30",
+  "authorization_sha256": "0c6dc9f064b738e709480b6c314ca91fa4bcda3815a8d60f02f57de19fbe6cee",
+  "authorization_path": "handover/phase_rq3_execution/AUTHORIZATION.json",
+  "proposal_sha256": "1f6fb76b4fc54c470498f6a327ae14bce0a62fe27e24923c4627648cf3ea00f7",
+  "experiment_id": "scout",
+  "attempt_id": "attempt-reward-b-unpaired",
+  "output": "runs/rq3/scout/attempt-reward-b-unpaired",
+  "ledger_path": "runs/rq3/.authorization_ledger/seals.jsonl",
+  "preflight": {
+    "hashes": {
+      "configuration_file_sha256": {
+        "path": "handover/phase_rq3_reward_b_prep/RQ3_CONFIG_PROPOSAL.json",
+        "sha256": "19b06a727f79aefc9aea106625382de8ab9600882d3a70bc88740e23f0c17bd7",
+        "ok": true
+      },
+      "registry_file_sha256": {
+        "path": "handover/phase_rq3_reward_b_prep/RQ3_SCENARIO_REGISTRY_PROPOSAL.json",
+        "sha256": "4d6dbe7ce0cc803cf06fc87374bef65873c444a1e5b6a71d2989ef4397d0ca8f",
+        "ok": true
+      },
+      "runner_sha256": {
+        "path": "scripts/run_rq2_300k_scout.py",
+        "sha256": "a76b5a86edf58b6f8b52c501aee612d2cdb4dfa595e54ea7c2dedb73c0021de0",
+        "ok": true
+      },
+      "scout": {
+        "path": "src/cardx/scout.py",
+        "sha256": "8d17e735ff7dfdeee6280f99a3efc21e6c25547da4867fbf7a1407ed8bae11d4",
+        "ok": true
+      },
+      "resources": {
+        "path": "src/cardx/resources.py",
+        "sha256": "570ee4df04730ec567beb348c5d4076f11643d68cf444eb8d0b0493256810743",
+        "ok": true
+      }
+    },
+    "panels_intervals": {
+      "train": [
+        [
+          2502000,
+          2502000
+        ],
+        [
+          2502001,
+          2802000
+        ]
+      ],
+      "development": [
+        [
+          4000000,
+          4000000
+        ],
+        [
+          4000001,
+          4000019
+        ]
+      ]
+    },
+    "disk_free_bytes": 57256808448,
+    "available_ram_bytes": 7176806400,
+    "working_set_bytes": 820396032,
+    "peak_working_set_bytes": 821485568,
+    "identity_match": true,
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "proposal_sha256": "1f6fb76b4fc54c470498f6a327ae14bce0a62fe27e24923c4627648cf3ea00f7"
+  },
+  "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "reward_abi": "event_aware_v1",
+  "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+  "runner": "scripts/run_rq2_300k_scout.py",
+  "owner_lock": "runs/rq3/.execution_owner.lock",
+  "preserve_rq2_evidence": true,
+  "admission_owner": "scripts/run_rq2_300k_scout.py",
+  "comparison_kind": "exploratory_unpaired"
+}

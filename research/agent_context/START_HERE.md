@@ -46,4 +46,4 @@ Mandatory reading order for a new coding agent. Prefer live canonical files over
 
 ## 5. Default next action (verify live)
 
-As of the knowledge-base creation pass: **wait for Phase 1 user acceptance; Phase 2 is not authorized.** Re-read `NEXT_ACTION.md` every session.
+As of Phase 2A authorization: **execute the Native exploratory pilot only; Phase 2B+ are not authorized.** Re-read `NEXT_ACTION.md` and `PROJECT_STATE.json` every session.

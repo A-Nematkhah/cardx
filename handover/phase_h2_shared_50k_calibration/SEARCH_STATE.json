@@ -1,0 +1,61 @@
+{
+  "search_id": "h2-shared-50k-cal-v1",
+  "decisions": [
+    {
+      "action": "RESUME",
+      "candidate_id": "R_E",
+      "reason": "restore_for_continuation"
+    },
+    {
+      "action": "RESTORE",
+      "candidate_id": "R_E",
+      "age": 250000
+    },
+    {
+      "action": "TRAIN_UNTIL",
+      "candidate_id": "R_E",
+      "target": 300000,
+      "age": 300000,
+      "execution_mode": "LIVE_SMOKE",
+      "train_delta": 50000,
+      "updates_delta": 50000
+    }
+  ],
+  "cost": {
+    "donor_train": 0,
+    "recipient_train": 50000,
+    "protected_probe_train": 0,
+    "evaluation_episodes": 20,
+    "evaluation_interactions": 1290,
+    "verification_episodes": 0,
+    "gradient_updates": 50000,
+    "checkpoint_persist_ops": 1,
+    "restore_ops": 1,
+    "reconstruction_interactions": 50,
+    "failed_attempt_interactions": 0,
+    "scheduler_overhead_seconds": 0.0,
+    "cpu_seconds": 0.0,
+    "active_wall_seconds": 1043.3300256999792,
+    "peak_ram_bytes": 2782072832,
+    "disk_bytes": 0,
+    "total_train": 50000
+  },
+  "arms": {
+    "R_A": {
+      "age": 300000,
+      "lifecycle": "PAUSED"
+    },
+    "R_B": {
+      "age": 300000,
+      "lifecycle": "PAUSED"
+    },
+    "R_C": {
+      "age": 300000,
+      "lifecycle": "PAUSED"
+    },
+    "R_E": {
+      "age": 300000,
+      "lifecycle": "PAUSED"
+    }
+  }
+}

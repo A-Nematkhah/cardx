@@ -1,0 +1,148 @@
+{
+  "snapshots_equal": {
+    "num_timesteps": true,
+    "n_updates": true,
+    "parameters": true,
+    "log_ent_coef": true,
+    "optimizers": true,
+    "replay": true,
+    "replay_pos": true,
+    "replay_full": true,
+    "rng": true,
+    "last_obs": true,
+    "simulator": true,
+    "space_rng": true,
+    "prefix_len": true,
+    "start_case": true
+  },
+  "fact_archive_bytewise_equal": {
+    "training_step": true,
+    "episode_id": true,
+    "episode_step": true,
+    "scenario_case": true,
+    "effective_seed": true,
+    "pre_obs": true,
+    "action": true,
+    "executed_velocity": true,
+    "next_obs": true,
+    "simulator_reward": true,
+    "sac_reward": true,
+    "terminated": true,
+    "truncated": true,
+    "success": true,
+    "timeout": true,
+    "sim_collision": true,
+    "geometric_overlap": true,
+    "minimum_clearance": true
+  },
+  "checkpoints": {
+    "a1_continuous": {
+      "path": "handover\\phase_rq1\\work_package_a\\evidence\\a1_continuous\\checkpoints\\step_000000000128_3950916cbdd4_5bb76301",
+      "steps": 128,
+      "updates": 28,
+      "checkpoint_sha256": "2acb9846345f6e2b3619a44efa7f1aadc0cd792e33e8de8b8b4a299bf43a8a4e",
+      "identity": {
+        "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+        "configuration_sha256": "59f96aa4875ee1d26c4c84ee2a86dca9c9c93e3545fbf675e1cce51369a8afec",
+        "scenario_manifest_sha256": "95f184a20944b0ae4151d2f3870977ec8f32673d94e5a179e19bd9749c439413",
+        "runtime_source_sha256": "77187bbace9cd5b235d46e35ee86a0731ff7390fcf01c1c359bbb3e69c8f5110",
+        "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 8,
+          "deterministic_algorithms": false
+        }
+      },
+      "files": {
+        "model.zip": {
+          "bytes": 4298413,
+          "sha256": "3fd90a576515ba80ab45504bbe134b5d89ca983fd739d80204a4c801d9a6f6e2",
+          "verified": true
+        },
+        "replay.pkl.gz": {
+          "bytes": 4194698,
+          "sha256": "5430e6550d98795a9b0fea6d499985730e0045af3c9565efc7aee3c0973beac9",
+          "verified": true
+        },
+        "state.pkl": {
+          "bytes": 315718,
+          "sha256": "6b26dd86d49f835a7cddc9f51181490c0a12d67dea124d2c2b26641c6d3b3fc2",
+          "verified": true
+        }
+      },
+      "sidecar": false,
+      "shared_marker": false
+    },
+    "a2_interrupted": {
+      "path": "handover\\phase_rq1\\work_package_a\\evidence\\a2_interrupted\\checkpoints\\step_000000000128_3950916cbdd4_3e3a325b",
+      "steps": 128,
+      "updates": 28,
+      "checkpoint_sha256": "23741bc59bbb9bbb63a83547d8dd112299229c0297edd8ffb4c612b32ad4976b",
+      "identity": {
+        "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+        "configuration_sha256": "59f96aa4875ee1d26c4c84ee2a86dca9c9c93e3545fbf675e1cce51369a8afec",
+        "scenario_manifest_sha256": "95f184a20944b0ae4151d2f3870977ec8f32673d94e5a179e19bd9749c439413",
+        "runtime_source_sha256": "77187bbace9cd5b235d46e35ee86a0731ff7390fcf01c1c359bbb3e69c8f5110",
+        "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 8,
+          "deterministic_algorithms": false
+        }
+      },
+      "files": {
+        "model.zip": {
+          "bytes": 4298384,
+          "sha256": "5bd230d2d11c115d256a1a5535786c28e5c3ad351a82618a9ddd71787c47dcce",
+          "verified": true
+        },
+        "replay.pkl.gz": {
+          "bytes": 4194698,
+          "sha256": "ccb1930c2d69ee79157d175ccb84fd51d21ec12caf01c8fb1fd5afc4f46051c2",
+          "verified": true
+        },
+        "state.pkl": {
+          "bytes": 315789,
+          "sha256": "bf0ddfdcdf66c65c882811c178952b9cc270a534735f4d537ce3bae29f5ca851",
+          "verified": true
+        }
+      },
+      "sidecar": false,
+      "shared_marker": false
+    }
+  },
+  "journal": {
+    "used": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 100
+    },
+    "committed": {
+      "train_probe": 256,
+      "development": 0,
+      "reconstruction": 100
+    },
+    "updates_completed": 56,
+    "updates_started": 56,
+    "cpu_seconds": 38.125,
+    "wall_seconds": 40.518066100001306,
+    "reset_calls": 5,
+    "unsettled": []
+  }
+}

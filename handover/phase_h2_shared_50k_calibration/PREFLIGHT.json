@@ -1,0 +1,175 @@
+{
+  "experiment_id": "h2-shared-50k-cal-v1",
+  "checks": {
+    "donor_digest_ok": true,
+    "donor_count_ok": true,
+    "donor_path_ok": true,
+    "scenario_isolation_ok": true,
+    "panels_development_ok": true,
+    "ram_ok": true,
+    "disk_ok": true,
+    "planned_train_within_budget": true,
+    "config_checkpoint_grid_ok": true
+  },
+  "blockers": [],
+  "live_execution_permitted": true,
+  "researcher_authorization_scope": "H2_SHARED_50K_FIDELITY_CALIBRATION_PILOT",
+  "ram_avail_gib": 7.792289733886719,
+  "disk_free_gib": 28.635433197021484,
+  "donor": {
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "count": 300000,
+    "mode": "EXISTING_FROZEN_MODE_A"
+  },
+  "rewards": {
+    "R_A": {
+      "reward_abi": "event_aware_v1",
+      "fixed_task_version": "fixed_task_v0",
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "unsafe_penalty": "-20.0",
+      "success_reward": "10.0",
+      "progress_scale": "2.0",
+      "progress_clip": "0.25",
+      "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+    },
+    "R_B": {
+      "reward_abi": "event_aware_v1",
+      "fixed_task_version": "fixed_task_v0",
+      "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "unsafe_penalty": "-20.0",
+      "success_reward": "10.0",
+      "progress_scale": "2.0",
+      "progress_clip": "0.25",
+      "clearance_margin_m": "0.25",
+      "clearance_coeff": "0.25",
+      "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+    },
+    "R_C": {
+      "reward_abi": "event_aware_v1",
+      "fixed_task_version": "fixed_task_v0",
+      "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "unsafe_penalty": "-20.0",
+      "success_reward": "10.0",
+      "progress_scale": "2.0",
+      "progress_clip": "0.25",
+      "quad_clearance_margin_m": "0.3",
+      "quad_clearance_coeff": "0.8",
+      "stall_penalty": "0.05",
+      "stall_speed_threshold": "0.05",
+      "stall_goal_distance_m": "1.0",
+      "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2"
+    },
+    "R_E": {
+      "reward_abi": "event_aware_v1",
+      "fixed_task_version": "fixed_task_v0",
+      "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+      "unsafe_penalty": "-20.0",
+      "success_reward": "10.0",
+      "progress_scale": "2.0",
+      "progress_clip": "0.25",
+      "e_clearance_margin_m": "0.5",
+      "e_clearance_coeff": "1.0",
+      "e_vel_align_coeff": "0.1",
+      "lineage": "hist_llm_r27011545",
+      "composer_sha256": "d51fdea86b5137fa5745b32e39b8c5037fe799b31e8b4f40ccc3348e1db37b30"
+    }
+  },
+  "seeds": {
+    "network_seed": 7200001,
+    "learner_seed": 7200002,
+    "train_env_seed": 7200003,
+    "validation_seed": 7200100,
+    "effective_validation_seed": 7200100,
+    "validation_panel_note": "Independent common development panel h2-cal-dev seed=7200100 (20 episodes); not rq2-fresh-dev / not prior H1 scientific panels."
+  },
+  "scenario": {
+    "outer_replicate_id": "h2-shared-cal-outer-v1",
+    "member_id": "h2-shared-cal-outer-v1",
+    "development_panel_id": "h2-cal-dev",
+    "network_seed": 7200001,
+    "learner_seed": 7200002,
+    "train_env_seed": 7200003,
+    "train_start_case": 0,
+    "evaluation_authorized": true
+  },
+  "panels_document": {
+    "version": 1,
+    "roles": {
+      "train": {
+        "state": "enabled",
+        "reservations": [
+          {
+            "phase": "train",
+            "seed": 7200003,
+            "start_case": 0,
+            "resets": 300001,
+            "case_size": 4294965295,
+            "workers": 1
+          }
+        ],
+        "effective_intervals": [
+          [
+            7202003,
+            7202003
+          ],
+          [
+            7202004,
+            7502003
+          ]
+        ],
+        "observed": []
+      },
+      "development": {
+        "state": "enabled",
+        "reservations": [
+          {
+            "phase": "val",
+            "seed": 7200100,
+            "start_case": 0,
+            "resets": 20,
+            "case_size": 100,
+            "workers": 1
+          }
+        ],
+        "effective_intervals": [
+          [
+            7200100,
+            7200100
+          ],
+          [
+            7200101,
+            7200119
+          ]
+        ],
+        "observed": []
+      },
+      "calibration": {
+        "state": "sealed",
+        "reservations": [],
+        "effective_intervals": [],
+        "observed": []
+      },
+      "validation": {
+        "state": "sealed",
+        "reservations": [],
+        "effective_intervals": [],
+        "observed": []
+      },
+      "final": {
+        "state": "sealed",
+        "reservations": [],
+        "effective_intervals": [],
+        "observed": []
+      }
+    }
+  },
+  "interaction_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "planned_committed_train": 1200000,
+  "git_head": "248154d3f0012b5a62a45b4388773f12a803a8af",
+  "branch": "refactor/cardx-post-h1-engineering-hardening"
+}

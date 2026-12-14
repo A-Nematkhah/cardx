@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-09T00:07:49.317147+03:30",
+  "phase_03c1_evidence_root": "handover/phase_03c1/evidence",
+  "protocol_freeze": "handover/phase_03c1/PHASE_03C1_PROTOCOL_FREEZE.json",
+  "attempts_jsonl": "handover/phase_03c1/evidence/budget/attempts.jsonl",
+  "no_new_training": true,
+  "no_new_simulator_probes": true,
+  "upstream_pins_consulted": [
+    "PBRS paper (index; no repo)",
+    "Text2Reward e7f57efc...",
+    "Eureka 9eee4280...",
+    "LaRes ba7f452b...",
+    "SD-KRE 8179ceb6...",
+    "MLREF: no verified local repo"
+  ]
+}

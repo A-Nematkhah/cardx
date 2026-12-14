@@ -1,0 +1,16 @@
+{
+  "status": "NATIVE_WINDOWS_FILESYSTEM_PASS",
+  "platform": "Windows",
+  "checks": [
+    "separate CreateFileW deny-delete reader",
+    "transient release and persistent exhaustion",
+    "one flushed staging file",
+    "old target preserved",
+    "real subprocess abrupt exit and orphan",
+    "orphan shard reuse",
+    "unrelated error fail-closed"
+  ],
+  "maximum_attempts": 6,
+  "nominal_total_delay_bound_seconds": 1.55,
+  "historical_lock_holder": "UNAVAILABLE"
+}

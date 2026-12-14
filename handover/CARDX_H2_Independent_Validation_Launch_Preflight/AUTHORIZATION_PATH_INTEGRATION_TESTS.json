@@ -1,0 +1,13 @@
+{
+  "AUTHORIZATION_ENFORCEMENT_INTEGRATION": "PASS",
+  "runner_hooks": [
+    "LiveExecutionAdapter._require_authorization verifies digest when interaction_limits/require_immutable_digest set",
+    "open_sealed_budget_journal binds BudgetJournal to sealed authorization",
+    "execute_shared_segment requires non-empty authorization_sha256"
+  ],
+  "tests": [
+    "tests/test_h2_auth_path_integration.py",
+    "tests/test_h2_auth_seal.py"
+  ],
+  "threat_model": "Detects digest mismatch, document replacement vs sealed original, historical reserve mutation, cross-resource substitution, exhaustion, and explicit refusal of budget extension. Not a cryptographic hardware root of trust."
+}

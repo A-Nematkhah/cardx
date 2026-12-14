@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "blockers": [],
+  "available_ram_bytes": 4538257408,
+  "free_disk_bytes": 58716434432,
+  "peak_rss": 213897216,
+  "protocol_id": "phase-03c1-shared-experience-exploratory-v1"
+}

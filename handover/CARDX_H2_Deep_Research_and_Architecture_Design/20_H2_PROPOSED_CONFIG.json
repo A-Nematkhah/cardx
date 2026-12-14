@@ -1,0 +1,166 @@
+{
+  "schema_version": "h2.design.1",
+  "executable": false,
+  "authorized": false,
+  "admission": "DENY_WITHOUT_SEPARATE_SIGNED_SCOPE",
+  "authorized_resources": 0,
+  "objective": "A_BEST_FEASIBLE_AT_H",
+  "production_default": "A",
+  "research_candidate": "D",
+  "evidence_state": "INSUFFICIENT",
+  "differential_enabled": false,
+  "immutable": {
+    "K": 4,
+    "distinct_lineages": 4,
+    "seed_bundles_per_search": 1,
+    "paired_by": "network, learner RNG, train stream, development identities and ordinal",
+    "horizon": 300000,
+    "block": 50000,
+    "recovery_interval": 10000,
+    "grid": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "learner": "legacy SAC",
+    "sb3": "2.9.0",
+    "device": "cpu",
+    "threads": 1,
+    "learning_starts": 100,
+    "batch": 256,
+    "buffer": 1000000,
+    "gradient_steps": 1,
+    "train_frequency_steps": 1,
+    "replay": "isolated",
+    "shared_ratio": 0,
+    "environment": "CrowdNav H10",
+    "episode_max_steps": 200,
+    "workers": 1
+  },
+  "input_fields_required_before_authorization": [
+    "ordered_reward_hashes",
+    "lineage_proof",
+    "seed_bundle",
+    "scenario_manifest",
+    "independent_tie_permutation",
+    "runtime_digest",
+    "environment_digest",
+    "resolved_learner_digest",
+    "event_contract_digest",
+    "evidence_key",
+    "budget_digest",
+    "authorization_id",
+    "study_role",
+    "allocator",
+    "task"
+  ],
+  "counts": {
+    "development": 20,
+    "unsafe": "any collision OR any recorded geometric overlap",
+    "clean": "native goal AND no unsafe",
+    "empirical_max_unsafe": 2,
+    "empirical_min_clean": 9,
+    "harm_stop_min_unsafe": 16,
+    "verification": 100,
+    "one_sided_alpha_each": 0.025,
+    "verification_max_unsafe": 4,
+    "verification_min_clean": 56,
+    "empirical_risk_ceiling": 0.1,
+    "clean_floor": 0.45,
+    "lock_limit": 1,
+    "task_B_only": {
+      "min_clean": 9,
+      "max_unsafe": 3,
+      "consecutive": 2
+    }
+  },
+  "priority_ascending": [
+    "unsafe>2",
+    "max(0,unsafe-2)",
+    "-clean",
+    "unsafe",
+    "ordinal"
+  ],
+  "schedules": {
+    "A": {
+      "rounds": 6,
+      "blocks": 24
+    },
+    "B": {
+      "ages": [
+        100000,
+        200000,
+        300000
+      ],
+      "sizes": [
+        4,
+        2,
+        1
+      ],
+      "eta": 2,
+      "blocks": 14
+    },
+    "C": {
+      "blocks": 19,
+      "initial_rounds": 1,
+      "score": "(clean+20-unsafe)/40",
+      "delta": 0.1,
+      "c": 0.1,
+      "d0": 1,
+      "minimum_inner_log_count": 2,
+      "finish_guard": true
+    },
+    "D": {
+      "blocks": 19,
+      "first_gate": 150000,
+      "leaders": 2,
+      "probe_rank": 3,
+      "probe_blocks": 1,
+      "second_gate": 200000,
+      "finalists": 2,
+      "late_reshuffle": false
+    },
+    "D_no_probe": {
+      "blocks": 18
+    },
+    "RR19": {
+      "blocks": 19
+    },
+    "U3": {
+      "ordinals_one_based": [
+        1,
+        2,
+        3
+      ],
+      "blocks": 18
+    }
+  },
+  "hard_limits_file": "18_H2_RESOURCE_BUDGET.json",
+  "maximum_restarts_per_search": 1,
+  "permanent_scientific_exclusion": false,
+  "failed_eval": "INCOMPLETE_ABSTAIN",
+  "fallback": "A_IF_SEPARATELY_FUNDED_ELSE_STOP",
+  "validation": {
+    "min_informative_groups": 14,
+    "lower95_winner_retention": 0.8,
+    "mean_safe_top2_recall": 0.8,
+    "interaction_saving_target": 0.2,
+    "active_wall_saving_target": 0.2,
+    "clean_NI_margin": 0.05,
+    "unsafe_increase_margin": 0.02,
+    "bootstrap_seed": 81723,
+    "bootstrap_replicates": 10000
+  },
+  "forbidden": [
+    "held_out",
+    "generation",
+    "reward_mutation",
+    "new_donor",
+    "cross_candidate_replay",
+    "H3_controller",
+    "automatic_phase_change"
+  ]
+}

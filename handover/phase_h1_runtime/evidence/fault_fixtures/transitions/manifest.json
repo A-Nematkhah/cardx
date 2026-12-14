@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "collision_semantics": "crowdnav-pre-integration-v1",
+  "identity": {
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+  },
+  "shards": [
+    {
+      "file": "shard-00000001.npz",
+      "sha256": "dd667072d1d53a708baddc8ff19c616177beef1d04c42274321b926a521a350c",
+      "first": 1,
+      "last": 1,
+      "parent": null,
+      "active": true,
+      "head": "1a5bef53603dcea510aaaa55a5454c5eee097ffee0900a8aafc954037aea5d08"
+    }
+  ]
+}

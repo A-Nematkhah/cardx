@@ -1,0 +1,21 @@
+{
+  "episodes": 20,
+  "clean_successes": 20,
+  "unsafe_episodes": 0,
+  "episode_clean_success_rate": 1.0,
+  "episode_unsafe_rate": 0.0,
+  "mean_goal_progress": 0.9821868317261726,
+  "feasible_task_a": true,
+  "priority_key": [
+    0,
+    0,
+    -20,
+    0,
+    1
+  ],
+  "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "wall_seconds": 4.656454299998586,
+  "checkpoint_step": 300000,
+  "total_eval_steps": 1260,
+  "evaluation_receipt": "runs/h2/calibration/h2-shared-50k-cal-v1/candidates/R_B/evaluation/000000300000.json"
+}

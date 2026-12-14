@@ -1,0 +1,53 @@
+{
+  "phase": "policy_eval",
+  "evaluation_mode": "policy_only_explicit_checkpoint",
+  "checkpoint_dir": "D:\\Thesis\\Implementation\\cardx\\handover\\cursor_final_runtime_qualification\\evidence\\a1_continuous\\checkpoints\\step_000000000128_86cfffde265b_db6844a0",
+  "checkpoint_step": 128,
+  "checkpoint_identity": {
+    "policy_sha256": "02a3d9b86b41ca3ff20830715c82dc5b304174be040eeca65cf449593e6d09b3",
+    "checkpoint_step": 128,
+    "scenario_manifest_sha256": "46989435d747558d999f7ad2f9887b04cadfcaf725f2512f7a0df8ce3591eee0"
+  },
+  "checkpoint_link_unchanged": true,
+  "live_rng_unchanged": true,
+  "live_rng_before": "69f53575c1f677df3d01d89310c6de39de6ff98f963bf0c13d5828567c230cc0",
+  "live_rng_after": "69f53575c1f677df3d01d89310c6de39de6ff98f963bf0c13d5828567c230cc0",
+  "terminal_observation_present": true,
+  "episode": {
+    "scenario_case": 0,
+    "effective_seed": 150200,
+    "initial_state_sha256": "a81e760acb20c8cdeade5f8e6b3ec3a5d843d694b88b3cbc2df725fdc146866e",
+    "initial_observation_sha256": "372fb2413630dc42f5785d9ccc82f0f4e525705d1bb69c64107b8c4870b6c695",
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "terminated": true,
+    "truncated": false,
+    "normalized_goal_progress": -0.0626873662996193,
+    "discomfort_steps": 3,
+    "discomfort_seconds": 0.75,
+    "geometric_overlap_steps": 2,
+    "minimum_clearance_m": -0.3756195899810349,
+    "navigation_seconds": null,
+    "path_efficiency": null,
+    "steps": 15,
+    "simulator_return": -21.32188018830137,
+    "unsafe_episode": true,
+    "clean_success": false,
+    "episode_clean_success": false
+  },
+  "episode_clean_success": false,
+  "unsafe_episode": true,
+  "environment_steps": 15,
+  "wall_seconds": 2.2394784999996773,
+  "process_cpu_seconds": 1.828125,
+  "attempt_used": {
+    "train_probe": 0,
+    "development": 15,
+    "reconstruction": 0
+  },
+  "peak_working_set_bytes": 831406080,
+  "working_set_bytes": 829284352,
+  "peak_tree_rss_bytes": 829292544,
+  "pid": 14732
+}

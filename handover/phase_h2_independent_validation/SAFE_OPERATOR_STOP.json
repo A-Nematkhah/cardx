@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-14T14:56:40.953565+03:30",
+  "reason": "OPERATOR_SAFE_STOP_AT_COMPLETED_SEGMENT",
+  "safe_boundary": "150000:IV_A",
+  "completed_segments": [
+    "50000:IV_A",
+    "50000:IV_B",
+    "50000:IV_C",
+    "50000:IV_D",
+    "100000:IV_A",
+    "100000:IV_B",
+    "100000:IV_C",
+    "100000:IV_D",
+    "150000:IV_A"
+  ],
+  "checkpoint_steps": {
+    "IV_A": 150000,
+    "IV_B": 100000,
+    "IV_C": 100000,
+    "IV_D": 100000
+  },
+  "failed_train_attempts": 2,
+  "committed_train": 450000,
+  "unknown_reserved": {
+    "train_IV_B_150000": {
+      "train_probe": 50000,
+      "development": 0,
+      "reconstruction": 300
+    }
+  },
+  "authorization_sha256": "cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90",
+  "resume_command": "python scripts/run_h2_independent_validation.py --execute --continue"
+}

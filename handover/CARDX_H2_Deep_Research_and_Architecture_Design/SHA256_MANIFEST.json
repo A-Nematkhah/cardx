@@ -1,0 +1,176 @@
+{
+  "package": "CARDX_H2_Deep_Research_and_Architecture_Design",
+  "review_date": "2026-12-13",
+  "algorithm": "SHA-256",
+  "scope": "All package files relative to the package root except this manifest. Raw file bytes.",
+  "source_head": "248154d3f0012b5a62a45b4388773f12a803a8af",
+  "working_tree": "pre-existing changes preserved",
+  "authorized_training": 0,
+  "files": [
+    {
+      "path": "00_EXECUTIVE_SUMMARY_FA.md",
+      "sha256": "ca303d75056fbac96fd0710c9ee4c1ec1a17496f9a1db5060c49467953d77f1e",
+      "bytes": 7053
+    },
+    {
+      "path": "01_H2_RESEARCH_REQUIREMENTS.md",
+      "sha256": "b600f2e6c929e45402de4982569ec8b5c25a438c005b812ca0d4060449210b45",
+      "bytes": 3614
+    },
+    {
+      "path": "02_UPSTREAM_REPOSITORY_INVENTORY.csv",
+      "sha256": "1468d63d3db776513a23a76a72941b3509e0224636a997fa4c50668cec8bef34",
+      "bytes": 67949
+    },
+    {
+      "path": "03_ORSO_SOURCE_CODE_REVERSE_ENGINEERING.md",
+      "sha256": "84f87202621f0d85623b9a81202f09f2f972fcdb6f83a8c184aba22a5a46c519",
+      "bytes": 6555
+    },
+    {
+      "path": "04_EVONAV_SOURCE_CODE_REVERSE_ENGINEERING.md",
+      "sha256": "bd03dff7d396ee460a0701fd94cc9c54993be7aa3bb8f9a0873479f8dc0d5bf5",
+      "bytes": 4486
+    },
+    {
+      "path": "05_SUCCESSIVE_HALVING_AND_MULTIFIDELITY_AUDIT.md",
+      "sha256": "e2e1fe66fbb80caf9a58f8932bd211d1948bc9d0f8e3f015d7617afa53b7dd34",
+      "bytes": 8323
+    },
+    {
+      "path": "06_UPSTREAM_MECHANISM_EXTRACTION_MATRIX.csv",
+      "sha256": "c6747e603164a167702e30f94d2dfa1a5c62b5c8d86b8fcd72736067bf2b4172",
+      "bytes": 13420
+    },
+    {
+      "path": "07_CARDX_EXISTING_IMPLEMENTATION_MAP.md",
+      "sha256": "7f670f532f42f0e80a4a9bd681558ce73d383b9068f84681e4b90ed464f76460",
+      "bytes": 7581
+    },
+    {
+      "path": "08_H2_MATHEMATICAL_FORMULATION.md",
+      "sha256": "36049e9490cb9085da77b875a61b563bbcfb11ffe2f4f891a9ef7150febbc3a6",
+      "bytes": 6395
+    },
+    {
+      "path": "09_H2_ALTERNATIVE_ARCHITECTURES.md",
+      "sha256": "f37905dc69f705b1a25f6945a1de3978b4d9cc07abd862ef39cf26e18d4a0d83",
+      "bytes": 3844
+    },
+    {
+      "path": "10_H2_RECOMMENDED_ARCHITECTURE.md",
+      "sha256": "72cde7f97f10e15d96bf005a5a3ffabea016abab44a85aadcb859650d7d8bd7b",
+      "bytes": 3380
+    },
+    {
+      "path": "11_H2_FINAL_ALGORITHM_SPECIFICATION.md",
+      "sha256": "79ca3ec62e7a6c162ac017806eab31e7e5b9580dab956cd46c1c413ea3544c97",
+      "bytes": 8472
+    },
+    {
+      "path": "12_H2_CANDIDATE_STATE_MACHINE.md",
+      "sha256": "fcf3649e63f80805d18629f6592b0612bcd3e5ec5eaaa03e73bb2fb9c9efd541",
+      "bytes": 5312
+    },
+    {
+      "path": "13_H2_FIDELITY_CALIBRATION.md",
+      "sha256": "92e9ff3116c25879661693934f2f60d3c6bbe7b77827178d19c047c1009ce860",
+      "bytes": 6708
+    },
+    {
+      "path": "14_H2_LATE_BLOOMER_AND_SAFETY_PROTECTION.md",
+      "sha256": "e94f9902a8f66684e0cff83d32224ee048482a259e4ac99f8ec28afd373c72f8",
+      "bytes": 3610
+    },
+    {
+      "path": "15_H2_RETROSPECTIVE_AND_SYNTHETIC_ANALYSIS.md",
+      "sha256": "22359b8aa1cac2382d5a5f923d45574ebee4e313f1a642001deb295b631f6872",
+      "bytes": 8599
+    },
+    {
+      "path": "16_H2_H1_H3_INTEGRATION_CONTRACT.md",
+      "sha256": "23033bfd258cdb52118998639fa67780c881a86a7a59936a408d17af654f1928",
+      "bytes": 3974
+    },
+    {
+      "path": "17_H2_EXPERIMENTAL_PROTOCOL.md",
+      "sha256": "bfc093acf4ce115d9a4624ff3007d1071b0c1872e5d3586ce10edadbeaa1e1f4",
+      "bytes": 12938
+    },
+    {
+      "path": "18_H2_RESOURCE_BUDGET.json",
+      "sha256": "10bad86be281d5a95ea4ff594831586eedf14434adcc466dccb42dd0745e2fa2",
+      "bytes": 11345
+    },
+    {
+      "path": "19_H2_IMPLEMENTATION_PLAN.md",
+      "sha256": "bfb9ada6238247d8d69a6081bf0defc6ebe93d2d48fe8ae05182696f714ba387",
+      "bytes": 9212
+    },
+    {
+      "path": "20_H2_PROPOSED_CONFIG.json",
+      "sha256": "caba04adc2cb37595c3a8af162b7d4c85ed9527bb19800c3d3ee8874af7523dd",
+      "bytes": 3719
+    },
+    {
+      "path": "21_H2_TEST_AND_ACCEPTANCE_SPECIFICATION.md",
+      "sha256": "536ef4d6e48f524d5cbafb40c674417fc143c3d890b57904b19cd6c908f73459",
+      "bytes": 5790
+    },
+    {
+      "path": "22_H2_NOVELTY_AND_LIMITATIONS.md",
+      "sha256": "ff079ae217a633b0814ae00602a570a9218e6f0a72f44d413c25400269a6b4dc",
+      "bytes": 3676
+    },
+    {
+      "path": "23_H2_FINAL_DESIGN_DECISION.md",
+      "sha256": "c75ece3918c35c834bb479e6625105fe138d59e697d54cb758cb6ba0455e500c",
+      "bytes": 7166
+    },
+    {
+      "path": "24_CURSOR_H2_IMPLEMENTATION_PROMPT.md",
+      "sha256": "15622546fd27988b9c846ebed3babf9712934ac7a59e721c982b425926b43043",
+      "bytes": 6610
+    },
+    {
+      "path": "A1_CURVE_COMPATIBILITY.csv",
+      "sha256": "22f1cdf984f9dc42af00e99034002e78d7acf326d0bf311659eadfeb0bfcc030",
+      "bytes": 10189
+    },
+    {
+      "path": "A2_ARCHIVE_CHECKS.csv",
+      "sha256": "d0b69a4c39de7b7031e76c0bef90a688463955c332e4a7792710ed8127c82e5d",
+      "bytes": 13291
+    },
+    {
+      "path": "A3_SYNTHETIC_INPUTS.csv",
+      "sha256": "967f9624f0f99cbc71c4807637c476cea70a18649ce61991a13b9180917de8c3",
+      "bytes": 11397
+    },
+    {
+      "path": "A4_SYNTHETIC_TRACE.csv",
+      "sha256": "0783c284af2e3c42557c50916f128b12444921227848be9167e051bb565856ca",
+      "bytes": 97343
+    },
+    {
+      "path": "A5_SYNTHETIC_RESULTS.csv",
+      "sha256": "1a04453a95e20a67db55a614bc3a2ad479ac3771b0d8a3513fa4a0e8c7b00e65",
+      "bytes": 11453
+    },
+    {
+      "path": "A6_PROBE_SENSITIVITY.csv",
+      "sha256": "e15b19232584a0b8a47c3af62e3d638ecd04a376fee47fe0c0ba54f0f1335007",
+      "bytes": 2223
+    },
+    {
+      "path": "A7_ARCHIVE_REPLAY.csv",
+      "sha256": "0cf058f5a8524ee5ff8519e134efd9b602d4ffa3ed2dea58e0b838efd8fd7e49",
+      "bytes": 1867
+    },
+    {
+      "path": "A8_SOURCE_EVIDENCE_SHA256.csv",
+      "sha256": "38cc3cd295cbf638a8472ae2fa9ecb35f0e41b6a27fcc6cfd9551bbfd31f6f96",
+      "bytes": 10491
+    }
+  ]
+}

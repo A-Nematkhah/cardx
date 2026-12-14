@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-13T00:18:37.748568+03:30",
+  "execution_order": [
+    "control",
+    "treatment"
+  ],
+  "mapping": {
+    "control": "O_independent",
+    "treatment": "F_shared"
+  },
+  "randomization": "SystemRandom.shuffle before launch"
+}

@@ -1,0 +1,22 @@
+{
+  "final": {
+    "model": "792d2832162a48e3a9c5e1ea4e44b55fbf7f8b0dff4dabbf233371971481d6e6",
+    "entropy": "a802a2d1bdeaed4b77eac35c8c2d4d9783abed25273f19024f95df24c441822a",
+    "ent_opt": "10a849c787530b1a860df8ee5f4bd51c417dfda17e443edcd7957a81135795e6",
+    "replay": "b2b5be3a9f7e84821d600ab400ef8e44e991b5eaa6205f732a3ffb36a4014fb2",
+    "rng": "70c1144c2f44c18f8b6f6765c1cde320e3cafa82e24c35ec3f246289df2bd201",
+    "sim": "b3f270c2923995c9584c6c8ed6ab9fff8b443e08c32252686c65c62ced65e9ca",
+    "obs": "df5fbccd561868fde613c0f1b2e184c5d5f57539036e705d3edabf89498eea4a",
+    "updates": 32,
+    "steps": 40,
+    "bank": "cbe5fd6b9ec83ea17a5b49a953f7496d0552228ff190824c26febfcdf570af76",
+    "reward": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+    "shared_ids": [
+      "p03b-xproc-donor:step:34921:fb40678d979cf228",
+      "p03b-xproc-donor:step:63492:362b07ca74d42bb7",
+      "p03b-xproc-donor:step:17461:a8ff7aab93c7d8f9",
+      "p03b-xproc-donor:step:68254:772978b687c029ef"
+    ],
+    "shared_batches": 32
+  }
+}

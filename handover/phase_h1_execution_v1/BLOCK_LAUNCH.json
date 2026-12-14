@@ -1,0 +1,14 @@
+{
+  "launched_at": "2026-12-11T15:19:15.843618+03:30",
+  "supervisor": {
+    "ok": true,
+    "method": "breakaway_popen",
+    "pid": 7304,
+    "creationflags": 150995464,
+    "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v1\\supervisor.log",
+    "launched_at": "2026-12-11T15:19:15.842618+03:30"
+  },
+  "control_auth": "181348f128111c45d786c9520968d17e649d924ea7231db78e55de5bb74a99ed",
+  "treatment_auth": "0b7ae6a60f0a448ab5832cb0f10c41f2347870899b6a4e7100ba68d7e072c14d",
+  "block_id": "h1-matched-block-v1"
+}

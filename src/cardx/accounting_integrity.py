@@ -30,6 +30,16 @@ H1_BLOCK2_PHYSICAL_INTERACTIONS = {
 H1_BLOCK2_WASTE_ALLOWANCE = 2_000
 H1_BLOCK2_SCIENTIFIC_HORIZON = 300_000
 H1_BLOCK2_PHYSICAL_CEILING = 302_000
+# Reward C exploratory transfer (authorized ceilings; development headroom 36k/arm).
+H1_REWARD_C_PHYSICAL_INTERACTIONS = {
+    "train_probe": 302_000,
+    "development": 36_000,
+    "reconstruction": 2_000,
+}
+H1_REWARD_C_WASTE_ALLOWANCE = 2_000
+H1_REWARD_C_SCIENTIFIC_HORIZON = 300_000
+H1_REWARD_C_PHYSICAL_CEILING = 302_000
+H1_REWARD_C_BLOCK_ID = "h1-reward-c-transfer-v0"
 
 
 class PhysicalWasteLedger:
@@ -89,17 +99,29 @@ def dual_ceiling_interactions(approval: Mapping[str, Any]) -> dict[str, int] | N
     interactions = approval.get("interactions")
     if physical is None and scientific is None and waste is None:
         return None
-    if (physical, scientific, waste) != (
-        H1_BLOCK2_PHYSICAL_CEILING,
-        H1_BLOCK2_SCIENTIFIC_HORIZON,
-        H1_BLOCK2_WASTE_ALLOWANCE,
-    ):
-        raise PermissionError("H1 dual-ceiling contract differs from authorized Block 2 values")
-    if interactions != H1_BLOCK2_PHYSICAL_INTERACTIONS:
-        raise PermissionError("H1 interactions must equal the absolute physical ceiling contract")
+    block2_ok = (
+        physical == H1_BLOCK2_PHYSICAL_CEILING
+        and scientific == H1_BLOCK2_SCIENTIFIC_HORIZON
+        and waste == H1_BLOCK2_WASTE_ALLOWANCE
+        and interactions == H1_BLOCK2_PHYSICAL_INTERACTIONS
+    )
+    reward_c_ok = (
+        physical == H1_REWARD_C_PHYSICAL_CEILING
+        and scientific == H1_REWARD_C_SCIENTIFIC_HORIZON
+        and waste == H1_REWARD_C_WASTE_ALLOWANCE
+        and interactions == H1_REWARD_C_PHYSICAL_INTERACTIONS
+    )
+    if block2_ok:
+        resolved = dict(H1_BLOCK2_PHYSICAL_INTERACTIONS)
+    elif reward_c_ok:
+        if approval.get("experimental_block_id") != H1_REWARD_C_BLOCK_ID:
+            raise PermissionError("Reward C dual-ceiling requires experimental_block_id binding")
+        resolved = dict(H1_REWARD_C_PHYSICAL_INTERACTIONS)
+    else:
+        raise PermissionError("H1 dual-ceiling contract differs from authorized values")
     if physical != scientific + waste:
         raise PermissionError("Physical ceiling must equal scientific horizon plus waste allowance")
-    return dict(H1_BLOCK2_PHYSICAL_INTERACTIONS)
+    return resolved
 
 
 def check_dual_ceiling_budget(budget: Mapping[str, Any], *, committed_step: int | None, scientific_horizon: int) -> None:

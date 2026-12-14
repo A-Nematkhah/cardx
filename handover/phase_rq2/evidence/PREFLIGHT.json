@@ -1,0 +1,22 @@
+{
+  "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "reward_id": "fixed_task_v0__progress_clip025_v0",
+  "reward_abi": "event_aware_v1",
+  "seed": 13,
+  "validation_seed": 910013,
+  "validation_episodes": 20,
+  "validation_start_case": 0,
+  "free_disk_gib": 54.21300506591797,
+  "available_ram_gib": 5.331256866455078,
+  "torch_threads_requested": 1,
+  "device": "cpu",
+  "boundaries": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "panels_ok": true
+}

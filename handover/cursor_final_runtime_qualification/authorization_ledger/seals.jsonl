@@ -1,0 +1,1 @@
+{"attempt_key": "final-standalone-runtime-qualification", "authorization_sha256": "a7a9e3496b685bdf88d2f1f1e70b7bb9d5f9ebd3c0b5ddff276287699daf8fd0", "interactions": {"development": 200, "reconstruction": 200, "train_probe": 256}, "kind": "open", "metadata": {"closure": "budget_enforcement", "cumulative_train": 512}}

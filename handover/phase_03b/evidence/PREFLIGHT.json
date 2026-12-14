@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "blockers": [],
+  "available_ram_bytes": 5288943616,
+  "working_set_bytes": 213381120,
+  "peak_working_set_bytes": 213381120,
+  "free_disk_bytes": 58751856640,
+  "limits": {
+    "train_probe": 2048,
+    "development": 0,
+    "reconstruction": 1000
+  },
+  "config_sha256": "75717887e75ec803c4b84c316fa919cf550e8432f2506c5a5346ae7e06725775"
+}

@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-11T23:01:37.505408+03:30",
+  "package": "handover/phase_h1_review_closure",
+  "covers_every_included_evidence_file_except_manifest": true,
+  "files": [
+    {
+      "path": "ACCOUNTING_INTEGRITY_TEST_RECEIPT.json",
+      "sha256": "e905fcbba5746ff5ae1f664b8cb871055d9716ed083f05b9bf3fe9846574d17f"
+    },
+    {
+      "path": "CHECKPOINT_COST_PROFILE.csv",
+      "sha256": "0ec0fe41a0cbb18205cd446eb172bf1ca959ab71405b888104c0b477a4175469"
+    },
+    {
+      "path": "CHECKPOINT_COST_PROFILE_META.json",
+      "sha256": "30c4e499280ff516ea0ee5ad8502c0dfe9881bc823465eef337ab4eb23c7a686"
+    },
+    {
+      "path": "CORRECTED_PHYSICAL_RESOURCE_ACCOUNTING.json",
+      "sha256": "71a268b386dbd2f56c9f09e94ed73924ca35a892ab306a6561ee2f7861ac0a9f"
+    },
+    {
+      "path": "COST_TO_QUALITY_CORRECTED.csv",
+      "sha256": "f6b03f9c0ee320b7112799e9a9670425b67ca8220846b2a80d83895124b95caf"
+    },
+    {
+      "path": "DONOR_INCLUSIVE_COST_ANALYSIS.md",
+      "sha256": "88cacf86380bc54261a50c3adffe8e019e1e803fa184c5e5485e891a35544d21"
+    },
+    {
+      "path": "H1_BLOCK2_AUTHORIZATION_PROPOSAL.json",
+      "sha256": "a93cdfc21f04e2567637f7936c0f2c66abca0d80764fa413c0b8659a6517bc66"
+    },
+    {
+      "path": "H1_BLOCK2_PROTOCOL_PROPOSAL.md",
+      "sha256": "c3651ef28437dc6f8ec9a9b3ed6b6f08dd59907bab4af5e329825b139dc2e93b"
+    },
+    {
+      "path": "H1_INDEPENDENT_REVIEW_CLOSURE_FA.md",
+      "sha256": "eaad0a43efd942a7b99dada175d9979969331d5572742f5701275212da49d779"
+    },
+    {
+      "path": "raw_receipts/AUTHORIZATION_RECEIPTS.json",
+      "sha256": "656eb51e121e0633e4e1a291946c18e676044ab99f4003403b820e496d1b2ae6"
+    },
+    {
+      "path": "raw_receipts/BLOCK1_REVIEW_SHA256_MANIFEST_18files.json",
+      "sha256": "eeaa2d74d9c9a8182139b26a799e1c83224f389ac335c89f32f31b025655749f"
+    },
+    {
+      "path": "raw_receipts/CONTROL_budget_attempts.jsonl",
+      "sha256": "c597e20bfe78532d01a21c3d9ae9f5b97a4a0c9891165fd5dcf1e50549078874"
+    },
+    {
+      "path": "raw_receipts/CONTROL_result.json",
+      "sha256": "80338e62a132cd29ddd11c425206d0f33bd7ebc54f30fe2a6b4254a10a21d31a"
+    },
+    {
+      "path": "raw_receipts/COST_TO_QUALITY_ORIGINAL.csv",
+      "sha256": "3d8c444f5dc7a839dc143de450e14de667eee1b1aa01332de669e6e1397d26a1"
+    },
+    {
+      "path": "raw_receipts/DETACHED_LAUNCH_VERIFICATION.json",
+      "sha256": "bf0f8eabb136cb667d9ff2f508a2f519495d226641750a90a4f8bf4492f8bb21"
+    },
+    {
+      "path": "raw_receipts/FAILED_V0_H1_VERIFICATION.json",
+      "sha256": "66fd6ef87753a50e60893fd57c7d2c755af6fa8a5f982ac04da0b7449c0ec514"
+    },
+    {
+      "path": "raw_receipts/FIXED_BUDGET_COMPARISON.csv",
+      "sha256": "eded1d302ef941a36a6f8520035732b921b79bf55057ad77c698f50341867725"
+    },
+    {
+      "path": "raw_receipts/H1_PROTOCOL_FREEZE.json",
+      "sha256": "31cce8b055cd9f33c32302a0da5c4b68b264df9cc86fea4c1c3c7168d6c1fa20"
+    },
+    {
+      "path": "raw_receipts/H1_SCIENTIFIC_DECISION.md",
+      "sha256": "d54d121461d3f6be22766150c904d4fa04b80546d8f9996e04ba4c47adef1504"
+    },
+    {
+      "path": "raw_receipts/RESOURCE_PROFILE.csv",
+      "sha256": "989cfdb9964e0d54a0e430350637db329f803fa52cac8cbb7a31d9ad75b6941c"
+    },
+    {
+      "path": "raw_receipts/TREATMENT_budget_attempts.jsonl",
+      "sha256": "ebe311cb705e65e0e791a9cbe6820aca80ccbf292b3d5ab92fb65da0b401807d"
+    },
+    {
+      "path": "raw_receipts/TREATMENT_donor_bank_receipt.json",
+      "sha256": "53e883775a7cef63e2ca4d505b514a71eee5528bac31926cb2b4cd116deaadc6"
+    },
+    {
+      "path": "raw_receipts/TREATMENT_result.json",
+      "sha256": "d507a90f43d4e9640ccce71e357678e33ebe0b598bda8188e3fdbadd74a9f670"
+    },
+    {
+      "path": "raw_receipts/USER_PAUSE_RECEIPT.json",
+      "sha256": "430c48f0fba0c3583e8f00cc49644ae68e83835e526d572d8dc9775d32e5fe79"
+    },
+    {
+      "path": "raw_receipts/WASTED_POST_CHECKPOINT_INTERACTIONS.json",
+      "sha256": "018dbd1e895a8569574fbd9e07c84c538cf12f44a31eebbde26aa12f4de37cb9"
+    },
+    {
+      "path": "SOURCE_CORRECTION_RECEIPT.json",
+      "sha256": "8e6baf18389c848de2daed16c8295aed2404247ef74e6865bed7d0e8bd8d5ccf"
+    }
+  ]
+}

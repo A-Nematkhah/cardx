@@ -1,0 +1,77 @@
+{
+  "status": "NO_GO_CUMULATIVE_RETRY_OVERSPEND",
+  "authorized_ceilings": {
+    "train_probe": 256,
+    "reconstruction": 200,
+    "development": 200,
+    "wall_minutes": 15
+  },
+  "successful_attempt": {
+    "train_probe": 256,
+    "reconstruction": 4,
+    "development": 15,
+    "wall_s": 72.36942179999824,
+    "within_ceilings": true
+  },
+  "prior_failed_attempt": {
+    "reason": "policy_eval Incompatible run identity because engineering entry computed identity outside deterministic_cpu",
+    "estimated_train_probe": 256,
+    "estimated_reconstruction": 4,
+    "estimated_development": 0,
+    "wall_s_approx": 73.07
+  },
+  "cumulative_including_retry": {
+    "train_probe": 512,
+    "reconstruction": 8,
+    "development": 15,
+    "exceeds_train_ceiling": true
+  },
+  "subprocess_receipts": {
+    "a1": {
+      "pid": 13048,
+      "wall_seconds": 18.55165230000057,
+      "peak_working_set_bytes": 1801662464,
+      "peak_tree_rss_bytes": 1797877760,
+      "attempt_used": {
+        "train_probe": 128,
+        "development": 0,
+        "reconstruction": 0
+      }
+    },
+    "a2_phase1": {
+      "pid": 15188,
+      "wall_seconds": 16.256076400000893,
+      "peak_working_set_bytes": 1802489856,
+      "peak_tree_rss_bytes": 1798684672,
+      "attempt_used": {
+        "train_probe": 112,
+        "development": 0,
+        "reconstruction": 0
+      }
+    },
+    "a2_phase2": {
+      "pid": 16664,
+      "wall_seconds": 5.791124100000161,
+      "peak_working_set_bytes": 2223218688,
+      "peak_tree_rss_bytes": 1798905856,
+      "attempt_used": {
+        "train_probe": 16,
+        "development": 0,
+        "reconstruction": 4
+      }
+    },
+    "policy_eval": {
+      "pid": 14732,
+      "wall_seconds": 2.2394784999996773,
+      "peak_working_set_bytes": 831406080,
+      "peak_tree_rss_bytes": 829292544,
+      "attempt_used": {
+        "train_probe": 0,
+        "development": 15,
+        "reconstruction": 0
+      }
+    }
+  },
+  "llm_api_requests": 0,
+  "financial_expenditure_usd": 0
+}

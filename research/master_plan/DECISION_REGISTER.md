@@ -37,6 +37,116 @@ deviations for the component being evaluated.
 
 Phase 1 رفتار علمی و قرارداد ثبت را ثابت کرد. نتیجهٔ یادگیری Native در افق اصلی، ایمنی آماری یا مزیت هزینه اخذ نشده است. اتصال زندهٔ ارائه‌دهنده همچنان بررسی نشده است.
 
-## P01-03 — مرز پذیرش | WAITING_FOR_USER_APPROVAL
+## P01-03 — مرز پذیرش | ACCEPTED → Phase 2A AUTHORIZED
 
-Phase 2 آغاز نشده است. دامنه و سقف Native پیشنهادی، قبل از هر مصرف، به تأیید کاربر نیاز دارد. [بودجهٔ پیشنهادی](../../handover/phase_01/PHASE_02_PROPOSAL.md)
+کاربر onboarding Codex→Cursor و صلاحیت مهندسی Phase 1 را در محدودهٔ CPU تک‌محیطی تأیید کرد. صلاحیت علمی Native همچنان NO-GO/تأییدنشده است. ایمنی آماری، صرفه‌جویی محاسباتی و LLM واقعی unverified/NO-GO مانده‌اند. تنها Phase 2A با سقف‌های سخت مصوب مجاز شد؛ 2B و Phase 3+ مجاز نیستند. آستانه‌های تأییدی نهایی freeze نشدند. [پیشنهاد Phase 2](../../handover/phase_01/PHASE_02_PROPOSAL.md) · [وضعیت زنده](PROJECT_STATE.json)
+
+## P02A-00 — پایدارسازی مخزن | GO (local snapshot)
+
+درخت کاری Phase 1 و دانش‌پایهٔ agent با commit محلی `dab22545b2a6da12923f89c75d1ae71a94d19df1` ثبت شد. هویت اجرایی با `SOURCE_SNAPSHOT.json` فاز ۱ تطبیق داده می‌شود؛ commit مستندات به‌تنهایی شواهد تاریخی را باطل نمی‌کند. فایل‌های حساس، venv، checkpointهای حجیم و تغییرات نامرتبط commit نشدند. remote push انجام نشد.
+
+## P02A-01 — پایلوت Native اکتشافی | PARTIAL / NO-GO complete pilot
+
+اجرا تا ۵٬۰۰۰ گام با checkpoint و آرشیو گذار معتبر متوقف شد (سقف دیوارزمانی). هیچ مرز ارزیابی مقرر لمس نشد. ادعای صلاحیت علمی Native یا تکمیل ۱۰۰k ممنوع است. ادامه نیازمند مجوز جدا و تقویت نگهبان زمان است. [گزارش](../../handover/phase_02/PHASE_02_REPORT_FA.md) · [پیشنهاد ادامه](../../handover/phase_02/CONTINUATION_PROPOSAL.md)
+
+## P02A-02 — ادامهٔ محدود Native | AUTHORIZED
+
+کاربر با دستور CONTINUE ادامه از checkpoint ۵k را مجاز کرد. سقف دیوارزمانی جدید ۱۲۰ دقیقه؛ شمارنده‌های تعاملی ریست نمی‌شوند؛ پروتکل علمی تغییر نمی‌کند.
+
+## P02A-03 — توقف ادامه به‌خاطر reconstruction | BLOCKED
+
+ادامه تا ۲۱k با ارزیابی ۱۰k انجام شد. بودجهٔ ۱۰۰۰گامی بازسازی تمام شد (هزینهٔ restore مکرر قطعات ۱k). افزایش سقف بدون مجوز کاربر انجام نشد.
+
+## P02A-04 — تکمیل افق Native ۱۰۰k | GO اجرا / NO-GO علمی
+
+ادامه از ۲۱k با سقف reconstruction=۲۰۰۰ و قطعات ارزیابی‌محور به ۱۰۰k رسید. ارزیابی‌های ۱۰–۱۰۰k موجودند. صلاحیت علمی/ایمنی/صرفه‌جویی همچنان NO-GO. [گزارش](../../handover/phase_02/PHASE_02_REPORT_FA.md)
+
+## P02A-05 — بازبینی علمی Phase 2A | REVIEW COMPLETE
+
+افق ۱۰۰k و ارزیابی‌های مقرر بررسی شدند. صلاحیت علمی NO-GO به‌خاطر تک‌seed و کمبود استقلال آماری است (نه صرفاً عدم یادگیری). توصیهٔ بعدی: seed مستقل دوم Native. [بازبینی](../../handover/phase_02/PHASE_02_SCIENTIFIC_REVIEW_FA.md)
+
+## P02A2-01 — تکثیر Native seed2 | GO مهندسی / NO-GO علمی
+
+Seed2 از صفر تا ۱۰۰k تکمیل شد. SR@100k: 0.40 در برابر 0.30. صلاحیت علمی/ایمنی NO-GO. تمدید خودکار توصیه نشد.
+
+## P02B-00 — کاتالوگ پاداش آفلاین | GO_OFFLINE
+
+کاتالوگ بدون آموزش RL جدید.
+
+## P03A-00 — ممیزی بالادستی | GO_AUDIT_ONLY
+
+LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
+
+## P03B-01 — Shared Experience Engine | GO مهندسی / H1 NOT_VERIFIED
+
+پیاده‌سازی حداقلی بانک/relabel/adapter و دود A/B (۲۵۶ گام) تکمیل شد. به‌روزرسانی گرادیان برابر؛ نمونه‌های shared وارد train شدند. آزمایش علمی 3C اجرا نشد. [گزارش](../../handover/phase_03b/PHASE_03B_REPORT_FA.md)
+
+## P03B-02 — صلاحیت E2E چک‌پوینت Shared Experience | GO_E2E / H1 NOT_VERIFIED
+
+ادامهٔ دقیق پیوسته در برابر قطع/بازیابی تأیید شد. sidecar با SHA-256 hardening شد. Phase 3C اجرا نشد. [گزارش](../../handover/phase_03b/PHASE_03B_REPORT_FA.md)
+
+## P03C1-00 — خلبان اکتشافی Shared Experience | BLOCKED_BUDGET_TOPUP
+
+اهداکننده ۲۵k و بانک منجمد تکمیل شد. تلاش ناقص goal_A به‌خاطر نگهبان حافظه ۹۶۳۲ گام از سقف ۱۲۵k مصرف کرد؛ باقی‌مانده برای ۴×۲۵k کافی نیست. افزایش خودکار اعمال نشد. درخواست دقیق: +۱۰۶۵۶ train_probe. H1 همچنان NOT_VERIFIED. [درخواست](../../handover/phase_03c1/BUDGET_EXTENSION_REQUEST.json)
+
+## P03C1-01 — خلبان اکتشافی Shared Experience | COMPLETE / H1 NOT_VERIFIED
+
+بلوک اول با اهداکننده ۲۵k و چهار بازوی گیرنده کامل شد. موفقیت در افق ۲۵k نزدیک صفر است؛ سیگنال میانی goal@10k پایدار نماند. انتقال شبکه و Phase 4 انجام نشد. [گزارش](../../handover/phase_03c1/PHASE_03C1_REPORT_FA.md)
+
+## P03C-DIAG-01 — تشخیص هدف پاداش پس از 3C.1 | OFFLINE COMPLETE / H1 NOT_VERIFIED
+
+ناهماهنگی معنایی کنترل‌های پیشرفت/هدف/ایمنی نسبت به ناوبری ایمن مستند شد. Safety B ایستا نیست. sidecar علمی shared ناقص است. تکرار همان بلوک توصیه نمی‌شود؛ صلاحیت پاداش پیش از H1 بعدی. [گزارش](../../handover/phase_03c_diagnostic/PHASE_03C_DIAGNOSTIC_REPORT_FA.md)
+
+## P-RQ0-01 — طراحی بنیاد پاداش رویدادآگاه | DESIGN_COMPLETE / NOT_IMPLEMENTED
+
+بازرسی خواندنی مسیر اجرا، قرارداد رویداد، ثابت‌وظیفه+پیشرفت، sidecar، و بودجهٔ پیشنهادی RQ-1/RQ-2 تکمیل شد. بدون تغییر کد اجرایی و بدون آموزش. H1 همچنان NOT_VERIFIED. [بسته](../../handover/phase_rq0_design/RQ0_REVIEW_REPORT_FA.md)
+
+## H1-RUNTIME-01 — صلاحیت Runtime مسیر Shared SAC | GO_RUNTIME / H1 NOT_VERIFIED
+
+با بانک کامل ۳۰۰k اهداکننده Reward A و Reward B منجمد، مسیر S1 پیوسته ۰→۱۲۸ و S2 قطع در ۱۱۲ با publish تولیدی + بازیابی فرایند جدید تا ۱۲۸ برابر علمی دقیق بودند. مخلوط گرادیان ۱۲۸/۱۲۸ تأیید شد. AuthorizationLedger و BudgetJournal پایدار بیرون از evidence حفظ شدند (مصرف train=۲۵۶، recon=۲۳). اجرای علمی ۳۰۰k H1 شروع نشد. [گزارش](../../handover/phase_h1_runtime/SHARED_RUNTIME_QUALIFICATION_REPORT_FA.md)
+
+## H1-SCI-01 — بلوک جفت‌شده علمی H1 | NO_GO_INCOMPLETE_ENGINEERING_INTERRUPTION
+
+پذیرش و مهر Control/Treatment انجام شد؛ کیفیت ۹/۳ منجمد شد. فرایند Control با خروج لانچر والد پیش از چک‌پوینت ۱۰k کشته شد (shards خالی؛ کران بالای ۱۴۲۰۰ شارژ شد). از صفر شروع نشد؛ تلاش دوم زده نشد؛ Treatment اجرا نشد. H1 علمی NOT_VERIFIED. [گزارش](../../handover/phase_h1_execution/H1_REPORT_FA.md)
+
+## H1 independent review closure (2026-12-11T23:01:37.505408+03:30)
+
+- Accept Block 1 learning as GO_EXPLORATORY_PROMISING; retain Shared Experience candidate.
+- Record Treatment physical noncompliance: unauthorized excess 617 train_probe; not retro-authorized.
+- Block 2 proposed (treatment-then-control, fresh seeds); execution not authorized.
+
+
+## 2026-12-13T10:48:43.753962+03:30 — H1+H2 Live Engineering Qualification (Mode A)
+
+- Authorized and executed bounded live smoke: PASS_EXACT switching equivalence.
+- Shared Replay exercised during actual training on R_A, S_A, S_B.
+- Mode B not executed; 50k screening and integrated savings remain NOT_VERIFIED.
+- Stop boundary: WAIT_AT_H1_H2_LIVE_ENGINEERING_QUALIFICATION_REVIEW.
+
+
+## 2026-12-14T10:00:48.126035+03:30 — H2 Final Scientific Corrections + Independent Validation Preflight
+
+- Corrected reference feasible-set recall; protected-probe train ledger (50k/750k); gradient discrepancy explained via final checkpoints vs settlement sums.
+- Authorization immutability hardening; budget extension unsupported; prior calibration remains NONCOMPLIANT.
+- Replaced 3.45M live multi-policy proposal with one 1.2M complete-curve independent retrospective validation design.
+- Independent catalog reward panel precommitted but BLOCKED_EVENT_AWARE_ADAPTER_REQUIRED.
+- Stop: WAIT_AT_H2_INDEPENDENT_VALIDATION_AUTHORIZATION.
+- Package: handover/CARDX_H2_Final_Corrections_and_Independent_Validation_Preflight.zip
+
+
+## 2026-12-14T10:13:04.991802+03:30 — H2 Independent Validation Launch Preflight
+
+- Implemented event_aware adapters for ctrl_dense_progress / ctrl_goal_oriented / ctrl_safety_oriented / hist_llm_r94a8d024 with new immutable identities.
+- Offline parity, donor diversity diagnostics, H2 admission, and authorization-path integration tests PASS.
+- Single immutable proposed train_probe ceiling 1,320,000 (recovery included; no automatic extra reserve).
+- Stop: WAIT_AT_H2_INDEPENDENT_VALIDATION_LAUNCH_AUTHORIZATION.
+- Package: handover/CARDX_H2_Independent_Validation_Launch_Preflight.zip
+
+
+## 2026-12-14T10:35:49.458625+03:30 — H2 Independent Validation launch attempt
+
+- Reward hashes verified; seeds frozen (8314201/02/03/500); immutable authorization sealed.
+- Auth-path launch checks PASS (7/7); require_immutable_digest mandatory on live path.
+- Training NOT started: free disk ~30.9GiB < authorized 50GiB floor (RAM OK).
+- Package: handover/CARDX_H2_Independent_Validation_Scientific_Review.zip
+- Boundary: WAIT_AT_H2_INDEPENDENT_VALIDATION_SCIENTIFIC_REVIEW

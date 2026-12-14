@@ -1,0 +1,48 @@
+{
+  "planned_shared_ppt_6": {
+    "donor_train": 300000,
+    "recipient_initial": 250000,
+    "recipient_to_second": 150000,
+    "recipient_to_final": 400000,
+    "total_committed_train": 1100000,
+    "uniform_full_train": 1800000,
+    "nominal_reduction": 0.3888888888888889,
+    "probe_included": true,
+    "n_promoted_to_second": 3,
+    "n_finalists": 2,
+    "note": "Planned schedule costs only; not measured scientific savings."
+  },
+  "planned_shared_ppt_6_no_probe": {
+    "donor_train": 300000,
+    "recipient_initial": 250000,
+    "recipient_to_second": 100000,
+    "recipient_to_final": 400000,
+    "total_committed_train": 1050000,
+    "uniform_full_train": 1800000,
+    "nominal_reduction": 0.4166666666666667,
+    "probe_included": false,
+    "n_promoted_to_second": 2,
+    "n_finalists": 2,
+    "note": "Planned schedule costs only; not measured scientific savings."
+  },
+  "astra_4_uniform": {
+    "donor_train": 0,
+    "recipient_initial": 200000,
+    "recipient_to_second": 200000,
+    "recipient_to_final": 800000,
+    "total_committed_train": 1200000,
+    "uniform_full_train": 1200000,
+    "nominal_reduction": 0.0,
+    "probe_included": false,
+    "n_promoted_to_second": 4,
+    "n_finalists": 4,
+    "note": "Planned schedule costs only; not measured scientific savings."
+  },
+  "existing_frozen_donor_analytical": {
+    "train": 300000,
+    "eval": 15883,
+    "wall_s": 5775.746,
+    "recharged_in_execution": false
+  },
+  "claim": "NOT_VERIFIED"
+}

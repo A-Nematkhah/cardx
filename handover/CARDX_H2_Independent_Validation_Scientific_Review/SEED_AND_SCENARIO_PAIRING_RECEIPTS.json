@@ -1,0 +1,28 @@
+{
+  "development_panel_digest": "805da3a1ea272e81a217dbb842c0eb95dd62d3b5ff827dc0996b4a700580b346",
+  "held_out_access": false,
+  "matched_initial_learner_states": true,
+  "scenario_contract": {
+    "development_panel_id": "h2-iv-dev",
+    "evaluation_authorized": true,
+    "learner_seed": 8314202,
+    "member_id": "h2-iv-outer-v1",
+    "network_seed": 8314201,
+    "outer_replicate_id": "h2-iv-outer-v1",
+    "train_env_seed": 8314203,
+    "train_start_case": 0
+  },
+  "scenario_registry_sha256": "d41cd0c1bd8066765a12f7da3da0fca35d7c6b331fdba07ea555e32b429bdc78",
+  "seeds": {
+    "learner_seed": 8314202,
+    "network_seed": 8314201,
+    "train_env_seed": 8314203,
+    "validation_seed": 8314500
+  },
+  "tie_break_ordinals_precommitted": {
+    "IV_A": 0,
+    "IV_B": 1,
+    "IV_C": 2,
+    "IV_D": 3
+  }
+}

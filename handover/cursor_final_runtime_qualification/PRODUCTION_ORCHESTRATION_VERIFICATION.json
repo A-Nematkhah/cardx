@@ -1,0 +1,10 @@
+{
+  "status": "GO",
+  "offline_targeted": {
+    "passed": 16,
+    "failed": 0,
+    "receipt": "OFFLINE_ORCH.txt"
+  },
+  "prior_codex_offline_suite": "81 then 82 after scratch fix; not fully re-run",
+  "rq2_300k_admission_not_weakened": true
+}

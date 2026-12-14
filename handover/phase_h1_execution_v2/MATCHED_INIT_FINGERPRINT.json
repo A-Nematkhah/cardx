@@ -1,0 +1,7 @@
+{
+  "reference_arm": "treatment",
+  "parameters": "8614f167ae50d1390ea36042f9444a577137c0c673eaa37a212dc92d2591cb65",
+  "control_parameters": "8614f167ae50d1390ea36042f9444a577137c0c673eaa37a212dc92d2591cb65",
+  "network_seed": 72001,
+  "learner_seed": 72002
+}

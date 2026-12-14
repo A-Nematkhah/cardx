@@ -1,0 +1,94 @@
+FFF..                                                                    [100%]
+================================== FAILURES ===================================
+_______ test_scout_rejects_missing_canonical_approval_before_preflight ________
+
+tmp_path = WindowsPath('D:/Thesis/Implementation/cardx/.t/aud0/test_scout_rejects_missing_can0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012D8D6BAD40>
+
+    def test_scout_rejects_missing_canonical_approval_before_preflight(tmp_path, monkeypatch):
+        module = _scout()
+        monkeypatch.setattr(module, "ROOT", tmp_path)
+        monkeypatch.setattr(module, "OUT", tmp_path / "out")
+        monkeypatch.setattr(module, "EVIDENCE", tmp_path / "out/evidence")
+        monkeypatch.setattr(module, "preflight", lambda: pytest.fail("Unauthorized preflight reached"))
+        with pytest.raises(RuntimeError, match="authorization"):
+>           module.main()
+
+handover\codex_independent_audit\test_audit_regressions.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+handover\codex_independent_audit\isolated\scripts\run_rq2_300k_scout.py:235: in main
+    pf = preflight()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   monkeypatch.setattr(module, "preflight", lambda: pytest.fail("Unauthorized preflight reached"))
+E   Failed: Unauthorized preflight reached
+
+handover\codex_independent_audit\test_audit_regressions.py:39: Failed
+______________ test_scout_identity_uses_effective_torch_settings ______________
+
+tmp_path = WindowsPath('D:/Thesis/Implementation/cardx/.t/aud0/test_scout_identity_uses_effec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000012DB955A290>
+
+    def test_scout_identity_uses_effective_torch_settings(tmp_path, monkeypatch):
+        module = _scout()
+        monkeypatch.setattr(module, "OUT", tmp_path / "out")
+        monkeypatch.setattr(module, "EVIDENCE", tmp_path / "out/evidence")
+        monkeypatch.setattr(module, "RUN", tmp_path / "run")
+        monkeypatch.setattr(module, "CONFIG_PATH", ROOT / "configs/rq2-300k.json")
+        monkeypatch.setattr(module, "require_authorization", lambda: None, raising=False)
+        monkeypatch.setattr(module, "preflight", lambda: {})
+        original = module._reward_and_identity
+        observed = []
+    
+        def observe(*args, **kwargs):
+            result = original(*args, **kwargs)
+            observed.append(result[1]["runtime"])
+            return result
+    
+        class BeforeReservation(BaseException):
+            pass
+    
+        def stop(*args, **kwargs):
+            raise BeforeReservation
+    
+        monkeypatch.setattr(module, "_reward_and_identity", observe)
+        monkeypatch.setattr(module, "BudgetJournal", stop)
+        with pytest.raises(BeforeReservation):
+            module.main()
+>       assert observed[0]["threads"] == 1
+E       assert 8 == 1
+
+handover\codex_independent_audit\test_audit_regressions.py:71: AssertionError
+_________ test_shared_completeness_rejects_corruption_and_bundle_swap _________
+
+tmp_path = WindowsPath('D:/Thesis/Implementation/cardx/.t/aud0/test_shared_completeness_rejec0')
+
+    def test_shared_completeness_rejects_corruption_and_bundle_swap(tmp_path):
+        cache = SimpleNamespace(reward_sha256="reward", spec=SimpleNamespace(reward_abi="numeric_flat_v1"))
+        buffer = SimpleNamespace(
+            _bank_content_digest="donor", shared_ratio=0.5, relabel_cache=cache,
+            adapter_state=lambda: {"reward": {"reward_sha256": "reward"}, "sampler": {"step": 1}},
+        )
+        second = _bundle(tmp_path / "second", 2, buffer)
+        first = _bundle(tmp_path / "first", 1, buffer)
+        assert shared.shared_checkpoint_is_complete(first)
+        files = (shared.SIDECAR_NAME, shared.SIDECAR_NAME + ".sha256", shared.COMPLETE_NAME)
+        for name in files:
+            (second / name).write_bytes((first / name).read_bytes())
+>       assert not shared.shared_checkpoint_is_complete(second)
+E       AssertionError: assert not True
+E        +  where True = <function shared_checkpoint_is_complete at 0x0000012D8D6C17E0>(WindowsPath('D:/Thesis/Implementation/cardx/.t/aud0/test_shared_completeness_rejec0/second'))
+E        +    where <function shared_checkpoint_is_complete at 0x0000012D8D6C17E0> = shared.shared_checkpoint_is_complete
+
+handover\codex_independent_audit\test_audit_regressions.py:101: AssertionError
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED handover/codex_independent_audit/test_audit_regressions.py::test_scout_rejects_missing_canonical_approval_before_preflight
+FAILED handover/codex_independent_audit/test_audit_regressions.py::test_scout_identity_uses_effective_torch_settings
+FAILED handover/codex_independent_audit/test_audit_regressions.py::test_shared_completeness_rejects_corruption_and_bundle_swap
+3 failed, 2 passed, 1 warning in 10.55s

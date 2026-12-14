@@ -1,0 +1,39 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "throughput_basis": {
+    "basis": "Reward C post-hardening measured physical_accounting.json",
+    "control_wall_seconds_per_300k": 5575.5819629,
+    "treatment_wall_seconds_per_300k": 5804.075152900001,
+    "approx_isolated_interactions_per_second": 53.806042489591974,
+    "approx_shared_interactions_per_second": 51.68782141804371,
+    "shared_full_horizon_slowdown_vs_isolated": 0.04098104763240823,
+    "note": "Do not pool with pre-hardening walls as algorithmic effects."
+  },
+  "minimum_informative_pilot": {
+    "candidates": 3,
+    "seeds": 1,
+    "horizon": 300000,
+    "schedulers_compared": [
+      "uniform_full_horizon",
+      "progressive_no_irreversible_prune"
+    ],
+    "nominal_train_interactions_per_scheduler": 900000,
+    "nominal_train_interactions_total_if_both_full": 1800000,
+    "note": "If both schedulers require full curves for fairness, progressive may not save calibration cost; savings are prospective under early stop only after calibration justifies it.",
+    "approx_active_wall_hours_total_full_both": 9.292636604833334,
+    "eval_episodes_per_scheduler": 360,
+    "peak_ram_gib_assumed": 8,
+    "device": "cpu_serial_one_worker"
+  },
+  "calibration_stretch": {
+    "candidates": 4,
+    "seeds": 2,
+    "nominal_train_interactions": 2400000,
+    "approx_active_wall_hours": 12.390182139777778
+  },
+  "hard_restrictions_current_session": {
+    "new_simulator_interactions": 0,
+    "new_sac_updates": 0,
+    "implementation": "forbidden until explicit authorization"
+  }
+}

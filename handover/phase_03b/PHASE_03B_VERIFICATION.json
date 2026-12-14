@@ -1,0 +1,30 @@
+{
+  "phase": "3B",
+  "updated_at": "2026-12-08T22:56:46.766723+03:30",
+  "engineering": {
+    "shared_experience_bank": "GO",
+    "reward_relabeling": "GO",
+    "sac_sampling_integration": "GO",
+    "zero_ratio_baseline_parity": "GO",
+    "checkpoint_and_recovery": "GO_E2E_EXACT_CONTINUATION",
+    "resource_accounting": "GO",
+    "existing_regression_integrity": "GO"
+  },
+  "scientific": {
+    "h1_qualification": "NOT_VERIFIED",
+    "computational_savings": "NOT_CLAIMED",
+    "phase_3c": "NOT_AUTHORIZED"
+  },
+  "budget_attempted": {
+    "train_probe": 704,
+    "development": 0,
+    "reconstruction": 66
+  },
+  "budget_remaining": {
+    "train_probe": 1344,
+    "development": 0,
+    "reconstruction": 934
+  },
+  "e2e_final_equal": true,
+  "review_zip": "handover/phase_03b/CARDX_Phase_03B_Review.zip"
+}

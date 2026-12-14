@@ -1,0 +1,112 @@
+{
+  "status": "completed",
+  "scientific_h1": "NOT_VERIFIED",
+  "computational_savings_claim": "FORBIDDEN_FROM_SMOKE",
+  "arms": [
+    {
+      "arm": "A",
+      "seed": 31001,
+      "steps": 256,
+      "shared_ratio_configured": 0.0,
+      "num_timesteps": 256,
+      "n_updates": 156,
+      "train_probe_used": 256,
+      "reconstruction_used": 0,
+      "wall_seconds": 4.443095900001936,
+      "peak_rss_bytes": 285020160,
+      "gradient_batches_with_shared": null,
+      "actual_shared_ratio": null,
+      "shared_samples": null,
+      "own_samples": null
+    },
+    {
+      "arm": "B",
+      "seed": 31002,
+      "steps": 256,
+      "shared_ratio_configured": 0.5,
+      "num_timesteps": 256,
+      "n_updates": 156,
+      "train_probe_used": 256,
+      "reconstruction_used": 0,
+      "wall_seconds": 3.35326540004462,
+      "peak_rss_bytes": 292163584,
+      "gradient_batches_with_shared": 156,
+      "actual_shared_ratio": 0.5,
+      "shared_samples": 19968,
+      "own_samples": 19968
+    }
+  ],
+  "budget": {
+    "attempted": {
+      "train_probe": 512,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 512,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 1536,
+      "development": 0,
+      "reconstruction": 1000
+    },
+    "settlements": {
+      "P03B-smoke-A": {
+        "attempt_id": "P03B-smoke-A",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "cpu_seconds": 4.03125,
+        "kind": "settle",
+        "peak_working_set_bytes": 285032448,
+        "reset_calls": 3,
+        "scratch_bytes_at_end": 0,
+        "status": "complete",
+        "updates_completed": 156,
+        "updates_started": 156,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "wall_seconds": 4.44230139994761
+      },
+      "P03B-smoke-B": {
+        "attempt_id": "P03B-smoke-B",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "cpu_seconds": 3.3125,
+        "kind": "settle",
+        "peak_working_set_bytes": 292163584,
+        "reset_calls": 6,
+        "scratch_bytes_at_end": 0,
+        "status": "complete",
+        "updates_completed": 156,
+        "updates_started": 156,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 256
+        },
+        "wall_seconds": 3.345206399972085
+      }
+    }
+  },
+  "wall_seconds_total": 7.824388399953023,
+  "donor_bank_id": "p03b-donor-seed2-cap256",
+  "donor_count": 256,
+  "donor_content_digest": "1226ad977825b520287b0089420abeb18cc5ebec35d8cb077eaf8f280ecde915",
+  "reward_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+  "config_sha256": "75717887e75ec803c4b84c316fa919cf550e8432f2506c5a5346ae7e06725775",
+  "note": "Checkpoint/recovery verified in unit tests; CrowdNav mid-run restore omitted to conserve reconstruction budget."
+}

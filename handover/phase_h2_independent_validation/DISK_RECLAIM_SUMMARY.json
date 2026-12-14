@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-14T10:45:36.820448+03:30",
+  "free_gib": 50.616703033447266,
+  "meets_50gib_floor": true,
+  "donor_transitions_bytes": 131202826,
+  "donor_path_exists": true,
+  "runs_bytes_after": 1959797800,
+  "protected_untouched": [
+    "card-v1.0",
+    "cardx_upstream",
+    "rq2 donor transitions",
+    "H2 cal model.zip+state at 300k",
+    "barrier model stubs"
+  ]
+}

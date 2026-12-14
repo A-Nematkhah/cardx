@@ -1,0 +1,36 @@
+{
+  "status": "NOT_AUTHORIZED",
+  "request_id": "H1-SHARED-RUNTIME-QUAL-MINIMAL-V0",
+  "purpose": "Prove Shared SAC exact continuation and resource ledger completeness before H1 scientific execution",
+  "required_because": [
+    "shared_exact_continuation_equality remains NOT_VERIFIED without real simulator execution",
+    "shared_child_process_resource_accounting remains NOT_VERIFIED for the Shared learning path"
+  ],
+  "scope_minimal": {
+    "device": "cpu",
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 128,
+    "wall_minutes": 20,
+    "shared_ratio": 0.5,
+    "donor": "synthetic_or_tiny_subset_of_rq2_bank",
+    "reward": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "arms": [
+      "uninterrupted_shared_sac",
+      "interrupted_shared_checkpoint_resume"
+    ],
+    "acceptance": [
+      "bit-comparable or contract-defined equality of actor/critics/targets/optimizers/entropy/replay/RNG/updates under deterministic_cpu",
+      "shared completeness marker hash/identity binding verified",
+      "all physical buckets accounted; no silent zero for unknown child spend"
+    ]
+  },
+  "explicitly_out_of_scope": [
+    "H1 scientific matched block",
+    "RQ-2/RQ-3 reruns",
+    "Reward C",
+    "LLM",
+    "held-out/calibration"
+  ],
+  "do_not_execute_under_current_instruction": true
+}

@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-09T12:41:11+03:30",
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "branch": "feature/vanilla-reward-discovery",
+  "note": "Production tree remains largely uncommitted; live file SHA-256 below are authoritative for the current working tree.",
+  "files": {
+    "src/cardx/scout.py": "f148b8df906e719130a5aa4a5428185d680cbaca7ee062e6802f95aa3c2decb7",
+    "scripts/run_rq2_300k_scout.py": "dcad42cbba2f5a6aacf741bd21ad6752f87cc7c9df388241126ea5054256f252",
+    "src/cardx/run.py": "8c137ac11d3d661c84fbf6375afb7f81c1567eb3270361fb53bb536ec85a02cf",
+    "src/cardx/checkpoint.py": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+    "src/cardx/learner.py": "00d80254fabba494457f4d9658699a8ee97439d58f3e9770d6d40b093c2f6f02",
+    "src/cardx/recording.py": "30d4d0bad766c953b53dbd7afde33f143685c2c76097ca40e1d4bd85c8f9fdf2",
+    "src/cardx/resources.py": "39f84f516e115d97ffa4a344e216871ec3e87760c010a7fbe1c378b601e70373",
+    "src/cardx/evaluation.py": "2b861b11870fef810be6197124a99028e39f80afc68e2d9087df42ce95632c48",
+    "src/cardx/files.py": "0d6607a1478f50ae8bb8e3e4b2715c9317c307ec89a81ca09cb0d83ff9bd6eba"
+  },
+  "codex_corrections_preserved": true,
+  "cursor_targeted_correction": "SCOUT_SCRATCH_ROOT_CHARGE"
+}

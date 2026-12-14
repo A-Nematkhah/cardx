@@ -1,0 +1,76 @@
+{
+  "identity": {
+    "bank_id": "p03c1-donor-bank-25k",
+    "replicate_id": "donor-41001",
+    "partition": "training",
+    "env_contract": "crowdnav-h10-obs116-act2",
+    "obs_dim": 116,
+    "action_dim": 2,
+    "capacity": 25000,
+    "count": 25000,
+    "schema_version": 1,
+    "collision_semantics": "crowdnav-pre-integration-v1",
+    "content_digest": "12396c188a73a3539a6dfdb95803f13ef927040385cdab114139ea81ab7e6aa8",
+    "provenance": {
+      "experiment_id": "P03C1-donor",
+      "archive_root": "D:/Thesis/Implementation/cardx/handover/phase_03c1/evidence/donor/transitions",
+      "archive_manifest_sha256": "6aec2db0e0ccd50f87d845b83bd2dd19bc843c45072dd7bbd25faf400112354e",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "schema_version": 1,
+      "source_identity": {
+        "reward_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+        "configuration_sha256": "819b97596225a4cc21a0dde49f907539085f676989bb71a88ddc64a31afdb561",
+        "scenario_manifest_sha256": "610eb84d5fe54dc57114117da8c4225e20a228b0097fffff3630a0ba4cd833d2",
+        "runtime_source_sha256": "88839f14b93d5250c533d266a345258812cf6386ff76dbe061498108014d6644",
+        "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+        "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cpu",
+          "numpy": "1.26.4",
+          "torch": "2.11.0",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 8,
+          "deterministic_algorithms": false
+        }
+      },
+      "scenario_reservation": {
+        "phase": "train",
+        "seed": 41001,
+        "start": 0,
+        "count": 25001
+      },
+      "ingestion_policy": "complete",
+      "ingestion_seed": null,
+      "capacity": 25000,
+      "exclude_incomplete_episodes": false
+    },
+    "donor_archive": "D:/Thesis/Implementation/cardx/handover/phase_03c1/evidence/donor/transitions",
+    "donor_archive_sha256": "6aec2db0e0ccd50f87d845b83bd2dd19bc843c45072dd7bbd25faf400112354e",
+    "source_identity": {
+      "reward_sha256": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "configuration_sha256": "819b97596225a4cc21a0dde49f907539085f676989bb71a88ddc64a31afdb561",
+      "scenario_manifest_sha256": "610eb84d5fe54dc57114117da8c4225e20a228b0097fffff3630a0ba4cd833d2",
+      "runtime_source_sha256": "88839f14b93d5250c533d266a345258812cf6386ff76dbe061498108014d6644",
+      "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+      "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+      "runtime": {
+        "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "torch_backend": "2.11.0+cpu",
+        "numpy": "1.26.4",
+        "torch": "2.11.0",
+        "stable-baselines3": "2.9.0",
+        "gym": "0.15.7",
+        "gymnasium": "1.3.0",
+        "pyrvo2": "0.0.0",
+        "threads": 8,
+        "deterministic_algorithms": false
+      }
+    }
+  }
+}

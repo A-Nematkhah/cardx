@@ -1,0 +1,206 @@
+{
+  "experiment_id": "h2-shared-50k-cal-v1",
+  "classification": "H2_SHARED_50K_CALIBRATION_PILOT",
+  "policy": "SHARED_UNIFORM_FULL",
+  "task": "A_BEST_FEASIBLE_AT_H",
+  "horizon_h": 300000,
+  "fidelity_grid": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "early_ranking_fidelities": [
+    50000,
+    100000,
+    150000
+  ],
+  "candidate_order": [
+    "R_A",
+    "R_B",
+    "R_C",
+    "R_E"
+  ],
+  "recipients": {
+    "R_A": {
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "ordinal": 0,
+      "lineage": "L_A"
+    },
+    "R_B": {
+      "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "ordinal": 1,
+      "lineage": "L_B"
+    },
+    "R_C": {
+      "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+      "ordinal": 2,
+      "lineage": "L_C"
+    },
+    "R_E": {
+      "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+      "composer_sha256": "d51fdea86b5137fa5745b32e39b8c5037fe799b31e8b4f40ccc3348e1db37b30",
+      "ordinal": 3,
+      "lineage": "L_E"
+    }
+  },
+  "donor_mode": "EXISTING_FROZEN_MODE_A",
+  "donor_path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "shared_ratio": 0.5,
+  "sac_profile": "legacy",
+  "learning_starts": 100,
+  "recovery_every": 10000,
+  "checkpoint_every": 50000,
+  "validation_episodes": 20,
+  "development_panel_id": "h2-cal-dev",
+  "development_panel_reservation": {
+    "phase": "val",
+    "seed": 7200100,
+    "start_case": 0,
+    "resets": 20,
+    "case_size": 100
+  },
+  "seeds": {
+    "network_seed": 7200001,
+    "learner_seed": 7200002,
+    "train_env_seed": 7200003,
+    "validation_seed": 7200100,
+    "effective_validation_seed": 7200100,
+    "validation_panel_note": "Independent common development panel h2-cal-dev seed=7200100 (20 episodes); not rq2-fresh-dev / not prior H1 scientific panels."
+  },
+  "scenario_contract": {
+    "outer_replicate_id": "h2-shared-cal-outer-v1",
+    "member_id": "h2-shared-cal-outer-v1",
+    "development_panel_id": "h2-cal-dev",
+    "network_seed": 7200001,
+    "learner_seed": 7200002,
+    "train_env_seed": 7200003,
+    "train_start_case": 0,
+    "evaluation_authorized": true
+  },
+  "interaction_limits": {
+    "train_probe": 1250000,
+    "development": 144000,
+    "reconstruction": 8000
+  },
+  "wall_ceiling_seconds": 43200,
+  "peak_process_tree_ram_gib": 8,
+  "workers": 1,
+  "device": "cpu",
+  "planned_committed_train": 1200000,
+  "planned_development_interactions_upper_bound": 144000,
+  "uniform_full_baseline_train": 1200000,
+  "restore_between_candidates": true,
+  "evaluation_api": "cardx.run.validate_checkpoint",
+  "reward_panel_bc_related_family_disclosure": "Candidates B and C are closely related event_aware_fixed_task siblings; not independent lineages for rank-validation inference.",
+  "preflight": {
+    "experiment_id": "h2-shared-50k-cal-v1",
+    "checks": {
+      "donor_digest_ok": true,
+      "donor_count_ok": true,
+      "donor_path_ok": true,
+      "scenario_isolation_ok": true,
+      "panels_development_ok": true,
+      "ram_ok": true,
+      "disk_ok": true,
+      "planned_train_within_budget": true,
+      "config_checkpoint_grid_ok": true
+    },
+    "blockers": [],
+    "live_execution_permitted": true,
+    "researcher_authorization_scope": "H2_SHARED_50K_FIDELITY_CALIBRATION_PILOT",
+    "ram_avail_gib": 7.792289733886719,
+    "disk_free_gib": 28.635433197021484,
+    "donor": {
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+      "digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "count": 300000,
+      "mode": "EXISTING_FROZEN_MODE_A"
+    },
+    "rewards": {
+      "R_A": {
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "reward_id": "fixed_task_v0__progress_clip025_v0",
+        "unsafe_penalty": "-20.0",
+        "success_reward": "10.0",
+        "progress_scale": "2.0",
+        "progress_clip": "0.25",
+        "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+      },
+      "R_B": {
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+        "unsafe_penalty": "-20.0",
+        "success_reward": "10.0",
+        "progress_scale": "2.0",
+        "progress_clip": "0.25",
+        "clearance_margin_m": "0.25",
+        "clearance_coeff": "0.25",
+        "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+      },
+      "R_C": {
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+        "unsafe_penalty": "-20.0",
+        "success_reward": "10.0",
+        "progress_scale": "2.0",
+        "progress_clip": "0.25",
+        "quad_clearance_margin_m": "0.3",
+        "quad_clearance_coeff": "0.8",
+        "stall_penalty": "0.05",
+        "stall_speed_threshold": "0.05",
+        "stall_goal_distance_m": "1.0",
+        "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2"
+      },
+      "R_E": {
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "reward_id": "fixed_task_v0__progress_clip025_clear05_velalign01_v0",
+        "unsafe_penalty": "-20.0",
+        "success_reward": "10.0",
+        "progress_scale": "2.0",
+        "progress_clip": "0.25",
+        "e_clearance_margin_m": "0.5",
+        "e_clearance_coeff": "1.0",
+        "e_vel_align_coeff": "0.1",
+        "lineage": "hist_llm_r27011545",
+        "composer_sha256": "d51fdea86b5137fa5745b32e39b8c5037fe799b31e8b4f40ccc3348e1db37b30"
+      }
+    },
+    "seeds": {
+      "network_seed": 7200001,
+      "learner_seed": 7200002,
+      "train_env_seed": 7200003,
+      "validation_seed": 7200100,
+      "effective_validation_seed": 7200100,
+      "validation_panel_note": "Independent common development panel h2-cal-dev seed=7200100 (20 episodes); not rq2-fresh-dev / not prior H1 scientific panels."
+    },
+    "scenario": {
+      "outer_replicate_id": "h2-shared-cal-outer-v1",
+      "member_id": "h2-shared-cal-outer-v1",
+      "development_panel_id": "h2-cal-dev",
+      "network_seed": 7200001,
+      "learner_seed": 7200002,
+      "train_env_seed": 7200003,
+      "train_start_case": 0,
+      "evaluation_authorized": true
+    },
+    "interaction_limits": {
+      "train_probe": 1250000,
+      "development": 144000,
+      "reconstruction": 8000
+    },
+    "planned_committed_train": 1200000,
+    "git_head": "248154d3f0012b5a62a45b4388773f12a803a8af",
+    "branch": "refactor/cardx-post-h1-engineering-hardening"
+  }
+}

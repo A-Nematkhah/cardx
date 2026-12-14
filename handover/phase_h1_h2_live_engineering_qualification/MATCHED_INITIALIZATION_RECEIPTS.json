@@ -1,0 +1,18 @@
+{
+  "R_A": {
+    "parameters": "a4d0fa5509ec1e005bac607609e45b7526d18b7707aefb7e2b213ca00447e4f6",
+    "network_seed": 7100001,
+    "learner_seed": 7100002,
+    "train_env_seed": 7100003,
+    "candidate_id": "R_A",
+    "execution_id": "R"
+  },
+  "S_A": {
+    "parameters": "a4d0fa5509ec1e005bac607609e45b7526d18b7707aefb7e2b213ca00447e4f6",
+    "network_seed": 7100001,
+    "learner_seed": 7100002,
+    "train_env_seed": 7100003,
+    "candidate_id": "S_A",
+    "execution_id": "S"
+  }
+}

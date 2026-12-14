@@ -1,0 +1,189 @@
+{
+  "timestamp": "2026-12-14T10:44:08.524532+03:30",
+  "before_free_bytes": 38093070336,
+  "after_free_bytes": 51451772928,
+  "bytes_freed_tracked": 13352096429,
+  "free_delta_bytes": 13358702592,
+  "before_free_gib": 35.47693634033203,
+  "after_free_gib": 47.91819763183594,
+  "n_deleted": 559,
+  "n_errors": 0,
+  "errors": [],
+  "deleted_sample": [
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000010000_c2b1866517a8_a6f6f59d",
+      "bytes": 1422,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000020000_ef6c25e4c187_9d8ac9f3",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000030000_2c95454024e9_13ba48af",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000040000_671c167ba9c7_db0ac6b0",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000050000_366c305d8f80_e6e4480b",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000060000_6c688e768e5b_1d95651c",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000070000_df4db0a61c89_82f00cef",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000080000_faabcb819ddc_6e718996",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000090000_66f6fb54cee8_bd5c0eef",
+      "bytes": 1423,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000100000_46e14548cf87_617c2293",
+      "bytes": 1424,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000110000_af5d96986851_9520d9a1",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000120000_4b6c917d71fc_378a7c5f",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000130000_8d35e7df7455_b9510b5a",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000140000_d20cbbe63846_4c6d35f5",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000150000_6f68250d40b3_82c995f8",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000160000_4f174f52c9c3_b8e41c42",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000170000_130f4d5a232b_6232f9e3",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000180000_1b99471f5bd8_b3ecf109",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000190000_e33d0eab8d76_250e3224",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000200000_d982b353c404_857696dc",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000210000_6804cc5cebb6_675b5e23",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000220000_2d6b386b5e64_777f1b27",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000230000_3288e466654c_015b731b",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000240000_dd04aa8d2d84_7f64d58c",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000250000_eee00b826103_45be8ef4",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000260000_f92aa2f2fb8c_e1f1ad64",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000270000_feabe9d0ddfe_f55f57a6",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000280000_fa3fa4cf30e8_7fb81ed5",
+      "bytes": 1425,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000290000_f951600d7877_b8544b7e",
+      "bytes": 127842222,
+      "reason": "non_barrier_or_smoke_checkpoint"
+    },
+    {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000300000_47291e44881d_4918e764\\replay.pkl.gz",
+      "bytes": 127430866,
+      "reason": "strip_heavy_from_noncanonical_or_completed"
+    }
+  ],
+  "policy": {
+    "kept_h2_calibration_barriers": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "kept_other_final_only": [
+      300000
+    ],
+    "full_payload_kept": "h2 calibration step 300000 only",
+    "protected": [
+      "D:\\Thesis\\Implementation\\card-v1.0",
+      "D:\\Thesis\\Implementation\\cardx_upstream",
+      "D:\\Thesis\\Implementation\\cardx\\runs\\rq2\\scout\\attempt-fresh-postfrq\\transitions"
+    ],
+    "untouched": [
+      "card-v1.0",
+      "cardx_upstream",
+      "rq2 donor transitions",
+      "handover review packages"
+    ]
+  }
+}

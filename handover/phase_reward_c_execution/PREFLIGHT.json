@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-13T00:17:14.426330+03:30",
+  "git_branch": "refactor/cardx-post-h1-engineering-hardening",
+  "git_head": "248154d3f0012b5a62a45b4388773f12a803a8af",
+  "reward_c_sha": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "reward_c_sha_expected": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "donor_digest_verified": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "donor_count_verified": 300000,
+  "available_ram_bytes": 9524850688,
+  "disk_free_bytes": 40440512512,
+  "runner_sha256": "6ac4781366fcff1849c45d9d9453967b25a6d5e12b0e07c8d007c17db731f908",
+  "supervisor_sha256": "145d85d21ccab893a8eb1938c762518c9f5a9850f543ef49687c7ff5fd6e2de8",
+  "competing_python_training": false,
+  "preflight": "PASS"
+}

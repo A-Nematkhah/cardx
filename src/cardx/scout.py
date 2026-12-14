@@ -12,6 +12,7 @@ from cardx.checkpoint import verified_checkpoint
 from cardx.config import Config
 from cardx.event_reward import (
     CANDIDATE_B_REWARD_ID,
+    CANDIDATE_C_REWARD_ID,
     EVENT_AWARE_REWARD_IDS,
     REWARD_ABI,
     REFERENCE_REWARD_ID,
@@ -23,6 +24,10 @@ from cardx.accounting_integrity import (
     H1_BLOCK2_PHYSICAL_INTERACTIONS,
     H1_BLOCK2_SCIENTIFIC_HORIZON,
     H1_BLOCK2_WASTE_ALLOWANCE,
+    H1_REWARD_C_BLOCK_ID,
+    H1_REWARD_C_PHYSICAL_INTERACTIONS,
+    H1_REWARD_C_SCIENTIFIC_HORIZON,
+    H1_REWARD_C_WASTE_ALLOWANCE,
     check_dual_ceiling_budget,
     dual_ceiling_interactions,
 )
@@ -272,6 +277,8 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
     if file_sha256(runner) != approval["runner_sha256"]:
         raise PermissionError("H1 runner contract differs")
     dual = dual_ceiling_interactions(approval)
+    block_id = str(approval.get("experimental_block_id") or block.get("experimental_block_id") or "")
+    reward_c_block = block_id == H1_REWARD_C_BLOCK_ID
     if dual is None:
         if approval["interactions"] != LIMITS:
             raise PermissionError("H1 physical interaction or runner contract differs")
@@ -281,8 +288,16 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
         dual_ceiling = False
     else:
         interaction_limits = dual
-        scientific_horizon = H1_BLOCK2_SCIENTIFIC_HORIZON
-        waste_allowance = H1_BLOCK2_WASTE_ALLOWANCE
+        if reward_c_block:
+            scientific_horizon = H1_REWARD_C_SCIENTIFIC_HORIZON
+            waste_allowance = H1_REWARD_C_WASTE_ALLOWANCE
+            if interaction_limits != H1_REWARD_C_PHYSICAL_INTERACTIONS:
+                raise PermissionError("Reward C interactions must match authorized physical ceilings")
+        else:
+            scientific_horizon = H1_BLOCK2_SCIENTIFIC_HORIZON
+            waste_allowance = H1_BLOCK2_WASTE_ALLOWANCE
+            if interaction_limits != H1_BLOCK2_PHYSICAL_INTERACTIONS:
+                raise PermissionError("H1 interactions must equal the absolute physical ceiling contract")
         dual_ceiling = True
     shared_ratio = float(approval.get("shared_ratio", 0.0))
     if arm == "control" and shared_ratio != 0.0:
@@ -313,13 +328,19 @@ def admit_h1(root, authorization, runner, *, resume, now=None):
     scenario = {**approval["scenario"], "registry_sha256": approval["scenario_registry_sha256"]}
     if (scenario.get("network_seed"), scenario.get("learner_seed")) != (network_seed, learner_seed):
         raise PermissionError(f"H1 matched seeds must be network={network_seed} learner={learner_seed}")
-    if scenario.get("development_panel_id") != "rq2-fresh-dev":
-        raise PermissionError("H1 must reuse the frozen RQ-2/RQ-3 development panel")
+    allowed_dev = {"reward-c-dev"} if reward_c_block else {"rq2-fresh-dev"}
+    if scenario.get("development_panel_id") not in allowed_dev:
+        raise PermissionError(f"H1 development panel must be one of {sorted(allowed_dev)}")
+    if matching.get("development_panel_id") and matching["development_panel_id"] != scenario.get("development_panel_id"):
+        raise PermissionError("H1 matching development panel disagrees with scenario binding")
     if scenario.get("member_id") != train_member or scenario.get("outer_replicate_id") != train_member:
         raise PermissionError(f"H1 must use the matched train reservation {train_member}")
     panels = study_panels(registry, scenario, config)
     reward_id = approval.get("reward_id", CANDIDATE_B_REWARD_ID)
-    if reward_id != CANDIDATE_B_REWARD_ID:
+    if reward_c_block:
+        if reward_id != CANDIDATE_C_REWARD_ID:
+            raise PermissionError("Reward C block must bind frozen Reward C")
+    elif reward_id != CANDIDATE_B_REWARD_ID:
         raise PermissionError("H1 authorization must bind frozen Reward B")
     with deterministic_cpu(config.threads):
         _, identity, _, _ = _reward_and_identity(

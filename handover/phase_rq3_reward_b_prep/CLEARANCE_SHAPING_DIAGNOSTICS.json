@@ -1,0 +1,47 @@
+{
+  "archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "clearance_shaping": {
+    "all_finite": true,
+    "bound_ok": true,
+    "frac_nonzero": 0.008313333333333334,
+    "frac_zero": 0.9916866666666667,
+    "max": -0.0,
+    "mean": -0.0008563411092077816,
+    "min": -0.24999568686383944,
+    "n_active_nonzero_ordinary": 2494,
+    "n_gated_unsafe_or_success": 1940,
+    "nonzero_mean": -0.10300815267134503,
+    "nonzero_p10": -0.20436747934648133,
+    "nonzero_p50": -0.09507810058309793,
+    "nonzero_p90": -0.017444762178422512,
+    "std": 0.011219595011729587,
+    "sum": -256.9023327623345
+  },
+  "composer_spot_checks": 90,
+  "composer_vectorized_parity_ok": true,
+  "n_transitions": 300000,
+  "progress_shaping": {
+    "abs_mean": 0.2765626613006412,
+    "mean": 0.09469422027895295,
+    "sum": 28408.266083685885
+  },
+  "relative_magnitude": {
+    "clearance_sum_over_abs_progress_sum": 0.003096372826253954,
+    "mean_abs_clearance": 0.0008563411092077816,
+    "mean_abs_clearance_over_abs_progress_where_progress_nonzero": 0.009153424655196906,
+    "mean_abs_progress": 0.2765626613006412,
+    "note": "Diagnostic only; not a learnability claim for Reward B"
+  },
+  "reward_a_composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "reward_a_id": "fixed_task_v0__progress_clip025_v0",
+  "reward_b_composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+  "reward_b_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "scientific_disclaimer": "Offline reward sums and relative magnitudes do not establish that Reward B will learn better. Coefficient is a proposed research choice, not optimized.",
+  "status": "OFFLINE_DIAGNOSTIC_ONLY",
+  "totals": {
+    "delta_equals_clearance": true,
+    "mean_delta_b_minus_a": -0.0008563411092077816,
+    "reward_a_mean": 0.031560886945619614,
+    "reward_b_mean": 0.03070454583641182
+  }
+}

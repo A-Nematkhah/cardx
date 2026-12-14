@@ -1,0 +1,8 @@
+{
+  "authorization_sha256": "a7a9e3496b685bdf88d2f1f1e70b7bb9d5f9ebd3c0b5ddff276287699daf8fd0",
+  "attempt_key": "final-standalone-runtime-qualification",
+  "remaining_train_probe": 0,
+  "cumulative_train_probe": 512,
+  "status": "EXHAUSTED_NOT_RETROACTIVELY_AUTHORIZED",
+  "generated_at": "2026-12-09T13:26:49.146502+03:30"
+}

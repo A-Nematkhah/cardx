@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T10:19:00+03:30",
+  "supersedes_claims_in": [
+    "handover/phase_rq1/RQ1_VERIFICATION.json",
+    "handover/phase_rq1/CROSS_PROCESS_CONTINUATION.json",
+    "handover/phase_rq1/CHECKPOINT_TRANSACTION_VERIFICATION.json",
+    "handover/phase_rq1/LEGACY_REGRESSION.json",
+    "handover/phase_rq1/SHARED_REPLAY_VERIFICATION.json",
+    "handover/phase_rq1/RESOURCE_PROFILE.csv"
+  ],
+  "preserves_evidence": true,
+  "prior_evidence_root": "handover/phase_rq1/evidence/",
+  "independent_review": {
+    "archive_integrity_sha256": "PASS",
+    "offline_recompute_256_transitions_float32_mismatches": 0,
+    "archive_contents_observed": {
+      "transitions": 256,
+      "unsafe": 16,
+      "native_collision": 8,
+      "success": 0,
+      "timeout": 0
+    },
+    "event_aware_reward_within_verified_scope": "ACCEPTED"
+  },
+  "corrected_component_decisions": {
+    "event_aware_abi": {
+      "decision": "GO",
+      "scope": "Verified under archive contents above; success/timeout paths covered by offline truth-table fixtures, not by this 256-row online archive"
+    },
+    "fixed_task_composer": {
+      "decision": "GO",
+      "scope": "Same as ABI; unsafe and non-terminal shaping exercised online; success/+10 path fixture-only in this archive"
+    },
+    "online_offline_parity": {
+      "decision": "GO",
+      "scope": "256/256 float32 match; independent recomputation confirmed"
+    },
+    "legacy_native_numeric_regression": {
+      "decision": "CONDITIONAL_GO_LIMITED",
+      "was": "GO",
+      "correction": "Native evidence is a 64-step short train only; numeric evidence is compile/finite-check of ctrl_dense_progress, not a full legacy numeric training regression suite"
+    },
+    "sac_target_timeout_mask": {
+      "decision": "GO",
+      "scope": "Offline/formula + SharedReplayBuffer truncated-mask unit coverage; geo-only unsafe timeout not present in the 256-row online archive (0 timeouts)"
+    },
+    "shared_replay_compatibility": {
+      "decision": "CONDITIONAL_GO_ENGINEERING_PARTIAL",
+      "was": "GO",
+      "correction": "Demonstrates shared samples reaching gradients and basic sidecar publish/restore advancement; does NOT equal uninterrupted training; incomplete hash/identity binding on shared completeness marker"
+    },
+    "checkpoint_transaction": {
+      "decision": "CONDITIONAL_GO_ORDINARY_PATH_PARTIAL_SHARED",
+      "was": "GO",
+      "correction": "Ordinary publish/link exercised; shared completeness marker rejects missing complete file but does not yet bind/validate all required artifact hashes and identities"
+    },
+    "cross_process_continuation": {
+      "decision": "NO_GO_AS_EXACT_CONTINUATION",
+      "was": "GO",
+      "correction": "Test verified advancement 128→160 after restore, NOT bitwise/state equality versus uninterrupted 0→160 (or 0→128) training under the deterministic CPU contract"
+    },
+    "resource_instrumentation": {
+      "decision": "CONDITIONAL_GO_PARENT_LEDGER_INCOMPLETE",
+      "was": "GO",
+      "correction": "Parent ledger does not fully transfer child-process reconstruction and gradient-update costs; unknown child consumption must be treated conservatively / UNAVAILABLE, never silent zero"
+    },
+    "scientific_reward_superiority": "NOT_CLAIMED",
+    "h1": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "standalone_path_for_rq2": {
+    "blocks_rq2": false,
+    "rationale": "RQ-2 uses ordinary independent SAC only; SharedReplayBuffer deficiencies must not block the standalone scout",
+    "required_before_rq2": [
+      "Work Package A standalone exact-continuation PASS (separate authorization)",
+      "Standalone RQ-2 preflight PASS",
+      "Separate explicit RQ-2 authorization"
+    ]
+  },
+  "mandatory_blockers_before_future_h1_requalification": [
+    {
+      "id": "H1_BLOCK_SHARED_CKPT_HASH_IDENTITY_BINDING",
+      "status": "UNRESOLVED",
+      "summary": "Shared checkpoint completeness must bind and validate all required artifact hashes and identities"
+    },
+    {
+      "id": "H1_BLOCK_SHARED_EXACT_CONTINUATION_EQUALITY",
+      "status": "UNRESOLVED",
+      "summary": "Shared cross-process resume must prove equality with uninterrupted training, not mere step advancement"
+    },
+    {
+      "id": "H1_BLOCK_SHARED_CHILD_RESOURCE_ACCOUNTING",
+      "status": "UNRESOLVED",
+      "summary": "Child-process reconstruction and gradient-update costs must be fully transferred into the scientific ledger"
+    },
+    {
+      "id": "H1_BLOCK_HISTORICAL_3C1_INCOMPLETE_SHARED_CKPTS",
+      "status": "UNRESOLVED_NOT_REPAIRED",
+      "summary": "Historical incomplete 3C.1 shared checkpoints remain unrestored"
+    }
+  ],
+  "work_packages": {
+    "A_standalone_exact_continuation": {
+      "status": "DRAFT_NOT_AUTHORIZED",
+      "proposed_ceilings": {
+        "train_probe": 256,
+        "reconstruction": 128,
+        "development": 0,
+        "wall_minutes": 15,
+        "device": "cpu",
+        "llm": 0,
+        "financial_usd": 0
+      }
+    },
+    "B_rq2_300k_scout": {
+      "status": "DRAFT_NOT_AUTHORIZED",
+      "depends_on": ["A_PASS", "STANDALONE_PREFLIGHT_PASS", "SEPARATE_USER_AUTH_B"],
+      "note": "Do not infer B authorization from successful A"
+    }
+  },
+  "acceptance_boundary_now": "WAIT_AT_RQ1_CORRECTED_CLAIMS_AND_DRAFT_AUTH_REQUEST"
+}

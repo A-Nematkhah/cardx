@@ -1,0 +1,226 @@
+{
+  "phase": "2A",
+  "continuation": true,
+  "status": "completed_horizon",
+  "completed_training_steps": 100000,
+  "target_training_steps": 100000,
+  "stop_reason": null,
+  "eval_boundaries_completed": [
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "learning_curve_rows": [
+    {
+      "training_steps": 25000,
+      "episodes": 20,
+      "success_rate": 0.15,
+      "native_collision_rate": 0.2,
+      "timeout_rate": 0.65,
+      "unsafe_event_rate": 0.2,
+      "clean_success_rate": 0.15,
+      "geometric_overlap_episode_rate": 0.2,
+      "mean_minimum_clearance_m": 0.35833765767329534,
+      "mean_discomfort_seconds": 0.325,
+      "mean_normalized_goal_progress": 0.662596057843254,
+      "mean_navigation_seconds_success_only": 32.25,
+      "mean_path_efficiency_success_only": 0.4588301284514596,
+      "environment_steps": 3277,
+      "rollout_seconds": 10.78793439999572,
+      "wall_seconds": 10.85703340001055,
+      "checkpoint_step": 25000,
+      "evaluation_mode": "policy_only"
+    },
+    {
+      "training_steps": 50000,
+      "episodes": 20,
+      "success_rate": 0.25,
+      "native_collision_rate": 0.45,
+      "timeout_rate": 0.3,
+      "unsafe_event_rate": 0.45,
+      "clean_success_rate": 0.25,
+      "geometric_overlap_episode_rate": 0.45,
+      "mean_minimum_clearance_m": 0.1724258528037272,
+      "mean_discomfort_seconds": 0.4625,
+      "mean_normalized_goal_progress": 0.6660511466246526,
+      "mean_navigation_seconds_success_only": 28.6,
+      "mean_path_efficiency_success_only": 0.4894440862055623,
+      "environment_steps": 2395,
+      "rollout_seconds": 8.02935840000282,
+      "wall_seconds": 8.094244500010973,
+      "checkpoint_step": 50000,
+      "evaluation_mode": "policy_only"
+    },
+    {
+      "training_steps": 100000,
+      "episodes": 20,
+      "success_rate": 0.4,
+      "native_collision_rate": 0.2,
+      "timeout_rate": 0.4,
+      "unsafe_event_rate": 0.2,
+      "clean_success_rate": 0.4,
+      "geometric_overlap_episode_rate": 0.2,
+      "mean_minimum_clearance_m": 0.33518975050191635,
+      "mean_discomfort_seconds": 0.425,
+      "mean_normalized_goal_progress": 0.7713484405997922,
+      "mean_navigation_seconds_success_only": 28.15625,
+      "mean_path_efficiency_success_only": 0.46918115888006384,
+      "environment_steps": 2706,
+      "rollout_seconds": 9.23471759998938,
+      "wall_seconds": 9.305086700012907,
+      "checkpoint_step": 100000,
+      "evaluation_mode": "policy_only"
+    }
+  ],
+  "budget_snapshot": {
+    "attempted": {
+      "train_probe": 100000,
+      "development": 10668,
+      "reconstruction": 1362
+    },
+    "committed": {
+      "train_probe": 100000,
+      "development": 10668,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 0,
+      "development": 5332,
+      "reconstruction": 638
+    },
+    "settlements": {
+      "P02A-native-seed1": {
+        "attempt_id": "P02A-native-seed1",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "cpu_seconds": 0.015625,
+        "kind": "settle",
+        "peak_working_set_bytes": 215416832,
+        "reset_calls": 0,
+        "scratch_bytes_at_end": null,
+        "status": "FileNotFoundError",
+        "updates_completed": 0,
+        "updates_started": 0,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 0
+        },
+        "wall_seconds": 0.008869900018908083
+      },
+      "P02A-native-seed1-02": {
+        "attempt_id": "P02A-native-seed1-02",
+        "checkpoint_seconds": 2.3233644000138156,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 5000
+        },
+        "cpu_seconds": 330.734375,
+        "kind": "settle",
+        "peak_working_set_bytes": 1237872640,
+        "reset_calls": 68,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 4900,
+        "updates_started": 4900,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 5000
+        },
+        "wall_seconds": 13493.6567353
+      },
+      "P02A-native-seed1-03": {
+        "attempt_id": "P02A-native-seed1-03",
+        "checkpoint_seconds": 36.85706929999287,
+        "committed": {
+          "development": 2290,
+          "reconstruction": 0,
+          "train_probe": 16000
+        },
+        "cpu_seconds": 409.46875,
+        "kind": "settle",
+        "peak_working_set_bytes": 3589316608,
+        "reset_calls": 185,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 16000,
+        "updates_started": 16000,
+        "used": {
+          "development": 2290,
+          "reconstruction": 1000,
+          "train_probe": 16000
+        },
+        "wall_seconds": 414.6393204999913
+      },
+      "P02A-native-seed1-04": {
+        "attempt_id": "P02A-native-seed1-04",
+        "checkpoint_seconds": 44.55936789998668,
+        "committed": {
+          "development": 8378,
+          "reconstruction": 0,
+          "train_probe": 79000
+        },
+        "cpu_seconds": 1516.0,
+        "kind": "settle",
+        "peak_working_set_bytes": 2184683520,
+        "reset_calls": 717,
+        "scratch_bytes_at_end": null,
+        "status": "complete",
+        "updates_completed": 79000,
+        "updates_started": 79000,
+        "used": {
+          "development": 8378,
+          "reconstruction": 362,
+          "train_probe": 79000
+        },
+        "wall_seconds": 1525.0179365999938
+      }
+    }
+  },
+  "host_final": {
+    "available_ram_bytes": 6384345088,
+    "working_set_bytes": 317132800,
+    "peak_working_set_bytes": 2184683520,
+    "free_disk_bytes": 58870378496,
+    "total_disk_bytes": 807821897728,
+    "run_bytes": 93958394,
+    "phase02_bytes": 118568908
+  },
+  "active_wall_seconds": 1525.06377909999,
+  "wall_limit_seconds": 7200,
+  "chunk_steps": 1000,
+  "process_restarts": 1,
+  "resume_operations": 3,
+  "checkpoint_publications": 16,
+  "reconstruction_attempted_total": 1362,
+  "reconstruction_ceiling": 2000,
+  "git_head": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "identity": {
+    "reward_sha256": "14996c6f3041fe99434b9764db28bd969d82206253e6d519fc4a86b715282ca0",
+    "configuration_sha256": "a4a09dbd6d336344016e7a5bd69593143d74cd999ff721b31d648cbaeec6d1de",
+    "scenario_manifest_sha256": "843a2b95fef68e3fc842e4d9186afae547e79f6409d88536dd52642c1a3b8ade",
+    "runtime_source_sha256": "f3f23080e3b5e548c2a1783bb1b4a7210f61011ef7f5bba80e06b56842e8bbb9",
+    "checkpoint_implementation_sha256": "8c984e14d26f586b1771467cd144c96ea7075915cfc9d00ac4f22273118d6fd2",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cpu",
+      "numpy": "1.26.4",
+      "torch": "2.11.0",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_PENDING_BUDGET_EXTENSION",
+  "created_at": "2026-12-08T23:16:59.378008+03:30",
+  "reason": "Failed goal_A attempt charged 9632 train_probe under host memory guard; remaining budget insufficient for four frozen 25k recipient arms.",
+  "ledger": {
+    "limit_train_probe": 125000,
+    "attempted_train_probe": 34632,
+    "committed_train_probe": 25000,
+    "remaining_train_probe": 90368,
+    "failed_attempt_id": "P03C1-goal_A",
+    "failed_attempt_used_train_probe": 9632,
+    "failed_attempt_status": "BudgetExceeded"
+  },
+  "protocol_need": {
+    "remaining_recipient_arms": 4,
+    "steps_per_arm": 25000,
+    "recipient_train_probe_required": 100000,
+    "development_remaining": 32000,
+    "development_required_ceiling": 32000,
+    "reconstruction_remaining": 2000
+  },
+  "exact_additional_allowance_requested": {
+    "train_probe": 10656,
+    "calculation": "9632 failed charge replacement + 1024 reserve headroom (4 x 256 maxima padding)",
+    "minimum_strict": 9632,
+    "development": 0,
+    "reconstruction": 0,
+    "wall_minutes": 0,
+    "note": "No automatic extension applied. Counters not reset. Donor 25k bank preserved."
+  },
+  "preserved": {
+    "donor_complete": true,
+    "donor_steps": 25000,
+    "bank_path": "handover/phase_03c1/evidence/donor/transitions",
+    "protocol_freeze": "handover/phase_03c1/PHASE_03C1_PROTOCOL_FREEZE.json",
+    "incomplete_goal_A_removed": true
+  },
+  "scientific_h1": "NOT_VERIFIED",
+  "next": "Authorize exact train_probe top-up; then run scripts/run_phase3c1_pilot_continue.py"
+}

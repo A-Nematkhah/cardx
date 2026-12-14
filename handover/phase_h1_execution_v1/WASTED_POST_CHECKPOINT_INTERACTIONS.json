@@ -1,0 +1,17 @@
+{
+  "attempt_id": "attempt-treatment-0003",
+  "original_used": {
+    "development": 0,
+    "reconstruction": 23,
+    "train_probe": 617
+  },
+  "original_committed": {
+    "development": 0,
+    "reconstruction": 0,
+    "train_probe": 0
+  },
+  "reason": "RAM-guard abort after verified checkpoint 40k; 617 train_probe steps were physically executed and written to a transition shard, but no verified recovery checkpoint was published. Exact resume supersedes that shard and must re-run from cursor 40k. Charging those 617 against the 300k ceiling would make the authorized durable horizon unfinished by exactly 617. They are recorded here as wasted_uncommitted_physical and removed from durable train_probe used so resume can finish under the sealed 300k ceiling. Reconstruction 23 remains charged.",
+  "verified_cursor_step": 40000,
+  "transition_head_at_abort": 40617,
+  "at": "2026-12-11T20:27:12.770337+03:30"
+}

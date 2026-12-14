@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T15:34:00.774295+03:30",
+  "status": "COMPLETE",
+  "acceptance_boundary": "WAIT_AT_RQ2_SCIENTIFIC_REVIEW_BOUNDARY",
+  "attempt_id": "attempt-fresh-postfrq",
+  "experiment_id": "scout",
+  "authorization_sha256": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+  "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "runtime_source_sha256": "bd304bee3155d073c46c691ef05af08fa7ca3c5c283d4325bf5d31d56f09d905",
+  "checkpoints_completed": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "recovery_checkpoints_present": 30,
+  "promising_screen": {
+    "clean_successes": 13,
+    "unsafe_episodes": 3,
+    "pass": true,
+    "scope": "exploratory development"
+  },
+  "final_metrics": {
+    "success_rate": 0.65,
+    "episode_clean_success_rate": 0.65,
+    "episode_unsafe_rate": 0.15,
+    "mean_goal_progress": 0.8627734560907572
+  },
+  "scientific_claims": {
+    "reward_superiority": "NOT_CLAIMED",
+    "h1": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED",
+    "convergence_at_300k": "NOT_ASSUMED",
+    "promising_screen": "PASS_EXPLORATORY_ONLY"
+  },
+  "resources": {
+    "train_probe": 300000,
+    "development": 15883,
+    "reconstruction": 0
+  },
+  "wall_seconds": 5775.746458499998,
+  "resource_profile": {
+    "train_probe": 300000,
+    "development": 15883,
+    "reconstruction": 0,
+    "wall_seconds": 5775.746458499998,
+    "settle_wall_seconds": 5775.746458499998,
+    "settle_cpu_seconds": 5719.046875,
+    "peak_working_set_bytes": 1854349312,
+    "process_tree_sampled_peak_bytes": 1809752064,
+    "process_peak_working_set_bytes": 1854349312,
+    "sampled_peak_scratch_bytes": 541860271,
+    "probe_seconds_subset_of_wall": 268.66329660001793,
+    "guard_samples": 4785,
+    "scientific_child_processes": 0,
+    "updates_completed": 299900,
+    "reset_calls": 2380
+  }
+}

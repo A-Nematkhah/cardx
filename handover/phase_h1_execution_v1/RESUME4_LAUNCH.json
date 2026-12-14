@@ -1,0 +1,13 @@
+{
+  "launched_at": "2026-12-11T20:27:12.808334+03:30",
+  "supervisor": {
+    "ok": true,
+    "method": "breakaway_popen",
+    "pid": 1656,
+    "creationflags": 150995464,
+    "log": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v1\\supervisor_resume4.log",
+    "launched_at": "2026-12-11T20:27:12.807335+03:30"
+  },
+  "from_step": 40000,
+  "avail_ram_bytes": 6634102784
+}

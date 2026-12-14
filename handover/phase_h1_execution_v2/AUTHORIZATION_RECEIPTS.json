@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-12T00:44:27.639553+03:30",
+  "treatment": {
+    "path": "handover/phase_h1_execution_v2/AUTHORIZATION_TREATMENT.json",
+    "sha256": "009d4681923cbf68ac5f5857f32778f9ddbf0fd1d77db0ae5ab2466f5092b082"
+  },
+  "control": {
+    "path": "handover/phase_h1_execution_v2/AUTHORIZATION_CONTROL.json",
+    "sha256": "fc23a19b36cda1d5136c91ae12bbf9e28f94450640f55cf7c7fb3e276a49fae0"
+  },
+  "system_conditions": {
+    "available_ram_bytes": 4575428608,
+    "working_set_bytes": 822292480,
+    "disk_free_bytes": 44294553600
+  },
+  "ledger": "runs/h1/.authorization_ledger/seals.jsonl"
+}

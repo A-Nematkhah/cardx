@@ -1,0 +1,37 @@
+{
+  "status": "GO",
+  "engineering_scenario": {
+    "outer_replicate_id": "frq-train",
+    "member_id": "frq-train",
+    "development_panel_id": "frq-dev",
+    "network_seed": 150001,
+    "learner_seed": 150002
+  },
+  "engineering_registry": "configs/final-standalone-qualification-registry.json",
+  "rq2_proposal_intervals": {
+    "train": [
+      [
+        2002000,
+        2002000
+      ],
+      [
+        2002001,
+        2302000
+      ]
+    ],
+    "development": [
+      [
+        4000000,
+        4000000
+      ],
+      [
+        4000001,
+        4000019
+      ]
+    ]
+  },
+  "historical_hash_rows_ok": 14,
+  "seed_effects_pass": true,
+  "offline_orch_tests": "16 passed (targeted scout/publication)",
+  "new_rq2_initial_states": "NOT_VERIFIED_UNTIL_EXECUTION"
+}

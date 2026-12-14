@@ -1,0 +1,28 @@
+{
+  "diversity_meta": {
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "expected_donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "ingestion": "linspace_stride_over_complete_bank",
+    "note": "Diagnostics only; not a predictor of SAC performance.",
+    "sample_n": 10000
+  },
+  "pytest": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=line",
+      "tests/test_independent_panel_rewards.py",
+      "tests/test_h2_independent_panel_admission.py",
+      "tests/test_h2_auth_path_integration.py",
+      "tests/test_h2_auth_seal.py",
+      "tests/test_h2_feasible_recall.py",
+      "tests/test_h2_protected_probe_accounting.py"
+    ],
+    "passed": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "........................................                                 [100%]\n============================== warnings summary ===============================\nC:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246\n  C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)\n    np.bool8: (False, True),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n40 passed, 1 warning in 5.22s\n"
+  }
+}

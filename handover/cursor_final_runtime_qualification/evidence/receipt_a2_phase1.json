@@ -1,0 +1,44 @@
+{
+  "phase": "frq_segment",
+  "resume": false,
+  "recon_note": "fresh",
+  "start_step": 0,
+  "end_step": 112,
+  "environment_steps_logical": 112,
+  "optimizer_updates_logical": 12,
+  "wall_seconds": 16.256076400000893,
+  "process_cpu_seconds": 15.265625,
+  "attempt_used": {
+    "train_probe": 112,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "peak_working_set_bytes": 1802489856,
+  "working_set_bytes": 1798684672,
+  "peak_tree_rss_bytes": 1798684672,
+  "resource_profile": {
+    "bank_construction_s": "UNAVAILABLE",
+    "relabel_s": "UNAVAILABLE",
+    "cache_hits": "UNAVAILABLE",
+    "cache_misses": "UNAVAILABLE",
+    "sampler_overhead_s": "UNAVAILABLE",
+    "gradient_updates": 12,
+    "env_interaction_s": 14.175384499998472,
+    "checkpoint_publish_s": 13.459448299996438,
+    "reconstruction_interactions": "UNAVAILABLE",
+    "failed_attempts": 0,
+    "peak_rss_bytes": 1802489856,
+    "peak_tree_rss_bytes": 1798684672,
+    "active_wall_s": 16.25600029999987,
+    "calibration_overhead_s": "UNAVAILABLE"
+  },
+  "identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "scenario": {
+    "outer_replicate_id": "frq-train",
+    "member_id": "frq-train",
+    "development_panel_id": "frq-dev",
+    "network_seed": 150001,
+    "learner_seed": 150002
+  },
+  "pid": 15188
+}

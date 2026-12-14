@@ -1,0 +1,9 @@
+{
+  "mid_steps": 20,
+  "updates": 12,
+  "shared_batches": 12,
+  "checkpoint": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\cross_process\\ckpt_mid",
+  "complete": true,
+  "identity_reward": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+  "bank_digest": "cbe5fd6b9ec83ea17a5b49a953f7496d0552228ff190824c26febfcdf570af76"
+}

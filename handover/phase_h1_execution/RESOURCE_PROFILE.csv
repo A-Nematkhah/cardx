@@ -1,0 +1,3 @@
+arm,train_probe_upper_bound,note
+control,14200,uncertain_upper_bound
+treatment,0,not_started

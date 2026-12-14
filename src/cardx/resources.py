@@ -132,13 +132,29 @@ class _Progress:
 class BudgetJournal:
     """A killed process leaves its reservation charged. Successful settlement releases unused work."""
 
-    def __init__(self, root, limits, *, create=True):
+    def __init__(self, root, limits, *, create=True, sealed_authorization=None):
         self.root = Path(root)
         if create:
             self.root.mkdir(parents=True, exist_ok=True)
         self.path = self.root / "attempts.jsonl"
         self.limits = _counts(limits)
         self.reopening = not create or self.path.exists()
+        self._sealed_authorization = dict(sealed_authorization) if sealed_authorization else None
+        if self._sealed_authorization is not None:
+            from cardx.auth_seal import assert_limits_unchanged, assert_journal_reserve_limits_match, verify_authorization_digest
+
+            verify_authorization_digest(self._sealed_authorization)
+            sealed_limits = _counts(self._sealed_authorization.get("interaction_limits") or {})
+            assert_limits_unchanged(sealed_limits, self.limits)
+            # With a sealed authorization, historical reserve ceilings must match exactly.
+            if self.path.is_file() and self.path.stat().st_size:
+                assert_journal_reserve_limits_match(self.path, self.limits)
+
+    def refuse_budget_extension(self, *_args, **_kwargs):
+        """Budget extension of a sealed running journal is unsupported."""
+        from cardx.auth_seal import refuse_budget_extension
+
+        refuse_budget_extension()
 
     def reconcile_interrupted(self, key):
         """Explicit offline settlement only. Never infer usage from a checkpoint."""

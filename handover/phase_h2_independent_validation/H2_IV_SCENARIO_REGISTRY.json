@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "blocks": {
+    "h2-iv-outer-v1": {
+      "role": "train",
+      "reservation": {
+        "phase": "train",
+        "seed": 8314203,
+        "start_case": 0,
+        "resets": 300001,
+        "case_size": 4294965295
+      }
+    },
+    "h2-iv-dev": {
+      "role": "development",
+      "reservation": {
+        "phase": "val",
+        "seed": 8314500,
+        "start_case": 0,
+        "resets": 20,
+        "case_size": 100
+      }
+    }
+  },
+  "historical_intervals": [
+    [
+      0,
+      100000
+    ],
+    [
+      983117,
+      983136
+    ],
+    [
+      2002000,
+      2002000
+    ],
+    [
+      2002001,
+      2302000
+    ],
+    [
+      3000000,
+      3300000
+    ],
+    [
+      3400000,
+      3700000
+    ],
+    [
+      4000000,
+      4000019
+    ],
+    [
+      4100000,
+      4400000
+    ],
+    [
+      4300000,
+      4300019
+    ],
+    [
+      2500000,
+      2800000
+    ],
+    [
+      0,
+      100000
+    ],
+    [
+      983117,
+      983136
+    ],
+    [
+      2002000,
+      2002000
+    ],
+    [
+      2002001,
+      2302000
+    ],
+    [
+      7200000,
+      7500100
+    ],
+    [
+      3000000,
+      4400019
+    ],
+    [
+      2500000,
+      2800000
+    ]
+  ],
+  "initial_observation_sha256": [],
+  "initial_state_sha256": [],
+  "held_out_access": false,
+  "note": "Fresh IV panels; overlap rejected via historical_intervals without exposing held-out contents"
+}

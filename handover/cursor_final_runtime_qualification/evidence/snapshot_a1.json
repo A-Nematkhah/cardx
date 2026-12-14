@@ -1,0 +1,21 @@
+{
+  "num_timesteps": 128,
+  "n_updates": 28,
+  "parameters": "15869b77864679285e905d0178c13da39166bba5f4292e0976900af8974a22c1",
+  "actor_parameters": "d74aa373b27645c592c8302652f092b88c0a3d54c88679119f9dd02c43d6f6c0",
+  "critic_parameters": "00697da84f9d772a4ac4703f5773d30322a187693be18304ce1f38559776691b",
+  "log_ent_coef": "c0d94748fa375aa7a5cc3c3488f50a34787b7cc2212bf3151824227e3ca940b3",
+  "optimizers": "18f53ac6ed6d4ba71e44bc00c79cec4088f95420d9e0e50f6017d3b4f6cc61d2",
+  "replay": "a1cb7f469378ab9b124d2de7856614658154c4cdf7cea7d2d15935becf14de83",
+  "replay_pos": 128,
+  "replay_full": false,
+  "rng": "8b85a0b5ebe38936b81991878dc8e1665d3d30b1414fe1737741f2cfddbef0a8",
+  "last_obs": "690bfb1b32bed43fa5c4ae7b929be9cd0a08b962ca88bb02c460625bb3339082",
+  "simulator": "1066ff1cc098dc4e3f9f417bca0220ed93713ca99cc5de603a3b8f1c421b4119",
+  "scenario_rng": "4c277ec74a068d533466fc28392b8d7dd48f64e382e23bb82c655ecc4d909c61",
+  "space_rng": "a707e063884a337654d2342b79d571b985a65a16b85ccd32e8ff7915551be8d7",
+  "prefix_len": 20,
+  "start_case": 2,
+  "scenario_seed": 150100,
+  "effective_env_seed": 150100
+}

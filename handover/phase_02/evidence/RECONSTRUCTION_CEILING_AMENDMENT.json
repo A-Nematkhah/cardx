@@ -1,0 +1,11 @@
+{
+  "authorized_by": "user Phase 2A exact continuation from 21k",
+  "previous_ceiling": 1000,
+  "new_ceiling": 2000,
+  "no_counter_reset": true,
+  "journal_migration": {
+    "migrated": true,
+    "reserve_events_updated": 3,
+    "new_reconstruction_ceiling": 2000
+  }
+}

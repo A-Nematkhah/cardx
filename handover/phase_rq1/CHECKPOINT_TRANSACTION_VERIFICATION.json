@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "amended_at": "2026-12-09T10:19:00+03:30",
+  "path": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_rq1\\evidence\\shared_consumer\\checkpoints\\step_000000000128_26b0884bcada_f9cfefe6",
+  "complete_marker_present": true,
+  "link_exists": true,
+  "production_path": true,
+  "incomplete_rejected": true,
+  "go": false,
+  "decision": "CONDITIONAL_GO_ORDINARY_PATH_PARTIAL_SHARED",
+  "correction": "Marker presence/rejection demonstrated; completeness does not yet bind and validate all required artifact hashes and identities.",
+  "h1_blocker": "H1_BLOCK_SHARED_CKPT_HASH_IDENTITY_BINDING",
+  "raw_evidence_preserved": true
+}

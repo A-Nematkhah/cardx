@@ -1,0 +1,32 @@
+{
+  "steps": 25000,
+  "updates": 24900,
+  "init_param_fingerprint": "ce7f1ef8ed12a41986ba13169eee5fbc617554fb2a13cca6c8993368676bab8e",
+  "adapter": {
+    "version": 1,
+    "shared_ratio": 0.5,
+    "env_contract": "crowdnav-h10-obs116-act2",
+    "consumer_replicate_id": "recipient-42011",
+    "allowed_replicate_ids": [
+      "donor-41001",
+      "recipient-42011"
+    ],
+    "bank_content_digest": "12396c188a73a3539a6dfdb95803f13ef927040385cdab114139ea81ab7e6aa8",
+    "bank_id": "p03c1-donor-bank-25k",
+    "reward_id": "ctrl_goal_oriented",
+    "reward_sha256": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151",
+    "sampler_stats": {
+      "configured_shared_ratio": 0.5,
+      "requested_batches": 24900,
+      "requested_samples": 6374400,
+      "own_samples": 3187200,
+      "shared_samples": 3187200,
+      "fallback_own_samples": 0,
+      "fallback_shared_samples": 0,
+      "empty_own_events": 0,
+      "empty_shared_events": 0,
+      "actual_shared_ratio": 0.5
+    },
+    "gradient_batches_with_shared": 24900
+  }
+}

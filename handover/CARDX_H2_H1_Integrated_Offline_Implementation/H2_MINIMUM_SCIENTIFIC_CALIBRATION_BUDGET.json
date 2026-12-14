@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "priority": "reuse existing complete curves first",
+  "staging": [
+    "Inventory compatible isolated and shared full curves",
+    "If insufficient, collect shared 50k/100k/300k on a small diverse panel with frozen donor",
+    "Compare ordering quality vs isolated 100k/150k"
+  ],
+  "decision_value_gate": "Do not authorize multi-million-step campaign unless ranking reliability question remains decision-critical after curve inventory",
+  "H2_50K_SCREENING_RELIABILITY": "NOT_VERIFIED",
+  "H1_H2_INTEGRATED_SAVINGS": "NOT_VERIFIED"
+}

@@ -1,0 +1,51 @@
+{
+  "search_id": "h2-smoke-shared-switching-v1",
+  "decisions": [
+    {
+      "action": "RESUME",
+      "candidate_id": "S_A",
+      "reason": "restore_for_continuation"
+    },
+    {
+      "action": "RESTORE",
+      "candidate_id": "S_A",
+      "age": 2000
+    }
+  ],
+  "arms": {
+    "R_A": {
+      "age": 4000,
+      "lifecycle": "REGISTERED",
+      "paused": false
+    },
+    "S_A": {
+      "age": 4000,
+      "lifecycle": "ACTIVE",
+      "paused": false
+    },
+    "S_B": {
+      "age": 2000,
+      "lifecycle": "REGISTERED",
+      "paused": false
+    }
+  },
+  "cost": {
+    "donor_train": 0,
+    "recipient_train": 2000,
+    "protected_probe_train": 0,
+    "evaluation_episodes": 0,
+    "evaluation_interactions": 0,
+    "verification_episodes": 0,
+    "gradient_updates": 0,
+    "checkpoint_persist_ops": 0,
+    "restore_ops": 2,
+    "reconstruction_interactions": 0,
+    "failed_attempt_interactions": 0,
+    "scheduler_overhead_seconds": 0.0,
+    "cpu_seconds": 0.0,
+    "active_wall_seconds": 0.0,
+    "peak_ram_bytes": 0,
+    "disk_bytes": 0,
+    "total_train": 2000
+  }
+}

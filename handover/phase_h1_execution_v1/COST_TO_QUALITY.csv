@@ -1,0 +1,3 @@
+arm,first_observed_checkpoint,confirmed_consecutive_checkpoint,status,train_probe_attempted,development_attempted,reconstruction_attempted,wall_seconds
+control,300000,,FIRST_AT_300K_PERSISTENCE_UNKNOWN,300000,13434,0,6264.375408600001
+treatment,50000,100000,REACHED,300000,9236,46,7197.3826224999975

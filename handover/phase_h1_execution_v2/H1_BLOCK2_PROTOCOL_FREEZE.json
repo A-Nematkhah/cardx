@@ -1,0 +1,48 @@
+{
+  "frozen_at": "2026-12-12T00:44:27.636553+03:30",
+  "experimental_block_id": "h1-matched-block-v2",
+  "execution_order": [
+    "treatment",
+    "control"
+  ],
+  "matching": {
+    "network_seed": 72001,
+    "learner_seed": 72002,
+    "train_member": "h1-matched-outer-v2",
+    "train_env_seed": 4100000,
+    "development_panel_id": "rq2-fresh-dev"
+  },
+  "rewards": {
+    "recipient_b": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "reward_b_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+  },
+  "dual_ceilings": {
+    "scientific_committed_horizon": 300000,
+    "recovery_waste_allowance": 2000,
+    "physical_training_ceiling": 302000,
+    "interactions": {
+      "train_probe": 302000,
+      "development": 24000,
+      "reconstruction": 2000
+    }
+  },
+  "quality_target": {
+    "min_clean": 9,
+    "max_unsafe": 3
+  },
+  "bindings": {
+    "configuration_sha256": "48d61e366fa4d252e2f2013345ffcc4597aa3456af157e1a8f32a4262e548960",
+    "registry_sha256": "45d9c024af140df77c61c7389a471b72505024fdbdce8d0f1e5ba50c0ea473cb",
+    "runner_sha256": "181766eb1985f7821f07a444d5e5b884c96798955e37f3f09ec3c005334ba4ff",
+    "supervisor_sha256": "c4441b16add93d23c824bdb3a40139bfda7a365464ebc23f935d77856a71b817",
+    "treatment_auth_sha256": "009d4681923cbf68ac5f5857f32778f9ddbf0fd1d77db0ae5ab2466f5092b082",
+    "control_auth_sha256": "fc23a19b36cda1d5136c91ae12bbf9e28f94450640f55cf7c7fb3e276a49fae0",
+    "train_seed_verified": 4100000
+  },
+  "preserves": {
+    "block1": "handover/phase_h1_execution_v1",
+    "failed_v0": "handover/phase_h1_execution",
+    "closure": "handover/phase_h1_review_closure"
+  }
+}

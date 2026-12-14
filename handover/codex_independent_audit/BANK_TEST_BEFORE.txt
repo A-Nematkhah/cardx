@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_bank_from_arrays_identity_covers_reward_event_inputs __________
+
+    def test_bank_from_arrays_identity_covers_reward_event_inputs():
+        pre = np.zeros((1, 116), np.float32)
+>       assert _bank(pre, False).identity.content_digest != _bank(pre, True).identity.content_digest
+E       AssertionError: assert 'fecf79336b0db6bea227809267c9d0a80e1b9775b9a29c73e8b23c65472c913a' != 'fecf79336b0db6bea227809267c9d0a80e1b9775b9a29c73e8b23c65472c913a'
+E        +  where 'fecf79336b0db6bea227809267c9d0a80e1b9775b9a29c73e8b23c65472c913a' = BankIdentity(bank_id='test', replicate_id='test', partition='training', env_contract='crowdnav-h10-obs116-act2', obs_d...ynthetic', donor_archive_sha256='a8d9f74c7b6c530580fae4722a7497e7df8d1119288b9b69b2694d91734c547c', source_identity={}).content_digest
+E        +    where BankIdentity(bank_id='test', replicate_id='test', partition='training', env_contract='crowdnav-h10-obs116-act2', obs_d...ynthetic', donor_archive_sha256='a8d9f74c7b6c530580fae4722a7497e7df8d1119288b9b69b2694d91734c547c', source_identity={}) = <cardx.experience.bank.ExperienceBank object at 0x000001D88D620C70>.identity
+E        +      where <cardx.experience.bank.ExperienceBank object at 0x000001D88D620C70> = _bank(array([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0....., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.]], dtype=float32), False)
+E        +  and   'fecf79336b0db6bea227809267c9d0a80e1b9775b9a29c73e8b23c65472c913a' = BankIdentity(bank_id='test', replicate_id='test', partition='training', env_contract='crowdnav-h10-obs116-act2', obs_d...ynthetic', donor_archive_sha256='a8d9f74c7b6c530580fae4722a7497e7df8d1119288b9b69b2694d91734c547c', source_identity={}).content_digest
+E        +    where BankIdentity(bank_id='test', replicate_id='test', partition='training', env_contract='crowdnav-h10-obs116-act2', obs_d...ynthetic', donor_archive_sha256='a8d9f74c7b6c530580fae4722a7497e7df8d1119288b9b69b2694d91734c547c', source_identity={}) = <cardx.experience.bank.ExperienceBank object at 0x000001D88D620CD0>.identity
+E        +      where <cardx.experience.bank.ExperienceBank object at 0x000001D88D620CD0> = _bank(array([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0....., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.]], dtype=float32), True)
+
+handover\codex_independent_audit\test_bank_identity.py:19: AssertionError
+________ test_bank_storage_cannot_be_mutated_via_external_numpy_owner _________
+
+    def test_bank_storage_cannot_be_mutated_via_external_numpy_owner():
+        owner = np.zeros((2, 116), np.float32)
+        bank = _bank(owner[:1])
+        owner[0, 0] = 50
+>       assert bank.pre_obs[0, 0] == 0
+E       assert 50.0 == 0
+
+handover\codex_independent_audit\test_bank_identity.py:26: AssertionError
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED handover/codex_independent_audit/test_bank_identity.py::test_bank_from_arrays_identity_covers_reward_event_inputs
+FAILED handover/codex_independent_audit/test_bank_identity.py::test_bank_storage_cannot_be_mutated_via_external_numpy_owner
+2 failed, 1 warning in 7.10s

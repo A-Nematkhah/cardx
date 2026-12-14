@@ -1,0 +1,470 @@
+{
+  "authorized_limits": {
+    "train_probe": 256,
+    "development": 200,
+    "reconstruction": 200
+  },
+  "wall_limit_s": 900,
+  "reward_abi": "event_aware_v1",
+  "reward_id": "fixed_task_v0__progress_clip025_v0",
+  "config": "D:\\Thesis\\Implementation\\cardx\\configs\\final-standalone-qualification.json",
+  "scenario": {
+    "outer_replicate_id": "frq-train",
+    "member_id": "frq-train",
+    "development_panel_id": "frq-dev",
+    "network_seed": 150001,
+    "learner_seed": 150002
+  },
+  "split_step": 112,
+  "horizon": 128,
+  "seed_effects": {
+    "environment_seed_changes_initial_observation": true,
+    "learner_seed_changes_rng_state": true,
+    "network_seed_changes_parameters": true,
+    "obs_a": "8c77092c72aa002c5f0cab47ab3aee89eb7dff4ff3278bc422b8815fdb0635ec",
+    "obs_b": "700179306d62ca9f1b020cea746eee035fa0d41d811e17ca8190028f22a7d69f",
+    "rng_l1": "4822c282f845ee7d8f1509f55f0cb2597e338fe9185eb97043e2b9f58a3aa6d2",
+    "rng_l2": "6b951ec6ec96b9397ef57d7c7724f91d9d1d4fe2d1e8f62d94a5c7936ec4136e",
+    "params_network": "7177de0484a2bacd0a85db134f8e3be5d6f15d137512346e89e6ca4d1f8a3ded",
+    "params_alt_network": "fa26e7df99928f32a6f7eb64034c6be3207d45d7669e46314a6ae876f26b64cf",
+    "pass": true
+  },
+  "a1_subprocess": {
+    "returncode": 0,
+    "stdout": "{\"ok\": true, \"end\": 128, \"updates\": 28, \"used\": {\"train_probe\": 128, \"development\": 0, \"reconstruction\": 0}}\n",
+    "stderr": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n"
+  },
+  "a2_phase1_subprocess": {
+    "returncode": 0,
+    "stdout": "{\"ok\": true, \"end\": 112, \"updates\": 12, \"used\": {\"train_probe\": 112, \"development\": 0, \"reconstruction\": 0}}\n",
+    "stderr": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n"
+  },
+  "a2_phase2_subprocess": {
+    "returncode": 0,
+    "stdout": "{\"ok\": true, \"end\": 128, \"updates\": 16, \"used\": {\"train_probe\": 16, \"development\": 0, \"reconstruction\": 4}}\n",
+    "stderr": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n"
+  },
+  "state_comparison": {
+    "all_equal": true,
+    "fields": {
+      "num_timesteps": {
+        "a1": 128,
+        "a2": 128,
+        "equal": true
+      },
+      "n_updates": {
+        "a1": 28,
+        "a2": 28,
+        "equal": true
+      },
+      "parameters": {
+        "a1": "15869b77864679285e905d0178c13da39166bba5f4292e0976900af8974a22c1",
+        "a2": "15869b77864679285e905d0178c13da39166bba5f4292e0976900af8974a22c1",
+        "equal": true
+      },
+      "actor_parameters": {
+        "a1": "d74aa373b27645c592c8302652f092b88c0a3d54c88679119f9dd02c43d6f6c0",
+        "a2": "d74aa373b27645c592c8302652f092b88c0a3d54c88679119f9dd02c43d6f6c0",
+        "equal": true
+      },
+      "critic_parameters": {
+        "a1": "00697da84f9d772a4ac4703f5773d30322a187693be18304ce1f38559776691b",
+        "a2": "00697da84f9d772a4ac4703f5773d30322a187693be18304ce1f38559776691b",
+        "equal": true
+      },
+      "log_ent_coef": {
+        "a1": "c0d94748fa375aa7a5cc3c3488f50a34787b7cc2212bf3151824227e3ca940b3",
+        "a2": "c0d94748fa375aa7a5cc3c3488f50a34787b7cc2212bf3151824227e3ca940b3",
+        "equal": true
+      },
+      "optimizers": {
+        "a1": "18f53ac6ed6d4ba71e44bc00c79cec4088f95420d9e0e50f6017d3b4f6cc61d2",
+        "a2": "18f53ac6ed6d4ba71e44bc00c79cec4088f95420d9e0e50f6017d3b4f6cc61d2",
+        "equal": true
+      },
+      "replay": {
+        "a1": "a1cb7f469378ab9b124d2de7856614658154c4cdf7cea7d2d15935becf14de83",
+        "a2": "a1cb7f469378ab9b124d2de7856614658154c4cdf7cea7d2d15935becf14de83",
+        "equal": true
+      },
+      "replay_pos": {
+        "a1": 128,
+        "a2": 128,
+        "equal": true
+      },
+      "replay_full": {
+        "a1": false,
+        "a2": false,
+        "equal": true
+      },
+      "rng": {
+        "a1": "8b85a0b5ebe38936b81991878dc8e1665d3d30b1414fe1737741f2cfddbef0a8",
+        "a2": "8b85a0b5ebe38936b81991878dc8e1665d3d30b1414fe1737741f2cfddbef0a8",
+        "equal": true
+      },
+      "last_obs": {
+        "a1": "690bfb1b32bed43fa5c4ae7b929be9cd0a08b962ca88bb02c460625bb3339082",
+        "a2": "690bfb1b32bed43fa5c4ae7b929be9cd0a08b962ca88bb02c460625bb3339082",
+        "equal": true
+      },
+      "simulator": {
+        "a1": "1066ff1cc098dc4e3f9f417bca0220ed93713ca99cc5de603a3b8f1c421b4119",
+        "a2": "1066ff1cc098dc4e3f9f417bca0220ed93713ca99cc5de603a3b8f1c421b4119",
+        "equal": true
+      },
+      "scenario_rng": {
+        "a1": "4c277ec74a068d533466fc28392b8d7dd48f64e382e23bb82c655ecc4d909c61",
+        "a2": "4c277ec74a068d533466fc28392b8d7dd48f64e382e23bb82c655ecc4d909c61",
+        "equal": true
+      },
+      "space_rng": {
+        "a1": "a707e063884a337654d2342b79d571b985a65a16b85ccd32e8ff7915551be8d7",
+        "a2": "a707e063884a337654d2342b79d571b985a65a16b85ccd32e8ff7915551be8d7",
+        "equal": true
+      },
+      "scenario_seed": {
+        "a1": 150100,
+        "a2": 150100,
+        "equal": true
+      }
+    }
+  },
+  "snapshot_a1": {
+    "num_timesteps": 128,
+    "n_updates": 28,
+    "parameters": "15869b77864679285e905d0178c13da39166bba5f4292e0976900af8974a22c1",
+    "actor_parameters": "d74aa373b27645c592c8302652f092b88c0a3d54c88679119f9dd02c43d6f6c0",
+    "critic_parameters": "00697da84f9d772a4ac4703f5773d30322a187693be18304ce1f38559776691b",
+    "log_ent_coef": "c0d94748fa375aa7a5cc3c3488f50a34787b7cc2212bf3151824227e3ca940b3",
+    "optimizers": "18f53ac6ed6d4ba71e44bc00c79cec4088f95420d9e0e50f6017d3b4f6cc61d2",
+    "replay": "a1cb7f469378ab9b124d2de7856614658154c4cdf7cea7d2d15935becf14de83",
+    "replay_pos": 128,
+    "replay_full": false,
+    "rng": "8b85a0b5ebe38936b81991878dc8e1665d3d30b1414fe1737741f2cfddbef0a8",
+    "last_obs": "690bfb1b32bed43fa5c4ae7b929be9cd0a08b962ca88bb02c460625bb3339082",
+    "simulator": "1066ff1cc098dc4e3f9f417bca0220ed93713ca99cc5de603a3b8f1c421b4119",
+    "scenario_rng": "4c277ec74a068d533466fc28392b8d7dd48f64e382e23bb82c655ecc4d909c61",
+    "space_rng": "a707e063884a337654d2342b79d571b985a65a16b85ccd32e8ff7915551be8d7",
+    "prefix_len": 20,
+    "start_case": 2,
+    "scenario_seed": 150100,
+    "effective_env_seed": 150100
+  },
+  "snapshot_a2": {
+    "num_timesteps": 128,
+    "n_updates": 28,
+    "parameters": "15869b77864679285e905d0178c13da39166bba5f4292e0976900af8974a22c1",
+    "actor_parameters": "d74aa373b27645c592c8302652f092b88c0a3d54c88679119f9dd02c43d6f6c0",
+    "critic_parameters": "00697da84f9d772a4ac4703f5773d30322a187693be18304ce1f38559776691b",
+    "log_ent_coef": "c0d94748fa375aa7a5cc3c3488f50a34787b7cc2212bf3151824227e3ca940b3",
+    "optimizers": "18f53ac6ed6d4ba71e44bc00c79cec4088f95420d9e0e50f6017d3b4f6cc61d2",
+    "replay": "a1cb7f469378ab9b124d2de7856614658154c4cdf7cea7d2d15935becf14de83",
+    "replay_pos": 128,
+    "replay_full": false,
+    "rng": "8b85a0b5ebe38936b81991878dc8e1665d3d30b1414fe1737741f2cfddbef0a8",
+    "last_obs": "690bfb1b32bed43fa5c4ae7b929be9cd0a08b962ca88bb02c460625bb3339082",
+    "simulator": "1066ff1cc098dc4e3f9f417bca0220ed93713ca99cc5de603a3b8f1c421b4119",
+    "scenario_rng": "4c277ec74a068d533466fc28392b8d7dd48f64e382e23bb82c655ecc4d909c61",
+    "space_rng": "a707e063884a337654d2342b79d571b985a65a16b85ccd32e8ff7915551be8d7",
+    "prefix_len": 20,
+    "start_case": 2,
+    "scenario_seed": 150100,
+    "effective_env_seed": 150100
+  },
+  "transition_comparison": {
+    "a1": {
+      "n": 128,
+      "field_sha256": {
+        "training_step_sha256": "2e57ad6a5b7a6afe5606f67a7460097f5c9ca125c6b3e4e097e5aa5b11964bbf",
+        "sac_reward_sha256": "518bc85c56bb935e643e494a9d8b30e690cc4f8e48a3bc28b1c2d752a55929f2",
+        "terminated_sha256": "1786464a9f8a12ea62c34ad050baef6e8d8ff17c30dc64f63dc5067a66801670",
+        "truncated_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "success_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "sim_collision_sha256": "1786464a9f8a12ea62c34ad050baef6e8d8ff17c30dc64f63dc5067a66801670",
+        "geometric_overlap_sha256": "572e427131f12e06d312116719ec35249842912779f51903d94f1954fc419cfe",
+        "timeout_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "minimum_clearance_sha256": "55077d310da383d337a15efd54d6989e215f3ddefc03d254123521a102c05e81",
+        "action_sha256": "7d5b0870f8094bdca931fd0bc1b4e34267106db375692a7667844b0698819ec0",
+        "pre_obs_sha256": "e6a7025389644784734eed7945c3d2d524846e081b6c8bf96112513224c05a4c",
+        "next_obs_sha256": "162c29290a15c13fbfe490440e61c4b674eb3a7c642c7dacb40ea6f14707b682"
+      },
+      "transitions_sha256": "f5f4785f3cfbffee4e687bdcc98c11346d7c5095e21546b45c619df5194b8eff",
+      "sac_reward_sum": -86.06298828125,
+      "sac_reward_mean": -0.6723670959472656
+    },
+    "a2": {
+      "n": 128,
+      "field_sha256": {
+        "training_step_sha256": "2e57ad6a5b7a6afe5606f67a7460097f5c9ca125c6b3e4e097e5aa5b11964bbf",
+        "sac_reward_sha256": "518bc85c56bb935e643e494a9d8b30e690cc4f8e48a3bc28b1c2d752a55929f2",
+        "terminated_sha256": "1786464a9f8a12ea62c34ad050baef6e8d8ff17c30dc64f63dc5067a66801670",
+        "truncated_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "success_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "sim_collision_sha256": "1786464a9f8a12ea62c34ad050baef6e8d8ff17c30dc64f63dc5067a66801670",
+        "geometric_overlap_sha256": "572e427131f12e06d312116719ec35249842912779f51903d94f1954fc419cfe",
+        "timeout_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "minimum_clearance_sha256": "55077d310da383d337a15efd54d6989e215f3ddefc03d254123521a102c05e81",
+        "action_sha256": "7d5b0870f8094bdca931fd0bc1b4e34267106db375692a7667844b0698819ec0",
+        "pre_obs_sha256": "e6a7025389644784734eed7945c3d2d524846e081b6c8bf96112513224c05a4c",
+        "next_obs_sha256": "162c29290a15c13fbfe490440e61c4b674eb3a7c642c7dacb40ea6f14707b682"
+      },
+      "transitions_sha256": "f5f4785f3cfbffee4e687bdcc98c11346d7c5095e21546b45c619df5194b8eff",
+      "sac_reward_sum": -86.06298828125,
+      "sac_reward_mean": -0.6723670959472656
+    },
+    "equal": true,
+    "field_equal": true
+  },
+  "reward_identity": {
+    "a1": {
+      "reward": "event_aware_v1",
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "sha": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+    },
+    "a2": {
+      "reward": "event_aware_v1",
+      "reward_id": "fixed_task_v0__progress_clip025_v0",
+      "sha": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+    },
+    "equal": true
+  },
+  "scenario_identity": {
+    "a1": {
+      "outer_replicate_id": "frq-train",
+      "member_id": "frq-train",
+      "development_panel_id": "frq-dev",
+      "network_seed": 150001,
+      "learner_seed": 150002
+    },
+    "a2": {
+      "outer_replicate_id": "frq-train",
+      "member_id": "frq-train",
+      "development_panel_id": "frq-dev",
+      "network_seed": 150001,
+      "learner_seed": 150002
+    },
+    "equal": true,
+    "manifest_equal": true
+  },
+  "policy_eval_subprocess": {
+    "returncode": 0,
+    "stdout": "{\"ok\": true, \"steps\": 15, \"used\": {\"train_probe\": 0, \"development\": 15, \"reconstruction\": 0}}\n",
+    "stderr": "C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\gym\\logger.py:30: UserWarning: \u001b[33mWARN: Box bound precision lowered by casting to float32\u001b[0m\n  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))\n"
+  },
+  "subprocess_receipts": {
+    "a1": {
+      "phase": "frq_segment",
+      "resume": false,
+      "recon_note": "fresh",
+      "start_step": 0,
+      "end_step": 128,
+      "environment_steps_logical": 128,
+      "optimizer_updates_logical": 28,
+      "wall_seconds": 18.55165230000057,
+      "process_cpu_seconds": 17.796875,
+      "attempt_used": {
+        "train_probe": 128,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "peak_working_set_bytes": 1801662464,
+      "working_set_bytes": 1797877760,
+      "peak_tree_rss_bytes": 1797877760,
+      "resource_profile": {
+        "bank_construction_s": "UNAVAILABLE",
+        "relabel_s": "UNAVAILABLE",
+        "cache_hits": "UNAVAILABLE",
+        "cache_misses": "UNAVAILABLE",
+        "sampler_overhead_s": "UNAVAILABLE",
+        "gradient_updates": 28,
+        "env_interaction_s": 16.480790000001434,
+        "checkpoint_publish_s": 15.47898429999259,
+        "reconstruction_interactions": "UNAVAILABLE",
+        "failed_attempts": 0,
+        "peak_rss_bytes": 1801662464,
+        "peak_tree_rss_bytes": 1797877760,
+        "active_wall_s": 18.551566800000728,
+        "calibration_overhead_s": "UNAVAILABLE"
+      },
+      "identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "scenario": {
+        "outer_replicate_id": "frq-train",
+        "member_id": "frq-train",
+        "development_panel_id": "frq-dev",
+        "network_seed": 150001,
+        "learner_seed": 150002
+      },
+      "pid": 13048
+    },
+    "a2_phase1": {
+      "phase": "frq_segment",
+      "resume": false,
+      "recon_note": "fresh",
+      "start_step": 0,
+      "end_step": 112,
+      "environment_steps_logical": 112,
+      "optimizer_updates_logical": 12,
+      "wall_seconds": 16.256076400000893,
+      "process_cpu_seconds": 15.265625,
+      "attempt_used": {
+        "train_probe": 112,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "peak_working_set_bytes": 1802489856,
+      "working_set_bytes": 1798684672,
+      "peak_tree_rss_bytes": 1798684672,
+      "resource_profile": {
+        "bank_construction_s": "UNAVAILABLE",
+        "relabel_s": "UNAVAILABLE",
+        "cache_hits": "UNAVAILABLE",
+        "cache_misses": "UNAVAILABLE",
+        "sampler_overhead_s": "UNAVAILABLE",
+        "gradient_updates": 12,
+        "env_interaction_s": 14.175384499998472,
+        "checkpoint_publish_s": 13.459448299996438,
+        "reconstruction_interactions": "UNAVAILABLE",
+        "failed_attempts": 0,
+        "peak_rss_bytes": 1802489856,
+        "peak_tree_rss_bytes": 1798684672,
+        "active_wall_s": 16.25600029999987,
+        "calibration_overhead_s": "UNAVAILABLE"
+      },
+      "identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "scenario": {
+        "outer_replicate_id": "frq-train",
+        "member_id": "frq-train",
+        "development_panel_id": "frq-dev",
+        "network_seed": 150001,
+        "learner_seed": 150002
+      },
+      "pid": 15188
+    },
+    "a2_phase2": {
+      "phase": "frq_segment",
+      "resume": true,
+      "recon_note": "restored_from_checkpoint",
+      "start_step": 112,
+      "end_step": 128,
+      "environment_steps_logical": 16,
+      "optimizer_updates_logical": 16,
+      "wall_seconds": 5.791124100000161,
+      "process_cpu_seconds": 5.53125,
+      "attempt_used": {
+        "train_probe": 16,
+        "development": 0,
+        "reconstruction": 4
+      },
+      "peak_working_set_bytes": 2223218688,
+      "working_set_bytes": 1798901760,
+      "peak_tree_rss_bytes": 1798905856,
+      "resource_profile": {
+        "bank_construction_s": "UNAVAILABLE",
+        "relabel_s": "UNAVAILABLE",
+        "cache_hits": "UNAVAILABLE",
+        "cache_misses": "UNAVAILABLE",
+        "sampler_overhead_s": "UNAVAILABLE",
+        "gradient_updates": 16,
+        "env_interaction_s": 3.6587853000019095,
+        "checkpoint_publish_s": 1.887791199998901,
+        "reconstruction_interactions": "UNAVAILABLE",
+        "failed_attempts": 0,
+        "peak_rss_bytes": 2223218688,
+        "peak_tree_rss_bytes": 1798901760,
+        "active_wall_s": 5.791050799998629,
+        "calibration_overhead_s": "UNAVAILABLE"
+      },
+      "identity_reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "scenario": {
+        "outer_replicate_id": "frq-train",
+        "member_id": "frq-train",
+        "development_panel_id": "frq-dev",
+        "network_seed": 150001,
+        "learner_seed": 150002
+      },
+      "pid": 16664
+    },
+    "policy_eval": {
+      "phase": "policy_eval",
+      "evaluation_mode": "policy_only_explicit_checkpoint",
+      "checkpoint_dir": "D:\\Thesis\\Implementation\\cardx\\handover\\cursor_final_runtime_qualification\\evidence\\a1_continuous\\checkpoints\\step_000000000128_86cfffde265b_db6844a0",
+      "checkpoint_step": 128,
+      "checkpoint_identity": {
+        "policy_sha256": "02a3d9b86b41ca3ff20830715c82dc5b304174be040eeca65cf449593e6d09b3",
+        "checkpoint_step": 128,
+        "scenario_manifest_sha256": "46989435d747558d999f7ad2f9887b04cadfcaf725f2512f7a0df8ce3591eee0"
+      },
+      "checkpoint_link_unchanged": true,
+      "live_rng_unchanged": true,
+      "live_rng_before": "69f53575c1f677df3d01d89310c6de39de6ff98f963bf0c13d5828567c230cc0",
+      "live_rng_after": "69f53575c1f677df3d01d89310c6de39de6ff98f963bf0c13d5828567c230cc0",
+      "terminal_observation_present": true,
+      "episode": {
+        "scenario_case": 0,
+        "effective_seed": 150200,
+        "initial_state_sha256": "a81e760acb20c8cdeade5f8e6b3ec3a5d843d694b88b3cbc2df725fdc146866e",
+        "initial_observation_sha256": "372fb2413630dc42f5785d9ccc82f0f4e525705d1bb69c64107b8c4870b6c695",
+        "success": false,
+        "collision": true,
+        "timeout": false,
+        "terminated": true,
+        "truncated": false,
+        "normalized_goal_progress": -0.0626873662996193,
+        "discomfort_steps": 3,
+        "discomfort_seconds": 0.75,
+        "geometric_overlap_steps": 2,
+        "minimum_clearance_m": -0.3756195899810349,
+        "navigation_seconds": null,
+        "path_efficiency": null,
+        "steps": 15,
+        "simulator_return": -21.32188018830137,
+        "unsafe_episode": true,
+        "clean_success": false,
+        "episode_clean_success": false
+      },
+      "episode_clean_success": false,
+      "unsafe_episode": true,
+      "environment_steps": 15,
+      "wall_seconds": 2.2394784999996773,
+      "process_cpu_seconds": 1.828125,
+      "attempt_used": {
+        "train_probe": 0,
+        "development": 15,
+        "reconstruction": 0
+      },
+      "peak_working_set_bytes": 831406080,
+      "working_set_bytes": 829284352,
+      "peak_tree_rss_bytes": 829292544,
+      "pid": 14732
+    }
+  },
+  "resource_accounting": {
+    "physical_train_probe": 256,
+    "physical_reconstruction": 4,
+    "physical_development": 15,
+    "within_ceilings": true,
+    "a2_phase2_reconstruction": 4,
+    "eval_development": 15
+  },
+  "budget_snapshot": {
+    "attempted": {
+      "train_probe": 256,
+      "development": 15,
+      "reconstruction": 4
+    },
+    "committed": {
+      "train_probe": 256,
+      "development": 15,
+      "reconstruction": 4
+    },
+    "remaining": {
+      "train_probe": 0,
+      "development": 185,
+      "reconstruction": 196
+    }
+  },
+  "policy_eval_pass": true,
+  "exact_continuation_pass": true,
+  "status": "complete",
+  "active_wall_s": 72.36942179999824
+}

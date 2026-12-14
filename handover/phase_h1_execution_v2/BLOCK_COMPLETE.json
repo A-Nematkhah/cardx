@@ -1,0 +1,27 @@
+{
+  "completed_at": "2026-12-12T20:27:13.591776+03:30",
+  "decisions": {
+    "control_quality": {
+      "min_clean": 9,
+      "max_unsafe": 3,
+      "first_observed_checkpoint": 200000,
+      "next_checkpoint_also_meets": true,
+      "earliest_confirmed_consecutive_checkpoint": 250000,
+      "criteria_satisfied_at_300k": true,
+      "status": "REACHED"
+    },
+    "treatment_quality": {
+      "min_clean": 9,
+      "max_unsafe": 3,
+      "first_observed_checkpoint": 50000,
+      "next_checkpoint_also_meets": true,
+      "earliest_confirmed_consecutive_checkpoint": 100000,
+      "criteria_satisfied_at_300k": true,
+      "status": "REACHED"
+    },
+    "overall": "SEE_REPORT",
+    "h1_scientific": "NOT_VERIFIED_TWO_BLOCK_EXPLORATORY",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "zip": "D:\\Thesis\\Implementation\\cardx\\handover\\phase_h1_execution_v2\\CARDX_H1_Block2_Scientific_Review.zip"
+}

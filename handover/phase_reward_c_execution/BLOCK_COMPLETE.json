@@ -1,0 +1,31 @@
+{
+  "completed_at": "2026-12-13T03:29:57.782830+03:30",
+  "execution_order": [
+    "control",
+    "treatment"
+  ],
+  "arms": {
+    "control": {
+      "quality_target": {
+        "min_clean": 9,
+        "max_unsafe": 3,
+        "first_observed_checkpoint": 250000,
+        "next_checkpoint_also_meets": true,
+        "earliest_confirmed_consecutive_checkpoint": 300000,
+        "criteria_satisfied_at_300k": true,
+        "status": "REACHED"
+      }
+    },
+    "treatment": {
+      "quality_target": {
+        "min_clean": 9,
+        "max_unsafe": 3,
+        "first_observed_checkpoint": 50000,
+        "next_checkpoint_also_meets": true,
+        "earliest_confirmed_consecutive_checkpoint": 100000,
+        "criteria_satisfied_at_300k": true,
+        "status": "REACHED"
+      }
+    }
+  }
+}

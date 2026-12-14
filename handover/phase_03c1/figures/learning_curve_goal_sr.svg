@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="50" y="28" font-size="16">goal success rate</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="50.0,310.0 590.0,310.0"/>
+<text x="500" y="40" fill="#1f77b4" font-size="12">cond A</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="50.0,271.0 590.0,310.0"/>
+<text x="500" y="60" fill="#d62728" font-size="12">cond B</text>
+</svg>

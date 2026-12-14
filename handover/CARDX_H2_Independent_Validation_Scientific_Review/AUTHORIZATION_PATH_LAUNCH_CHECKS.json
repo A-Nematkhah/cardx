@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "error": null,
+      "name": "sealed_digest_ok",
+      "passed": true
+    },
+    {
+      "error": "authorization_sha256 missing or does not match sealed document body",
+      "name": "missing_digest_rejected",
+      "passed": true
+    },
+    {
+      "error": "worker authorization digest does not match sealed experiment authorization",
+      "name": "replaced_auth_rejected_vs_original",
+      "passed": true
+    },
+    {
+      "error": "unauthorized resource ceiling change for train_probe: sealed=1320000 proposed=2000000",
+      "name": "ceiling_increase_rejected",
+      "passed": true
+    },
+    {
+      "error": "budget extension of a sealed running authorization is unsupported; seal a new researcher-authorized experiment instead of mutating ceilings",
+      "name": "budget_extension_unsupported",
+      "passed": true
+    },
+    {
+      "error": "H2 live adapter denied: require_immutable_digest=false cannot bypass scientific interaction_limits admission",
+      "name": "adapter_rejects_immutable_flag_false",
+      "passed": true
+    },
+    {
+      "error": "H2 live adapter denied: missing authorization_sha256",
+      "name": "adapter_rejects_missing_digest",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

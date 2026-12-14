@@ -1,0 +1,282 @@
+{
+  "authorization_receipts": {
+    "generated_at": "2026-12-13T00:18:37.776575+03:30",
+    "treatment": {
+      "path": "handover/phase_reward_c_execution/AUTHORIZATION_TREATMENT.json",
+      "sha256": "e6defd20d328eb262a1167cd7449266c3105a3f0c2d0041e3fd2dbd6b3306311"
+    },
+    "control": {
+      "path": "handover/phase_reward_c_execution/AUTHORIZATION_CONTROL.json",
+      "sha256": "7616060e8efe9993f7476838192eda30c4a4842eab603dc9ad9a55146ae53b68"
+    },
+    "system_conditions": {
+      "available_ram_bytes": 8730750976,
+      "working_set_bytes": 822845440,
+      "disk_free_bytes": 40440328192
+    },
+    "ledger": "runs/h1/.authorization_ledger/seals.jsonl"
+  },
+  "protocol_freeze": {
+    "frozen_at": "2026-12-13T00:18:37.773574+03:30",
+    "experimental_block_id": "h1-reward-c-transfer-v0",
+    "classification": "EXPLORATORY_CROSS_REWARD_TRANSFER_SCREEN",
+    "execution_order": [
+      "control",
+      "treatment"
+    ],
+    "matching": {
+      "network_seed": 73001,
+      "learner_seed": 73002,
+      "train_member": "h1-reward-c-outer-v0",
+      "train_env_seed": 4500000,
+      "development_panel_id": "reward-c-dev",
+      "development_panel_seed": 4900000
+    },
+    "rewards": {
+      "recipient_c": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "reward_c_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+      "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+    },
+    "dual_ceilings": {
+      "scientific_committed_horizon": 300000,
+      "recovery_waste_allowance": 2000,
+      "physical_training_ceiling": 302000,
+      "interactions": {
+        "train_probe": 302000,
+        "development": 36000,
+        "reconstruction": 2000
+      }
+    },
+    "quality_target": {
+      "min_clean": 9,
+      "max_unsafe": 3
+    },
+    "bindings": {
+      "configuration_sha256": "f81c84cb8981eac8c5cdfbc7c14a3daef54a2e2ed7bea1eec36205e6c172f596",
+      "registry_sha256": "ec6da0217258e0806a9126ca6580a7ab27a2f704fa6f9a3c2344ad15f005d770",
+      "runner_sha256": "6ac4781366fcff1849c45d9d9453967b25a6d5e12b0e07c8d007c17db731f908",
+      "supervisor_sha256": "145d85d21ccab893a8eb1938c762518c9f5a9850f543ef49687c7ff5fd6e2de8",
+      "treatment_auth_sha256": "e6defd20d328eb262a1167cd7449266c3105a3f0c2d0041e3fd2dbd6b3306311",
+      "control_auth_sha256": "7616060e8efe9993f7476838192eda30c4a4842eab603dc9ad9a55146ae53b68",
+      "train_seed_verified": 4500000,
+      "development_seed_verified": 4900000
+    },
+    "scientific_limitation_preserved": {
+      "donor_label_near_equality_frac": 0.9873,
+      "quadratic_activation_frac": 0.0119,
+      "stall_activation_frac": 0.0008
+    }
+  },
+  "control_resources": {
+    "charged_by_purpose": {
+      "recipient": {
+        "train_probe": 300000,
+        "development": 18126,
+        "reconstruction": 0
+      }
+    },
+    "failed_subset": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncommitted_upper": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "attempted": {
+      "train_probe": 300000,
+      "development": 18126,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 300000,
+      "development": 18126,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 2000,
+      "development": 17874,
+      "reconstruction": 2000
+    },
+    "settlements": {
+      "attempt-control-0001": {
+        "attempt_id": "attempt-control-0001",
+        "checkpoint_seconds": 101.77145310000378,
+        "committed": {
+          "development": 18126,
+          "reconstruction": 0,
+          "train_probe": 300000
+        },
+        "cpu_seconds": 5490.75,
+        "kind": "settle",
+        "peak_working_set_bytes": 1925562368,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 2407,
+        "runtime_measurements": {
+          "probe_seconds_subset_of_wall": 267.0391203999816,
+          "process_peak_working_set_bytes": 1925562368,
+          "process_tree_sampled_peak_bytes": 1823535104,
+          "sampled_peak_scratch_bytes": 541835398,
+          "samples": 4789,
+          "scientific_child_processes": 0
+        },
+        "scratch_bytes_at_end": 417838152,
+        "status": "complete",
+        "updates_completed": 299900,
+        "updates_started": 299900,
+        "used": {
+          "development": 18126,
+          "reconstruction": 0,
+          "train_probe": 300000
+        },
+        "wall_seconds": 5575.5819629
+      }
+    },
+    "wall_seconds": 5575.5819629
+  },
+  "treatment_resources": {
+    "charged_by_purpose": {
+      "recipient": {
+        "train_probe": 300000,
+        "development": 10663,
+        "reconstruction": 0
+      }
+    },
+    "failed_subset": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncommitted_upper": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "attempted": {
+      "train_probe": 300000,
+      "development": 10663,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 300000,
+      "development": 10663,
+      "reconstruction": 0
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 2000,
+      "development": 25337,
+      "reconstruction": 2000
+    },
+    "settlements": {
+      "attempt-treatment-0001": {
+        "attempt_id": "attempt-treatment-0001",
+        "checkpoint_seconds": 141.02182010000251,
+        "committed": {
+          "development": 10663,
+          "reconstruction": 0,
+          "train_probe": 300000
+        },
+        "cpu_seconds": 5723.640625,
+        "kind": "settle",
+        "peak_working_set_bytes": 2396729344,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 3505,
+        "runtime_measurements": {
+          "probe_seconds_subset_of_wall": 340.54491679990497,
+          "process_peak_working_set_bytes": 2396729344,
+          "process_tree_sampled_peak_bytes": 2290278400,
+          "sampled_peak_scratch_bytes": 1701249045,
+          "samples": 4770,
+          "scientific_child_processes": 0
+        },
+        "scratch_bytes_at_end": 1570856030,
+        "status": "complete",
+        "updates_completed": 299900,
+        "updates_started": 299900,
+        "used": {
+          "development": 10663,
+          "reconstruction": 0,
+          "train_probe": 300000
+        },
+        "wall_seconds": 5804.075152900001
+      }
+    },
+    "wall_seconds": 5804.075152900001
+  },
+  "control_physical": {
+    "attempted": {
+      "train_probe": 300000,
+      "development": 18126,
+      "reconstruction": 0
+    },
+    "charged_by_purpose": {
+      "recipient": {
+        "train_probe": 300000,
+        "development": 18126,
+        "reconstruction": 0
+      }
+    },
+    "failed_subset": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncommitted_upper": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "accounting_basis": "measured",
+    "committed": {
+      "train_probe": 300000,
+      "development": 18126,
+      "reconstruction": 0
+    },
+    "scientific_horizon": 300000,
+    "physical_ceiling": 302000,
+    "waste_allowance": 2000,
+    "wasted_train": 0,
+    "wall_seconds": 5575.5819629
+  },
+  "treatment_physical": {
+    "attempted": {
+      "train_probe": 300000,
+      "development": 10663,
+      "reconstruction": 0
+    },
+    "charged_by_purpose": {
+      "recipient": {
+        "train_probe": 300000,
+        "development": 10663,
+        "reconstruction": 0
+      }
+    },
+    "failed_subset": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncommitted_upper": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "accounting_basis": "measured",
+    "committed": {
+      "train_probe": 300000,
+      "development": 10663,
+      "reconstruction": 0
+    },
+    "scientific_horizon": 300000,
+    "physical_ceiling": 302000,
+    "waste_allowance": 2000,
+    "wasted_train": 0,
+    "wall_seconds": 5804.075152900001
+  }
+}

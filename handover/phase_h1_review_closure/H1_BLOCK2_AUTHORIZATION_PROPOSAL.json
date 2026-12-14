@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "status": "UNAPPROVED_PROPOSAL",
+  "family": "h1",
+  "experimental_block_id": "h1-matched-block-v2",
+  "experiment_id": "matched-v2",
+  "proposed_at_zone": "Asia/Tehran",
+  "execution_order": ["treatment", "control"],
+  "execution_order_rationale": "Reverse Block 1 order to reduce systematic order effects; freeze before execution.",
+  "authorization_reference_required": "Explicit user Authorize H1 Block 2 Scientific Execution required before admit_h1 seals.",
+  "do_not_execute_automatically": true,
+  "matching": {
+    "network_seed": 72001,
+    "learner_seed": 72002,
+    "train_member": "h1-matched-outer-v2",
+    "train_env_seed": 4100000,
+    "development_panel_id": "rq2-fresh-dev"
+  },
+  "arms": {
+    "treatment": {
+      "attempt_id": "attempt-treatment",
+      "shared_ratio": 0.5,
+      "reward_id": "event_aware_candidate_b",
+      "donor": {
+        "archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+        "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+      }
+    },
+    "control": {
+      "attempt_id": "attempt-control",
+      "shared_ratio": 0.0,
+      "reward_id": "event_aware_candidate_b",
+      "donor": null
+    }
+  },
+  "quality_target": {
+    "min_clean_successes_per_20": 9,
+    "max_unsafe_episodes_per_20": 3
+  },
+  "scientific_boundaries": [50000, 100000, 150000, 200000, 250000, 300000],
+  "recovery_every": 10000,
+  "interactions_ceiling_per_arm": {
+    "train_probe": 300000,
+    "reconstruction": 2000,
+    "development": 24000
+  },
+  "optional_recovery_waste_allowance_proposal": {
+    "bucket": "recovery_waste_allowance",
+    "train_probe": 2000,
+    "in_addition_to_logical_horizon": true,
+    "auto_create": false,
+    "auto_consume": false,
+    "requires_explicit_user_authorization": true,
+    "purpose": "Absorb verified post-checkpoint physical waste without downward reconciliation of attempted spend"
+  },
+  "resources_per_arm": {
+    "wall_seconds": 14400,
+    "settle_seconds": 60,
+    "min_free_bytes": 25769803776,
+    "max_scratch_bytes": 8589934592,
+    "publication_reserve_bytes": 2147483648,
+    "min_available_ram_bytes": 2147483648,
+    "max_working_set_bytes": 8589934592
+  },
+  "accounting_integrity": {
+    "monotonic_physical_attempted": true,
+    "separate_committed_vs_physical": true,
+    "persist_costs_at_scientific_checkpoints": true,
+    "never_reconcile_physical_down_to_committed": true,
+    "prefer_graceful_pause": true,
+    "stop_if_remaining_insufficient": true,
+    "do_not_weaken_min_available_ram": true
+  },
+  "preserves": {
+    "block1_evidence": "handover/phase_h1_execution_v1/",
+    "failed_v0_evidence": "handover/phase_h1_execution/",
+    "closure_package": "handover/phase_h1_review_closure/"
+  },
+  "non_goals": [
+    "Reward C",
+    "Actor/Critic transfer",
+    "Phase 4",
+    "New donor training",
+    "Automatic budget increases",
+    "Statistical generalization claims from two blocks alone"
+  ]
+}

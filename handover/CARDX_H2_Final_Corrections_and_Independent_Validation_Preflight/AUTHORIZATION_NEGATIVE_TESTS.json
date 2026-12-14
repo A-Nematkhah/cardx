@@ -1,0 +1,40 @@
+{
+  "all_unauthorized_cases_fail_closed": true,
+  "cases": [
+    {
+      "error": "unauthorized resource ceiling change for train_probe: sealed=1208000 proposed=1250000",
+      "name": "unauthorized_train_ceiling_increase",
+      "passed": true
+    },
+    {
+      "error": "unauthorized authorization-document replacement (sealed=13e9e47b9a5a7071\u2026 candidate=57c0c8bc8649fa65\u2026)",
+      "name": "authorization_digest_replacement",
+      "passed": true
+    },
+    {
+      "error": "historical reservation mutation or limit drift at line 1 attempt_id=x field=train_probe row=1250000 sealed=1208000",
+      "name": "historical_reservation_mutation",
+      "passed": true
+    },
+    {
+      "error": "train_probe exhausted; cross-resource substitution from development/reconstruction is forbidden",
+      "name": "cross_resource_budget_substitution",
+      "passed": true
+    },
+    {
+      "error": "budget extension of a sealed running authorization is unsupported; seal a new researcher-authorized experiment instead of mutating ceilings",
+      "name": "automatic_budget_extension",
+      "passed": true
+    },
+    {
+      "error": "authorization_sha256 missing or does not match sealed document body",
+      "name": "incorrect_recovery_authorization",
+      "passed": true
+    },
+    {
+      "error": "budget extension of a sealed running authorization is unsupported; seal a new researcher-authorized experiment instead of mutating ceilings",
+      "name": "budget_journal_refuse_extension",
+      "passed": true
+    }
+  ]
+}

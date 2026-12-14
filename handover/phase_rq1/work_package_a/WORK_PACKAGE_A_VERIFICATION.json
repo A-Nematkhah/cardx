@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T10:29:55.431846+03:30",
+  "authorization": "user Work Package A Only",
+  "status": "PASS",
+  "acceptance_boundary": "WAIT_AT_RQ2_EXECUTION_AUTHORIZATION",
+  "components": {
+    "standalone_exact_continuation": "GO",
+    "ordinary_checkpoint_publish_recover": "GO",
+    "child_process_resource_receipts": "GO",
+    "rq2_preflight": "PASS_NO_SIM_SPEND",
+    "rq2_300k_training": "NOT_AUTHORIZED",
+    "shared_replay_h1_blockers": "UNRESOLVED_PRESERVED",
+    "scientific_reward_superiority": "NOT_CLAIMED",
+    "h1": "NOT_VERIFIED",
+    "computational_savings": "NOT_VERIFIED"
+  },
+  "budget_used": {
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 100
+  },
+  "budget_remaining": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 28
+  },
+  "active_wall_s": 61.114155199999004,
+  "corrected_rq1_decisions_accepted": true
+}

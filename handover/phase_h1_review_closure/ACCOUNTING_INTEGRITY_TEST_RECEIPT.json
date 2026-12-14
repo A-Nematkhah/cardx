@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-11T23:01:37.505408+03:30",
+  "command": "pytest -q tests/test_accounting_integrity.py",
+  "returncode": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.16s\n",
+  "stderr": ""
+}

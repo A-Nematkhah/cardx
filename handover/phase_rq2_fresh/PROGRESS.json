@@ -1,0 +1,8 @@
+{
+  "status": "RUNNING",
+  "pid": 13196,
+  "attempt": "attempt-fresh-postfrq",
+  "authorization_sha256": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+  "note": "Unused pre-admit seal remediated with zero spend; production runner sealed and training started",
+  "output": "runs/rq2/scout/attempt-fresh-postfrq"
+}

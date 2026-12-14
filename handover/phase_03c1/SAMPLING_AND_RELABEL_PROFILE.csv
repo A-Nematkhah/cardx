@@ -1,0 +1,5 @@
+arm,boundary,actual_shared_ratio,shared_samples,own_samples,gradient_batches_with_shared
+goal_B,10000,0.5,1267200,1267200,9900
+goal_B,25000,0.5,3187200,3187200,24900
+safety_B,10000,0.5,1267200,1267200,9900
+safety_B,25000,0.5,3187200,3187200,24900

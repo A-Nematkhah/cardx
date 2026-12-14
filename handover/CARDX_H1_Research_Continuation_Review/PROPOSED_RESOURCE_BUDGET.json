@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSAL_NOT_AUTHORIZED",
+  "experiment_id": "h1-reward-c-transfer-block-v0",
+  "generated_for": "CARDX_H1_Research_Continuation_Review",
+  "device": "cpu",
+  "parallel_learners": 1,
+  "donor_retraining": false,
+  "llm_api_calls": 0,
+  "local_llm": false,
+  "paid_services_usd": 0,
+  "final_held_out_access": false,
+  "arms": ["O_independent", "P_prefix_100k_shared", "F_full_bank_shared"],
+  "per_arm": {
+    "committed_train_probe": 300000,
+    "physical_train_probe_ceiling": 302000,
+    "recovery_waste_allowance": 2000,
+    "committed_gradient_updates_nominal": 299900,
+    "attempted_gradient_update_ceiling": 302000,
+    "development_episodes_training_looks": 120,
+    "development_interactions_cap_estimate": 36000,
+    "reconstruction": 2000,
+    "active_wall_minutes_hard": 180,
+    "notes": "Development interaction estimate assumes <=200 steps/episode cap x 20 episodes x 6 boundaries."
+  },
+  "whole_block": {
+    "committed_train_probe": 900000,
+    "physical_train_probe_ceiling": 906000,
+    "committed_gradient_updates_nominal": 899700,
+    "attempted_gradient_update_ceiling": 906000,
+    "development_episodes_training_looks": 540,
+    "development_interactions_cap_estimate": 108000,
+    "optional_final_common_panel_episodes": 180,
+    "optional_final_common_panel_interactions_cap_estimate": 36000,
+    "reconstruction": 6000,
+    "physical_interactions_all_roles_estimate_ex_optional_panel": 1020000,
+    "active_wall_minutes_hard_total": 540,
+    "active_cpu_minutes_hard_total": 540
+  },
+  "expected_serial_ranges_not_limits": {
+    "active_wall_hours": [5.8, 7.5],
+    "active_cpu_hours": [5.6, 7.5],
+    "basis": "Scaled from measured H1 Block 2 / RQ scout walls; excludes human downtime and post-hardening I/O overhead uncertainty."
+  },
+  "memory_and_disk": {
+    "peak_rss_planning_gib": [2.5, 6.0],
+    "rss_warn_gib": 6.0,
+    "rss_hard_gib": 8.0,
+    "min_available_ram_gib": 2.0,
+    "artifact_reserve_gib": 6.0,
+    "min_free_disk_gib_at_each_arm_launch": 10.0,
+    "note": "Final qualification observed SB3 warning when full replay estimate 0.94 GiB exceeded 0.87 GiB available on a fixture host; re-check before each arm."
+  },
+  "donor_counterfactual_not_spent_in_block": {
+    "reference": "RQ-2 fresh Reward A",
+    "train_probe": 300000,
+    "development": 15883,
+    "wall_seconds": 5775.746458499998,
+    "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "charge_inside_this_experiment": false
+  },
+  "engineering_prerequisites": [
+    "CONDITIONAL_GO serial CPU foundation from final engineering qualification",
+    "Fresh authorization seals and runtime hashes",
+    "Offline Reward C adaptation + provenance review accepted",
+    "No reuse of H1 Block 2 authorization receipts"
+  ],
+  "alternative_B_seed_block_if_chosen_instead": {
+    "arms": ["control_shared_ratio_0", "treatment_shared_ratio_0_5"],
+    "committed_train_probe_total": 600000,
+    "physical_train_probe_ceiling_total": 604000,
+    "development_interactions_cap_estimate": 72000,
+    "reconstruction_total": 4000,
+    "active_wall_minutes_hard_total": 360,
+    "donor_retraining": false
+  },
+  "alternative_new_donor_explicitly_excluded_here": {
+    "additional_train_probe": 300000,
+    "additional_wall_seconds_nominal": 5775.75,
+    "status": "NOT_INCLUDED_IN_PRIMARY_PROPOSAL"
+  }
+}

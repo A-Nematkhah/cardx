@@ -1,0 +1,104 @@
+{
+  "status": "PROPOSAL_NOT_AUTHORIZED",
+  "hypothesis": "H1: factual donor experience from Reward A, relabeled to Reward B, reduces the cost of learning Reward B relative to an independent matched control",
+  "comparison_kind": "matched_paired_block_exploratory_single_block",
+  "do_not_redefine_rq3_as_control": true,
+  "rewards": {
+    "donor_source": {
+      "id": "fixed_task_v0__progress_clip025_v0",
+      "sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+      "status": "FROZEN_REFERENCE"
+    },
+    "recipient": {
+      "id": "fixed_task_v0__progress_clip025_clearance025_v0",
+      "sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "status": "FROZEN_REFERENCE"
+    }
+  },
+  "arms": {
+    "control": {
+      "learner": "fresh_independent_SAC",
+      "reward": "Reward B frozen",
+      "shared_ratio": 0.0,
+      "donor": null
+    },
+    "treatment": {
+      "learner": "fresh_SAC",
+      "reward": "Reward B frozen",
+      "shared_ratio": 0.5,
+      "mixture": "50% donor / 50% online",
+      "donor_bank": "complete RQ-2 archive relabeled with Reward B",
+      "adaptive_allocation": false,
+      "actor_critic_transfer": false,
+      "optimizer_transfer": false
+    }
+  },
+  "matching": {
+    "network_seed": "DECLARE_IN_AUTHORIZATION",
+    "learner_seed": "DECLARE_IN_AUTHORIZATION_DISTINCT",
+    "environment_reservation": "new_explicit_matched_members_train_block",
+    "development_panel": "same_frozen_scientific_dev_panel_as_rq2_rq3",
+    "sac_profile": "legacy",
+    "require_identical_effective_sac_settings": true
+  },
+  "horizon": {
+    "max_train_probe_per_arm": 300000,
+    "scientific_boundaries": [50000, 100000, 150000, 200000, 250000, 300000],
+    "recovery_every": 10000,
+    "note": "300k is exploratory reference maximum, not convergence guarantee"
+  },
+  "predeclared_quality_targets": {
+    "promising_screen_exploratory": {
+      "min_clean_successes_per_20": 5,
+      "max_unsafe_episodes_per_20": 4
+    },
+    "comparable_quality_definition_for_cost_to_quality": {
+      "primary": "first boundary where clean_successes>=5 and unsafe<=4",
+      "secondary_report": "clean_success and unsafe trajectories at all boundaries",
+      "not_safety_certification": true
+    }
+  },
+  "cost_accounting_design": {
+    "incremental_conditional_on_existing_donor": [
+      "fresh_interactions_to_comparable_quality",
+      "gradient_updates_to_comparable_quality",
+      "active_wall_and_cpu",
+      "evaluation_costs",
+      "checkpoint_and_cache_overhead",
+      "failed_attempt_costs"
+    ],
+    "full_sequential_reward_discovery": [
+      "donor_construction_and_relabel_costs",
+      "control_arm_full_cost",
+      "treatment_arm_full_cost",
+      "shared_runtime_qualification_cost_if_any",
+      "all_failed_attempts"
+    ],
+    "do_not_assume_savings_from_fewer_fresh_samples_alone": true,
+    "computational_savings_claim_requires": "complete_cost_accounting_and_predeclared_quality_match"
+  },
+  "resource_ceilings_proposed_separate_authorization": {
+    "shared_runtime_qualification": {
+      "train_probe": 256,
+      "reconstruction": 128,
+      "development": 0,
+      "wall_minutes": 20,
+      "llm": 0
+    },
+    "h1_matched_block_both_arms": {
+      "train_probe_total": 600000,
+      "development_total": 48000,
+      "reconstruction_total": 4000,
+      "wall_minutes_total": 480,
+      "device": "cpu",
+      "llm": 0,
+      "note": "Two arms × 300k exploratory ceiling; single matched block; not multi-seed proof"
+    }
+  },
+  "scientific_limits": [
+    "One fixed-donor matched block is exploratory evidence only",
+    "Independent multi-seed replication required for stronger claims",
+    "H1 and computational savings remain NOT_VERIFIED until executed under separate authorization"
+  ]
+}

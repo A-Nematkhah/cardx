@@ -1,0 +1,11 @@
+{
+  "ran_at": "2026-12-09T12:41:11+03:30",
+  "command_family": "Codex post-audit offline suite + new scratch regression",
+  "result": "82 passed, 7 deselected, 0 failed",
+  "delta_vs_codex": "+1 test (test_fresh_experiment_scratch_ignores_large_unrelated_parent)",
+  "artifacts": {
+    "junit": "handover/cursor_final_runtime_prep/OFFLINE.junit.xml",
+    "stdout": "handover/cursor_final_runtime_prep/OFFLINE_TESTS.txt"
+  },
+  "scout_focused": "21 passed in tests/test_post_audit_scout.py"
+}

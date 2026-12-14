@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-13T10:11:58.555281+03:30",
+  "label": "engineering_and_decision_logic_verification_only",
+  "pytest": {
+    "returncode": 0,
+    "stdout_tail": "...........................                                              [100%]\n============================== warnings summary ===============================\nC:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246\n  C:\\Users\\AmirHossein\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\tensorflow\\python\\framework\\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)\n    np.bool8: (False, True),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n27 passed, 1 warning in 5.35s\n",
+    "stderr_tail": "",
+    "passed": true
+  },
+  "scheduler_rows": [
+    {
+      "suite": "astra",
+      "policy": "A",
+      "case": "fast",
+      "selected": "d",
+      "committed_train": 1200000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "astra",
+      "policy": "A",
+      "case": "slow",
+      "selected": "d",
+      "committed_train": 1200000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "astra",
+      "policy": "D",
+      "case": "fast",
+      "selected": "d",
+      "committed_train": 950000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "astra",
+      "policy": "D",
+      "case": "slow",
+      "selected": "a",
+      "committed_train": 950000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "astra",
+      "policy": "D_no_probe",
+      "case": "fast",
+      "selected": "d",
+      "committed_train": 900000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "astra",
+      "policy": "D_no_probe",
+      "case": "slow",
+      "selected": "a",
+      "committed_train": 900000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "shared_ppt",
+      "policy": "SHARED_PPT_V1",
+      "case": "fast_synthetic6",
+      "selected": "d",
+      "committed_train": 800000,
+      "expected_recipient_train": 800000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    },
+    {
+      "suite": "shared_ppt",
+      "policy": "SHARED_PPT_NO_PROBE_V1",
+      "case": "fast_synthetic6",
+      "selected": "d",
+      "committed_train": 750000,
+      "expected_recipient_train": 750000,
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+    }
+  ],
+  "scientific_benefit": "NOT_ESTABLISHED_BY_SYNTHETIC_FIXTURES"
+}

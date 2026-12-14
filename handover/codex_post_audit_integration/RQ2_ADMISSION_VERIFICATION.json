@@ -1,0 +1,22 @@
+{
+  "status": "OFFLINE_PASS",
+  "positive": [
+    "fresh synthetic admission",
+    "resume under same bound identity"
+  ],
+  "denied": [
+    "generic, stale, expired, identity, output, ceiling and config mismatch",
+    "duplicate fresh run",
+    "changed stored runtime",
+    "exhausted or unsettled budget"
+  ],
+  "production_without_approval": "DENIED",
+  "output_created": false,
+  "authorized_actual_execution": false,
+  "test_receipt": {
+    "tests": 81,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

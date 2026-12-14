@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "cross_process": true,
+  "final_equal_to_continuous_worker": true,
+  "post_resume_shared": true,
+  "budget_attempted": {
+    "train_probe": 784,
+    "development": 0,
+    "reconstruction": 68
+  },
+  "budget_remaining": {
+    "train_probe": 1264,
+    "development": 0,
+    "reconstruction": 932
+  },
+  "description": "publish/continue/continuous each executed in separate OS processes"
+}

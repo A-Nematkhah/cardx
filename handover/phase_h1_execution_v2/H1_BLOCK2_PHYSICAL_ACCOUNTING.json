@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-12T20:27:13.130995+03:30",
+  "control": {
+    "attempted": {
+      "train_probe": 300000,
+      "development": 15892,
+      "reconstruction": 32
+    },
+    "committed": {
+      "train_probe": 300000,
+      "development": 15892,
+      "reconstruction": 32
+    },
+    "scientific_horizon": 300000,
+    "physical_ceiling": 302000,
+    "waste_allowance": 2000,
+    "wasted_train": 0,
+    "wall_seconds": 6128.995845999998
+  },
+  "treatment": {
+    "attempted": {
+      "train_probe": 300000,
+      "development": 8829,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 300000,
+      "development": 8829,
+      "reconstruction": 0
+    },
+    "scientific_horizon": 300000,
+    "physical_ceiling": 302000,
+    "waste_allowance": 2000,
+    "wasted_train": 0,
+    "wall_seconds": 7194.515485600001
+  },
+  "block1_known_minimum_treatment_physical_train": 300617,
+  "block1_unauthorized_excess_preserved": 617
+}

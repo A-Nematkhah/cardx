@@ -1,0 +1,15 @@
+# Dependence on pending H2
+
+L/FINAL_FROZEN_VALIDATION_PROTOCOL.json is preflight metadata. It describes IV_A Dense Progress, IV_B Goal Oriented, IV_C Safety Oriented and IV_D historical LLM reward, shared uniform curves, 20 episodes per 50k, H=300k and a reference-winner retention question. The attached launch proposal is not an authorization. No pending validation data or hypothetical outcomes enter this design. No H3 request is made of the H2 campaign.
+
+|If later authorized analysis finds…|What changes before a new H3 freeze|What must not be inferred|
+|---|---|---|
+|A. Shared PPT remains promising|Keep frozen PPT and the 450k three-arm adaptation as serious comparators. Ask whether pricing the extra protection and measurements beats them. Preserve 50k as an examined lower cut.|A win with two finalists in a four-arm pool cannot validate one finalist or justify a forecast kernel.|
+|B. PPT loses the reference winner|Quantify where the winner was removed, compare tied vs unique losses and full H feasibility. Emphasize common prefixes, compare 100k vs a separately budgeted later cut. If winners remain unobservable, reject reliable early identification.|Do not repair H2 after seeing results or force the H3 pair to recover a specific historical winner.|
+|C. Inconclusive, no feasible reference or operationally incomplete|Preserve censoring, leave optional models off. If integrity, memory, or continuation failed, block affected live dependency pending requalification. F0 is available only under a sound engine. If no feasible reference, report correct abstention separately.|No invented suffix, forced winner, zero regret assignment or automatic relaunch.|
+
+Invariant across A/B/C are estimands, task outcomes, separate noise sources, serial Mode A, immutable rewards, bounded evaluation, one full slot, verification, exclusion logs and failure handling. Later development work may calibrate **future-version** cut ages, pivot radius, close margin, overhead veto, prior, prices, caps and sample sizes. Any panel used to pick parameters becomes development-only for H3. A panel reserved for independent testing remains sealed from tuning.
+
+The H2 preflight three-arm design is a 3→2→1 450k schedule. D tests a distinct 500–550k design with three protected 100k prefixes. It is not a silent amendment or a production replacement. If the future grant fixes the exact 450k schedule, D as specified is inadmissible. Benchmark the frozen schedule separately and seek a distinct research decision. Shared experience failure would require separate evidence and new cost calibration for an isolated regime. No pooling or automatic Mode B switch.
+
+**Packaging update.** The live governance header changed to WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP during this design task. File 01 preserves the initial and later metadata. L describes the historical preflight. The status marker alone establishes no scientific outcome, completeness or permission to inspect the panel. Keep all three contingencies conditional and do not resume H2.

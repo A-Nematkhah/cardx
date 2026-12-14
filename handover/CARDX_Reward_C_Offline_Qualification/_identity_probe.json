@@ -1,0 +1,15 @@
+{
+  "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+  "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "reward_a_sha256_unchanged": true,
+  "reward_b_sha256_unchanged": true,
+  "clearance_at_zero": {
+    "B": -0.25,
+    "C": -0.072
+  },
+  "clearance_at_0_1": {
+    "B": -0.15,
+    "C": -0.031999999999999994
+  },
+  "status": "OFFLINE_IMPLEMENTED"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "requested_independent_budgets": [
+    {
+      "scope": "standalone 0→128 vs 0→112→128 and one policy-only dev episode",
+      "train_probe": 256,
+      "reconstruction": 200,
+      "development": 200,
+      "wall_minutes": 15
+    },
+    {
+      "scope": "separate Shared exact-equality test at 128 per arm using a compatible approved existing donor",
+      "train_probe": 256,
+      "reconstruction": 200,
+      "development": 0,
+      "wall_minutes": 15
+    }
+  ],
+  "basis": "100 warm-up steps, 12 updates before split, 16 updates after split; one episode-length prefix ceiling",
+  "limits": [
+    "CPU only",
+    "no external API",
+    "no sealed data",
+    "no exploration claim",
+    "no RQ-2 restart"
+  ]
+}

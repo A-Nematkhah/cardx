@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-11T14:43:04.762067+03:30",
+  "authorization_sha256": "25e04a9b21f637172fc582a2a1fb0dd4612a58eacfbfcd9348bb14833e18b5d5",
+  "limits": {
+    "train_probe": 256,
+    "development": 0,
+    "reconstruction": 200
+  },
+  "wall_limit_s": 1200,
+  "status": "running",
+  "continue_only": "finalize"
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "training",
+  "wall_seconds": 21.27799080000841,
+  "process_cpu_seconds": 21.140625,
+  "start_step": 8000,
+  "end_step": 9000,
+  "environment_steps": 1000,
+  "optimizer_updates": 1000,
+  "checkpoint_seconds": 1.942261399992276
+}

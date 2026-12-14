@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "project": "CARD-X",
+  "updated_at": "2026-12-09T12:01:38.564732+03:30",
+  "phase": 3,
+  "phase_status": "POST_AUDIT_INTEGRATION_AWAITING_REVIEW",
+  "branch": "feature/vanilla-reward-discovery",
+  "source_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+  "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+  "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
+  "baseline_version": "0.3-pre",
+  "verified_release_runtime_sha256": "7c486fb1590c2c71dea2e55b3338ad5d69c4265db2c30f8389a1d526ff75a3f0",
+  "acceptance": {
+    "phase_0_engineering": "GO",
+    "phase_1_engineering": "GO_BOUNDED_CPU_CONTRACT",
+    "scientific_native_baseline": "NO_GO",
+    "safety_qualification": "NO_GO",
+    "computational_savings_qualification": "NO_GO",
+    "real_llm_integration": "NOT_VERIFIED",
+    "phase_2a": "COMPLETED_HORIZON_SCIENTIFIC_NO_GO",
+    "phase_2b": "NOT_AUTHORIZED",
+    "phase_3_plus": "NOT_AUTHORIZED",
+    "phase_2a2": "COMPLETED_HORIZON_AWAITING_ACCEPTANCE",
+    "phase_2b_offline_catalog": "COMPLETE_OFFLINE",
+    "phase_3a_upstream_audit": "COMPLETE_AUDIT_ONLY",
+    "phase_3_implementation": "PHASE_3B_ENGINEERING_GO_H1_NOT_VERIFIED",
+    "phase_2a2_replication": "GO_ENGINEERING_SCI_NO_GO",
+    "phase_3b_shared_experience": "GO_ENGINEERING_E2E_CHECKPOINT",
+    "phase_3c_scientific_pilot": "EXPLORATORY_BLOCK1_COMPLETE_H1_NOT_VERIFIED",
+    "scientific_h1": "NOT_VERIFIED",
+    "phase_3c_diagnostic": "OFFLINE_DIAGNOSTIC_COMPLETE",
+    "rq0_design": "ACCEPTED",
+    "rq1_engineering": "CORRECTED_EVENT_AWARE_ACCEPTED_CONTINUATION_NO_GO_EXACT",
+    "rq2_300k_scout": "INCOMPLETE_NO_GO_NO_CHECKPOINT",
+    "rq1_cross_process_exact_continuation": "NO_GO_AS_EXACT_CONTINUATION",
+    "work_package_a_standalone_continuation": "GO",
+    "rq2_preflight": "PASS_NO_SIM_SPEND"
+  },
+  "current_approved_budget": {
+    "phase_0": "closed",
+    "phase_1": "closed after authorized execution",
+    "phase_2a": {
+      "training_and_environment_probe_interactions": 100000,
+      "development_evaluation_episodes": 80,
+      "development_evaluation_interactions": 16000,
+      "simulator_reconstruction_interactions": 2000,
+      "training_seeds": 1,
+      "device": "cpu",
+      "active_wall_minutes": 100,
+      "process_rss_warn_gib": 6,
+      "process_rss_hard_gib": 8,
+      "min_available_ram_gib": 2,
+      "min_free_disk_gib_at_launch": 10,
+      "estimated_artifact_gib": 6,
+      "external_llm_api_calls": 0,
+      "financial_expenditure_usd": 0,
+      "final_held_out_access": false,
+      "calibration_access": false
+    },
+    "phase_2b": null,
+    "phase_3_plus": "phase_3b only; 3c/transfer not authorized",
+    "phase_2a_continuation": {
+      "new_active_wall_minutes": 120,
+      "chunk_steps": 1000,
+      "no_interaction_budget_reset": true,
+      "resume_from_steps": 5000,
+      "authorized_by": "user CONTINUE"
+    },
+    "phase_2a_continuation_21k": {
+      "authorized_by": "user exact continuation from 21k",
+      "additional_reconstruction": 1000,
+      "cumulative_reconstruction_ceiling": 2000,
+      "segments": [
+        25000,
+        50000,
+        100000
+      ],
+      "skip_eval": [
+        10000
+      ],
+      "wall_minutes_unchanged": 120,
+      "no_budget_reset": true
+    },
+    "phase_2a2_seed2": {
+      "train_probe": 100000,
+      "development": 16000,
+      "reconstruction": 2000,
+      "episodes": 80,
+      "wall_minutes": 100,
+      "seed": 2,
+      "device": "cpu",
+      "separate_from_seed1": true
+    },
+    "phase_3b": {
+      "train_probe": 2048,
+      "development": 0,
+      "reconstruction": 1000,
+      "wall_minutes": 45,
+      "device": "cpu",
+      "external_llm_api_calls": 0,
+      "authorized_by": "user Phase 3B Shared Experience Engine Implementation",
+      "scientific_h1_pilot": false
+    },
+    "phase_3c1": {
+      "train_probe": 125000,
+      "development": 32000,
+      "reconstruction": 2000,
+      "wall_minutes": 180,
+      "device": "cpu",
+      "external_llm_api_calls": 0,
+      "authorized_by": "user Phase 3B Hardening and Phase 3C.1 Exploratory Shared Experience Pilot",
+      "scientific_h1_pilot": "exploratory_not_confirmatory",
+      "budget_extension_authorized": {
+        "train_probe_additional": 10656,
+        "new_ceiling": 135656,
+        "authorization": "handover/phase_03c1/BUDGET_EXTENSION_AUTHORIZATION.json"
+      }
+    },
+    "rq1": {
+      "train_probe": 1024,
+      "development": 0,
+      "reconstruction": 640,
+      "wall_minutes": 55,
+      "device": "cpu",
+      "external_llm_api_calls": 0,
+      "financial_expenditure_usd": 0,
+      "authorized_by": "user RQ-1 Engineering Implementation Authorization",
+      "scientific_h1": false
+    },
+    "rq2_300k": {
+      "train_probe": 300000,
+      "development": 24000,
+      "reconstruction": 2000,
+      "wall_minutes": 240,
+      "authorized_by": "user Authorize RQ-2 Long-Horizon Scientific Reward Scout",
+      "status": "spent_partial_failed"
+    },
+    "work_package_a": {
+      "train_probe": 256,
+      "reconstruction": 128,
+      "development": 0,
+      "wall_minutes": 15,
+      "device": "cpu",
+      "authorized_by": "user Authorize Work Package A Only"
+    }
+  },
+  "counters": {
+    "phase_1": {
+      "attempted": {
+        "train_probe": 1668,
+        "development": 818,
+        "reconstruction": 697
+      },
+      "committed": {
+        "train_probe": 1140,
+        "development": 476,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 380,
+        "development": 1182,
+        "reconstruction": 903
+      },
+      "note": "Phase 1 budget closed; remaining counters are historical and not spendable"
+    },
+    "phase_2a": {
+      "status": "completed_horizon",
+      "attempted": {
+        "train_probe": 100000,
+        "development": 10668,
+        "reconstruction": 1362
+      },
+      "committed": {
+        "train_probe": 100000,
+        "development": 10668,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 0,
+        "development": 5332,
+        "reconstruction": 638
+      },
+      "completed_training_steps": 100000,
+      "eval_boundaries_completed": [
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "process_restarts_last": 1,
+      "resume_operations_last": 3,
+      "checkpoint_publications_last": 16,
+      "reconstruction_ceiling": 2000
+    },
+    "final_episodes": 0,
+    "phase_2a2_seed2": {
+      "attempted": {
+        "train_probe": 100000,
+        "development": 8815,
+        "reconstruction": 244
+      },
+      "committed": {
+        "train_probe": 100000,
+        "development": 8815,
+        "reconstruction": 0
+      },
+      "unknown_reserved": {},
+      "remaining": {
+        "train_probe": 0,
+        "development": 7185,
+        "reconstruction": 1756
+      },
+      "settlements": {
+        "P02A2-native-seed2-01": {
+          "attempt_id": "P02A2-native-seed2-01",
+          "checkpoint_seconds": 51.121480600035284,
+          "committed": {
+            "development": 8815,
+            "reconstruction": 0,
+            "train_probe": 100000
+          },
+          "cpu_seconds": 1874.828125,
+          "kind": "settle",
+          "peak_working_set_bytes": 2634117120,
+          "reset_calls": 1027,
+          "scratch_bytes_at_end": null,
+          "status": "complete",
+          "updates_completed": 99900,
+          "updates_started": 99900,
+          "used": {
+            "development": 8815,
+            "reconstruction": 244,
+            "train_probe": 100000
+          },
+          "wall_seconds": 1886.2106956000207
+        }
+      }
+    },
+    "phase_3b": {
+      "attempted": {
+        "train_probe": 704,
+        "development": 0,
+        "reconstruction": 66
+      },
+      "committed": {
+        "train_probe": 704,
+        "development": 0,
+        "reconstruction": 66
+      },
+      "remaining": {
+        "train_probe": 1344,
+        "development": 0,
+        "reconstruction": 934
+      },
+      "e2e_checkpoint": "PASS"
+    },
+    "phase_3c1": {
+      "attempted": {
+        "train_probe": 134632,
+        "development": 15637,
+        "reconstruction": 0
+      },
+      "committed": {
+        "train_probe": 125000,
+        "development": 15637,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 1024,
+        "development": 16363,
+        "reconstruction": 2000
+      },
+      "donor_complete": true,
+      "recipient_arms_complete": 4,
+      "status": "COMPLETE_H1_NOT_VERIFIED"
+    },
+    "rq1": {
+      "attempted": {
+        "train_probe": 480,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "committed": {
+        "train_probe": 480,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "remaining": {
+        "train_probe": 544,
+        "development": 0,
+        "reconstruction": 640
+      },
+      "active_wall_s": 32.87258590000056,
+      "status": "ENGINEERING_ACCEPTANCE_COMPLETE"
+    },
+    "work_package_a": {
+      "attempted": {
+        "train_probe": 256,
+        "development": 0,
+        "reconstruction": 100
+      },
+      "committed": {
+        "train_probe": 256,
+        "development": 0,
+        "reconstruction": 100
+      },
+      "remaining": {
+        "train_probe": 0,
+        "development": 0,
+        "reconstruction": 28
+      },
+      "active_wall_s": 61.114155199999004,
+      "status": "PASS_EXACT_CONTINUATION"
+    },
+    "rq2_300k": {
+      "attempted": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 30000
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "remaining": {
+        "train_probe": 270000,
+        "development": 24000,
+        "reconstruction": 2000
+      },
+      "status": "INCOMPLETE_WINERROR5",
+      "archive_head_step": 30000
+    }
+  },
+  "blockers": [
+    "RQ-2 historical attempt closed: 30000 steps, zero valid checkpoints or development evaluations",
+    "RQ-2 fresh execution requires a new bound approval; old residual allowance is inactive",
+    "Post-audit standalone runtime verification NOT_VERIFIED",
+    "H1_BLOCK Shared v2 exact real continuation and full historical child costs NOT_VERIFIED",
+    "Historical Shared scientific sidecars unavailable; pre-RQ0 provenance unresolved",
+    "Scientific H1 and computational savings NOT_VERIFIED"
+  ],
+  "next_action": "WAIT_AT_POST_AUDIT_INTEGRATION_REVIEW_BOUNDARY",
+  "report": "handover/phase_rq2/RQ2_REPORT_FA.md",
+  "review_zip": "handover/phase_rq2/CARDX_RQ2_300K_Review.zip",
+  "phase_0_acceptance_record": {
+    "status": "ACCEPTED",
+    "acceptance": {
+      "mock_pipeline": "GO",
+      "foundation_regressions": "GO",
+      "same_runtime_controlled_resume": "GO",
+      "resource_accounting": "CONDITIONAL_GO",
+      "real_llm_integration": "NOT_VERIFIED",
+      "scientific_baseline": "NO_GO"
+    },
+    "report": "handover/phase_00/PHASE_00_REPORT_FA.md"
+  },
+  "phase_1_acceptance_record": {
+    "status": "ACCEPTED_WITHIN_VERIFIED_ENGINEERING_SCOPE",
+    "acceptance": {
+      "phase_1_engineering": "GO_BOUNDED_CPU_CONTRACT",
+      "scientific_native_baseline": "NO_GO",
+      "real_llm_integration": "NOT_VERIFIED"
+    },
+    "report": "handover/phase_01/PHASE_01_REPORT_FA.md",
+    "baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1"
+  },
+  "documentation_reconciliation": {
+    "at": "2026-12-08T15:48:04+03:30",
+    "notes": [
+      "User accepted Codex-to-Cursor onboarding and Phase 1 engineering qualification within verified single-environment CPU scope",
+      "Scientific Native qualification remains NO-GO / unverified pending Phase 2A evidence",
+      "Phase 2A authorized under explicit cumulative hard limits; Phase 2B and Phase 3+ not authorized",
+      "Confirmatory thresholds remain unfrozen",
+      "Master plan historical status language reconciled via live PROJECT_STATE / NEXT_ACTION authority"
+    ]
+  },
+  "baseline_development_revision": "v0.3-pre",
+  "recommended_next": "Review production integration and separately consider bounded runtime verification",
+  "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
+  "authorization_request": "handover/phase_rq1/AUTHORIZATION_REQUEST_A_AND_B.json",
+  "active_rq2_execution": {
+    "status": "closed_for_review"
+  },
+  "post_audit_integration": {
+    "production_integration": "OFFLINE_AND_SYNTHETIC_PASS_RUNTIME_NOT_VERIFIED",
+    "rq2": "NO_GO",
+    "h1": "NO_GO",
+    "new_interactions_authorized": 0,
+    "historical_rq2_cost_reference": "CARDX-POSTAUDIT-RQ2-HISTORY",
+    "report": "handover/codex_post_audit_integration/INTEGRATION_REPORT_FA.md"
+  }
+}

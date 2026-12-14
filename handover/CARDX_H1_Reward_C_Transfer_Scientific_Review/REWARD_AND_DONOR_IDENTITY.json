@@ -1,0 +1,19 @@
+{
+  "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+  "composer_sha256_expected": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "composer_sha256_freeze": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+  "donor_digest_expected": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "donor_digest_freeze": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "donor_archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "donor_receipt_treatment": {
+    "count": 300000,
+    "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "build_seconds": 3.5720617000006314,
+    "spot_relabel_n": 500,
+    "spot_relabel_seconds": 0.018758799998977338,
+    "b_finite_spot": true,
+    "recipient_finite_spot": true,
+    "recipient_reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "training_cache_policy": "on_demand_during_shared_sample"
+  }
+}

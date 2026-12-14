@@ -1,0 +1,26 @@
+{
+  "attempt_id": "s1-continuous-0001",
+  "until": 128,
+  "resume": false,
+  "wall_seconds": 4.507683599999837,
+  "cpu_seconds": 4.109375,
+  "used": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "committed": {
+    "train_probe": 128,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "updates_completed": 28,
+  "resources_end": {
+    "available_ram_bytes": 1622585344,
+    "working_set_bytes": 2165493760,
+    "peak_working_set_bytes": 2167586816,
+    "process_tree_rss_bytes": 2165493760
+  },
+  "snapshot_path": "D:/Thesis/Implementation/cardx/handover/phase_h1_runtime/evidence/s1_continuous/final_snapshot.json",
+  "pid": 18768
+}

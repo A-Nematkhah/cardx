@@ -1,0 +1,9 @@
+abstained,case,committed_train,expected_recipient_train,policy,selected,stop_reason,suite
+False,fast,1200000,,A,d,TASK_A_MIN_PRIORITY_AT_H,astra
+False,slow,1200000,,A,d,TASK_A_MIN_PRIORITY_AT_H,astra
+False,fast,950000,,D,d,TASK_A_MIN_PRIORITY_AT_H,astra
+False,slow,950000,,D,a,TASK_A_MIN_PRIORITY_AT_H,astra
+False,fast,900000,,D_no_probe,d,TASK_A_MIN_PRIORITY_AT_H,astra
+False,slow,900000,,D_no_probe,a,TASK_A_MIN_PRIORITY_AT_H,astra
+False,fast_synthetic6,800000,800000,SHARED_PPT_V1,d,TASK_A_MIN_PRIORITY_AT_H,shared_ppt
+False,fast_synthetic6,750000,750000,SHARED_PPT_NO_PROBE_V1,d,TASK_A_MIN_PRIORITY_AT_H,shared_ppt

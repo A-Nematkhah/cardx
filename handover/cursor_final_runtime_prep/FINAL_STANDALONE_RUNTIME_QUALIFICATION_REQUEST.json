@@ -1,0 +1,87 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "boundary_after_approval": "WAIT_AT_RQ2_SCIENTIFIC_EXECUTION_AUTHORIZATION",
+  "current_stop": "WAIT_AT_FINAL_STANDALONE_RUNTIME_AUTHORIZATION",
+  "purpose": "Smallest meaningful standalone SAC runtime qualification of the post-audit integrated production source, including the scratch-accounting correction.",
+  "entry_point_constraint": {
+    "must_not_use": "scripts/run_rq2_300k_scout.py ScoutAdmission (fixed 300k scientific contract)",
+    "must_use": "Separate engineering entry that calls the same production train/publish/restore/evaluate/recording functions",
+    "reference_pattern": "scripts/run_work_package_a.py",
+    "mocks_forbidden_for_claim": true
+  },
+  "protocol": {
+    "A1": "continuous training 0→128 under identical config",
+    "A2": "train 0→112 mid-episode publish, process exit, independent-process restore, continue to 128",
+    "compare_exact": [
+      "actor parameters",
+      "critics and targets",
+      "optimizer states",
+      "entropy state",
+      "replay contents and cursor",
+      "simulator state",
+      "learner RNG states",
+      "independent simulator RNG state",
+      "gradient update counts",
+      "recorded factual transition fields",
+      "reward values",
+      "scenario identities"
+    ],
+    "reject_if_only_step_counters_match": true,
+    "policy_only_eval": {
+      "episodes": 1,
+      "panel": "authorized engineering development reservation",
+      "verify": [
+        "load policy artifact without replay",
+        "explicit checkpoint identity",
+        "terminal observation",
+        "episode-level clean-success aggregation",
+        "factual unsafe-event detection",
+        "unchanged live learner state and RNG",
+        "unchanged checkpoint_link",
+        "complete physical evaluation accounting"
+      ],
+      "does_not_verify": "full 20-episode scientific evaluation protocol"
+    },
+    "synthetic_orchestration_already_covered_offline": [
+      "checkpoint publication retries",
+      "recovery index publication",
+      "evaluation journal reconciliation",
+      "duplicate logical result prevention",
+      "physical retry charging",
+      "retention of two full recovery checkpoints",
+      "preservation of scientific policy artifacts",
+      "recovery after interruptions"
+    ]
+  },
+  "seeds": {
+    "network_seed": 13001,
+    "learner_seed": 13002,
+    "environment_seed": 2000000,
+    "note": "Verify independent seed effects; engineering reservation must not collide with sealed/final panels"
+  },
+  "proposed_budget": {
+    "train_probe": 256,
+    "reconstruction": 200,
+    "development": 200,
+    "max_actual_eval_episodes": 1,
+    "active_wall_minutes": 15,
+    "device": "cpu",
+    "process_tree_rss_hard_gib": 8,
+    "min_available_ram_gib": 2,
+    "llm_api_requests": 0,
+    "financial_expenditure_usd": 0
+  },
+  "explicitly_not_authorized_here": [
+    "RQ-2 fresh 300k",
+    "Shared SAC runtime qualification",
+    "H1",
+    "RQ-3",
+    "Actor/Critic transfer",
+    "Phase 4"
+  ],
+  "reward": {
+    "id": "fixed_task_v0__progress_clip025_v0",
+    "sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "immutable": true
+  }
+}

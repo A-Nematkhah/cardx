@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T00:20:49.745957+03:30",
+  "proposed_project_state_next_action": "WAIT_AT_RQ0_DESIGN_REVIEW_BOUNDARY",
+  "alters_canonical_state_now": false,
+  "scientific_h1": "NOT_VERIFIED",
+  "computational_savings": "NOT_VERIFIED",
+  "requests": [
+    {
+      "id": "RQ-1",
+      "title": "Event-aware ABI + fixed-task + checkpoint transaction + instrumentation",
+      "authorized": false,
+      "budget": {
+        "train_probe": 1024,
+        "development": 0,
+        "reconstruction": 512,
+        "wall_minutes": 45,
+        "device": "cpu",
+        "llm": 0,
+        "held_out": false
+      },
+      "alternative_if_insufficient": {
+        "train_probe": 2048,
+        "reconstruction": 1024,
+        "wall_minutes": 60
+      }
+    },
+    {
+      "id": "RQ-2",
+      "title": "Standalone SAC scout fixed_task_v0__progress_clip025_v0",
+      "authorized": false,
+      "depends_on": "RQ-1 engineering GO",
+      "budget": {
+        "train_probe": 50000,
+        "development": 8000,
+        "reconstruction": 1000,
+        "wall_minutes": 90,
+        "seeds": 1,
+        "device": "cpu",
+        "llm": 0,
+        "held_out": false
+      }
+    }
+  ],
+  "explicitly_not_requested_now": [
+    "Repeat Phase 3C.1",
+    "H1 Shared Experience scientific block",
+    "Actor/Critic transfer",
+    "Phase 4",
+    "Executable implementation in RQ-0"
+  ]
+}

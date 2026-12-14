@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Thesis\Implementation\cardx\scripts\run_rq2_300k_scout.py", line 270, in <module>
+    main()
+  File "D:\Thesis\Implementation\cardx\scripts\run_rq2_300k_scout.py", line 264, in main
+    admission = admit_scout(ROOT, args.authorization, Path(__file__), resume=args.resume)
+  File "D:\Thesis\Implementation\cardx\src\cardx\scout.py", line 74, in admit_scout
+    raise PermissionError("No current bound RQ-2 execution authorization")
+PermissionError: No current bound RQ-2 execution authorization

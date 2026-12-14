@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-09T15:34:00.774295+03:30",
+  "zip": "handover/phase_rq2_300k_fresh/CARDX_RQ2_300K_Review.zip",
+  "zip_sha256": "52be32775704e345d9925298093ec7950747601d6326564c9e87c11e723b2c71",
+  "files": {
+    "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md": "5dc32cb7cbcea2071c996dafe3cea3fd5fca48a439c8fe39047a4a049170c006",
+    "handover/phase_rq2_300k_fresh/RQ2_PROTOCOL_FREEZE.json": "3a9850fa21c744cec5847d1565c247cafc384d9522a2308f992eda25d8169341",
+    "handover/phase_rq2_300k_fresh/RQ2_VERIFICATION.json": "54867b0d5553c264e18216d83829ee98cbe055e56a319fc1b99d36845ef56d13",
+    "handover/phase_rq2_300k_fresh/LEARNING_CURVES.csv": "e19975b46fc8f50b7b0ddf3c2e5b34b4d6be31910f8ecec1c08c70561a5a41d1",
+    "handover/phase_rq2_300k_fresh/EPISODE_RESULTS.csv": "4dcad6c852f1cf6cf0c326e7ddd16b3881641c830f61a8418e193d383a4b4b67",
+    "handover/phase_rq2_300k_fresh/REWARD_COMPONENT_ANALYSIS.csv": "55ba33739498779d7cf9c698055b417705d0c3a0f6923e754900c895d8b8de25",
+    "handover/phase_rq2_300k_fresh/BEHAVIOR_ANALYSIS.md": "4a0164640d0ef07901d2f0ba40f34fa63470997568cc36cfddb90ffa673c36b4",
+    "handover/phase_rq2_300k_fresh/CHECKPOINT_INDEX.json": "8bfed5295b1b1ad9c7eea4f151f9cbe64a309f8dde4c27c06a94197463272a3c",
+    "handover/phase_rq2_300k_fresh/RESOURCE_PROFILE.csv": "55244fc3586f66b5db7797163ef589c291c626fe344fdf4eda01202b5199f5b6",
+    "handover/phase_rq2_300k_fresh/RESOURCE_LEDGER_RECONCILIATION.md": "bdfa17659c49a12df2a226ba8b86cbd9385c9e43cbbe42ab303efe12b95e64cd",
+    "handover/phase_rq2_300k_fresh/AUTHORIZATION_RECEIPT.json": "0819298f3b3fc4489e2946097b9fc98cfef7d658ce7760745c794e7425ed9901",
+    "handover/phase_rq2_300k_fresh/NEXT_EXPERIMENT_PROPOSAL.md": "655eed3494cc56d9946f319b41191cb33ed75334e565389341ae25f888220e76",
+    "handover/phase_rq2_300k_fresh/evidence/RESULT.json": "5732a5f1fe3f04a9f806e1330f4d6efbbe8f2de82f673c38b4653778e7be90e0",
+    "handover/phase_rq2_300k_fresh/evidence/run.json": "16d140f636058cf64542d8c4db9b2ba4e42caf5fe2e3dfe82f3b4af7366e1901",
+    "handover/phase_rq2_300k_fresh/evidence/attempts.jsonl": "0b2f09185dbeaf5ff0470006dd627106acd9a19dad7a953678f500f81338a6e1",
+    "handover/phase_rq2_300k_fresh/evidence/checkpoint_link.json": "aee4915d27931a45491046dec819bbed5a92ab4d3d4de1568a0fe7a0aa3cab36",
+    "handover/phase_rq2_fresh/AUTHORIZATION.json": "1d5e9f673f10a01a09a1fc88fe2e06b008cae61c8f32022c21c1549cfe2f499b",
+    "handover/phase_rq2_fresh/PREFLIGHT.json": "307aa1da68cf94b486246f2b3961415d50563700b84be76ab09f781251e79651",
+    "handover/phase_rq2_fresh/UNUSED_SEAL_REMEDIATION.json": "b8255eb5affd5739fa86928f9e3f5525862ce2d7e41d92b6f249c585b3a2f362",
+    "handover/cursor_final_runtime_qualification/RQ2_FINAL_AUTHORIZATION_PROPOSAL.json": "038bda2facf62d314d30a92e1041cec3a71756be6fdbcd44c584f6d998e04e44",
+    "scripts/run_rq2_300k_scout.py": "1e43876f71ea1841f44620f78138dbcb2135bdda2faf262ff07905a7e4a5ad5b",
+    "src/cardx/scout.py": "b3205c0c9914fe63e2dc03433acd7dbc3c79635ef292f6764e731932a58fe49c",
+    "src/cardx/event_reward.py": "0067de273b293671095e153423f0f43c6dd247320e515c647f857ff7e4d147f0",
+    "src/cardx/resources.py": "570ee4df04730ec567beb348c5d4076f11643d68cf444eb8d0b0493256810743",
+    "handover/phase_rq2_300k_fresh/figures/success_rate.png": "f823db79d7e34e91a89bebbfa90249f036113fbd4d82d32835acae25ff962977",
+    "handover/phase_rq2_300k_fresh/figures/clean_success_rate.png": "995185b035949b8ea085d9c1806b946a3257d2f402c4abf1a364da8fdedfb5b2",
+    "handover/phase_rq2_300k_fresh/figures/unsafe_rate.png": "0d8218985d18577b3d2cb9269ed7af443e884703bcd98e99608e791941cd2f17",
+    "handover/phase_rq2_300k_fresh/figures/goal_progress.png": "9ae22e8818df7b4b422ee2f00f07e7d510ce807cf70e0c166eb06cc7b3cfefcc",
+    "handover/phase_rq2_300k_fresh/figures/cumulative_wall.png": "f80b6d8ed7fc268021fe86105d7c079cdfbbe8dba06ceafde9e84621fbc82eb3",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000050000.json": "af98b5021382203d52c2209f8d5f09d2c1c510d42e477040f8435904811763d2",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000100000.json": "73460d803807b2459902f01497ffcc7a06a988f9e96e2cb3647127686f39b0df",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000150000.json": "ba127d7133c4ee492896ba24eb5bdce6a2850dfd6e514c8d29bd3f8ebd2f640d",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000200000.json": "89314ddd2b336ab7c81197b08c677d1f91a82322b1d278258aba0da88dac0b49",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000250000.json": "f3ae837a0122cfa805228194468f9867ff9ccc4b446da2c878163d69419f8d22",
+    "handover/phase_rq2_300k_fresh/evidence/evaluation/000000300000.json": "04232e67b2955883df3d6e64fe24355eff77b878797202c2e950628605795a36",
+    "runs/rq2/scout/attempt-fresh-postfrq/transitions/shard-00000001.npz": "70f6d84994ecf02abec517a60a9da81e3b2b74c1fb88302ea4a63f7f6ebaf991"
+  },
+  "excluded_large_artifacts_sample": [
+    {
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000290000_a5f621837c14_e25b690e/model.zip",
+      "sha256": "0c147f33572ceeada5eaa4ef732055254400efeb207113c4dc1f9c0d58727006",
+      "bytes": 4302409,
+      "reason": "large checkpoint artifact retained on disk, excluded from ZIP"
+    },
+    {
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000290000_a5f621837c14_e25b690e/replay.pkl.gz",
+      "sha256": "0ce2962bcaeb2106df4a363f16d38595ac92ed79947f4ffbcbaef81459dccc22",
+      "bytes": 123360253,
+      "reason": "large checkpoint artifact retained on disk, excluded from ZIP"
+    },
+    {
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000300000_1f536bdf2a4c_e452d3da/model.zip",
+      "sha256": "a19f40dc908f4fd1e6fc7989a0f7a663e447aad27ec390a1b01bac2e13e53f3a",
+      "bytes": 4302392,
+      "reason": "large checkpoint artifact retained on disk, excluded from ZIP"
+    },
+    {
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/checkpoints/step_000000300000_1f536bdf2a4c_e452d3da/replay.pkl.gz",
+      "sha256": "4066abc292b74e25139c96599bc2dd4927d900ae7dc03021724c4514ed0b4348",
+      "bytes": 127466843,
+      "reason": "large checkpoint artifact retained on disk, excluded from ZIP"
+    }
+  ],
+  "excluded_count": 4
+}

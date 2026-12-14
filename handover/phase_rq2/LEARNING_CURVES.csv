@@ -1,0 +1,7 @@
+checkpoint_step,success_rate,episode_clean_success_rate,episode_unsafe_rate,status
+50000,,,,NOT_REACHED
+100000,,,,NOT_REACHED
+150000,,,,NOT_REACHED
+200000,,,,NOT_REACHED
+250000,,,,NOT_REACHED
+300000,,,,NOT_REACHED

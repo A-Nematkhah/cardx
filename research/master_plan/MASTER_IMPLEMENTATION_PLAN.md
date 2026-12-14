@@ -1,7 +1,8 @@
 # CARD-X — Master Research & Implementation Plan v1.2
 
-**Status:** updated staged execution contract; Phase 0 reported engineering GO, scientific NO-GO; Phase 1 awaiting explicit authorization.
+**Status:** live authority is `PROJECT_STATE.json` / `NEXT_ACTION.md`. Phase 0 closed (engineering GO). Phase 1 accepted within verified CPU engineering scope. Native scientific / safety / compute-savings remain NO-GO. Real LLM NOT_VERIFIED. Phase 2A authorized; Phase 2B+ not authorized.
 **Revision v1.2 (2026-12-08):** incorporates reported Phase 0 completion, permanent pinned upstream library, mandatory local source-first workflow, and the narrower proposed Phase 1 budget. Preserves Phase 2–9 research hypotheses, dependencies and acceptance gates.  
+**Reconciliation (2026-12-08, post Phase 1 acceptance):** stale “Phase 1 awaiting authorization” wording below is historical. Do not treat section narrative as live authorization; use `PROJECT_STATE.json`.
 **Workspace:** `D:\Thesis\Implementation\cardx`  
 **Research direction:** Safety-Aware Compute-Adaptive Reward Discovery for LLM-designed rewards in mobile robot navigation.  
 **Primary constraint:** lower total RL computation at comparable task quality and independently measured safety.  
@@ -9,7 +10,7 @@
 
 ## Live migration and authorization (8 December 2026)
 
-The user explicitly authorized Phase 1 only. The cumulative ceilings in section 6 are binding. Phase 0 engineering GO / scientific NO-GO / real LLM NOT_VERIFIED was reconciled against the local verified ZIP and is closed. The literature matrix is in [references/](references/CARDX_Literature_Architecture_Decision_Matrix.md). Existing upstream policy remains in [the research register](UPSTREAM_RESEARCH_REGISTER.md) and [project instructions](../../AGENTS.md). Previous roadmap wording is preserved in [the pre-v1.2 snapshot](references/MASTER_IMPLEMENTATION_PLAN_pre_v1.2.md). Live state, approval and spend are governed by [PROJECT_STATE.json](PROJECT_STATE.json), [the ledger](RESOURCE_LEDGER.jsonl) and [NEXT_ACTION.md](NEXT_ACTION.md). Historical status language below describes the delivered draft.
+**Live update:** Phase 1 engineering was accepted; Phase 2A Native exploratory pilot is the only newly authorized scope. Phase 0 engineering GO / scientific NO-GO / real LLM NOT_VERIFIED remains closed. The literature matrix is in [references/](references/CARDX_Literature_Architecture_Decision_Matrix.md). Existing upstream policy remains in [the research register](UPSTREAM_RESEARCH_REGISTER.md) and [project instructions](../../AGENTS.md). Previous roadmap wording is preserved in [the pre-v1.2 snapshot](references/MASTER_IMPLEMENTATION_PLAN_pre_v1.2.md). Live state, approval and spend are governed by [PROJECT_STATE.json](PROJECT_STATE.json), [the ledger](RESOURCE_LEDGER.jsonl) and [NEXT_ACTION.md](NEXT_ACTION.md). Historical status language below describes the delivered draft and must not override live state.
 
 ## 0. How Cursor must use this document
 
@@ -44,7 +45,8 @@ Planning basis:
 | Selection | `NO_SELECTION`; four development episodes are insufficient for learning quality or safety inference |
 | Resource accounting | CONDITIONAL GO for bounded execution; incomplete-work and hard-crash accounting unresolved |
 | Phase 0 ZIP | `handover/phase_00/CARDX_Phase_00_Review.zip`, 248 files, 312834 bytes, SHA-256 `d291ed5d9a2aa0805d1a291188046de36b3bb4a5bc2419b29cd708c8784e8fee` (reported) |
-| Phase 1 | NOT_STARTED; proposed cap 2048 training/probe, 2000 development evaluation, 1600 reconstruction steps; CPU only |
+| Phase 1 | ACCEPTED engineering GO (bounded CPU); scientific Native NO-GO; LLM NOT_VERIFIED; baseline commit `dab22545…` |
+| Phase 2A | AUTHORIZED Native exploratory pilot (100k train / 80 dev eps / 16k eval / 1k reconstruction; CPU; 100 min); 2B+ not authorized |
 | Final panel | Not accessed according to report; remain sealed |
 | Upstream | 34 cloned checkouts; reported 9 initial + 25 additional; 54 paper/method records; 19 without verified official code; 72.62 MiB; zero final clone failures; 9 checkout licenses not established at commit level |
 

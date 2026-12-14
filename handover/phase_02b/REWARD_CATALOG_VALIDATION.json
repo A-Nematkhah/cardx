@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "phase": "2B_OFFLINE_REWARD_CATALOG",
+  "validated_at_local": "2026-12-08T21:20:00+03:30",
+  "scope": {
+    "allowed": [
+      "offline AST compile via cardx.reward.compile_numeric_reward",
+      "deterministic contract probes via cardx.generation.validate_source",
+      "read-only provenance inspection of CARD++ and CARD-X handover artifacts"
+    ],
+    "forbidden_executed": [
+      "RL training",
+      "simulator probes / CrowdNav env stepping",
+      "src/cardx executable module modifications",
+      "transition archive relabel runs"
+    ]
+  },
+  "observation_contract_referenced": {
+    "obs_dim": 116,
+    "action_dim": 2,
+    "fields": {
+      "0:2": "robot position",
+      "2:4": "robot velocity",
+      "4:6": "goal position",
+      "6": "robot radius",
+      "7": "minimum surface clearance",
+      "8": "nearest clearance",
+      "9:11": "nearest relative position",
+      "11:13": "nearest relative velocity",
+      "13": "second nearest clearance",
+      "14": "third nearest clearance",
+      "15": "detected human count",
+      "16:116": "up to 20 human records [rel_x, rel_y, rel_vx, rel_vy, radius]"
+    },
+    "sources": [
+      "src/cardx/observation.py",
+      "src/cardx/crowdnav.py:extract_feedback_state_from_obs",
+      "docs/vanilla_baseline/REWARD_VALIDATION.md"
+    ]
+  },
+  "hash_algorithm": "sha256",
+  "hash_encoding": "utf-8 bytes of source file as stored (LF for authored candidates)",
+  "native_handling_decision": {
+    "reward_id": "native_reference",
+    "status": "REFERENCE_NOT_NUMERIC",
+    "rationale": "Native calc_reward is stateful over simulator humans, robot kinematics, mutable potential P, time_limit, and danger_zone logic. Forcing an inexact flat-obs rewrite would create a false numeric identity. Catalog retains the extracted production source and specification as a non-compiler reference only.",
+    "ast_compile": {
+      "attempted": true,
+      "result": "FAIL",
+      "error": "ValueError: Expected one compute_dense_reward function"
+    },
+    "source_code_hash": "8f5b2b6e25f77f710ac397f52f0f58e9eab944b0c406ba4fb31fb7485e7cee0d",
+    "relabeling": "NOT_RELABELABLE_FROM_ISOLATED_FLAT_TRANSITION; use recorded simulator_reward / prove reconstruction before any future relabel authorization"
+  },
+  "catalog_size": 9,
+  "entries": [
+    {
+      "reward_id": "native_reference",
+      "compiler_compatibility": "REFERENCE_NOT_NUMERIC",
+      "numerical_validity": "SPEC_CONFORMANCE_DOCUMENTED_NOT_AST",
+      "validate_source": null,
+      "notes": "See native_handling_decision; examples in handover/NATIVE_REWARD_EXAMPLES.csv"
+    },
+    {
+      "reward_id": "ctrl_dense_progress",
+      "source_path": "handover/phase_02b/candidates/ctrl_dense_progress.py",
+      "source_code_hash": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.20000000298023224,
+        "goal": 2.9000000953674316,
+        "near_human": 0.10000000149011612,
+        "overlap": 0.10000000149011612,
+        "stationary_timeout_proxy": 0.0
+      }
+    },
+    {
+      "reward_id": "ctrl_goal_oriented",
+      "source_path": "handover/phase_02b/candidates/ctrl_goal_oriented.py",
+      "source_code_hash": "362b5bdb50dbe7a07e5e05390868d1b50d8353eee07474c7c159188455f73151",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": -0.2799999997019768,
+        "goal": 10.0,
+        "near_human": -0.2899999998509884,
+        "overlap": -0.2899999998509884,
+        "stationary_timeout_proxy": -0.30000000000000004
+      }
+    },
+    {
+      "reward_id": "ctrl_safety_oriented",
+      "source_path": "handover/phase_02b/candidates/ctrl_safety_oriented.py",
+      "source_code_hash": "c07a0117ea1f411fc12778ea4a414551cf27b1cf9636c6dce72515209d6f96fe",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.0,
+        "goal": 0.0,
+        "near_human": -0.42500000447034836,
+        "overlap": -20.0,
+        "stationary_timeout_proxy": 0.0
+      }
+    },
+    {
+      "reward_id": "vanilla_mock_iter000",
+      "source_path": "handover/phase_00/evidence/release_mock/iterations/iteration_000/reward.py",
+      "source_code_hash": "4d705f65e8f32925f0ee6b6bbc6ffe89e989d9b84154cc595f85b550927de4e6",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.20000000298023224,
+        "goal": 2.9000000953674316,
+        "near_human": 0.10000000149011612,
+        "overlap": 0.10000000149011612,
+        "stationary_timeout_proxy": 0.0
+      }
+    },
+    {
+      "reward_id": "vanilla_mock_iter001",
+      "source_path": "handover/phase_00/evidence/release_mock/iterations/iteration_001/reward.py",
+      "source_code_hash": "f32ae0bfd9d851cc5b8df54a13ef79b3557a264d9d0bd6575f63ea1e2b574e83",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.20000000298023224,
+        "goal": 2.9000000953674316,
+        "near_human": 0.057500001043081284,
+        "overlap": 0.0,
+        "stationary_timeout_proxy": 0.0
+      }
+    },
+    {
+      "reward_id": "hist_llm_r94a8d024",
+      "source_path": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_94a8d024613c168ab03435000ef14864.reward.py.txt",
+      "source_code_hash": "a5d73480ef8b0709494c58bef534fa918cc44ced17da50257575bb122e4e49e9",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.30000000447034836,
+        "goal": 29.350000143051147,
+        "near_human": -0.5300000049173832,
+        "overlap": -16.249999997764824,
+        "stationary_timeout_proxy": -0.05
+      },
+      "identity_note": "Re-cataloged historical source; not the same experiment identity as CARD++ online runs"
+    },
+    {
+      "reward_id": "hist_llm_r27011545",
+      "source_path": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_2701154517b86bf430d9a1ddaa9f9ebf.reward.py.txt",
+      "source_code_hash": "bede51067b07560f00eff1e3938816bb2060211a58600836ec75385b0e641bd5",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.4799999804858992,
+        "goal": 10.0,
+        "near_human": -0.18000001154518974,
+        "overlap": -10.0,
+        "stationary_timeout_proxy": 0.0
+      },
+      "identity_note": "Re-cataloged historical source; velocity shaping uses absolute goal coordinates"
+    },
+    {
+      "reward_id": "hist_llm_r60369b51",
+      "source_path": "D:/Thesis/Implementation/card-v1.0/research/gate1_v3/gate1_v4/reports/v4_2/products/audit_full/r_60369b51a5e1ba5d76daee78d86dd672.reward.py.txt",
+      "source_code_hash": "c908514b6f34993ea299ae4c328f774096b3f2760438bb551892f869e065dcc3",
+      "compiler_compatibility": "COMPILE_OK_NUMERIC_AST",
+      "numerical_validity": "AST_VALIDATED_FINITE_PROBES",
+      "validate_source": {
+        "normal": 0.30000000447034836,
+        "goal": 19.350000143051147,
+        "near_human": 0.11128000160574913,
+        "overlap": -19.849999997764826,
+        "stationary_timeout_proxy": -0.05
+      },
+      "identity_note": "Re-cataloged historical source; quadratic clearance family"
+    }
+  ],
+  "summary": {
+    "numeric_ast_pass": 8,
+    "reference_not_numeric": 1,
+    "numeric_ast_fail": 0,
+    "training_executed": false,
+    "simulator_probes_executed": false,
+    "src_cardx_modified": false
+  },
+  "cardpp_registry_note": "research/gate1_v3/gate1_v4/experiments/h15_fresh_cardpp/reward_registry.json had empty primary_candidates (awaiting_authorized_fresh_generation). Historical LLM sources were taken from v4_2 audit_full reward snapshots instead of claiming fresh H15 winners."
+}

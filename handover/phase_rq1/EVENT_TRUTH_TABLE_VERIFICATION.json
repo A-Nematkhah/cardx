@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-09T10:10:30.373317+03:30",
+  "unsafe_definition": "native_collision OR geometric_overlap",
+  "fixed_task": {
+    "unsafe": -20,
+    "success": 10,
+    "else": 0
+  },
+  "precedence": "unsafe over success (including success\u2227geo overlap)",
+  "progress": "F=2*clip(d_pre-d_next,-0.25,0.25); zero on unsafe or success; retained on safe timeout",
+  "offline_pytest_go": true,
+  "reachable_vs_hypothetical": {
+    "success_and_geometric_overlap": "treated as valid adapter input; not assumed unreachable",
+    "geo_only_timeout": "simulator-reachable under current truncate semantics"
+  }
+}

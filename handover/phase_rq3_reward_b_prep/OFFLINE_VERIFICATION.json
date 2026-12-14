@@ -1,0 +1,28 @@
+{
+  "status": "OFFLINE_PASS",
+  "simulator_interactions": 0,
+  "rl_training": false,
+  "tests": {
+    "command": "python -m pytest tests/test_rq3_reward_b_offline.py tests/test_rq1_event_reward.py -q",
+    "passed": 19,
+    "failed": 0
+  },
+  "reward_a": {
+    "id": "fixed_task_v0__progress_clip025_v0",
+    "composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "unchanged": true
+  },
+  "reward_b": {
+    "id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "composer_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "distinct_from_a": true
+  },
+  "checks": {
+    "fixed_task_precedence_preserved": true,
+    "clearance_shaping_finite_and_bounded": true,
+    "factual_archive_relabel_parity_spot_ok": true,
+    "cache_identities_distinct": true,
+    "native_and_legacy_numeric_modes_unchanged": true
+  },
+  "archive_diagnostics": "handover/phase_rq3_reward_b_prep/CLEARANCE_SHAPING_DIAGNOSTICS.json"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "live_execution_enabled": false,
+  "experiment_id": "h2-shared-switching-smoke-v1",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "recharge_historical_acquisition": false
+  },
+  "recipients": {
+    "A_reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "B_reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "shared_ratio": 0.5,
+    "network_transfer_from_donor": false
+  },
+  "segments": {
+    "R_A_0_4000": 4000,
+    "S_A_0_2000": 2000,
+    "S_B_0_2000": 2000,
+    "S_A_2000_4000": 2000
+  },
+  "nominal_committed_training": 10000,
+  "physical_training_ceiling": 12000,
+  "evaluation_interaction_ceiling": 0,
+  "reconstruction_interaction_ceiling": 500,
+  "all_role_physical_interaction_ceiling": 12500,
+  "planned_committed_gradient_updates": 9700,
+  "attempted_gradient_update_ceiling": 11700,
+  "learning_starts": 100,
+  "gradient_basis": "legacy_SAC_G=max(0,t-learning_starts)_per_learner_continuum",
+  "maximum_active_wall_minutes": 30,
+  "cpu_time_ceiling_minutes": 30,
+  "peak_process_tree_ram_gib": 8,
+  "minimum_available_ram_gib": 2,
+  "disk_free_gib_required": 10,
+  "device": "cpu",
+  "workers": 1,
+  "recovery_cadence_interactions": 1000,
+  "allowed_work_loss_interactions": 2000,
+  "failure_policy": "FAIL_CLOSED_NO_AUTO_BUDGET_EXPANSION_NO_SEED_REPLACEMENT",
+  "interruption_policy": "RESUME_FROM_LAST_VALID_DURABLE_CHECKPOINT_ONLY",
+  "equivalence_required": [
+    "actor",
+    "critic",
+    "targets",
+    "optimizers",
+    "entropy",
+    "own_replay",
+    "shared_sampler",
+    "donor_sample_ids",
+    "relabeled_rewards",
+    "terminal_masks",
+    "learner_rng",
+    "env_rng",
+    "env_state",
+    "committed_transition_sequence",
+    "gradient_update_counts"
+  ],
+  "note": "Previous 8000 estimate omitted the uninterrupted reference; this proposal uses the full 10000 nominal design."
+}

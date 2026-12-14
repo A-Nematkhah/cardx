@@ -1,0 +1,100 @@
+{
+  "authorization_binding_required_before_execution": [
+    "PROJECT_STATE.active_rq3_execution with approval digest",
+    "durable ledger under runs/rq3/.authorization_ledger/",
+    "admit_scout family gate for RQ-3 (currently RQ-2-bound)"
+  ],
+  "authorization_status": "NOT_AUTHORIZED",
+  "comparison_design": {
+    "donor_experience": false,
+    "kind": "exploratory_unpaired",
+    "llm": false,
+    "matched_seed_reuse_with_rq2": false,
+    "network_transfer": false,
+    "reason": "RQ-2 training block rq2-fresh-outer was admitted as an independent block without matched_members. Reusing it for Reward B would require silent reclassification. Fresh train reservation rq3-b-outer (env seed 2500000) is proposed; development panel rq2-fresh-dev is retained for the same scientific eval panel.",
+    "reward_a_reference": "fixed_task_v0__progress_clip025_v0",
+    "reward_b_candidate": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "shared_experience": false
+  },
+  "configuration_file_sha256": "19b06a727f79aefc9aea106625382de8ab9600882d3a70bc88740e23f0c17bd7",
+  "generated_at_note": "hash-bound proposal only; no simulator spend",
+  "h1_authorized": false,
+  "identity": {
+    "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+    "configuration_sha256": "896fe76125687395bf2abd6c36d248576c16d3a9fc0faa1cdeb1491407773d7d",
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "runtime": {
+      "deterministic_algorithms": true,
+      "device": "cpu",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "numpy": "1.26.4",
+      "pyrvo2": "0.0.0",
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "stable-baselines3": "2.9.0",
+      "threads": 1,
+      "torch": "2.11.0+cu128",
+      "torch_backend": "2.11.0+cu128"
+    },
+    "runtime_source_sha256": "f67e02945e275e5f00a6e14bf9018b41471486455c6eedccd6fcff9fdf05334b",
+    "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+    "scenario_manifest_sha256": "740ac175bbb018769e6b08a518f818b1985a29eb8a3f1d9793eb08fcc18ddca1"
+  },
+  "interactions_requested": {
+    "development": 24000,
+    "reconstruction": 2000,
+    "train_probe": 300000
+  },
+  "output_path_proposed": "runs/rq3/scout/attempt-reward-b-unpaired",
+  "preserve_rq2_artifacts": true,
+  "preserve_unused_seal_incident": "handover/phase_rq2_fresh/UNUSED_SEAL_REMEDIATION.json",
+  "registry_file_sha256": "4d6dbe7ce0cc803cf06fc87374bef65873c444a1e5b6a71d2989ef4397d0ca8f",
+  "resources_proposed": {
+    "max_scratch_bytes": 8589934592,
+    "max_working_set_bytes": 8589934592,
+    "min_available_ram_bytes": 2147483648,
+    "min_free_bytes": 25769803776,
+    "publication_reserve_bytes": 2147483648,
+    "settle_seconds": 60,
+    "wall_seconds": 14400
+  },
+  "reward": {
+    "abi": "event_aware_v1",
+    "coefficient_status": "proposed_research_choice_not_optimized",
+    "id": "fixed_task_v0__progress_clip025_clearance025_v0",
+    "immutable_once_authorized": true,
+    "sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+  },
+  "rq3_execution_authorized": false,
+  "runner_path": "scripts/run_rq2_300k_scout.py",
+  "runner_sha256": "a76b5a86edf58b6f8b52c501aee612d2cdb4dfa595e54ea7c2dedb73c0021de0",
+  "scenario": {
+    "development_panel_id": "rq2-fresh-dev",
+    "learner_seed": 14002,
+    "member_id": "rq3-b-outer",
+    "network_seed": 14001,
+    "outer_replicate_id": "rq3-b-outer",
+    "registry_sha256": "4d6dbe7ce0cc803cf06fc87374bef65873c444a1e5b6a71d2989ef4397d0ca8f"
+  },
+  "scientific_acceptance": {
+    "independent_multi_seed_replication_required_for_stronger_claims": true,
+    "metrics": [
+      "clean_success",
+      "unsafe_events",
+      "progress",
+      "clearance",
+      "discomfort",
+      "timeout",
+      "path_efficiency",
+      "total_computational_cost"
+    ],
+    "screen": "PROMISING exploratory (>=5 clean and <=4 unsafe / 20)",
+    "single_candidate_does_not_establish_superiority": true
+  },
+  "source_binding": {
+    "src/cardx/resources.py": "570ee4df04730ec567beb348c5d4076f11643d68cf444eb8d0b0493256810743",
+    "src/cardx/scout.py": "8d17e735ff7dfdeee6280f99a3efc21e6c25547da4867fbf7a1407ed8bae11d4"
+  },
+  "status": "UNAPPROVED_PROPOSAL",
+  "stop_condition": "WAIT_AT_RQ3_EXECUTION_AUTHORIZATION"
+}

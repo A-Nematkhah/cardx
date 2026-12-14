@@ -1,0 +1,64 @@
+{
+  "control_link": {
+    "version": 1,
+    "path": "checkpoints/step_000000300000_a6d97f078ecb_8a0111ba",
+    "cursor": {
+      "step": 300000,
+      "head": "a6d97f078ecb06acfd8d87faf389b4dd51e4964f848608fd885bfe9bf68ab01c"
+    },
+    "checkpoint_sha256": "2d5aff2b4770be5210eda2db17d91eaf65ea1ae54df70ada35c390cf4de82104"
+  },
+  "treatment_link": {
+    "version": 1,
+    "path": "checkpoints/step_000000300000_fc146ffbb448_def8b338",
+    "cursor": {
+      "step": 300000,
+      "head": "fc146ffbb448dcd3326a26b9ae0371a352b088277ba12404eb39b65451acde8a"
+    },
+    "checkpoint_sha256": "7da2984205adbf6d763c85ed66769827e49ba2098b16663ebe044103886c653a",
+    "shared_manifest_sha256": "fcc1929be2898d132674f310790205b67763d1b8ba8b0da8017ea3d6063872b8"
+  },
+  "arm_order": {
+    "generated_at": "2026-12-13T00:18:37.748568+03:30",
+    "execution_order": [
+      "control",
+      "treatment"
+    ],
+    "mapping": {
+      "control": "O_independent",
+      "treatment": "F_shared"
+    },
+    "randomization": "SystemRandom.shuffle before launch"
+  },
+  "block_complete": {
+    "completed_at": "2026-12-13T03:29:57.782830+03:30",
+    "execution_order": [
+      "control",
+      "treatment"
+    ],
+    "arms": {
+      "control": {
+        "quality_target": {
+          "min_clean": 9,
+          "max_unsafe": 3,
+          "first_observed_checkpoint": 250000,
+          "next_checkpoint_also_meets": true,
+          "earliest_confirmed_consecutive_checkpoint": 300000,
+          "criteria_satisfied_at_300k": true,
+          "status": "REACHED"
+        }
+      },
+      "treatment": {
+        "quality_target": {
+          "min_clean": 9,
+          "max_unsafe": 3,
+          "first_observed_checkpoint": 50000,
+          "next_checkpoint_also_meets": true,
+          "earliest_confirmed_consecutive_checkpoint": 100000,
+          "criteria_satisfied_at_300k": true,
+          "status": "REACHED"
+        }
+      }
+    }
+  }
+}

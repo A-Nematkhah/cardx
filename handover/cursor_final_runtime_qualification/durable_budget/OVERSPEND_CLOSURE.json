@@ -1,0 +1,16 @@
+{
+  "kind": "closure_receipt",
+  "authorized_limits": {
+    "train_probe": 256,
+    "development": 200,
+    "reconstruction": 200
+  },
+  "cumulative_used": {
+    "train_probe": 512,
+    "reconstruction": 8,
+    "development": 15
+  },
+  "exceeds_authorization": true,
+  "sealed": true,
+  "generated_at": "2026-12-09T13:26:49.146502+03:30"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "path": "checkpoints/step_000000000128_86cfffde265b_db6844a0",
+  "cursor": {
+    "step": 128,
+    "head": "86cfffde265b94a4bc47290d2c6a422941091da1fa66516b9b0d837c5989772b"
+  },
+  "checkpoint_sha256": "f3d5d3e03bb6946a9ccc9275399520cdb04fd0088dd53f960ea556a6998bb8f3"
+}

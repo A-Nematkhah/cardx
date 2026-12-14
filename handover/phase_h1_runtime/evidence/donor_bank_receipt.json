@@ -1,0 +1,14 @@
+{
+  "count": 300000,
+  "content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "donor_archive_sha256": "c1d3ed4abbf16e72a1961a628822fe3c389b986587cbe2c807df14271d7284db",
+  "build_seconds": 5.892241000000013,
+  "full_b_relabel_seconds": 14.687328199999683,
+  "b_finite": true,
+  "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+  "reward_id": "fixed_task_v0__progress_clip025_clearance025_v0",
+  "immutable": true,
+  "partition": "training",
+  "training_cache_policy": "on_demand_during_shared_sample_not_prefilled",
+  "expected_content_digest_matched": true
+}

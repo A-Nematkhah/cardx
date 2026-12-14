@@ -1,0 +1,12 @@
+{
+  "completed_at": "2026-12-11T20:27:13.206348+03:30",
+  "quality": {
+    "min_clean": 9,
+    "max_unsafe": 3,
+    "first_observed_checkpoint": 300000,
+    "next_checkpoint_also_meets": null,
+    "earliest_confirmed_consecutive_checkpoint": null,
+    "criteria_satisfied_at_300k": true,
+    "status": "FIRST_AT_300K_PERSISTENCE_UNKNOWN"
+  }
+}

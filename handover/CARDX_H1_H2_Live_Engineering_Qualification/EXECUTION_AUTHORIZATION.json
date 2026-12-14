@@ -1,0 +1,115 @@
+{
+  "authorized": true,
+  "status": "AUTHORIZED_LIVE_SMOKE",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "execution_mode": "LIVE_SMOKE",
+  "live_execution_enabled": true,
+  "authorization_id": "h2-live-smoke-mode-a-2026-12-13",
+  "attempt_id": "smoke-001",
+  "experiment_id": "h2-shared-switching-smoke-v1",
+  "classification": "H1_H2_LIVE_ENGINEERING_QUALIFICATION",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "recharge_historical_acquisition": false
+  },
+  "interaction_limits": {
+    "train_probe": 12000,
+    "development": 0,
+    "reconstruction": 500
+  },
+  "attempted_gradient_update_ceiling": 11700,
+  "planned_committed_gradient_updates": 9700,
+  "wall_ceiling_seconds": 1800,
+  "candidate_configs": {
+    "R_A": {
+      "config": {
+        "seed": 7100001,
+        "steps": 4000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8100001,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h2-smoke-A",
+        "network_seed": 7100001,
+        "learner_seed": 7100002,
+        "train_env_seed": 7100003,
+        "train_start_case": 0,
+        "validation_seed": 8100001,
+        "development_panel_id": "h2-smoke-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 4000,
+      "fingerprint_steps": [
+        2000,
+        4000
+      ],
+      "execution_id": "R"
+    },
+    "S_A": {
+      "config": {
+        "seed": 7100001,
+        "steps": 4000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8100001,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h2-smoke-A",
+        "network_seed": 7100001,
+        "learner_seed": 7100002,
+        "train_env_seed": 7100003,
+        "train_start_case": 0,
+        "validation_seed": 8100001,
+        "development_panel_id": "h2-smoke-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 4000,
+      "fingerprint_steps": [
+        2000,
+        4000
+      ],
+      "execution_id": "S"
+    },
+    "S_B": {
+      "config": {
+        "seed": 7100011,
+        "steps": 2000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8100011,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h2-smoke-B",
+        "network_seed": 7100011,
+        "learner_seed": 7100012,
+        "train_env_seed": 7100013,
+        "train_start_case": 0,
+        "validation_seed": 8100011,
+        "development_panel_id": "h2-smoke-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 2000,
+      "fingerprint_steps": [
+        2000
+      ],
+      "execution_id": "S"
+    }
+  },
+  "protocol_sha256": "aea3ef06e1116291473f942bdec231ef0d363a40a9fe926c48e3889ff81cfc8f",
+  "authorization_sha256": "9c2d93c53b61e70e7541f67c4815bee5dee5d1bcbcbf2eaa0c6f5c56949cc97e"
+}

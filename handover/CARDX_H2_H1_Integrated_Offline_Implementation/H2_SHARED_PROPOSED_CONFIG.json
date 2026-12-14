@@ -1,0 +1,79 @@
+{
+  "schema_version": "h2.shared_ppt.1",
+  "executable": false,
+  "authorized": false,
+  "admission": "DENY_WITHOUT_SEPARATE_SIGNED_SCOPE",
+  "live_execution_enabled": false,
+  "differential_allocation_evidence_status": "INSUFFICIENT",
+  "objective": "A_BEST_FEASIBLE_AT_H",
+  "policy_primary": "SHARED_PPT_V1",
+  "policy_ablation": "SHARED_PPT_NO_PROBE_V1",
+  "policy_fallback": "SHARED_UNIFORM_FULL",
+  "isolated_control_policies": [
+    "A",
+    "D",
+    "D_no_probe"
+  ],
+  "candidate_pool": {
+    "total_candidates": 6,
+    "donor_candidates": 1,
+    "recipient_candidates": 5,
+    "final_recipient_candidates": 2,
+    "protected_probe_candidates": 1,
+    "immutable_after_admission": true
+  },
+  "donor": {
+    "modes": [
+      "EXISTING_FROZEN",
+      "IN_SEARCH"
+    ],
+    "default_mode": "EXISTING_FROZEN",
+    "existing_path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "in_search_horizon": 300000,
+    "selection_default": "PRECOMMITTED_ORDINAL",
+    "selection_ordinal_index": 0
+  },
+  "recipient": {
+    "regime": "FROZEN_SHARED_REPLAY",
+    "shared_ratio": 0.5,
+    "batch_size": 256,
+    "own_samples_per_batch": 128,
+    "shared_samples_per_batch": 128,
+    "network_transfer_from_donor": false
+  },
+  "schedule": {
+    "reference_horizon": 300000,
+    "training_block": 50000,
+    "initial_recipient_fidelity": 50000,
+    "second_recipient_fidelity": 100000,
+    "screening_fidelities_supported": [
+      50000,
+      100000,
+      150000
+    ],
+    "proposed_operational_comparison": {
+      "H2_I_isolated_screening": 150000,
+      "H2_S_shared_screening": 50000
+    }
+  },
+  "evaluation": {
+    "development_episodes": 20,
+    "verification_episodes": 100,
+    "task_a_min_clean": 9,
+    "task_a_max_unsafe": 2,
+    "task_b_min_clean": 9,
+    "task_b_max_unsafe": 3,
+    "task_b_consecutive": 2
+  },
+  "device": "cpu",
+  "workers": 1,
+  "learner": "legacy SAC",
+  "planned_costs": {
+    "SHARED_PPT_V1_total_train": 1100000,
+    "SHARED_PPT_NO_PROBE_V1_total_train": 1050000,
+    "SHARED_UNIFORM_FULL_total_train": 1800000,
+    "nominal_reduction_with_probe": 0.388889,
+    "nominal_reduction_no_probe": 0.416667
+  }
+}

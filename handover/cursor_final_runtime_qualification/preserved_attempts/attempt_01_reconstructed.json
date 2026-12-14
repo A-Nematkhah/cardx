@@ -1,0 +1,37 @@
+{
+  "attempt_id": "frq_campaign_01_failed_identity",
+  "status": "RuntimeError",
+  "failure": "policy_eval Incompatible run identity; identity produced outside deterministic_cpu",
+  "wiped_by": "run_parent shutil.rmtree(OUT) before retry",
+  "reconstructed_used": {
+    "train_probe": 256,
+    "reconstruction": 4,
+    "development": 0
+  },
+  "wall_s_approx": 73.07,
+  "exact_continuation_before_eval_failure": true,
+  "subprocess_stdout_summary": {
+    "a1": {
+      "end": 128,
+      "updates": 28,
+      "train_probe": 128
+    },
+    "a2_phase1": {
+      "end": 112,
+      "updates": 12,
+      "train_probe": 112
+    },
+    "a2_phase2": {
+      "end": 128,
+      "updates": 16,
+      "train_probe": 16,
+      "reconstruction": 4
+    },
+    "policy_eval": {
+      "returncode": 1,
+      "error": "ValueError: Incompatible run identity"
+    }
+  },
+  "note": "Physical journal rows were destroyed by the unauthorized wipe. Counts reconstructed from contemporaneous FRQ parent/child stdout and RESOURCE_ACCOUNTING.",
+  "not_retroactively_authorized": true
+}
