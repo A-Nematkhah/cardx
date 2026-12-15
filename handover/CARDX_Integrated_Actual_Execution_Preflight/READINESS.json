@@ -1,0 +1,9 @@
+{
+  "INTEGRATED_ACTUAL_EXECUTION_PREFLIGHT": "PASS",
+  "LIVE_EXECUTION_READINESS": "GO_PENDING_RESEARCHER_AUTHORIZATION",
+  "boundary": "WAIT_AT_CARDX_ACTUAL_INTEGRATED_LIVE_SMOKE_AUTHORIZATION",
+  "live_smoke_executed": false,
+  "focused_tests": "PASS",
+  "h2_thin_policy": "SHARED_THIN_3_V1",
+  "self_authorized": false
+}

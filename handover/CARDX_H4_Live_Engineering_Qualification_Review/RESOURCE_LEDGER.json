@@ -1,0 +1,158 @@
+{
+  "journal": {
+    "charged_by_purpose": {
+      "h4_live_qualification": {
+        "train_probe": 12000,
+        "development": 0,
+        "reconstruction": 38
+      }
+    },
+    "failed_subset": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncommitted_upper": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "attempted": {
+      "train_probe": 12000,
+      "development": 0,
+      "reconstruction": 38
+    },
+    "committed": {
+      "train_probe": 12000,
+      "development": 0,
+      "reconstruction": 38
+    },
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 1162
+    },
+    "settlements": {
+      "arm_A_0_4000": {
+        "attempt_id": "arm_A_0_4000",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 4000
+        },
+        "cpu_seconds": 100.46875,
+        "kind": "settle",
+        "peak_working_set_bytes": 2440830976,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 47,
+        "scratch_bytes_at_end": 185380093,
+        "status": "complete",
+        "updates_completed": 3900,
+        "updates_started": 3900,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 4000
+        },
+        "wall_seconds": 102.87441459999536
+      },
+      "arm_B_0_4000": {
+        "attempt_id": "arm_B_0_4000",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 4000
+        },
+        "cpu_seconds": 104.171875,
+        "kind": "settle",
+        "peak_working_set_bytes": 2440814592,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 47,
+        "scratch_bytes_at_end": 433744733,
+        "status": "complete",
+        "updates_completed": 3900,
+        "updates_started": 3900,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 4000
+        },
+        "wall_seconds": 106.93335909998859
+      },
+      "arm_C_0_2000": {
+        "attempt_id": "arm_C_0_2000",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 2000
+        },
+        "cpu_seconds": 55.90625,
+        "kind": "settle",
+        "peak_working_set_bytes": 2320543744,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 28,
+        "scratch_bytes_at_end": 580419586,
+        "status": "complete",
+        "updates_completed": 1900,
+        "updates_started": 1900,
+        "used": {
+          "development": 0,
+          "reconstruction": 0,
+          "train_probe": 2000
+        },
+        "wall_seconds": 57.33947059998172
+      },
+      "arm_C_2000_4000": {
+        "attempt_id": "arm_C_2000_4000",
+        "checkpoint_seconds": 0.0,
+        "committed": {
+          "development": 0,
+          "reconstruction": 38,
+          "train_probe": 2000
+        },
+        "cpu_seconds": 53.34375,
+        "kind": "settle",
+        "peak_working_set_bytes": 2686160896,
+        "publication_retries": 0,
+        "publication_retry_seconds_subset_of_wall": 0.0,
+        "reset_calls": 20,
+        "scratch_bytes_at_end": 708095418,
+        "status": "complete",
+        "updates_completed": 2000,
+        "updates_started": 2000,
+        "used": {
+          "development": 0,
+          "reconstruction": 38,
+          "train_probe": 2000
+        },
+        "wall_seconds": 54.821148999995785
+      }
+    },
+    "wall_seconds": 321.96839329996146
+  },
+  "interaction_limits": {
+    "train_probe": 12000,
+    "development": 0,
+    "reconstruction": 1200
+  },
+  "attempted_train": 12000,
+  "committed_train": 12000,
+  "reconstruction": 38,
+  "expected_nominal_gradients": 11700,
+  "gradients_formula_per_arm_4000": 3900,
+  "wall_seconds": 369.3121300000057,
+  "wall_ceiling": 5400,
+  "peak_rss_bytes": 1921126400,
+  "within_train": true,
+  "within_recon": true,
+  "within_wall": true,
+  "eval_interactions": 0,
+  "llm_calls": 0
+}

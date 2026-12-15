@@ -1,0 +1,12 @@
+{
+  "pid": 19832,
+  "candidate_id": "gen1_slot_0",
+  "step": 500,
+  "train_charged": 500,
+  "updates": 400,
+  "wall_seconds": 18.638020400016103,
+  "peak_rss_bytes": 1976152064,
+  "fresh_process": true,
+  "resume": false,
+  "settlement_status": "complete"
+}

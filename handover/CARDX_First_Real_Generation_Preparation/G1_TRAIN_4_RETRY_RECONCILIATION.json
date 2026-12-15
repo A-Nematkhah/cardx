@@ -1,0 +1,17 @@
+{
+  "attempt_id_original": "g1-train-4-gen1_slot_0-1000",
+  "journal_status_original": "BudgetExceeded",
+  "failure": "Simulator reservation exhausted: reconstruction",
+  "unauthorized_automatic_retry_attempt_id": "g1-train-4-gen1_slot_0-1000-r1",
+  "retry_status": "complete",
+  "retry_train_committed": 500,
+  "retry_reconstruction_used": 64,
+  "historical_mutation": "NONE",
+  "interpretation": "Original reservation charged 40 reconstruction then failed. Automatic -r1 re-execution succeeded under higher recon. Journal rows preserved as historical evidence.",
+  "source_correction": {
+    "automatic_physical_retries": "DISABLED",
+    "allow_physical_operation_retries_default": false,
+    "receipt_recovery": "complete receipt may be reused without new physical work",
+    "failed_attempt_without_receipt": "fail-closed"
+  }
+}

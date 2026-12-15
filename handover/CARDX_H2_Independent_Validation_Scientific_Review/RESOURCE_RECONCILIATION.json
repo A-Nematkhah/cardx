@@ -1,22 +1,32 @@
 {
   "authorization_digest_unchanged": true,
   "authorization_sha256": "cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90",
-  "committed_training": 0,
-  "note": "No journal settlements; admission blocked before first reservation.",
-  "physical_training": 0,
-  "resource_admission": {
-    "available_ram_bytes": 6009491456,
-    "checks": {
-      "disk_free_ok": false,
-      "donor_digest_ok": true,
-      "ram_available_ok": true,
-      "train_ceiling_ok": true
-    },
-    "free_disk_bytes": 30361321472,
-    "passed": false,
-    "required_disk_bytes": 50000000000,
-    "required_ram_bytes": 3221225472,
-    "working_set_bytes": 1132994560
+  "ceilings": {
+    "attempted_gradient_updates_ceiling": 1320000,
+    "development": 160000,
+    "reconstruction": 16000,
+    "train_probe": 1320000
   },
-  "status": "NO_TRAINING_SETTLEMENTS"
+  "committed": {
+    "development": 55707,
+    "reconstruction": 1943,
+    "train_probe": 1200000
+  },
+  "compliance": {
+    "committed_train_eq_1200000": true,
+    "dev_within_ceiling": true,
+    "recon_within_ceiling": true,
+    "train_within_ceiling": true
+  },
+  "failed_train_attempts": 3,
+  "journal_committed_train": 1200000,
+  "note": "Do not confuse cumulative checkpoint update counters with incremental settlements.",
+  "remaining": {
+    "development": 104293,
+    "reconstruction": 14045,
+    "train_probe": 110653
+  },
+  "search_cost_ledger_present": true,
+  "unknown_reserved": {},
+  "validation_complete_wall_seconds": 2870.598222600005
 }

@@ -1,0 +1,240 @@
+{
+  "timestamp": "2026-12-15T03:24:07.121943+03:30",
+  "before_free_gib": 46.535152435302734,
+  "after_free_gib": 49.10210037231445,
+  "disk_ok": false,
+  "reclaim": {
+    "freed_bytes": 2755607988,
+    "removed_dirs": [
+      "IV_A:step_000000160000_d35079637b7f_fb28b1cf",
+      "IV_A:step_000000170000_6d11eb51a6e8_bbcf8543",
+      "IV_A:step_000000180000_d2ceb88cb3c2_0e62b5aa",
+      "IV_A:step_000000190000_8e33534f5cd7_8b04c3b6",
+      "IV_A:step_000000210000_58053b0fd66d_bf82bfd4",
+      "IV_A:step_000000220000_39dc9ff378a3_f1aca76f",
+      "IV_A:step_000000230000_00023d761cd3_d1058b0d",
+      "IV_A:step_000000240000_c9001aba44b4_8da1e156",
+      "IV_A:step_000000260000_45d67069b221_81930160",
+      "IV_A:step_000000270000_af33d661d383_51047840",
+      "IV_A:step_000000280000_7dd86089a9ac_47effb0b",
+      "IV_A:step_000000290000_03119d1f3475_80d4898e",
+      "IV_B:step_000000110000_131a5b17b0be_ca605f86",
+      "IV_B:step_000000120000_eebcfd3963c4_05957ae4",
+      "IV_B:step_000000130000_a3214650385b_8bbd436a",
+      "IV_B:step_000000140000_ebb303fad306_8df3db71",
+      "IV_B:step_000000160000_957485c4e5bb_77bae393",
+      "IV_B:step_000000170000_12a03b00fc1b_a68f785a",
+      "IV_B:step_000000180000_9603578b2429_c8f6a321",
+      "IV_B:step_000000190000_324c45ea0973_bdfe5548",
+      "IV_B:step_000000210000_25fa63d326f1_d4a92ccf",
+      "IV_B:step_000000220000_0e9ea26e1368_4bab9bd2",
+      "IV_B:step_000000230000_cc5fcf1c9f53_008b9cad",
+      "IV_B:step_000000240000_2415124206b8_7644a98a",
+      "IV_C:step_000000110000_b9928d0bd33f_6705ea9f",
+      "IV_C:step_000000120000_79e72d3b5289_3787f222",
+      "IV_C:step_000000130000_2baa9960124a_99c3bcca",
+      "IV_C:step_000000140000_8688ed4bfa1c_e2e93660",
+      "IV_C:step_000000160000_2c0cda8974b9_e140bb11",
+      "IV_C:step_000000170000_1f2da8fbc1f4_93169197",
+      "IV_C:step_000000180000_95b09e0b3c9e_22ce441e",
+      "IV_C:step_000000190000_450fc45313ae_642313b9",
+      "IV_C:step_000000210000_f1a5c665042b_600f6bd2",
+      "IV_C:step_000000220000_1849cd29eea4_ed423999",
+      "IV_C:step_000000230000_3c32c5569930_9a7b2006",
+      "IV_C:step_000000240000_bd5eef8c3cb4_83531f6d",
+      "IV_D:step_000000110000_2879b2d784cf_a88a6019",
+      "IV_D:step_000000120000_51ae3667029a_57c6430a",
+      "IV_D:step_000000130000_16b2ae4646a0_1973696a",
+      "IV_D:step_000000140000_194ea70d4b4e_c82952f9",
+      "IV_D:step_000000160000_558eb028d538_5b83904c",
+      "IV_D:step_000000170000_ad2feb28ce2f_f504ee28",
+      "IV_D:step_000000180000_8aa186d09c16_0a7e287a",
+      "IV_D:step_000000190000_7de0cb6ba5a1_5d58ce48",
+      "IV_D:step_000000210000_6110c95dc61b_a863d8be",
+      "IV_D:step_000000220000_cca3cd7a9aed_f77eeb57",
+      "IV_D:step_000000230000_13514adec481_019e30e7",
+      "IV_D:step_000000240000_f3e5f5fbe487_426374df"
+    ],
+    "stripped": [
+      "IV_A:150000:shared_experience.pkl",
+      "IV_A:150000:shared_experience.pkl.sha256",
+      "IV_A:200000:shared_experience.pkl",
+      "IV_A:200000:shared_experience.pkl.sha256",
+      "IV_A:250000:shared_experience.pkl",
+      "IV_A:250000:shared_experience.pkl.sha256",
+      "IV_B:100000:shared_experience.pkl",
+      "IV_B:100000:shared_experience.pkl.sha256",
+      "IV_B:150000:shared_experience.pkl",
+      "IV_B:150000:shared_experience.pkl.sha256",
+      "IV_B:200000:shared_experience.pkl",
+      "IV_B:200000:shared_experience.pkl.sha256",
+      "IV_C:100000:shared_experience.pkl",
+      "IV_C:100000:shared_experience.pkl.sha256",
+      "IV_C:150000:shared_experience.pkl",
+      "IV_C:150000:shared_experience.pkl.sha256",
+      "IV_C:200000:shared_experience.pkl",
+      "IV_C:200000:shared_experience.pkl.sha256",
+      "IV_D:100000:shared_experience.pkl",
+      "IV_D:100000:shared_experience.pkl.sha256",
+      "IV_D:150000:shared_experience.pkl",
+      "IV_D:150000:shared_experience.pkl.sha256",
+      "IV_D:200000:shared_experience.pkl",
+      "IV_D:200000:shared_experience.pkl.sha256"
+    ]
+  },
+  "repairs": [
+    {
+      "candidate": "IV_A",
+      "intact": [
+        300000
+      ],
+      "kept": [
+        300000
+      ],
+      "removed": [
+        150000,
+        160000,
+        170000,
+        180000,
+        190000,
+        200000,
+        210000,
+        220000,
+        230000,
+        240000,
+        250000,
+        260000,
+        270000,
+        280000,
+        290000
+      ],
+      "link_step": 300000
+    },
+    {
+      "candidate": "IV_B",
+      "intact": [
+        250000
+      ],
+      "kept": [
+        250000
+      ],
+      "removed": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000,
+        160000,
+        170000,
+        180000,
+        190000,
+        200000,
+        210000,
+        220000,
+        230000,
+        240000
+      ],
+      "link_step": 250000
+    },
+    {
+      "candidate": "IV_C",
+      "intact": [
+        250000
+      ],
+      "kept": [
+        250000
+      ],
+      "removed": [
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000,
+        160000,
+        170000,
+        180000,
+        190000,
+        200000,
+        210000,
+        220000,
+        230000,
+        240000
+      ],
+      "link_step": 250000
+    },
+    {
+      "candidate": "IV_D",
+      "intact": [
+        250000
+      ],
+      "kept": [
+        250000
+      ],
+      "removed": [
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000,
+        160000,
+        170000,
+        180000,
+        190000,
+        200000,
+        210000,
+        220000,
+        230000,
+        240000
+      ],
+      "link_step": 250000
+    }
+  ],
+  "budget": {
+    "settled": [],
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 260653,
+      "development": 112586,
+      "reconstruction": 14272
+    },
+    "committed": {
+      "train_probe": 1050000,
+      "development": 47414,
+      "reconstruction": 1716
+    }
+  },
+  "progress": [
+    "50000:IV_A",
+    "50000:IV_B",
+    "50000:IV_C",
+    "50000:IV_D",
+    "100000:IV_A",
+    "100000:IV_B",
+    "100000:IV_C",
+    "100000:IV_D",
+    "150000:IV_A",
+    "150000:IV_B",
+    "150000:IV_C",
+    "150000:IV_D",
+    "200000:IV_A",
+    "200000:IV_B",
+    "200000:IV_C",
+    "200000:IV_D",
+    "250000:IV_A",
+    "250000:IV_B",
+    "250000:IV_C",
+    "250000:IV_D"
+  ]
+}

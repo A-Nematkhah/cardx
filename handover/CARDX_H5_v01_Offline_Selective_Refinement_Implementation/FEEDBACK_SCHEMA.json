@@ -1,0 +1,29 @@
+{
+  "bindings": [
+    "run_id",
+    "candidate_id",
+    "reward_spec_sha256",
+    "executable_sha256",
+    "checkpoint_digest",
+    "train_age",
+    "population",
+    "evaluation_receipt_sha256",
+    "paid_receipt_sha256",
+    "chronological_cutoff"
+  ],
+  "look_size": 20,
+  "required_episode_fields": [
+    "scenario_case",
+    "effective_seed",
+    "initial_state_sha256",
+    "success",
+    "collision",
+    "timeout",
+    "geometric_overlap_steps",
+    "normalized_goal_progress",
+    "unsafe_episode",
+    "clean_success"
+  ],
+  "schema_version": "h5_feedback_evidence_v0.1",
+  "telemetry_note": "H4 telemetry is step-aggregate only; episode evidence must be evaluator-paid"
+}

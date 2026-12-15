@@ -38,9 +38,24 @@ class RewardSpec:
     required_fields: tuple[str, ...] = ("pre_obs", "action", "next_obs")
     notes: str = ""
     reward_abi: str = "numeric_flat_v1"
+    # H4 modular binding (optional). Legacy hashes unchanged when these are None.
+    modular_spec_sha256: str | None = None
+    modular_artifact: str | None = None
+    modular_json: str | None = None
 
     @property
     def source_sha256(self) -> str:
+        if self.modular_spec_sha256 is not None:
+            from cardx.h4.composer import modular_reward_identity
+            from cardx.h4.contracts import parse_modular_spec
+
+            if not self.modular_json:
+                raise RelabelError("modular RewardSpec missing modular_json")
+            spec = parse_modular_spec(
+                self.modular_json,
+                allow_archive_only=("legacy_absolute_alignment@1" in self.modular_json),
+            )
+            return modular_reward_identity(spec, reward_id=self.reward_id)["composer_sha256"]
         if self.reward_abi == REWARD_ABI:
             return event_aware_reward_identity(self.reward_id)["composer_sha256"]
         return sha256(self.source.encode("utf-8")).hexdigest()
@@ -50,6 +65,12 @@ class RewardSpec:
             raise RelabelError(
                 f"Reward {self.reward_id!r} is not relabelable from isolated flat transitions"
             )
+        if self.modular_spec_sha256 is not None:
+            if self.reward_abi != REWARD_ABI:
+                raise RelabelError("modular rewards require event_aware_v1 ABI")
+            if not self.modular_json:
+                raise RelabelError("modular RewardSpec missing modular_json")
+            return
         if self.reward_abi == REWARD_ABI:
             from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
 
@@ -58,6 +79,47 @@ class RewardSpec:
             return
         if "compute_dense_reward" not in self.source:
             raise RelabelError(f"Reward {self.reward_id!r} lacks compute_dense_reward")
+
+
+def h4_modular_reward_spec(
+    modular_json: str,
+    *,
+    reward_id: str | None = None,
+    artifact: str | None = None,
+    allow_archive_only: bool = False,
+    notes: str = "H4 modular offline; live launch forbidden until authorized",
+) -> RewardSpec:
+    """Bind an immutable ModularRewardSpec into existing RewardSpec / RelabelCache path."""
+    from cardx.h4.composer import modular_reward_identity
+    from cardx.h4.contracts import parse_modular_spec
+
+    mspec = parse_modular_spec(modular_json, allow_archive_only=allow_archive_only)
+    identity = modular_reward_identity(mspec, reward_id=reward_id)
+    rid = reward_id or identity["reward_id"]
+    canonical = mspec.canonical_bytes().decode("utf-8")
+    return RewardSpec(
+        reward_id=rid,
+        source=f"# H4_MODULAR_V1 — {mspec.content_digest()}\n",
+        family="h4_modular_v1",
+        relabelable=True,
+        required_fields=(
+            "pre_obs",
+            "action",
+            "next_obs",
+            "success",
+            "sim_collision",
+            "geometric_overlap",
+            "timeout",
+            "terminated",
+            "truncated",
+            "minimum_clearance",
+        ),
+        notes=notes,
+        reward_abi=REWARD_ABI,
+        modular_spec_sha256=mspec.content_digest(),
+        modular_artifact=artifact,
+        modular_json=canonical,
+    )
 
 
 def native_reference_spec() -> RewardSpec:
@@ -251,8 +313,21 @@ class RelabelCache:
         self.spec = spec
         self._digest = spec.source_sha256
         self._event_aware: EventAwareReward | None = None
+        self._modular_call = None
         self._evaluate = None
-        if spec.reward_abi == REWARD_ABI:
+        if spec.modular_spec_sha256 is not None:
+            from cardx.h4.composer import make_modular_callable
+            from cardx.h4.contracts import parse_modular_spec
+
+            # Modular binding; live requires sealed authorization via h2_reward_spec_for_live.
+            mspec = parse_modular_spec(
+                spec.modular_json or "",
+                allow_archive_only=("legacy_absolute_alignment@1" in (spec.modular_json or "")),
+            )
+            if mspec.content_digest() != spec.modular_spec_sha256:
+                raise RelabelError("modular_spec_sha256 mismatch vs modular_json")
+            self._modular_call = make_modular_callable(mspec)
+        elif spec.reward_abi == REWARD_ABI:
             self._event_aware = make_event_aware_reward(spec.reward_id)
         else:
             self._evaluate = compile_numeric_reward(spec.source)
@@ -340,7 +415,7 @@ class RelabelCache:
             self.rejects += 1
             raise RelabelError("Missing pre_obs required for relabel")
         try:
-            if self._event_aware is not None:
+            if self._modular_call is not None or self._event_aware is not None:
                 if events is None:
                     raise RelabelError("event_aware_v1 relabel requires canonical events")
                 canon = events_from_archive_row(
@@ -352,8 +427,12 @@ class RelabelCache:
                     truncated=bool(events["truncated"]),
                     minimum_clearance=float(events["minimum_clearance"]),
                 )
-                raw = self._event_aware(pre_obs, action, next_obs, canon)
-                value = np.float32(_scalar_reward(raw))
+                if self._modular_call is not None:
+                    total, _comps = self._modular_call(pre_obs, action, next_obs, canon)
+                    value = np.float32(_scalar_reward(total))
+                else:
+                    raw = self._event_aware(pre_obs, action, next_obs, canon)
+                    value = np.float32(_scalar_reward(raw))
             else:
                 raw = self._evaluate(pre_obs, action, next_obs)
                 value = np.float32(_scalar_reward(raw))
@@ -376,7 +455,7 @@ class RelabelCache:
                 out[i] = cached
                 continue
             events = None
-            if self._event_aware is not None:
+            if self._event_aware is not None or self._modular_call is not None:
                 events = bank.canonical_events(int(idx))
             out[i] = self.label(
                 transition_id=tid,

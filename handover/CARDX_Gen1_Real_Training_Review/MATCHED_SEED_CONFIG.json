@@ -1,0 +1,11 @@
+{
+  "network_seed": 1100001,
+  "learner_seed": 1100101,
+  "train_env_seed": 1100201,
+  "validation_seed": 8200001,
+  "verification_seed": 8300001,
+  "development_start_case": 0,
+  "verification_start_case": 10000,
+  "independent_replicates": false,
+  "note": "Matched seeds across candidates; distinct learners/buffers/run dirs still required"
+}

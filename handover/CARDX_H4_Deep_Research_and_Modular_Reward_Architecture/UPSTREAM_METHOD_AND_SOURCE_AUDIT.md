@@ -1,0 +1,25 @@
+# Source audit — 2026-12-15
+
+## Evidence levels
+Public primary paper review + targeted source inspection at pinned commits where retrieved. Project inventory extracted from the uploaded H3 design package (`02_UPSTREAM_REPOSITORY_INVENTORY.csv`); it records local paths and licenses, not proof of their current local contents. No source was copied into the production tree. No complete upstream execution or license compliance audit claimed.
+
+| Method | Verified source and mechanism | Decision |
+|---|---|---|
+| MLREF, Liu et al., 2026, preprint | https://arxiv.org/abs/2608.18827 §§1–3, Appendix A: persistent named module pool, linear combination, reflection, LLM and correlation credit, merge/rollback. No verified repository in inventory or paper search. | Adopt immutable component reuse and provenance; do not adopt unvalidated credit score, LLM critic, or evolutionary pool update now. Paper results on manipulation/locomotion are not CARDX evidence. |
+| SD-KRE, Cao et al., 2026 | https://www.techscience.com/cmc/v89n1/68464/html ; DOI 10.32604/cmc.2026.086261. Structured reward units, correlation/stability/trend scores, knowledge repository. Official GitHub from publisher. | Adopt unit decomposition and evidence records; no score-based pruning. |
+| URDP, Yang et al., TMLR 2025 | https://arxiv.org/abs/2507.02256 §§4.1–4.2; LLM semantic/frequency screening and uncertainty-aware BO for intensities. | Adopt explicit structure/parameter separation only. Do not equate generation agreement with correct reward; no nested BO. |
+| R*, Li et al., ICML 2025 | https://proceedings.mlr.press/v267/li25v.html ; structure evolution and preference-based parameter alignment. No verified official repository. | Adopt separate component definitions and weights; defer trajectory preference critic/evolution. |
+| Text2Reward, Xie et al., ICLR 2024 | https://arxiv.org/abs/2309.11489 ; https://text-to-reward.github.io/ ; free-form dense reward code and human feedback. | Preserve expressiveness through protected numeric fallback. No claim unrestricted Python in CARDX. |
+| Eureka, Ma et al., ICLR 2024 | https://arxiv.org/abs/2310.12931 ; generated code plus task/component feedback and execution repair. | Adopt compact genuine feedback, not unconstrained whole-program rewrite. |
+| CARD, Sun et al., 2025 | https://arxiv.org/abs/2410.14660 ; dynamic feedback iterative reward code design. | Vanilla comparator and H5 inspiration; not thesis base paper. |
+| PBRS, Ng/Harada/Russell, ICML 1999 | https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf ; reviewed page 3 screenshot and policy invariance result. | Separate control only, no safety/learning speed theorem. |
+| EPIC, Gleave et al., ICLR 2021 | https://arxiv.org/abs/2006.13900 ; invariant distance under stated assumptions. | Diagnostic only; no Gate-1. |
+| STARC, Skalse et al., ICLR 2024 | https://arxiv.org/abs/2309.15257 ; standardized reward distances. | Diagnostic only; no finite-budget SAC equivalence claim. |
+
+## Targeted pinned upstream code actually retrieved
+- [SD-KRE sd-kre/sd_kre.py](https://github.com/Candacexx/SD-KRE/blob/8179ceb6b44412b2e966ad3cef5e5d6bb8522367/sd-kre/sd_kre.py#L730-L831), commit `8179ceb6b44412b2e966ad3cef5e5d6bb8522367`, blob `96bf9d3ebc2150af5f50f87f18017a1dcb83bc57`. Main selects observed best sample, then optional tensorboard component analysis; writes importance, snippet and timestamp to component database and can return scores to feedback. This path is not a causal component ablation. License inventory reports MIT root and nested notices; verify actual covered files before copying.
+- [URDP URDP/URDP.py](https://github.com/Yy12136/URDP/blob/d967e727d4e4ed4cf423a5347810072957b1c9b7/URDP/URDP.py#L218-L355), commit `d967e727d4e4ed4cf423a5347810072957b1c9b7`, blob `feee046240780cfae4fbae8e08a6bd5e1a81a271`. Extracts components and weights, computes frequencies/usefulness, groups similar samples, keeps one group representative and ungrouped samples; observed n_optimization_rounds=10. Full effective configuration not audited. Inventory MIT, separate simulator notices.
+- [Eureka eureka/eureka.py](https://github.com/eureka-research/Eureka/blob/9eee42808b52d8abc14845d1547bfde886403ccc/eureka/eureka.py#L235-L300), commit `9eee42808b52d8abc14845d1547bfde886403ccc`, blob `4f99092e073a0bfe3fb42d28d46dd65ad0c84472`. Subsamples task and component logs, records max/mean/min, selects best task success, uses execution errors for feedback. Inventory MIT and nested notices.
+
+## Other inventory entries (not directly source-executed)
+Text2Reward `e7f57efcf76b22bbfb7c3eb9d67d98ff2765a926` (root license unverified); CARD `6e1df1c6046229501ba2be55c28526760a842e89` (root license unverified); EPIC `7b99ec9b415d805bd77041f2f7807d112dec9802` (Apache-2.0 in inventory). MLREF/R*/STARC/PBRS have no verified local clone in inventory. These are paper-level or inventory evidence, not verified line-level audits. Use independent implementation; no vendoring upstream code. Remaining license verification required only if copying actual code, which is not proposed.

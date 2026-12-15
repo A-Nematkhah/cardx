@@ -1,0 +1,282 @@
+diff --git a/research/agent_context/CURRENT_STATE.md b/research/agent_context/CURRENT_STATE.md
+index 7d42264..3afb4c6 100644
+--- a/research/agent_context/CURRENT_STATE.md
++++ b/research/agent_context/CURRENT_STATE.md
+@@ -2,7 +2,9 @@
+ 
+ Subordinate to PROJECT_STATE.json / NEXT_ACTION.md.
+ 
+-- Boundary: WAIT_AT_H2_INDEPENDENT_VALIDATION_LAUNCH_AUTHORIZATION
+-- Package: handover/CARDX_H2_Independent_Validation_Launch_Preflight.zip
+-- IV adapters PASS; offline 40/40; no training in this preflight
+-- H2_SCIENTIFIC_STATUS: RESEARCH_CANDIDATE_NOT_QUALIFIED
++- Boundary: WAIT_AT_H4_LIVE_ENGINEERING_QUALIFICATION_AUTHORIZATION
++- Package: handover/CARDX_H4_Live_Integration_Preflight.zip
++- Mode A donor digest verified; matched-v1 prior scan labeled separate
++- Mode A modular parity: 300k rows, 0 float32 mismatches
++- Live 3-arm smoke proposed only — not executed
++- H3-v0.2 frozen; component cache OFF
+diff --git a/research/master_plan/NEXT_ACTION.md b/research/master_plan/NEXT_ACTION.md
+index 2a4d313..f72ee6c 100644
+--- a/research/master_plan/NEXT_ACTION.md
++++ b/research/master_plan/NEXT_ACTION.md
+@@ -2,12 +2,13 @@
+ 
+ <div dir="rtl" lang="fa">
+ 
+-**مرز:** <code dir="ltr">WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP</code>
++**مرز:** <code dir="ltr">WAIT_AT_H4_LIVE_ENGINEERING_QUALIFICATION_AUTHORIZATION</code>
+ 
+-اپراتور درخواست توقف امن داد. اجرا بعد از تکمیل سگمنت <code dir="ltr">150000:IV_A</code> متوقف شد.
++پیش‌پرواز یکپارچه‌سازی زنده H4 آمادهٔ بازبینی است — <b>بدون اجرای live</b>.
+ 
+-- تکمیل‌شده: ۹ / ۲۴ سگمنت (همه تا ۱۰۰k؛ به‌علاوه IV_A تا ۱۵۰k)
+-- ادامه: <code dir="ltr">python scripts/run_h2_independent_validation.py --execute --continue</code>
+-- authorization مهرشده بازنویسی نشده است
++- بسته: <code dir="ltr">handover/CARDX_H4_Live_Integration_Preflight.zip</code>
++- Donor Mode A تأیید شد (`9415567…`); اسکن matched-v1 به‌عنوان شواهد جداگانه حفظ شد
++- پاریتی Mode A: ۳۰۰k ردیف، صفر mismatch
++- آزمایش ۳ بازویی فقط پیشنهاد شده؛ نیاز به مهر مجوز صریح پژوهشگر
+ 
+ </div>
+diff --git a/research/master_plan/PROJECT_STATE.json b/research/master_plan/PROJECT_STATE.json
+index 1725e00..db00d15 100644
+--- a/research/master_plan/PROJECT_STATE.json
++++ b/research/master_plan/PROJECT_STATE.json
+@@ -1,11 +1,11 @@
+ {
+   "schema_version": 1,
+   "project": "CARD-X",
+-  "updated_at": "2026-12-14T14:56:40.952557+03:30",
++  "updated_at": "2026-12-15T09:52:15.773224+03:30",
+   "phase": 3,
+-  "phase_status": "WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP",
++  "phase_status": "WAIT_AT_H4_LIVE_ENGINEERING_QUALIFICATION_AUTHORIZATION",
+   "branch": "feature/vanilla-reward-discovery",
+-  "source_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
++  "source_commit": "710db5c24af91a1a5ce03e34a371839b2c543f80",
+   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
+   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
+   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
+@@ -83,8 +83,8 @@
+     "H2_50K_SCREENING_RELIABILITY": "NOT_VERIFIED",
+     "H2_ENGINEERING_SMOKE_READINESS": "LIVE_SMOKE_COMPLETE",
+     "H2_LIVE_EXECUTION_READINESS": "MODE_A_SMOKE_GO",
+-    "H2_SCIENTIFIC_STATUS": "RESEARCH_CANDIDATE_NOT_QUALIFIED",
+-    "H1_H2_INTEGRATED_SAVINGS": "NOT_VERIFIED",
++    "H2_SCIENTIFIC_STATUS": "RESEARCH_CANDIDATE_PROMISING_NOT_QUALIFIED",
++    "H1_H2_INTEGRATED_SAVINGS": "NOT_VERIFIED_NOMINAL_ONLY",
+     "ASTRA_FIXTURE_PARITY": "PASS",
+     "H2_LIVE_ADAPTER_IMPLEMENTATION": "IMPLEMENTED_FAIL_CLOSED",
+     "H1_H2_SHARED_REPLAY_BINDING": "IMPLEMENTED_CONTRACT",
+@@ -102,18 +102,18 @@
+     "H1_H2_LIVE_SMOKE_COMPLETENESS": "PASS",
+     "SEARCH_LEVEL_ACCOUNTING_CORRECTNESS": "PASS_CORRECTED_OFFLINE",
+     "H2_SHARED_50K_CALIBRATION_EXECUTION": "COMPLETE_AWAITING_REVIEW",
+-    "H2_50K_SCREENING_EVIDENCE": "NOT_OBTAINED",
+-    "H2_100K_SCREENING_EVIDENCE": "NOT_OBTAINED",
++    "H2_50K_SCREENING_EVIDENCE": "WEAK_DESCRIPTIVE",
++    "H2_100K_SCREENING_EVIDENCE": "SUPPORTIVE_DESCRIPTIVE",
+     "H2_150K_SCREENING_EVIDENCE": "UNSUPPORTED_ON_THIS_PANEL",
+     "H2_RECOMMENDED_INITIAL_FIDELITY": "100k",
+-    "AUTHORIZATION_COMPLIANCE": "COMPLIANT_IN_PROGRESS",
++    "AUTHORIZATION_COMPLIANCE": "COMPLIANT_WITH_BOUNDED_UNCERTAINTY_ON_ELAPSED_AND_DISK_FOOTPRINT",
+     "BEHAVIORAL_EVIDENCE_VALIDITY": "VALID_WITH_ACCOUNTING_CAVEATS",
+     "RAW_EVALUATION_COMPLETENESS": "PASS",
+     "H2_50K_TOP2_EVIDENCE": "WEAK_DESCRIPTIVE_NEGATIVE_SPEARMAN",
+     "H2_100K_TOP2_EVIDENCE": "WEAK_DESCRIPTIVE_POSITIVE_SPEARMAN",
+     "H2_50K_PROTECTED_PROBE_EVIDENCE": "PROMISING_EXPLORATORY_ON_THIS_PANEL",
+     "H2_RETROSPECTIVE_SCHEDULER_PARITY": "PASS_FROZEN_POLICIES_PLUS_LABELED_ADAPTATIONS",
+-    "H2_RECOMMENDED_POLICY": "DEFERRED",
++    "H2_RECOMMENDED_POLICY": "SHARED_PPT_V1_PROMISING_RESEARCH",
+     "H2_SCIENTIFIC_CONFIRMATION": "NOT_VERIFIED",
+     "NEXT_VALIDATION_READINESS": "PROTOCOL_PREPARED_PANEL_BLOCKED_AUTH_NOT_READY",
+     "FEASIBLE_RECALL_CORRECTNESS": "PASS",
+@@ -131,17 +131,26 @@
+     "H2_RUNTIME_REWARD_ADMISSION": "PASS",
+     "AUTHORIZATION_ENFORCEMENT_INTEGRATION": "PASS",
+     "RESOURCE_PROPOSAL_COMPLETENESS": "COMPLETE",
+-    "INDEPENDENT_VALIDATION_LAUNCH_READINESS": "AUTHORIZED_AND_EXECUTING",
+-    "INDEPENDENT_VALIDATION_COMPLETENESS": "PARTIAL_OPERATOR_SAFE_STOP",
+-    "REWARD_PANEL_DIVERSITY": "PRECOMMITTED_NOT_TRAINED",
+-    "SHARED_REPLAY_INTEGRITY": "NOT_EXERCISED_THIS_CAMPAIGN",
+-    "PROTECTED_PROBE_REPLICATION": "NOT_OBTAINED",
+-    "REFERENCE_WINNER_RETENTION": "NOT_OBTAINED",
+-    "H2_EXPLORATORY_CLOSURE_READINESS": "NO_GO_PENDING_INDEPENDENT_CURVES",
+-    "H3_TRANSITION_RECOMMENDATION": "DO_NOT_IMPLEMENT",
++    "INDEPENDENT_VALIDATION_LAUNCH_READINESS": "EXECUTED_COMPLETE",
++    "INDEPENDENT_VALIDATION_COMPLETENESS": "COMPLETE",
++    "REWARD_PANEL_DIVERSITY": "STRUCTURAL_MIXED_LABEL_DIVERSITY_DOCUMENTED",
++    "SHARED_REPLAY_INTEGRITY": "PASS_MODE_A_CONTINUATION",
++    "PROTECTED_PROBE_REPLICATION": "NEUTRAL_OR_ALIGNED",
++    "REFERENCE_WINNER_RETENTION": "PASS",
++    "H2_EXPLORATORY_CLOSURE_READINESS": "READY_FOR_REVIEW",
++    "H3_TRANSITION_RECOMMENDATION": "DO_NOT_IMPLEMENT_FREEZE_H3_V02",
+     "BLOCKED_EVENT_AWARE_ADAPTER_REQUIRED": "CLEARED",
+     "INDEPENDENT_VALIDATION_INTERRUPTION": "RAM_FLOOR_STOP_THEN_RESUME",
+-    "INDEPENDENT_VALIDATION_PROGRESS": "9_of_24_segments"
++    "INDEPENDENT_VALIDATION_PROGRESS": "9_of_24_segments",
++    "H3_V02_STATUS": "FROZEN_NOT_ACTIVE",
++    "FEASIBLE_SET_RECALL_CORRECTNESS": "PASS_COMPUTED_FROM_AT_H_RETENTION",
++    "H2_THIN_450K_STATUS": "CONSERVATIVE_OFFLINE_BASELINE_NOT_PRODUCTION_QUALIFIED",
++    "H4_STATUS": "OFFLINE_ACCEPTED_LIVE_PREFLIGHT_AWAITING_AUTH",
++    "H4_COMPONENT_CACHE": "OFF",
++    "H4_LIVE_LAUNCH": "FORBIDDEN_PENDING_AUTHORIZATION",
++    "PROTECTED_PROBE_VALUE": "PROMISING_ALIGNED_ON_THIS_PANEL",
++    "UNSAFE_DATA_RECONCILIATION": "EXPORT_DEFECT_CORRECTED_VERIFIABLE",
++    "H4_MODE_A_DONOR_PARITY": "PASS_300K_FLOAT32"
+   },
+   "current_approved_budget": {
+     "phase_0": "closed",
+@@ -562,10 +571,11 @@
+     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
+     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
+   ],
+-  "next_action": "WAIT_AT_H2_INDEPENDENT_VALIDATION_OPERATOR_SAFE_STOP",
+-  "report": "handover/CARDX_H2_Independent_Validation_Launch_Preflight.zip",
++  "next_action": "WAIT_AT_H4_LIVE_ENGINEERING_QUALIFICATION_AUTHORIZATION",
++  "report": "handover/CARDX_H4_Live_Integration_Preflight/EXECUTIVE_SUMMARY.md",
+   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
+-  "review_zip": "handover/CARDX_H2_Independent_Validation_Scientific_Review.zip",
++  "review_zip": "handover/CARDX_H4_Live_Integration_Preflight.zip",
++  "h2_final_closure_zip": "handover/CARDX_H2_Final_Scientific_Closure.zip",
+   "phase_0_acceptance_record": {
+     "status": "ACCEPTED",
+     "acceptance": {
+diff --git a/src/cardx/experience/relabel.py b/src/cardx/experience/relabel.py
+index d278a68..1baebff 100644
+--- a/src/cardx/experience/relabel.py
++++ b/src/cardx/experience/relabel.py
+@@ -38,9 +38,24 @@ class RewardSpec:
+     required_fields: tuple[str, ...] = ("pre_obs", "action", "next_obs")
+     notes: str = ""
+     reward_abi: str = "numeric_flat_v1"
++    # H4 modular binding (optional). Legacy hashes unchanged when these are None.
++    modular_spec_sha256: str | None = None
++    modular_artifact: str | None = None
++    modular_json: str | None = None
+ 
+     @property
+     def source_sha256(self) -> str:
++        if self.modular_spec_sha256 is not None:
++            from cardx.h4.composer import modular_reward_identity
++            from cardx.h4.contracts import parse_modular_spec
++
++            if not self.modular_json:
++                raise RelabelError("modular RewardSpec missing modular_json")
++            spec = parse_modular_spec(
++                self.modular_json,
++                allow_archive_only=("legacy_absolute_alignment@1" in self.modular_json),
++            )
++            return modular_reward_identity(spec, reward_id=self.reward_id)["composer_sha256"]
+         if self.reward_abi == REWARD_ABI:
+             return event_aware_reward_identity(self.reward_id)["composer_sha256"]
+         return sha256(self.source.encode("utf-8")).hexdigest()
+@@ -50,6 +65,12 @@ class RewardSpec:
+             raise RelabelError(
+                 f"Reward {self.reward_id!r} is not relabelable from isolated flat transitions"
+             )
++        if self.modular_spec_sha256 is not None:
++            if self.reward_abi != REWARD_ABI:
++                raise RelabelError("modular rewards require event_aware_v1 ABI")
++            if not self.modular_json:
++                raise RelabelError("modular RewardSpec missing modular_json")
++            return
+         if self.reward_abi == REWARD_ABI:
+             from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
+ 
+@@ -60,6 +81,47 @@ class RewardSpec:
+             raise RelabelError(f"Reward {self.reward_id!r} lacks compute_dense_reward")
+ 
+ 
++def h4_modular_reward_spec(
++    modular_json: str,
++    *,
++    reward_id: str | None = None,
++    artifact: str | None = None,
++    allow_archive_only: bool = False,
++    notes: str = "H4 modular offline; live launch forbidden until authorized",
++) -> RewardSpec:
++    """Bind an immutable ModularRewardSpec into existing RewardSpec / RelabelCache path."""
++    from cardx.h4.composer import modular_reward_identity
++    from cardx.h4.contracts import parse_modular_spec
++
++    mspec = parse_modular_spec(modular_json, allow_archive_only=allow_archive_only)
++    identity = modular_reward_identity(mspec, reward_id=reward_id)
++    rid = reward_id or identity["reward_id"]
++    canonical = mspec.canonical_bytes().decode("utf-8")
++    return RewardSpec(
++        reward_id=rid,
++        source=f"# H4_MODULAR_V1 — {mspec.content_digest()}\n",
++        family="h4_modular_v1",
++        relabelable=True,
++        required_fields=(
++            "pre_obs",
++            "action",
++            "next_obs",
++            "success",
++            "sim_collision",
++            "geometric_overlap",
++            "timeout",
++            "terminated",
++            "truncated",
++            "minimum_clearance",
++        ),
++        notes=notes,
++        reward_abi=REWARD_ABI,
++        modular_spec_sha256=mspec.content_digest(),
++        modular_artifact=artifact,
++        modular_json=canonical,
++    )
++
++
+ def native_reference_spec() -> RewardSpec:
+     """Frozen marker: Native stateful potential cannot be forced into flat relabel."""
+     return RewardSpec(
+@@ -251,8 +313,21 @@ class RelabelCache:
+         self.spec = spec
+         self._digest = spec.source_sha256
+         self._event_aware: EventAwareReward | None = None
++        self._modular_call = None
+         self._evaluate = None
+-        if spec.reward_abi == REWARD_ABI:
++        if spec.modular_spec_sha256 is not None:
++            from cardx.h4.composer import make_modular_callable
++            from cardx.h4.contracts import parse_modular_spec
++
++            # Offline-only binding. Live/training authorization must call reject_live_launch().
++            mspec = parse_modular_spec(
++                spec.modular_json or "",
++                allow_archive_only=("legacy_absolute_alignment@1" in (spec.modular_json or "")),
++            )
++            if mspec.content_digest() != spec.modular_spec_sha256:
++                raise RelabelError("modular_spec_sha256 mismatch vs modular_json")
++            self._modular_call = make_modular_callable(mspec)
++        elif spec.reward_abi == REWARD_ABI:
+             self._event_aware = make_event_aware_reward(spec.reward_id)
+         else:
+             self._evaluate = compile_numeric_reward(spec.source)
+@@ -340,7 +415,7 @@ class RelabelCache:
+             self.rejects += 1
+             raise RelabelError("Missing pre_obs required for relabel")
+         try:
+-            if self._event_aware is not None:
++            if self._modular_call is not None or self._event_aware is not None:
+                 if events is None:
+                     raise RelabelError("event_aware_v1 relabel requires canonical events")
+                 canon = events_from_archive_row(
+@@ -352,8 +427,12 @@ class RelabelCache:
+                     truncated=bool(events["truncated"]),
+                     minimum_clearance=float(events["minimum_clearance"]),
+                 )
+-                raw = self._event_aware(pre_obs, action, next_obs, canon)
+-                value = np.float32(_scalar_reward(raw))
++                if self._modular_call is not None:
++                    total, _comps = self._modular_call(pre_obs, action, next_obs, canon)
++                    value = np.float32(_scalar_reward(total))
++                else:
++                    raw = self._event_aware(pre_obs, action, next_obs, canon)
++                    value = np.float32(_scalar_reward(raw))
+             else:
+                 raw = self._evaluate(pre_obs, action, next_obs)
+                 value = np.float32(_scalar_reward(raw))

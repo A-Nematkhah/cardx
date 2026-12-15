@@ -1,0 +1,17 @@
+{
+  "episode_max_steps": 200,
+  "altered_auth_rejected": true,
+  "h4_admission_complete": true,
+  "duplicate_slot_not_fully_admitted": true,
+  "overwrite_sealed_rejected": true,
+  "future_observation_blocked": true,
+  "missing_budget_blocks_dispatch": true,
+  "verified_or_failed_status": "VERIFIED",
+  "no_policy_publish": true,
+  "train_ops_recorded": true,
+  "eval_ops_recorded": true,
+  "gen2_without_allocation_blocked": true,
+  "engineering_fixture_not_operational": true,
+  "mismatched_verification_rejected": true,
+  "all_mandatory_offline_gates": true
+}

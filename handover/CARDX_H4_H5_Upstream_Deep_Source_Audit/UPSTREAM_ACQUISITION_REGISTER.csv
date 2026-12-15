@@ -1,0 +1,15 @@
+artifact_id,paper_or_method,official_url,local_path,commit_sha,action,bytes_approx,license,notes
+A1,Diagnostic-Driven Refinement,https://arxiv.org/abs/2605.28918,,,PAPER_ONLY_NO_CLONE,0,CC-BY-4.0 paper,No verified public executable repo; supplementary claimed but URL not found
+A2,MLREF,https://arxiv.org/abs/2608.18827,,,PAPER_ONLY_NO_CLONE,0,unknown,Author page has no code link; daanpanis/MLRef empty unrelated
+A3,R*,https://proceedings.mlr.press/v267/li25v.html,,,PAPER_ONLY_NO_CLONE,0,unknown,Author Awesome list: Code Not found; do not substitute LaRes
+A4,RDA project artifacts,https://github.com/nitinkamra1992/reward-design-agent.git,D:\Thesis\Implementation\cardx_upstream\RDA-reward-design-agent,0b5c2ed3fed47084ae16b8bbbad23ffab0824301,SHALLOW_SPARSE_CLONE,114525,MIT,Website + rewards/rda/*.txt only; no framework; videos omitted
+B1,CARD,https://github.com/ShengjieSun419/CARD.git,D:\Thesis\Implementation\cardx_upstream\CARD,6e1df1c6046229501ba2be55c28526760a842e89,REUSE_PINNED,0,root UNKNOWN,Verified HEAD==recorded; sparse; REFERENCE_ONLY redistribute
+B2,Eureka,https://github.com/eureka-research/Eureka.git,D:\Thesis\Implementation\cardx_upstream\Eureka,9eee42808b52d8abc14845d1547bfde886403ccc,REUSE_PINNED,0,MIT,Verified; prompts extracted via git show into SOURCE_BUNDLE
+B3,SD-KRE,https://github.com/Candacexx/SD-KRE.git,D:\Thesis\Implementation\cardx_upstream\SD-KRE,8179ceb6b44412b2e966ad3cef5e5d6bb8522367,REUSE_PINNED,0,MIT,Verified
+B4,URDP,https://github.com/Yy12136/URDP.git,D:\Thesis\Implementation\cardx_upstream\URDP,d967e727d4e4ed4cf423a5347810072957b1c9b7,REUSE_PINNED,0,MIT,Verified
+B5,Text2Reward,https://github.com/xlang-ai/text2reward.git,D:\Thesis\Implementation\cardx_upstream\Text2Reward,e7f57efcf76b22bbfb7c3eb9d67d98ff2765a926,REUSE_PINNED,0,root UNKNOWN,Verified
+B6,RF-Agent,https://github.com/deng-ai-lab/RF-Agent.git,D:\Thesis\Implementation\cardx_upstream\RF-Agent,7e99ca92d95d30eb0c639f240b5bbee0f9fc5c5d,REUSE_PINNED,0,root UNKNOWN,Verified
+B7,LaRes,https://github.com/yeshenpy/LaRes.git,D:\Thesis\Implementation\cardx_upstream\LaRes,ba7f452b7bec472854a35329394042778a71d37f,REUSE_PINNED,0,MIT,Verified; NOT R*
+B8,BPref/PEBBLE,https://github.com/rll-research/BPref.git,D:\Thesis\Implementation\cardx_upstream\BPref,f3ece2ecf04b5d11b276d9bbb19b8004c29429d1,REUSE_PINNED,0,MIT,Verified
+C1,ORSO,https://github.com/Improbable-AI/orso.git,D:\Thesis\Implementation\cardx_upstream\ORSO,2be5e520f4dc4159b2061e94dd98f4580858720f,REUSE_EXISTING,0,MIT,Budgeted online reward selection; additional method
+C2,BIRD IRD benchmark (unofficial),https://github.com/safety-research/bird.git,D:\Thesis\Implementation\cardx_upstream\BIRD-iterative-reward-design,a24ef8257bb0b86726154b55da66ef1732589769,SHALLOW_SPARSE_CLONE,3335406,MIT,Configs for Eureka/RDA/ERA matched protocol; NOT official RDA/R*

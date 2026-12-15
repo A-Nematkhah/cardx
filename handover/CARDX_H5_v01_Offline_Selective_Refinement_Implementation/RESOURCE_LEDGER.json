@@ -1,0 +1,16 @@
+{
+  "active_computation_seconds": 25.38835939997807,
+  "additional_rss_gib_cap": 1,
+  "cap_active_computation_seconds": 600,
+  "evaluation_rollouts": 0,
+  "gradient_updates": 0,
+  "h3_unfrozen": false,
+  "h4_live_mutated": false,
+  "local_llm": 0,
+  "new_disk_mib_cap": 500,
+  "new_donor": 0,
+  "paid_usd": 0,
+  "provider_calls": 0,
+  "sac_training": 0,
+  "simulator_interactions": 0
+}

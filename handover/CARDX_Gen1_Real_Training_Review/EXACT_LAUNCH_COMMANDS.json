@@ -1,0 +1,5 @@
+{
+  "execute": "python -m cardx.integrated.scientific_pilot --execute --authorization D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\EXECUTION_AUTHORIZATION.json --run-root D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1 --evidence D:\\Thesis\\Implementation\\cardx\\handover\\CARDX_Gen1_Real_Training_Review",
+  "authorization_sha256": "45a41661c41bf2e960b38f95050dd2bd36bf61fc3e7a57d72cae966fa56ef0fa",
+  "training_authorized": true
+}

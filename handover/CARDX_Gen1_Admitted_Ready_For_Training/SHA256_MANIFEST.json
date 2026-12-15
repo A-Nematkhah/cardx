@@ -1,0 +1,233 @@
+{
+  "boundary": "WAIT_AT_CARDX_GEN1_TRAINING_AUTHORIZATION",
+  "files": [
+    {
+      "path": "_offline_scientific_gates/abs/campaign_resource_ledger.json",
+      "sha256": "9b5c932af7a173777c24a169dee963496d648599e7b25b4c7a213ec56432053e"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_0.reward.json",
+      "sha256": "6f62eeb38c07a2ee6229fa9f30f12641b759f9748b204da6d82ed26051e653eb"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_0.reward.json.complete",
+      "sha256": "72b9ca782b4620a3f988ec816c178accd02687f8182f59f28402ef0cba453f88"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_0.reward.json.identity.json",
+      "sha256": "e99cf7498b881e869258de149663e7aa192cb9c14c3d4ca03278a872974dddd3"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_1.reward.json",
+      "sha256": "b15c3f477d3d5d14b3b3f5535e5a3f31ee00680f6b79ff8de8436404f333157d"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_1.reward.json.complete",
+      "sha256": "4628040bfe1b1a3e4bc72aab7e6b1307a3876aaef2eede38cab997125e167ee8"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_1.reward.json.identity.json",
+      "sha256": "cd998adf53867676cbffa4c7c8d3e39ef0b87b7f69dec3ec93ee805afd663395"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_2.reward.json",
+      "sha256": "82ea2e764555fcc7f6a485b2152e2a15db8109dc9fc415d6edb155fb01666c66"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_2.reward.json.complete",
+      "sha256": "37efdc93aa0686e7d6ca071f5b0d328b5e81f4d2a31f3c17b93221217ecefea9"
+    },
+    {
+      "path": "_offline_scientific_gates/admit_root/artifacts/gen1/slot_2.reward.json.identity.json",
+      "sha256": "895f886d09b97782db77f6b4bed1433d2deca47be45ff300fee9196f170cc3fc"
+    },
+    {
+      "path": "_offline_scientific_gates/fail/campaign_resource_ledger.json",
+      "sha256": "aef8a8cfbe51dad4b47a1379945fddfa3a2747e87610dcbbe8598d41b352e8d9"
+    },
+    {
+      "path": "_offline_scientific_gates/fail/candidates/gen1_slot_0/checkpoint_link.json",
+      "sha256": "22b02429a3a6e0b5c3a21639b50ba113ebe6c8c4d80b29fb967e9bc034cc336c"
+    },
+    {
+      "path": "_offline_scientific_gates/fail/candidates/gen1_slot_0/checkpoints/step-300000/checkpoint.json",
+      "sha256": "7bf0095223a3353aef76b17baba46ed6afe2a1bedbc8a6a37585d51249b50f08"
+    },
+    {
+      "path": "_offline_scientific_gates/ok/campaign_resource_ledger.json",
+      "sha256": "7d29bb5ca7d831d8b1af31776e1568b4a24b24cb31549e8ff18ae93b3dfd630e"
+    },
+    {
+      "path": "_offline_scientific_gates/ok/candidates/gen1_slot_0/checkpoint_link.json",
+      "sha256": "22b02429a3a6e0b5c3a21639b50ba113ebe6c8c4d80b29fb967e9bc034cc336c"
+    },
+    {
+      "path": "_offline_scientific_gates/ok/candidates/gen1_slot_0/checkpoints/step-300000/checkpoint.json",
+      "sha256": "7bf0095223a3353aef76b17baba46ed6afe2a1bedbc8a6a37585d51249b50f08"
+    },
+    {
+      "path": "_offline_scientific_gates/resume/campaign_resource_ledger.json",
+      "sha256": "c634997117974cdeb2f375a8e9c5dc778daf062b0e8d424c453b1b217df3f379"
+    },
+    {
+      "path": "_offline_scientific_gates/resume/candidates/gen1_slot_0/checkpoint_link.json",
+      "sha256": "22b02429a3a6e0b5c3a21639b50ba113ebe6c8c4d80b29fb967e9bc034cc336c"
+    },
+    {
+      "path": "_offline_scientific_gates/resume/candidates/gen1_slot_0/checkpoints/step-300000/checkpoint.json",
+      "sha256": "7bf0095223a3353aef76b17baba46ed6afe2a1bedbc8a6a37585d51249b50f08"
+    },
+    {
+      "path": "_offline_scientific_gates/resume/candidates/gen1_slot_0/checkpoints/step-50000/checkpoint.json",
+      "sha256": "3a25dd2b439f43a4a825a4750b0dde205b5e58beef42aca22978312f925cd2b3"
+    },
+    {
+      "path": "_offline_scientific_gates/resume/candidates/gen1_slot_0/h2_binding.json",
+      "sha256": "b95e0d7b247d84017b855fb40e532f52cf5d7a2b361e26a5b29410a69580e4ba"
+    },
+    {
+      "path": "BOUNDARY.txt",
+      "sha256": "ee3047185958f4f1df2e8370f53725adc8b4546fa744c721ba066f878aa8c335"
+    },
+    {
+      "path": "CARDX_Gen1_ChatGPT_Provenance.json",
+      "sha256": "8e8fb3d7b1fa773adccacebcfcac9b65cecc52618ce592e24e2463c25d3f74f3"
+    },
+    {
+      "path": "CARDX_Gen1_ChatGPT_Response.json",
+      "sha256": "88dad305e3e3363fcfaaa46c99a94a7a4f2c39c6eb86e402aedc8562cf8d51ee"
+    },
+    {
+      "path": "DEVELOPMENT_SCENARIO_REGISTRY.json",
+      "sha256": "032fb9691184c1dcfa4843d0243492f4a1035aa5bbf3412da1ff0072b63a0811"
+    },
+    {
+      "path": "EXACT_LAUNCH_COMMANDS.json",
+      "sha256": "330709aaeaac182ea4906781fddc6fa31ab94d0f29c82c2a76ee02b9c794a0cd"
+    },
+    {
+      "path": "FOCUSED_REGRESSION.txt",
+      "sha256": "08d4136fea268d9d40a63149f6c70ecfca518c74d885d649aef27a77b76ca6a7"
+    },
+    {
+      "path": "GEN1_ADMISSION_RECEIPT.json",
+      "sha256": "ad57cf497a540b006ac6e3662f56051dde467579278c5a63f1f9079a8563e181"
+    },
+    {
+      "path": "HISTORICAL_DUPLICATE_CHECK.json",
+      "sha256": "9d14dfe243367f6b4484accb9a3404f654af3c5b1f786c870af61249c98af84b"
+    },
+    {
+      "path": "MATCHED_SEED_CONFIG.json",
+      "sha256": "4b4de5170026b1905debee35fe864f79e6e95e6587de934a8f7a0e62ea99e667"
+    },
+    {
+      "path": "OFFLINE_SCIENTIFIC_GATES.json",
+      "sha256": "0de4f3475690ea0d272df0e4dff0786415614cc64da2d3820416bf7793dd6377"
+    },
+    {
+      "path": "PROPOSED_EXECUTION_AUTHORIZATION.json",
+      "sha256": "81163015741d7df0bddea38bdc47c43383ccd6a9c2964f1cfad5213a7e307e68"
+    },
+    {
+      "path": "REGRESSION_RECEIPT.json",
+      "sha256": "6d8647b5b8edb6a0bf8e9146b38b958602de0b1efe29449b5aea41e7248f6150"
+    },
+    {
+      "path": "reproducible_source/scripts/_integrated_live_eval_worker.py",
+      "sha256": "565b99a8c965bb27ba9ff767775830b2906de6ae28d02fdf0afdff60c4797eb8"
+    },
+    {
+      "path": "reproducible_source/scripts/_integrated_live_segment_worker.py",
+      "sha256": "134dc7fd29218432b248ca66256e0f3c119878f4d1590c92259aaaa45a0af04c"
+    },
+    {
+      "path": "reproducible_source/scripts/build_gen1_admitted_ready_package.py",
+      "sha256": "74ac3fe58da6719a097aa4ee446dc2b3a1a22d87905fb0e4a09bb0223ad24cee"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/campaign_ledger.py",
+      "sha256": "d83e724dc81577e3739dcf0061bd9c870c70e1ff2895af76e2f5acf6ddc89bde"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/external_llm_interface.py",
+      "sha256": "6bc3cc81b1c7a1924cfbd05d7f7b419569e5140c826dd129852ad9a23cb5fcf3"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/live_driver.py",
+      "sha256": "fe05a367805dbe9f27a24b6b7d6ed1eb92f1870dbbd065fc3885f99f7dc8b08b"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/live_smoke.py",
+      "sha256": "aac1f768eb32899fd8167978c004335d8458d8248ab83345bcdb126e5d8c72b2"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/scientific_pilot.py",
+      "sha256": "8536bd36787d0e09c5d94e5f042e9c0016a4ca0a645e27c08bb57fbd24d13ea4"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/verification.py",
+      "sha256": "58ca061fbeaf0ce2aea9b0df6ff2c4b1ccc8b3bbe5f7ef5e4ff1388be03fa49e"
+    },
+    {
+      "path": "reproducible_source/tests/test_integrated_integrity_corrections.py",
+      "sha256": "118be2db400ae5d9289c619f630575929f3c02e6de2fabd03e1e72a9e94e1d74"
+    },
+    {
+      "path": "reproducible_source/tests/test_scientific_pilot_gates.py",
+      "sha256": "5376fac151345508f719d57d555991b8187890000dd149cb145d9738d6d284fe"
+    },
+    {
+      "path": "RESEARCHER_MANUAL_CHAT_ATTESTATION.json",
+      "sha256": "576c08cdfb6039c522152a3028c5974ae7ded0325f550ae46ce5831db1645116"
+    },
+    {
+      "path": "SCIENTIFIC_LIMITATIONS.md",
+      "sha256": "b470ddad0a53c95da30053a0560f948982626b8fe7320c2a7dac458a7ee36905"
+    },
+    {
+      "path": "sealed_artifacts/slot_0.reward.json",
+      "sha256": "6f62eeb38c07a2ee6229fa9f30f12641b759f9748b204da6d82ed26051e653eb"
+    },
+    {
+      "path": "sealed_artifacts/slot_0.reward.json.complete",
+      "sha256": "72b9ca782b4620a3f988ec816c178accd02687f8182f59f28402ef0cba453f88"
+    },
+    {
+      "path": "sealed_artifacts/slot_0.reward.json.identity.json",
+      "sha256": "255281e8c7e7afea35100e068073b77cbfd7908e195f3ca2e2b0f8117a5bce52"
+    },
+    {
+      "path": "sealed_artifacts/slot_1.reward.json",
+      "sha256": "b15c3f477d3d5d14b3b3f5535e5a3f31ee00680f6b79ff8de8436404f333157d"
+    },
+    {
+      "path": "sealed_artifacts/slot_1.reward.json.complete",
+      "sha256": "4628040bfe1b1a3e4bc72aab7e6b1307a3876aaef2eede38cab997125e167ee8"
+    },
+    {
+      "path": "sealed_artifacts/slot_1.reward.json.identity.json",
+      "sha256": "8e5366b751792a30ceff28294a42ca54068591687d221ad87a5f5e98fbb4a086"
+    },
+    {
+      "path": "sealed_artifacts/slot_2.reward.json",
+      "sha256": "82ea2e764555fcc7f6a485b2152e2a15db8109dc9fc415d6edb155fb01666c66"
+    },
+    {
+      "path": "sealed_artifacts/slot_2.reward.json.complete",
+      "sha256": "37efdc93aa0686e7d6ca071f5b0d328b5e81f4d2a31f3c17b93221217ecefea9"
+    },
+    {
+      "path": "sealed_artifacts/slot_2.reward.json.identity.json",
+      "sha256": "e6502086b925f029c6331b2b9d2540ef5bf2cb6fa2fa209a45346dfa3489e030"
+    },
+    {
+      "path": "SLOT_IDENTITIES.json",
+      "sha256": "8bb60595c9befe307a9f59b732fbd9bf36fc57a8493ca2f5562ac9f61e888181"
+    },
+    {
+      "path": "VERIFICATION_SCENARIO_REGISTRY.json",
+      "sha256": "7b87eb5a982001b9b06bb25e8da16ad32621255d70a99be7a5a9106c75bd94bc"
+    }
+  ]
+}

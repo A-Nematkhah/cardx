@@ -1,0 +1,106 @@
+{
+  "scope": "Independent formula probe only. No actual CARDX runtime or donor execution. Legacy E source multiplies before division; modular feature-first implementation applies weight after division. Float64 differences are real in the prototype comparison, but do not establish production mismatch.",
+  "comparisons": [
+    {
+      "reward": "A",
+      "rows": 20000,
+      "float64_exact_equal_count": 19881,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 3.552713678800501e-15,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "B",
+      "rows": 20000,
+      "float64_exact_equal_count": 19881,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 3.552713678800501e-15,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "C",
+      "rows": 20000,
+      "float64_exact_equal_count": 19881,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 3.552713678800501e-15,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "E",
+      "rows": 20000,
+      "float64_exact_equal_count": 18584,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 3.608224830031759e-15,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "IV_A",
+      "rows": 20000,
+      "float64_exact_equal_count": 19868,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 1.7763568394002505e-15,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "IV_B",
+      "rows": 20000,
+      "float64_exact_equal_count": 19926,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 2.220446049250313e-16,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "IV_C",
+      "rows": 20000,
+      "float64_exact_equal_count": 20000,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 0.0,
+      "cache_bit_exact_float64": true
+    },
+    {
+      "reward": "IV_D",
+      "rows": 20000,
+      "float64_exact_equal_count": 19868,
+      "float32_bit_mismatches": 0,
+      "max_abs_error": 2.6645352591003757e-15,
+      "cache_bit_exact_float64": true
+    }
+  ],
+  "tests": {
+    "protected_events_all_8": true,
+    "unknown_component": true,
+    "unknown_field": true,
+    "zero_weight": true,
+    "negative_weight": true,
+    "duplicate_component": true,
+    "duplicate_json_key": true,
+    "nonfinite_json": true,
+    "legacy_only_proposal": true,
+    "bool_numeric": true,
+    "parameter_out_of_bounds": true,
+    "weight_changes_id": true,
+    "order_changes_id": true
+  },
+  "benchmark": {
+    "scope": "synthetic 300k rows; 3 related specs A/B/C; precomputed features; not laptop nor end-to-end SAC",
+    "uncached_vectorized": {
+      "median_s": 0.013228104000063468,
+      "min_s": 0.011973457000067356,
+      "max_s": 0.0171721939998406
+    },
+    "cold_component_cache": {
+      "median_s": 0.016545439000083206,
+      "min_s": 0.015603865999992195,
+      "max_s": 0.019082548000142197
+    },
+    "warm_component_cache": {
+      "median_s": 0.007450161999940974,
+      "min_s": 0.006534679999958826,
+      "max_s": 0.008659955999974045
+    },
+    "raw_cache_bytes": 9600000,
+    "unique_columns": 4
+  },
+  "rl_interactions": 0,
+  "llm_calls": 0
+}

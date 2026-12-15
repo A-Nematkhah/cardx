@@ -1,0 +1,104 @@
+{
+  "bench_source": "donor_prefix_for_cache_bench",
+  "cache_benchmark": {
+    "cold_component_build_s": 0.5398023000161629,
+    "cold_uncached_s": 0.5797406999918167,
+    "decision": {
+      "cold_uncached_s": 0.5797406999918167,
+      "default_policy": false,
+      "details": {
+        "approx_reuses_to_amortize_cold": 2827.6705316777434,
+        "cold_component_build_s": 0.5398023000161629,
+        "improvements_vs_full_kernel": [
+          0.9997784720344673,
+          0.999853951725063,
+          0.9998484543739379,
+          0.9998553927554603,
+          0.9998355568881775
+        ],
+        "note": "Warm recombine is fast, but same-spec RelabelCache already caches totals; offline H4-v0.1 does not run multi weight-only children. Keep component cache OFF.",
+        "raw_gate_reason": "gate_passed",
+        "raw_gate_would_enable": true,
+        "warm_recombine_s": 0.0001908999984152615
+      },
+      "enabled": false,
+      "median_improvement": 0.9998484543739379,
+      "reason": "no_amortized_gain_vs_existing_RelabelCache_default_OFF",
+      "warm_cached_s": 0.0001908999984152615,
+      "warm_total_relabel_s": 0.5854933999944478
+    },
+    "improvements": [
+      0.9997784720344673,
+      0.999853951725063,
+      0.9998484543739379,
+      0.9998553927554603,
+      0.9998355568881775
+    ],
+    "rows": 20000,
+    "warm_component_recombine_s": 0.0001908999984152615,
+    "warm_total_relabel_s": 0.5854933999944478
+  },
+  "component_cache_enabled": false,
+  "donor_status": "USED_EXISTING",
+  "mapping_slots": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "IV_A",
+    "IV_B",
+    "IV_C",
+    "IV_D"
+  ],
+  "parity": {
+    "donor_shards": [
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000001.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000002.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000003.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000004.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000005.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000006.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000007.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000008.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000009.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000010.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000011.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000012.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000013.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000014.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000015.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000016.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000017.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000018.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000019.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000020.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000021.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000022.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000023.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000024.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000025.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000026.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000027.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000028.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000029.npz",
+      "runs/h1/matched-v1/attempt-control/transitions/shard-00000030.npz"
+    ],
+    "float32_mismatches": 0,
+    "float64_max_abs_diff": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "E": 2.220446049250313e-16,
+      "IV_A": 0.0,
+      "IV_B": 0.0,
+      "IV_C": 0.0,
+      "IV_D": 0.0
+    },
+    "formula_evaluations": 4800000,
+    "mismatch_sample": [],
+    "parity_ok": true,
+    "rows_compared": 300000,
+    "source": "existing_transition_shards",
+    "wall_s": 124.26243889998295
+  }
+}

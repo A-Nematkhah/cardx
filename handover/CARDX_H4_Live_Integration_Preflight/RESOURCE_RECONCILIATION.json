@@ -1,0 +1,13 @@
+{
+  "new_simulator_interactions": 0,
+  "new_gradient_updates": 0,
+  "new_evaluation_rollouts": 0,
+  "new_llm_calls": 0,
+  "paid_cost_usd": 0,
+  "mode_a_parity_rows": 300000,
+  "mode_a_formula_evaluations": 4800000,
+  "prior_matched_v1_scan_preserved": true,
+  "component_cache_enabled": false,
+  "live_experiment_executed": false,
+  "remote_push": false
+}

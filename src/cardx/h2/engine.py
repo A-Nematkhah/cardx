@@ -119,14 +119,16 @@ class OfflineSearchEngine:
         prev = arm.age
         if target < prev:
             raise ValueError("train_until target below current age")
-        if target > H:
-            raise ValueError("target exceeds H")
+        horizon = int(getattr(self.state, "horizon", H) or H)
+        if target > horizon:
+            raise ValueError("target exceeds horizon")
 
         switching = self.last_worker is not None and self.last_worker != cid
         restoring = cid in self.started_learners and (arm.paused or switching)
         first_start = cid not in self.started_learners
 
         # Process one scientific block at a time (scheduler already emits block targets).
+        # For smoke milestones shorter than BLOCK, nxt collapses to the absolute target.
         t = prev
         last_ok: Optional[Observation] = None
         while t < target:
@@ -297,10 +299,11 @@ class OfflineSearchEngine:
                 self.state.selected = None
 
         self.replayer.close_for_audit()
+        horizon = int(getattr(self.state, "horizon", H) or H)
         retained_at_h = sorted(
             cid
             for cid, arm in self.state.arms.items()
-            if arm.age >= H and not arm.paused and not arm.closed
+            if arm.age >= horizon and not arm.paused and not arm.closed
         )
         return {
             "search_id": self.state.search_id,

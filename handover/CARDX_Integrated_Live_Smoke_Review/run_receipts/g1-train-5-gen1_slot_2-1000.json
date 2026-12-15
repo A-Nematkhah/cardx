@@ -1,0 +1,13 @@
+{
+  "pid": 6232,
+  "candidate_id": "gen1_slot_2",
+  "step": 1000,
+  "train_charged": 500,
+  "updates": 900,
+  "wall_seconds": 23.316434000007575,
+  "peak_rss_bytes": 2617344000,
+  "fresh_process": true,
+  "resume": true,
+  "settlement_status": "complete",
+  "attempt_id": "g1-train-5-gen1_slot_2-1000"
+}

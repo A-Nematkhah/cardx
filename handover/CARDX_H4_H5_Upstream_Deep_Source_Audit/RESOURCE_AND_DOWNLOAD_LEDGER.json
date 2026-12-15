@@ -1,0 +1,55 @@
+{
+  "audit_date": "2026-12-15",
+  "constraints": {
+    "max_additional_download_mib": 500,
+    "max_additional_disk_footprint_gib": 1,
+    "max_process_memory_gib": 2,
+    "no_git_lfs": true,
+    "no_training": true,
+    "no_simulator": true,
+    "no_llm_api": true,
+    "serial_acquisition": true
+  },
+  "volumes": {
+    "D_free_gib_before_approx": 96.99,
+    "C_free_gib_approx": 18.85,
+    "h4_disk_reserve_consumed": false
+  },
+  "acquisitions": [
+    {
+      "id": "RDA-reward-design-agent",
+      "url": "https://github.com/nitinkamra1992/reward-design-agent.git",
+      "commit": "0b5c2ed3fed47084ae16b8bbbad23ffab0824301",
+      "strategy": "shallow_sparse_no_videos",
+      "bytes_materialized_approx": 114525,
+      "notes": "rewards/rda + site; videos omitted"
+    },
+    {
+      "id": "BIRD-iterative-reward-design",
+      "url": "https://github.com/safety-research/bird.git",
+      "commit": "a24ef8257bb0b86726154b55da66ef1732589769",
+      "strategy": "shallow_sparse_configs_tests",
+      "bytes_materialized_approx": 3335406,
+      "notes": "unofficial IRD benchmark configs; REFERENCE_ONLY for third-party methods"
+    }
+  ],
+  "reused_pinned_no_reclones": [
+    "CARD",
+    "Eureka",
+    "SD-KRE",
+    "URDP",
+    "Text2Reward",
+    "RF-Agent",
+    "LaRes",
+    "BPref",
+    "ORSO"
+  ],
+  "rejected_acquisitions": [
+    {
+      "url": "https://github.com/daanpanis/MLRef",
+      "reason": "empty unrelated repository; not MLREF paper code"
+    }
+  ],
+  "total_new_bytes_approx": 3449931,
+  "within_limits": true
+}

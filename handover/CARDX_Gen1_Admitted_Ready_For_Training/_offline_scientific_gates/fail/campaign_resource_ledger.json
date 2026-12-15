@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "totals": {
+    "committed_training": 450000,
+    "physical_training_interactions": 450000,
+    "attempted_gradient_updates": 450000,
+    "development_episodes": 120,
+    "verification_episodes": 100,
+    "physical_evaluation_steps": 1201,
+    "charged_evaluation_interactions": 44000,
+    "reconstruction_interactions": 0,
+    "total_physical_interactions": 451201,
+    "wall_seconds": 0.060000000000000005,
+    "cpu_seconds": 0.0,
+    "elapsed_seconds": 0,
+    "peak_process_tree_rss_bytes": 0,
+    "additional_disk_bytes": 0,
+    "provider_calls": 0
+  },
+  "events": [
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 50000,
+        "physical_training_interactions": 50000,
+        "attempted_gradient_updates": 50000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-1-gen1_slot_0-50000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-1-gen1_slot_0-50000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 50000,
+        "physical_training_interactions": 50000,
+        "attempted_gradient_updates": 50000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-2-gen1_slot_1-50000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-2-gen1_slot_1-50000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 50000,
+        "physical_training_interactions": 50000,
+        "attempted_gradient_updates": 50000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-3-gen1_slot_2-50000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-3-gen1_slot_2-50000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 50000,
+        "physical_training_interactions": 50000,
+        "attempted_gradient_updates": 50000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-4-gen1_slot_0-100000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-4-gen1_slot_0-100000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 50000,
+        "physical_training_interactions": 50000,
+        "attempted_gradient_updates": 50000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-5-gen1_slot_1-100000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-5-gen1_slot_1-100000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 200000,
+        "physical_training_interactions": 200000,
+        "attempted_gradient_updates": 200000,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 0.01,
+        "cpu_seconds": 0.0
+      },
+      "attempt_id": "g1-train-6-gen1_slot_0-300000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 200,
+        "charged_evaluation_interactions": 4000
+      },
+      "attempt_id": "g1-eval-6-gen1_slot_0-300000"
+    },
+    {
+      "event": "verification_eval",
+      "delta": {
+        "verification_episodes": 100,
+        "physical_evaluation_steps": 1,
+        "charged_evaluation_interactions": 20000
+      },
+      "attempt_id": "g1-verify-gen1_slot_0"
+    }
+  ],
+  "settled_attempt_ids": [
+    "g1-train-1-gen1_slot_0-50000",
+    "g1-eval-1-gen1_slot_0-50000",
+    "g1-train-2-gen1_slot_1-50000",
+    "g1-eval-2-gen1_slot_1-50000",
+    "g1-train-3-gen1_slot_2-50000",
+    "g1-eval-3-gen1_slot_2-50000",
+    "g1-train-4-gen1_slot_0-100000",
+    "g1-eval-4-gen1_slot_0-100000",
+    "g1-train-5-gen1_slot_1-100000",
+    "g1-eval-5-gen1_slot_1-100000",
+    "g1-train-6-gen1_slot_0-300000",
+    "g1-eval-6-gen1_slot_0-300000",
+    "g1-verify-gen1_slot_0"
+  ]
+}

@@ -1,0 +1,19 @@
+feature,source,available,qualification_note
+pre_position,pre_obs[0:2],yes,absolute world coordinates
+post_position,next_obs[0:2],yes,actual successor before reset
+pre_goal,pre_obs[4:6],yes,absolute world coordinates
+post_goal,next_obs[4:6],yes,subtract robot position for relative direction
+post_velocity,next_obs[2:4],yes,executed velocity not command; verify coordinate semantics
+pre_velocity,pre_obs[2:4],yes,velocity change possible; not acceleration without verified dt
+command,action[0:2],yes,command not executed motion
+canonical_minimum_clearance,CanonicalEvents.minimum_clearance,yes,endpoint surface clearance; validate archive column not obs approximation
+native_collision,CanonicalEvents.native_collision,yes,distinct from overlap
+geometric_overlap,CanonicalEvents.geometric_overlap,yes,endpoint event not continuous safety proof
+native_success,CanonicalEvents.success,yes,not episode-clean success
+terminated_truncated_timeout,CanonicalEvents,yes,unchanged masks
+nearest_rel_pos_vel,next_obs[9:13],yes,verify sorted nearest identity changes between timesteps
+human_block,obs[16:116],yes,sorted by clearance with padding; detected count differs from full physical list; existing simulation visibility assumption
+previous_command,not present in isolated fact,blocked,requires recorded history
+acceleration,velocity difference and verified dt,deferred,do not infer physical acceleration from command
+whole_episode_path_efficiency,episode trajectory,blocked,not one-step additive feature without additional state
+future_human_trajectory,not available,blocked,no privileged future

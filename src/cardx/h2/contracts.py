@@ -77,9 +77,42 @@ SHARED_POLICIES = (
     "SHARED_PPT_V1",
     "SHARED_PPT_NO_PROBE_V1",
     "SHARED_UNIFORM_FULL",
+    "SHARED_THIN_3_V1",
+    "SHARED_THIN_3_SMOKE_V1",
 )
 
 ALL_POLICIES = ASTRA_POLICIES + SHARED_POLICIES
+
+# Scientific-reference Thin-3 milestones (engineering baseline; NOT scientifically qualified).
+THIN3_SCREEN = 50_000
+THIN3_PROMOTE = 100_000
+THIN3_FULL = H
+THIN3_MAX_NOMINAL_TRAIN = 450_000  # 3*50k + 2*50k + 1*200k
+
+# Separately versioned engineering-smoke milestones — do not mutate production GRID/BLOCK/H.
+THIN3_SMOKE_SCREEN = 500
+THIN3_SMOKE_PROMOTE = 1_000
+THIN3_SMOKE_FULL = 2_000
+THIN3_SMOKE_MAX_NOMINAL_TRAIN = 3_500  # 3*500 + 2*500 + 1*1000
+
+POLICY_MILESTONES = {
+    "SHARED_THIN_3_V1": {
+        "screen": THIN3_SCREEN,
+        "promote": THIN3_PROMOTE,
+        "full": THIN3_FULL,
+        "max_nominal_train": THIN3_MAX_NOMINAL_TRAIN,
+        "scientific_qualification": "NOT_CLAIMED",
+        "profile": "scientific_reference",
+    },
+    "SHARED_THIN_3_SMOKE_V1": {
+        "screen": THIN3_SMOKE_SCREEN,
+        "promote": THIN3_SMOKE_PROMOTE,
+        "full": THIN3_SMOKE_FULL,
+        "max_nominal_train": THIN3_SMOKE_MAX_NOMINAL_TRAIN,
+        "scientific_qualification": "NOT_CLAIMED",
+        "profile": "engineering_smoke_only",
+    },
+}
 
 
 def priority_key(clean: int, unsafe: int, ordinal: int) -> tuple:
@@ -260,6 +293,41 @@ REFERENCE_ASTRA_4_D = {"K": 4, "total_committed_train": 950_000, "blocks": 19}
 REFERENCE_ASTRA_4_D_NO_PROBE = {"K": 4, "total_committed_train": 900_000, "blocks": 18}
 
 
+def planned_shared_thin_3_cost(
+    *,
+    n_recipients: int = 3,
+    screen: int = THIN3_SCREEN,
+    promote: int = THIN3_PROMOTE,
+    full: int = THIN3_FULL,
+    n_promoted: int = 2,
+    n_finalists: int = 1,
+) -> dict[str, Any]:
+    """Planned Thin-3 schedule arithmetic (not measured savings; not scientifically qualified)."""
+    stage1 = n_recipients * screen
+    stage2 = n_promoted * (promote - screen)
+    stage3 = n_finalists * (full - promote)
+    total = stage1 + stage2 + stage3
+    return {
+        "recipient_screen": stage1,
+        "recipient_promote": stage2,
+        "recipient_full": stage3,
+        "total_committed_train": total,
+        "n_recipients": n_recipients,
+        "n_promoted": n_promoted,
+        "n_finalists": n_finalists,
+        "scientific_qualification": "NOT_CLAIMED",
+        "note": "Planned Thin-3 costs only; not measured scientific savings.",
+    }
+
+
+REFERENCE_SHARED_THIN_3 = planned_shared_thin_3_cost()
+REFERENCE_SHARED_THIN_3_SMOKE = planned_shared_thin_3_cost(
+    screen=THIN3_SMOKE_SCREEN,
+    promote=THIN3_SMOKE_PROMOTE,
+    full=THIN3_SMOKE_FULL,
+)
+
+
 @dataclass
 class ArmRuntime:
     spec: ArmSpec
@@ -293,6 +361,10 @@ class SearchState:
     abstained: bool = False
     live_execution_enabled: bool = False
     decisions: list[dict] = field(default_factory=list)
+    horizon: int = H
+    verification_passed: Optional[bool] = None
+    verification_clean: Optional[int] = None
+    verification_unsafe: Optional[int] = None
 
     def ordered(self, ids: Optional[Sequence[str]] = None) -> list[str]:
         pool = list(ids) if ids is not None else list(self.ordinals)

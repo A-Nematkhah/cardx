@@ -1,0 +1,1 @@
+{"components":[{"component":"progress_delta@1","params":{},"weight":1.25},{"component":"goal_distance_penalty@1","params":{},"weight":0.025},{"component":"clearance_linear@1","params":{"floor_m":0.0,"margin_m":0.4},"weight":0.65}],"schema_version":"h4_modular_v1"}

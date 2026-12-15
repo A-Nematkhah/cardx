@@ -1,0 +1,4 @@
+{
+  "command": "python -m cardx.integrated.live_smoke --authorization D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\EXECUTION_AUTHORIZATION.json --run-root D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1 --evidence D:\\Thesis\\Implementation\\cardx\\handover\\CARDX_Integrated_Live_Smoke_Review --execute",
+  "offline_gates": "PASS"
+}

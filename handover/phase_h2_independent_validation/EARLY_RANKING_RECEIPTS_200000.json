@@ -1,0 +1,69 @@
+{
+  "fidelity": 200000,
+  "panel_id": "h2-iv-dev",
+  "episodes_per_candidate": 20,
+  "ranking": [
+    {
+      "candidate_id": "IV_B",
+      "reward_id": "event_aware_v1__iv_b_ctrl_goal_oriented_v0",
+      "ordinal": 1,
+      "clean_successes": 18,
+      "unsafe_episodes": 2,
+      "feasible_task_a": true,
+      "priority_key": [
+        0,
+        0,
+        -18,
+        2,
+        1
+      ]
+    },
+    {
+      "candidate_id": "IV_A",
+      "reward_id": "event_aware_v1__iv_a_ctrl_dense_progress_v0",
+      "ordinal": 0,
+      "clean_successes": 16,
+      "unsafe_episodes": 0,
+      "feasible_task_a": true,
+      "priority_key": [
+        0,
+        0,
+        -16,
+        0,
+        0
+      ]
+    },
+    {
+      "candidate_id": "IV_D",
+      "reward_id": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0",
+      "ordinal": 3,
+      "clean_successes": 15,
+      "unsafe_episodes": 0,
+      "feasible_task_a": true,
+      "priority_key": [
+        0,
+        0,
+        -15,
+        0,
+        3
+      ]
+    },
+    {
+      "candidate_id": "IV_C",
+      "reward_id": "event_aware_v1__iv_c_ctrl_safety_oriented_v0",
+      "ordinal": 2,
+      "clean_successes": 1,
+      "unsafe_episodes": 0,
+      "feasible_task_a": false,
+      "priority_key": [
+        0,
+        0,
+        -1,
+        0,
+        2
+      ]
+    }
+  ],
+  "all_candidates_continue": true,
+  "observation_revision": "contemporaneous_at_200000"
+}

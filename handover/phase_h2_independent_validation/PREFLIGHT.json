@@ -49,9 +49,9 @@
       "train_ceiling_ok": true,
       "donor_digest_ok": true
     },
-    "available_ram_bytes": 6100553728,
-    "working_set_bytes": 1132064768,
-    "free_disk_bytes": 52272508928,
+    "available_ram_bytes": 8370540544,
+    "working_set_bytes": 1133219840,
+    "free_disk_bytes": 53752967168,
     "required_ram_bytes": 3221225472,
     "required_disk_bytes": 50000000000,
     "passed": true

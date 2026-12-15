@@ -1,0 +1,91 @@
+{
+  "authorization_digest_unchanged": true,
+  "authorization_sha256": "cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90",
+  "ceilings": {
+    "attempted_gradient_updates_ceiling": 1320000,
+    "cpu_ceiling_seconds": 55000,
+    "development": 160000,
+    "max_failed_train_attempts": 24,
+    "peak_process_tree_ram_bytes": 8589934592,
+    "reconstruction": 16000,
+    "train_probe": 1320000,
+    "wall_ceiling_seconds": 86400
+  },
+  "charged_from_settlements_used": {
+    "development": 55707,
+    "matches_reviewer_implied_1209347_55707_1955": true,
+    "reconstruction": 1955,
+    "total": 1267009,
+    "train_probe": 1209347
+  },
+  "committed": {
+    "development": 55707,
+    "reconstruction": 1943,
+    "train_probe": 1200000
+  },
+  "compliance": {
+    "AUTHORIZATION_COMPLIANCE": "COMPLIANT_WITH_BOUNDED_UNCERTAINTY_ON_ELAPSED_AND_DISK_FOOTPRINT",
+    "charged_train_used_within_ceiling": true,
+    "committed_train_within_ceiling": true,
+    "cpu_within_ceiling": true,
+    "development_committed_within_ceiling": true,
+    "failed_attempts_within_ceiling": true,
+    "peak_ram_within_ceiling": true,
+    "reconstruction_committed_within_ceiling": true
+  },
+  "failed_attempts": {
+    "failed_attempt_interactions_ledger": 29347,
+    "max_failed_train_attempts_ceiling": 24,
+    "progress_failed_train_attempts": 3
+  },
+  "gradient_updates": {
+    "conservative_attempted_upper_bound": 2816,
+    "failed_or_error_updates_charged": 0,
+    "interrupted_updates_upper": 2816,
+    "ledger_gradient_updates": 1179600,
+    "note": "Do not equate checkpoint cumulative counters with incremental settlements.",
+    "settlement_complete_updates_sum": 0
+  },
+  "remaining": {
+    "development": 104293,
+    "reconstruction": 14045,
+    "train_probe": 110653
+  },
+  "search_cost_ledger": {
+    "active_wall_seconds": 54917.34732156314,
+    "checkpoint_persist_ops": 3,
+    "cpu_seconds": 23061.484375,
+    "disk_bytes": 0,
+    "donor_train": 0,
+    "evaluation_episodes": 80,
+    "evaluation_interactions": 55707,
+    "failed_attempt_interactions": 29347,
+    "gradient_updates": 1179600,
+    "peak_ram_bytes": 6953361408,
+    "protected_probe_train": 0,
+    "recipient_train": 1200000,
+    "reconstruction_interactions": 1943,
+    "restore_ops": 3,
+    "scheduler_overhead_seconds": 0.0,
+    "total_train": 1200000,
+    "verification_episodes": 0
+  },
+  "settlement_status_counts": {
+    "BudgetExceeded": 3,
+    "FileNotFoundError": 1,
+    "complete": 48,
+    "interrupted_upper_bound": 1
+  },
+  "unknown_reserved": {},
+  "wall_cpu_ram": {
+    "complete_campaign_elapsed_time": "UNAVAILABLE_AS_SINGLE_COUNTER_MULTI_PROCESS_RESUME",
+    "disk_footprint_bytes": "UNAVAILABLE_AS_AUTHORITATIVE_TOTAL",
+    "ledger_active_wall_seconds": 54917.34732156314,
+    "ledger_cpu_seconds": 23061.484375,
+    "min_available_ram_bytes_authorized_floor": 3221225472,
+    "peak_process_tree_ram_bytes_ledger": 6953361408,
+    "settlement_cpu_seconds_sum_known": 23061.484375,
+    "settlement_wall_seconds_sum": 54917.34732156314,
+    "validation_complete_wall_seconds_last_process": 2870.598222600005
+  }
+}

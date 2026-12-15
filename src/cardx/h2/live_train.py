@@ -54,6 +54,42 @@ def reward_spec_for(reward_id: str):
         raise ValueError(f"Unsupported shared reward_id: {reward_id}") from exc
 
 
+def reward_spec_for_authorized(
+    reward_id: str,
+    *,
+    authorization: dict | None = None,
+    modular_artifact: str | Path | None = None,
+    candidate_id: str | None = None,
+):
+    """Legacy reward_id, or sealed modular when authorization admits it."""
+    if modular_artifact is not None or str(reward_id).startswith("h4_modular_v1"):
+        from cardx.h4.integration import h2_reward_spec_for_live
+
+        return h2_reward_spec_for_live(
+            reward_id,
+            modular_artifact=str(modular_artifact) if modular_artifact else None,
+            authorization=authorization,
+            candidate_id=candidate_id,
+        )
+    return reward_spec_for(reward_id)
+
+
+def build_modular_identity(config: Config, modular_identity: dict, scenario: dict) -> dict:
+    """Checkpoint identity for sealed modular rewards (device=cpu, same resolve_identity path)."""
+    from dataclasses import asdict
+
+    from cardx.scenarios import canonical_digest
+
+    digest = str(modular_identity["composer_sha256"])
+    identity = resolve_identity(
+        digest,
+        canonical_digest(asdict(config)),
+        canonical_digest(scenario),
+    )
+    identity["runtime"]["device"] = "cpu"
+    return identity
+
+
 _FROZEN_DONOR_BANK_CACHE: dict[str, ExperienceBank] = {}
 
 
@@ -179,6 +215,8 @@ def _ensure_run_metadata(
     attempt_id: str,
     candidate_id: str,
     execution_id: str,
+    modular_identity: dict | None = None,
+    modular_artifact: str | None = None,
 ):
     if (root / "run.json").is_file():
         stored = read_json(root / "run.json")
@@ -197,13 +235,17 @@ def _ensure_run_metadata(
         "shared_ratio": float(shared_ratio),
         "candidate_id": candidate_id,
         "execution_id": execution_id,
-        "family": "h2-smoke",
+        "family": "h2-smoke" if modular_identity is None else "h4-live-engineering",
         "recovery_every": RECOVERY_EVERY,
         "scientific_boundaries": [],
         "evaluation_policy": "NONE_AUTHORIZED",
+        "modular_artifact": modular_artifact,
     })
     write_json(root / "sac_resolved.json", resolved_sac(config))
-    write_json(root / "reward_event_aware.json", event_aware_reward_identity(reward_id))
+    if modular_identity is not None:
+        write_json(root / "reward_event_aware.json", dict(modular_identity))
+    else:
+        write_json(root / "reward_event_aware.json", event_aware_reward_identity(reward_id))
 
 
 def execute_shared_segment(
@@ -226,10 +268,14 @@ def execute_shared_segment(
     fingerprint_steps: Optional[set[int]] = None,
     recovery_every: int = RECOVERY_EVERY,
     require_eval: bool = False,
+    modular_artifact: str | Path | None = None,
+    modular_identity: dict | None = None,
+    authorization: dict | None = None,
 ) -> dict[str, Any]:
     """Train (or resume) one Shared-SAC candidate to an absolute committed target.
 
     No evaluation panels are executed here. Requires an active BudgetJournal reservation.
+    Modular rewards require sealed authorization + verified artifact (narrow path).
     """
     if current_attempt() is None:
         raise RuntimeError("execute_shared_segment requires a journaled simulator reservation")
@@ -245,7 +291,39 @@ def execute_shared_segment(
         raise ValueError("execute_shared_segment does not run evaluation; call validate_checkpoint separately")
     recovery_every = int(recovery_every)
 
-    identity = build_identity(config, reward_id, scenario)
+    modular_path = Path(modular_artifact) if modular_artifact else None
+    if modular_path is not None:
+        from cardx.h4.integration import admit_authorized_modular_live, make_modular_event_aware_from_artifact
+
+        if authorization is None:
+            raise ValueError("modular execute_shared_segment requires authorization mapping")
+        # Re-admit at execution boundary (fail-closed)
+        admitted = admit_authorized_modular_live(
+            authorization=authorization,
+            modular_artifact=modular_path,
+            candidate_id=candidate_id,
+        )
+        if admitted.source_sha256 != reward_spec.source_sha256:
+            raise ValueError("modular reward_spec digest mismatch vs authorized admission")
+        mod_ident = dict(modular_identity or {})
+        if not mod_ident:
+            from cardx.h4.integration import verify_sealed_modular_artifact
+
+            _, meta = verify_sealed_modular_artifact(
+                modular_path, expected_identity=authorization.get("modular_reward_identity")
+            )
+            mod_ident = dict(meta["identity"])
+        identity = build_modular_identity(config, mod_ident, scenario)
+        reward = make_modular_event_aware_from_artifact(
+            modular_path,
+            reward_id=str(mod_ident.get("reward_id") or reward_id),
+            expected_identity=mod_ident,
+        )
+    else:
+        identity = build_identity(config, reward_id, scenario)
+        reward = make_event_aware_reward(reward_id)
+        mod_ident = None
+
     _ensure_run_metadata(
         candidate_root,
         config=config,
@@ -257,9 +335,10 @@ def execute_shared_segment(
         attempt_id=attempt_id,
         candidate_id=candidate_id,
         execution_id=execution_id,
+        modular_identity=mod_ident,
+        modular_artifact=str(modular_path) if modular_path else None,
     )
 
-    reward = make_event_aware_reward(reward_id)
     fingerprints: dict[str, Any] = {}
     shared_diag: list[dict] = []
     fingerprint_steps = set(fingerprint_steps or set()) | {int(target)}

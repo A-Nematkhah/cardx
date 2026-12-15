@@ -1,0 +1,147 @@
+[
+  {
+    "bytes": 721,
+    "path": "src/cardx/h4/__init__.py",
+    "sha256": "990b9f22a36888cda92bb2558669309d1e5c9de984882dc53d635df4e2f0476e"
+  },
+  {
+    "bytes": 10382,
+    "path": "src/cardx/h4/contracts.py",
+    "sha256": "02af1e2d9954e7f9bf15edc72003209f8bc52923674cde3cf002e9f80dc862f0"
+  },
+  {
+    "bytes": 4950,
+    "path": "src/cardx/h4/components.py",
+    "sha256": "12287428202791706b381d6243fb19f357e4a18145b83a868ad336d9bd3a81c9"
+  },
+  {
+    "bytes": 8375,
+    "path": "src/cardx/h4/composer.py",
+    "sha256": "d844ef4d1102eee3a2a6d5dc012009b7a1c966040a0ea20e080c50ba3ba5189e"
+  },
+  {
+    "bytes": 6826,
+    "path": "src/cardx/h4/generation.py",
+    "sha256": "0292457aadb7c1f9625eeee129640052267699e2934e02c2e66bf8231ede1c8a"
+  },
+  {
+    "bytes": 4448,
+    "path": "src/cardx/h4/telemetry.py",
+    "sha256": "bcb2afe008d0dc80b573be515703f892e3b85935c60acc19b9dce5573be83549"
+  },
+  {
+    "bytes": 4748,
+    "path": "src/cardx/h4/cache.py",
+    "sha256": "fe28d8e16a7f19b4b90f416033cb47ceeb8de7ccaa61c49b5ee93200eb480145"
+  },
+  {
+    "bytes": 13385,
+    "path": "src/cardx/h4/integration.py",
+    "sha256": "4982f0dc497db12497d4370c94efb485e1b73fc0002b65d8036ab5b5bb6d8570"
+  },
+  {
+    "bytes": 421,
+    "path": "src/cardx/h4/configs/h4_offline_v01.json",
+    "sha256": "e90663371277ebafcb3057883e5c76f268eca522b535ea32f704d6ead61f918b"
+  },
+  {
+    "bytes": 19459,
+    "path": "src/cardx/experience/relabel.py",
+    "sha256": "ca2fba1bd04cc4d46234ab06cfb286b311b13600147a8648748df85ab5456316"
+  },
+  {
+    "bytes": 3827,
+    "path": "src/cardx/environment.py",
+    "sha256": "f970d21df21e34e21d62b759e7afb1c1ce838a832474047372a695806939251e"
+  },
+  {
+    "bytes": 23097,
+    "path": "src/cardx/h2/live_train.py",
+    "sha256": "a6a877de3e0881f14ef2cc9729d2a1d4712bbd67cbb8b59b68eb75def12b0114"
+  },
+  {
+    "bytes": 18023,
+    "path": "src/cardx/h2/adapter.py",
+    "sha256": "ac5cfdb43f6507ce9abffcb21c0c23b950349e3285022b681e628ce27b79924a"
+  },
+  {
+    "bytes": 3893,
+    "path": "tests/test_h4_contracts.py",
+    "sha256": "35611be1b9f170d5286a64cce4ba78599b1529ee8937bb9a86bf1002c43f3bfe"
+  },
+  {
+    "bytes": 3587,
+    "path": "tests/test_h4_parity.py",
+    "sha256": "b94ce0d770ed1403d86328c253265fcdb6ce51781d32d71a2fd68fd1eb101470"
+  },
+  {
+    "bytes": 2613,
+    "path": "tests/test_h4_identity_restore.py",
+    "sha256": "6f5116372977f7630147e2a8c94e12b9c3a18b97d902f9053ed15d61a531607c"
+  },
+  {
+    "bytes": 1700,
+    "path": "tests/test_h4_mock_generation.py",
+    "sha256": "f017749a525763f0365c23a645c2225c1f957486fdb45ef4e2bb4a58677f7c84"
+  },
+  {
+    "bytes": 1533,
+    "path": "tests/test_h4_telemetry.py",
+    "sha256": "6363750dc826ea15d5d658a1c38b187927e267dc885cb4b6fa3526537daa2ee0"
+  },
+  {
+    "bytes": 9605,
+    "path": "tests/test_h4_adversarial_offline.py",
+    "sha256": "c30b4a7a1710379d7294306540d4dfcb9400e686be13f4d3ea2819a0b8cedbf1"
+  },
+  {
+    "bytes": 5177,
+    "path": "tests/test_h4_integration_offline.py",
+    "sha256": "a1712f42e73391b12076577d8420afd3459239e622a129d6121230ddcf98d93a"
+  },
+  {
+    "bytes": 1722,
+    "path": "tests/test_h4_deep_immutability.py",
+    "sha256": "f8d8fe8b43d72981badc63c00a0f6e88ec490e61720ffa83b129b48d68858e4a"
+  },
+  {
+    "bytes": 2372,
+    "path": "tests/test_h4_sealed_artifact.py",
+    "sha256": "359eee815a3c87d00ecf2c09a6beb8d8f0d7fc9211ae618b4e01099339a9599e"
+  },
+  {
+    "bytes": 5097,
+    "path": "tests/test_h4_auth_scope_coherence.py",
+    "sha256": "b86d4dbac08c3c7950638416d37414b376083eae6815867dcea84466ee0c95c6"
+  },
+  {
+    "bytes": 9710,
+    "path": "scripts/h4_offline_admission_gates.py",
+    "sha256": "d62e7655eabad11094b01d5c4075c94574e22c9580dde2470c74d852330eda80"
+  },
+  {
+    "bytes": 11047,
+    "path": "scripts/h4_donor_provenance_and_mode_a_parity.py",
+    "sha256": "e6d9cf641dc42a9285e04c08e0de374c22f3a27bd7a1d3c016b24a4a8b5ea9f9"
+  },
+  {
+    "bytes": 25754,
+    "path": "scripts/run_h4_live_engineering_qualification.py",
+    "sha256": "7e9b79391139af094e6f5de482b35ec3949298a22dcea5b6a9ec4b8dcb66e46d"
+  },
+  {
+    "bytes": 7662,
+    "path": "scripts/_h4_live_segment_worker.py",
+    "sha256": "594ec2fe47d11ef56c81ed4313da2a6acc78b6fcf9e07156248fff43128bd361"
+  },
+  {
+    "bytes": 15440,
+    "path": "scripts/build_h4_live_engineering_qualification_review.py",
+    "sha256": "98c1b6cbc3d6dc27be608bd2d144219559810c76ec2dbabf7886c321c7c60b79"
+  },
+  {
+    "bytes": 2696,
+    "path": "handover/CARDX_H4_Deep_Research_and_Modular_Reward_Architecture/ARCHIVED_REWARD_MAPPING.json",
+    "sha256": "23bab12217d8576e72cb2442d9b2ed79c9084679b4ee4708e3c47e432788586a"
+  }
+]

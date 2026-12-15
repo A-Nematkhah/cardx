@@ -1,0 +1,60 @@
+{
+  "simulator_interactions": 0,
+  "provider_calls": 0,
+  "rewards_admitted": true,
+  "response_sha256_ok": true,
+  "spec_digests_ok": true,
+  "h4_artifacts_verified": true,
+  "donor_digest_ok": true,
+  "unauthorized_blocked": true,
+  "authorization_sealed": true,
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+  "matched_seeds": true,
+  "development_registry_ok": true,
+  "verification_registry_ok": true,
+  "worker_preflight": {
+    "gen1_slot_0": {
+      "ok": true,
+      "preflight_admission_only": true,
+      "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+      "candidate_id": "gen1_slot_0",
+      "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_id": "h4_modular_v1__6f62eeb38c07a2ee",
+      "reward_sha256": "adeeba33a4cfe859be6b79c48487f2f39473fd169e2b6174649f6393992eaf20",
+      "modular_spec_sha256": "6f62eeb38c07a2ee6229fa9f30f12641b759f9748b204da6d82ed26051e653eb",
+      "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+      "simulator_interactions": 0
+    },
+    "gen1_slot_1": {
+      "ok": true,
+      "preflight_admission_only": true,
+      "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+      "candidate_id": "gen1_slot_1",
+      "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_id": "h4_modular_v1__b15c3f477d3d5d14",
+      "reward_sha256": "0ff351836b7f00623d9a498816a6a8d1f96aa60cdec88c2dee48a5ee11ed0f17",
+      "modular_spec_sha256": "b15c3f477d3d5d14b3b3f5535e5a3f31ee00680f6b79ff8de8436404f333157d",
+      "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+      "simulator_interactions": 0
+    },
+    "gen1_slot_2": {
+      "ok": true,
+      "preflight_admission_only": true,
+      "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+      "candidate_id": "gen1_slot_2",
+      "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_id": "h4_modular_v1__82ea2e764555fcc7",
+      "reward_sha256": "831debfe1c970caaef5d2d5b47dd450210e84b834b63db823009f977cc6c5f29",
+      "modular_spec_sha256": "82ea2e764555fcc7f6a485b2152e2a15db8109dc9fc415d6edb155fb01666c66",
+      "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+      "simulator_interactions": 0
+    }
+  },
+  "worker_admission_ok": true,
+  "no_double_charge": true,
+  "recovered_without_settlement_blocked": true,
+  "conflicting_limits_blocked": true,
+  "arm_seeds_matched": true,
+  "all_final_admission_gates": true
+}

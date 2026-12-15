@@ -1,0 +1,12 @@
+{
+  "attestation_kind": "MANUAL_CHAT_RESEARCHER_ATTESTATION",
+  "researcher_attested": true,
+  "attested_at_utc": "2026-12-15T13:00:00+03:30",
+  "raw_response_sha256": "88dad305e3e3363fcfaaa46c99a94a7a4f2c39c6eb86e402aedc8562cf8d51ee",
+  "statement": "I attest these are genuine manually exported ChatGPT chat outputs for CARD-X Gen1. No API response id or provider timestamp is available and none were fabricated. Not mock or archived. CARDX made zero provider calls.",
+  "fabricated": false,
+  "provider_response_id": null,
+  "created_at_utc": null,
+  "claims_api_verified": false,
+  "model_id_reported": "GPT-6.2 (chat identification, not API metadata)"
+}

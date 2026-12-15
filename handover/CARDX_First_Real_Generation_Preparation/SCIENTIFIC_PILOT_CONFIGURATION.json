@@ -1,0 +1,40 @@
+{
+  "policy": "SHARED_THIN_3_V1",
+  "generations_authorized": 1,
+  "slots_per_generation": 3,
+  "proposal_source": "EXTERNAL_GENUINE_LLM_RESPONSE_FILES",
+  "milestones": {
+    "screen": 50000,
+    "promote": 100000,
+    "full": 300000,
+    "max_nominal_recipient_training": 450000
+  },
+  "promotion_rules": {
+    "all_three_to_screen": true,
+    "promote_at_most_two": true,
+    "eligible_finalist_at_most_one": true,
+    "independent_verification_or_abstention": true,
+    "force_finalist": false
+  },
+  "donor": {
+    "mode": "EXISTING_FROZEN_MODE_A",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "shared_ratio": 0.5
+  },
+  "learner": {
+    "fresh_per_reward": true,
+    "sac_profile": "qualified_existing",
+    "component_cache": "OFF",
+    "h3_enabled": false,
+    "adaptive_stopping": false,
+    "automatic_second_generation": false
+  },
+  "scenario_registries_required_before_training": {
+    "development_panel_id": "cardx-first-real-gen1-dev",
+    "independent_verification_panel_id": "cardx-first-real-gen1-verify",
+    "final_held_out": "SEALED_UNUSED"
+  },
+  "execution_authorized": false,
+  "note": "Prepare only. Do not execute the 450k pilot in this package."
+}

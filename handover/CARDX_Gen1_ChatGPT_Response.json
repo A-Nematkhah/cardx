@@ -1,0 +1,69 @@
+{
+  "slot_0": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.2
+        },
+        "weight": 2.4
+      },
+      {
+        "component": "clearance_normalized@1",
+        "params": {
+          "margin_m": 0.35
+        },
+        "weight": 0.35
+      }
+    ]
+  },
+  "slot_1": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 1.6
+      },
+      {
+        "component": "clearance_quadratic@1",
+        "params": {
+          "margin_m": 0.55
+        },
+        "weight": 2.2
+      },
+      {
+        "component": "stall@1",
+        "params": {
+          "speed_m_s": 0.05,
+          "goal_distance_m": 1.0
+        },
+        "weight": 0.04
+      }
+    ]
+  },
+  "slot_2": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 1.25
+      },
+      {
+        "component": "goal_distance_penalty@1",
+        "params": {},
+        "weight": 0.025
+      },
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "margin_m": 0.4,
+          "floor_m": 0.0
+        },
+        "weight": 0.65
+      }
+    ]
+  }
+}

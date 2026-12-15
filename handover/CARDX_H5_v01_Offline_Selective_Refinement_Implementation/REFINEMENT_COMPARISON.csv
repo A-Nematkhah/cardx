@@ -1,0 +1,5 @@
+arm,kind,status,child_learning,note
+retrospective_selective_trigger,POST_HOC_DESCRIPTIVE,OBSERVED_PARENT_ONLY,NOT_EXECUTED,no counterfactual child
+always_edit,PROSPECTIVE_PROPOSAL,NOT_EXECUTED,NOT_EXECUTED,requires separate authorization after H4 live
+never_continue,PROSPECTIVE_PROPOSAL,NOT_EXECUTED,NOT_EXECUTED,equal-budget continued parent
+selective,PROSPECTIVE_PROPOSAL,NOT_EXECUTED,NOT_EXECUTED,trigger-gated; report NOT_EXERCISED if no trigger

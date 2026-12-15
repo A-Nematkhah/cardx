@@ -1,0 +1,7 @@
+ src/cardx/h2/adapter.py    | 47 +++++++++++++++++++++++---
+ src/cardx/h2/contracts.py  | 72 ++++++++++++++++++++++++++++++++++++++++
+ src/cardx/h2/engine.py     |  9 +++--
+ src/cardx/h2/live_train.py | 83 +++++++++++++++++++++++++++++++++++++++++++---
+ src/cardx/h2/policy.py     | 82 ++++++++++++++++++++++++++++++++++++++++++---
+ src/cardx/h2/registry.py   |  6 ++++
+ 6 files changed, 284 insertions(+), 15 deletions(-)

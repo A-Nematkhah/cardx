@@ -1,0 +1,26 @@
+{
+  "arm_A": {
+    "parameters": "255095b7c780ca0bb22071dab603916aa5892c52eb25d293949dc94026c1d75e",
+    "network_seed": 7400001,
+    "learner_seed": 7400002,
+    "train_env_seed": 7400003,
+    "candidate_id": "arm_A",
+    "execution_id": "A"
+  },
+  "arm_B": {
+    "parameters": "255095b7c780ca0bb22071dab603916aa5892c52eb25d293949dc94026c1d75e",
+    "network_seed": 7400001,
+    "learner_seed": 7400002,
+    "train_env_seed": 7400003,
+    "candidate_id": "arm_B",
+    "execution_id": "B"
+  },
+  "arm_C": {
+    "parameters": "255095b7c780ca0bb22071dab603916aa5892c52eb25d293949dc94026c1d75e",
+    "network_seed": 7400001,
+    "learner_seed": 7400002,
+    "train_env_seed": 7400003,
+    "candidate_id": "arm_C",
+    "execution_id": "C"
+  }
+}

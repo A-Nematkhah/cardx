@@ -1,0 +1,73 @@
+{
+  "child_identity": {
+    "composer_sha256": "b6a3708640a77feaf44dc417da3b705a9762183646833c70983dafb7d98b2898",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "fixed_task_version": "fixed_task_v0",
+    "identity_version": "h4_modular_identity_v2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "registry_version": "h4_catalog_design_v0.1",
+    "representation": "h4_modular_v1",
+    "reward_abi": "event_aware_v1",
+    "reward_id": "h5_child__90567c1cd33601c5",
+    "spec_sha256": "90567c1cd33601c57ee5cf29f09efb3882985c3d36859499cc99b2e0781ec887"
+  },
+  "child_spec": {
+    "components": [
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "floor_m": 0.0,
+          "margin_m": 0.25
+        },
+        "weight": 2.5
+      },
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2.0
+      }
+    ],
+    "schema_version": "h4_modular_v1"
+  },
+  "parent_identity": {
+    "composer_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "fixed_task_version": "fixed_task_v0",
+    "identity_version": "h4_modular_identity_v2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "registry_version": "h4_catalog_design_v0.1",
+    "representation": "h4_modular_v1",
+    "reward_abi": "event_aware_v1",
+    "reward_id": "h4_modular_v1__812046cdd1624623",
+    "spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482"
+  },
+  "parent_spec": {
+    "components": [
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "floor_m": 0.0,
+          "margin_m": 0.25
+        },
+        "weight": 2.5
+      }
+    ],
+    "schema_version": "h4_modular_v1"
+  },
+  "patch": {
+    "component": "progress_clip@1",
+    "operation": "ADD",
+    "params": {
+      "clip_m": 0.25
+    },
+    "replace_with": null,
+    "weight": 2.0
+  },
+  "patch_digest": "91d511565a457f41a10f9e71abdc4f2b2064f590d2055a52c8e58ba2b4c81246"
+}

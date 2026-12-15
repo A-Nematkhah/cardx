@@ -1,0 +1,10 @@
+{
+  "captured_at": "2026-12-15T08:03:32.657977+00:00",
+  "component_cache": "OFF",
+  "h3_enabled": false,
+  "h4_live_assumed_complete": false,
+  "h4_live_package_preserved": "handover/CARDX_H4_Live_Engineering_Qualification_Review.zip",
+  "h5_offline_package_preserved": "handover/CARDX_H5_v01_Offline_Selective_Refinement_Implementation.zip",
+  "head": "710db5c24af91a1a5ce03e34a371839b2c543f80",
+  "integration_root": "D:\\Thesis\\Implementation\\cardx_integrated_offline_preflight"
+}

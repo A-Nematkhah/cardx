@@ -1,0 +1,27 @@
+{
+  "status": "PROPOSED_NOT_SEALED",
+  "experiment": "H4_live_engineering_qualification_3arm_4k",
+  "self_authorize": false,
+  "execute_now": false,
+  "donor_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "donor_archive": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "arms": [
+    {"id": "A", "reward": "legacy_C", "steps": 4000, "interrupt": false},
+    {"id": "B", "reward": "modular_C", "steps": 4000, "interrupt": false},
+    {"id": "C", "reward": "modular_C", "steps": 4000, "interrupt_at": 2000, "fresh_restore": true}
+  ],
+  "ceilings": {
+    "physical_interactions": 12000,
+    "reconstruction_contingency": 1200,
+    "gradient_updates": "sb3_schedule_for_12k_only",
+    "evaluation_rollouts": 0,
+    "llm_calls": 0,
+    "paid_usd": 0,
+    "wall_minutes": 90,
+    "process_rss_hard_gib": 8,
+    "additional_disk_gib": 2,
+    "min_free_disk_gib_at_launch": 50
+  },
+  "h3": "frozen_v0.2",
+  "h5": "not_authorized"
+}

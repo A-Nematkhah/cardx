@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "wall_seconds": 289.895242700004,
+  "generation_1": "ABSTAINED",
+  "generation_2": "ABSTAINED",
+  "publish_policy": false,
+  "provider_calls": 0,
+  "scientific_claim": "NONE",
+  "authorization_sha256": "7b4b38802b86ed1ded0ecc77eb7ce48da1c124cc411c578e4ee62daeb5a46928"
+}

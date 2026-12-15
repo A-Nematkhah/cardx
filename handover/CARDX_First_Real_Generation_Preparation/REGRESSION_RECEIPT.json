@@ -1,0 +1,10 @@
+{
+  "log": "regression/FOCUSED_REGRESSION.txt",
+  "provider_calls": 0,
+  "result": "7_passed",
+  "simulator_interactions": 0,
+  "tests": [
+    "tests/test_integrated_integrity_corrections.py",
+    "tests/test_integrated_live_gates.py"
+  ]
+}

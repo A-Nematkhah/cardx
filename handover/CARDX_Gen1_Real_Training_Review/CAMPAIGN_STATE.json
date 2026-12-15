@@ -1,0 +1,41 @@
+{
+  "phase": "START",
+  "authorization_sha256": "45a41661c41bf2e960b38f95050dd2bd36bf61fc3e7a57d72cae966fa56ef0fa",
+  "campaign": {
+    "version": 1,
+    "totals": {
+      "committed_training": 1,
+      "physical_training_interactions": 1,
+      "attempted_gradient_updates": 1,
+      "development_episodes": 0,
+      "verification_episodes": 0,
+      "physical_evaluation_steps": 0,
+      "charged_evaluation_interactions": 0,
+      "reconstruction_interactions": 0,
+      "total_physical_interactions": 1,
+      "wall_seconds": 0,
+      "cpu_seconds": 0,
+      "elapsed_seconds": 0,
+      "peak_process_tree_rss_bytes": 0,
+      "additional_disk_bytes": 0,
+      "provider_calls": 0
+    },
+    "events": [
+      {
+        "event": "gate_probe",
+        "delta": {
+          "committed_training": 1,
+          "physical_training_interactions": 1,
+          "attempted_gradient_updates": 1
+        },
+        "recovered": false,
+        "attempt_id": "gate-attempt-1"
+      }
+    ],
+    "settled_attempt_ids": [
+      "gate-attempt-1"
+    ]
+  },
+  "traces": [],
+  "provider_calls": 0
+}

@@ -1,0 +1,389 @@
+diff --git a/src/cardx/environment.py b/src/cardx/environment.py
+index 4626372..7f5513b 100644
+--- a/src/cardx/environment.py
++++ b/src/cardx/environment.py
+@@ -60,7 +60,12 @@ class SACEnvironment(gym.Env):
+             role = "reconstruction" if getattr(self, "reconstructing", False) else None
+             obs, reward, done, info = self.env.step(action, budget_role=role)
+         events = None
+-        if isinstance(self.reward_fn, EventAwareReward):
++        # EventAwareReward and ModularEventAwareReward share event_aware_v1 ABI
++        # (callable(pre, action, next, events)); modular must not fall through to
++        # the 3-arg path.
++        if isinstance(self.reward_fn, EventAwareReward) or getattr(
++            self.reward_fn, "abi", None
++        ) == "event_aware_v1":
+             # Canonical factual events BEFORE reward calculation (RQ-1 contract).
+             events = build_events_from_sim(self.env.sim, info, done)
+             reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs, events))
+diff --git a/src/cardx/experience/relabel.py b/src/cardx/experience/relabel.py
+index d278a68..5807666 100644
+--- a/src/cardx/experience/relabel.py
++++ b/src/cardx/experience/relabel.py
+@@ -38,9 +38,24 @@ class RewardSpec:
+     required_fields: tuple[str, ...] = ("pre_obs", "action", "next_obs")
+     notes: str = ""
+     reward_abi: str = "numeric_flat_v1"
++    # H4 modular binding (optional). Legacy hashes unchanged when these are None.
++    modular_spec_sha256: str | None = None
++    modular_artifact: str | None = None
++    modular_json: str | None = None
+ 
+     @property
+     def source_sha256(self) -> str:
++        if self.modular_spec_sha256 is not None:
++            from cardx.h4.composer import modular_reward_identity
++            from cardx.h4.contracts import parse_modular_spec
++
++            if not self.modular_json:
++                raise RelabelError("modular RewardSpec missing modular_json")
++            spec = parse_modular_spec(
++                self.modular_json,
++                allow_archive_only=("legacy_absolute_alignment@1" in self.modular_json),
++            )
++            return modular_reward_identity(spec, reward_id=self.reward_id)["composer_sha256"]
+         if self.reward_abi == REWARD_ABI:
+             return event_aware_reward_identity(self.reward_id)["composer_sha256"]
+         return sha256(self.source.encode("utf-8")).hexdigest()
+@@ -50,6 +65,12 @@ class RewardSpec:
+             raise RelabelError(
+                 f"Reward {self.reward_id!r} is not relabelable from isolated flat transitions"
+             )
++        if self.modular_spec_sha256 is not None:
++            if self.reward_abi != REWARD_ABI:
++                raise RelabelError("modular rewards require event_aware_v1 ABI")
++            if not self.modular_json:
++                raise RelabelError("modular RewardSpec missing modular_json")
++            return
+         if self.reward_abi == REWARD_ABI:
+             from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
+ 
+@@ -60,6 +81,47 @@ class RewardSpec:
+             raise RelabelError(f"Reward {self.reward_id!r} lacks compute_dense_reward")
+ 
+ 
++def h4_modular_reward_spec(
++    modular_json: str,
++    *,
++    reward_id: str | None = None,
++    artifact: str | None = None,
++    allow_archive_only: bool = False,
++    notes: str = "H4 modular offline; live launch forbidden until authorized",
++) -> RewardSpec:
++    """Bind an immutable ModularRewardSpec into existing RewardSpec / RelabelCache path."""
++    from cardx.h4.composer import modular_reward_identity
++    from cardx.h4.contracts import parse_modular_spec
++
++    mspec = parse_modular_spec(modular_json, allow_archive_only=allow_archive_only)
++    identity = modular_reward_identity(mspec, reward_id=reward_id)
++    rid = reward_id or identity["reward_id"]
++    canonical = mspec.canonical_bytes().decode("utf-8")
++    return RewardSpec(
++        reward_id=rid,
++        source=f"# H4_MODULAR_V1 — {mspec.content_digest()}\n",
++        family="h4_modular_v1",
++        relabelable=True,
++        required_fields=(
++            "pre_obs",
++            "action",
++            "next_obs",
++            "success",
++            "sim_collision",
++            "geometric_overlap",
++            "timeout",
++            "terminated",
++            "truncated",
++            "minimum_clearance",
++        ),
++        notes=notes,
++        reward_abi=REWARD_ABI,
++        modular_spec_sha256=mspec.content_digest(),
++        modular_artifact=artifact,
++        modular_json=canonical,
++    )
++
++
+ def native_reference_spec() -> RewardSpec:
+     """Frozen marker: Native stateful potential cannot be forced into flat relabel."""
+     return RewardSpec(
+@@ -251,8 +313,21 @@ class RelabelCache:
+         self.spec = spec
+         self._digest = spec.source_sha256
+         self._event_aware: EventAwareReward | None = None
++        self._modular_call = None
+         self._evaluate = None
+-        if spec.reward_abi == REWARD_ABI:
++        if spec.modular_spec_sha256 is not None:
++            from cardx.h4.composer import make_modular_callable
++            from cardx.h4.contracts import parse_modular_spec
++
++            # Modular binding; live requires sealed authorization via h2_reward_spec_for_live.
++            mspec = parse_modular_spec(
++                spec.modular_json or "",
++                allow_archive_only=("legacy_absolute_alignment@1" in (spec.modular_json or "")),
++            )
++            if mspec.content_digest() != spec.modular_spec_sha256:
++                raise RelabelError("modular_spec_sha256 mismatch vs modular_json")
++            self._modular_call = make_modular_callable(mspec)
++        elif spec.reward_abi == REWARD_ABI:
+             self._event_aware = make_event_aware_reward(spec.reward_id)
+         else:
+             self._evaluate = compile_numeric_reward(spec.source)
+@@ -340,7 +415,7 @@ class RelabelCache:
+             self.rejects += 1
+             raise RelabelError("Missing pre_obs required for relabel")
+         try:
+-            if self._event_aware is not None:
++            if self._modular_call is not None or self._event_aware is not None:
+                 if events is None:
+                     raise RelabelError("event_aware_v1 relabel requires canonical events")
+                 canon = events_from_archive_row(
+@@ -352,8 +427,12 @@ class RelabelCache:
+                     truncated=bool(events["truncated"]),
+                     minimum_clearance=float(events["minimum_clearance"]),
+                 )
+-                raw = self._event_aware(pre_obs, action, next_obs, canon)
+-                value = np.float32(_scalar_reward(raw))
++                if self._modular_call is not None:
++                    total, _comps = self._modular_call(pre_obs, action, next_obs, canon)
++                    value = np.float32(_scalar_reward(total))
++                else:
++                    raw = self._event_aware(pre_obs, action, next_obs, canon)
++                    value = np.float32(_scalar_reward(raw))
+             else:
+                 raw = self._evaluate(pre_obs, action, next_obs)
+                 value = np.float32(_scalar_reward(raw))
+@@ -376,7 +455,7 @@ class RelabelCache:
+                 out[i] = cached
+                 continue
+             events = None
+-            if self._event_aware is not None:
++            if self._event_aware is not None or self._modular_call is not None:
+                 events = bank.canonical_events(int(idx))
+             out[i] = self.label(
+                 transition_id=tid,
+diff --git a/src/cardx/h2/adapter.py b/src/cardx/h2/adapter.py
+index 5d4b124..05b53bf 100644
+--- a/src/cardx/h2/adapter.py
++++ b/src/cardx/h2/adapter.py
+@@ -144,6 +144,22 @@ class LiveExecutionAdapter:
+                     "H2 live adapter denied: require_immutable_digest=false cannot bypass "
+                     "scientific interaction_limits admission"
+                 )
++        # Narrow H4 modular qualification: require nested qualification fields when enabled.
++        if auth.get("modular_live_enabled") is True or auth.get("modular_candidate_ids"):
++            if auth.get("h4_qualification") != "H4_LIVE_ENGINEERING_QUALIFICATION":
++                raise LiveExecutionDenied(
++                    "H2 live adapter denied: modular_live_enabled requires "
++                    "h4_qualification=H4_LIVE_ENGINEERING_QUALIFICATION"
++                )
++            if auth.get("modular_live_enabled") is not True:
++                raise LiveExecutionDenied("H2 live adapter denied: modular_candidate_ids without modular_live_enabled")
++            if not auth.get("modular_reward_identity") or not auth.get("modular_spec_sha256"):
++                raise LiveExecutionDenied("H2 live adapter denied: missing sealed modular reward identity")
++            if not auth.get("modular_artifact"):
++                raise LiveExecutionDenied("H2 live adapter denied: missing modular_artifact path")
++            donor = auth.get("donor") or {}
++            if not donor.get("expected_digest"):
++                raise LiveExecutionDenied("H2 live adapter denied: missing donor.expected_digest for H4 modular")
+         return auth
+ 
+     def register_binding(self, candidate_id: str, *, authorization_id: str) -> SharedBindingIdentity:
+@@ -205,15 +221,25 @@ class LiveExecutionAdapter:
+         )
+         return {"session": session, "binding": bind.as_dict(), "target": int(target), "helper": absolute_train_until}
+ 
+-    def _donor_bundle(self, reward_id: str):
++    def _donor_bundle(
++        self,
++        reward_id: str,
++        *,
++        authorization: dict | None = None,
++        modular_artifact: str | None = None,
++    ):
+         """Bank is cached once; reward specs are per reward_id (no redundant donor reload)."""
+-        from cardx.h2.live_train import load_frozen_donor_bank_only, reward_spec_for
++        from cardx.h2.live_train import load_frozen_donor_bank_only, reward_spec_for_authorized
+ 
+         repo = Path(self.config.repo_root or Path.cwd())
+         bank_key = "_frozen_donor_bank"
+         if bank_key not in self._bank_cache:
+             self._bank_cache[bank_key] = load_frozen_donor_bank_only(repo)
+-        return self._bank_cache[bank_key], reward_spec_for(reward_id)
++        return self._bank_cache[bank_key], reward_spec_for_authorized(
++            reward_id,
++            authorization=authorization,
++            modular_artifact=modular_artifact,
++        )
+ 
+     def _execute_live_smoke(
+         self,
+@@ -237,7 +263,17 @@ class LiveExecutionAdapter:
+         horizon = int(cfgs["horizon"])
+         if int(target) > horizon:
+             raise ValueError("smoke target exceeds candidate horizon")
+-        bank, spec = self._donor_bundle(arm.spec.reward_id)
++        modular_ids = set(auth.get("modular_candidate_ids") or [])
++        modular_artifact = None
++        if candidate_id in modular_ids or str(arm.spec.reward_id).startswith("h4_modular_v1"):
++            modular_artifact = cfgs.get("modular_artifact") or auth.get("modular_artifact")
++            if not modular_artifact:
++                raise LiveExecutionDenied("modular candidate missing sealed modular_artifact path")
++        bank, spec = self._donor_bundle(
++            arm.spec.reward_id,
++            authorization=auth if modular_artifact else None,
++            modular_artifact=modular_artifact,
++        )
+         cand_root = self.root / "candidates" / candidate_id
+         resume = (cand_root / "checkpoint_link.json").is_file()
+         fingerprint_steps = set(int(x) for x in (cfgs.get("fingerprint_steps") or []))
+@@ -262,6 +298,9 @@ class LiveExecutionAdapter:
+             reward_spec=spec,
+             fingerprint_steps=fingerprint_steps,
+             recovery_every=recovery_every,
++            modular_artifact=modular_artifact,
++            modular_identity=auth.get("modular_reward_identity") if modular_artifact else None,
++            authorization=auth if modular_artifact else None,
+         )
+         arm.age = int(result["step"])
+         bind = self.register_binding(
+diff --git a/src/cardx/h2/live_train.py b/src/cardx/h2/live_train.py
+index 46e47cd..1e39f1e 100644
+--- a/src/cardx/h2/live_train.py
++++ b/src/cardx/h2/live_train.py
+@@ -54,6 +54,40 @@ def reward_spec_for(reward_id: str):
+         raise ValueError(f"Unsupported shared reward_id: {reward_id}") from exc
+ 
+ 
++def reward_spec_for_authorized(
++    reward_id: str,
++    *,
++    authorization: dict | None = None,
++    modular_artifact: str | Path | None = None,
++):
++    """Legacy reward_id, or sealed modular when authorization admits it."""
++    if modular_artifact is not None or str(reward_id).startswith("h4_modular_v1"):
++        from cardx.h4.integration import h2_reward_spec_for_live
++
++        return h2_reward_spec_for_live(
++            reward_id,
++            modular_artifact=str(modular_artifact) if modular_artifact else None,
++            authorization=authorization,
++        )
++    return reward_spec_for(reward_id)
++
++
++def build_modular_identity(config: Config, modular_identity: dict, scenario: dict) -> dict:
++    """Checkpoint identity for sealed modular rewards (device=cpu, same resolve_identity path)."""
++    from dataclasses import asdict
++
++    from cardx.scenarios import canonical_digest
++
++    digest = str(modular_identity["composer_sha256"])
++    identity = resolve_identity(
++        digest,
++        canonical_digest(asdict(config)),
++        canonical_digest(scenario),
++    )
++    identity["runtime"]["device"] = "cpu"
++    return identity
++
++
+ _FROZEN_DONOR_BANK_CACHE: dict[str, ExperienceBank] = {}
+ 
+ 
+@@ -179,6 +213,8 @@ def _ensure_run_metadata(
+     attempt_id: str,
+     candidate_id: str,
+     execution_id: str,
++    modular_identity: dict | None = None,
++    modular_artifact: str | None = None,
+ ):
+     if (root / "run.json").is_file():
+         stored = read_json(root / "run.json")
+@@ -197,13 +233,17 @@ def _ensure_run_metadata(
+         "shared_ratio": float(shared_ratio),
+         "candidate_id": candidate_id,
+         "execution_id": execution_id,
+-        "family": "h2-smoke",
++        "family": "h2-smoke" if modular_identity is None else "h4-live-engineering",
+         "recovery_every": RECOVERY_EVERY,
+         "scientific_boundaries": [],
+         "evaluation_policy": "NONE_AUTHORIZED",
++        "modular_artifact": modular_artifact,
+     })
+     write_json(root / "sac_resolved.json", resolved_sac(config))
+-    write_json(root / "reward_event_aware.json", event_aware_reward_identity(reward_id))
++    if modular_identity is not None:
++        write_json(root / "reward_event_aware.json", dict(modular_identity))
++    else:
++        write_json(root / "reward_event_aware.json", event_aware_reward_identity(reward_id))
+ 
+ 
+ def execute_shared_segment(
+@@ -226,10 +266,14 @@ def execute_shared_segment(
+     fingerprint_steps: Optional[set[int]] = None,
+     recovery_every: int = RECOVERY_EVERY,
+     require_eval: bool = False,
++    modular_artifact: str | Path | None = None,
++    modular_identity: dict | None = None,
++    authorization: dict | None = None,
+ ) -> dict[str, Any]:
+     """Train (or resume) one Shared-SAC candidate to an absolute committed target.
+ 
+     No evaluation panels are executed here. Requires an active BudgetJournal reservation.
++    Modular rewards require sealed authorization + verified artifact (narrow path).
+     """
+     if current_attempt() is None:
+         raise RuntimeError("execute_shared_segment requires a journaled simulator reservation")
+@@ -245,7 +289,37 @@ def execute_shared_segment(
+         raise ValueError("execute_shared_segment does not run evaluation; call validate_checkpoint separately")
+     recovery_every = int(recovery_every)
+ 
+-    identity = build_identity(config, reward_id, scenario)
++    modular_path = Path(modular_artifact) if modular_artifact else None
++    if modular_path is not None:
++        from cardx.h4.integration import admit_authorized_modular_live, make_modular_event_aware_from_artifact
++
++        if authorization is None:
++            raise ValueError("modular execute_shared_segment requires authorization mapping")
++        # Re-admit at execution boundary (fail-closed)
++        admitted = admit_authorized_modular_live(
++            authorization=authorization, modular_artifact=modular_path
++        )
++        if admitted.source_sha256 != reward_spec.source_sha256:
++            raise ValueError("modular reward_spec digest mismatch vs authorized admission")
++        mod_ident = dict(modular_identity or {})
++        if not mod_ident:
++            from cardx.h4.integration import verify_sealed_modular_artifact
++
++            _, meta = verify_sealed_modular_artifact(
++                modular_path, expected_identity=authorization.get("modular_reward_identity")
++            )
++            mod_ident = dict(meta["identity"])
++        identity = build_modular_identity(config, mod_ident, scenario)
++        reward = make_modular_event_aware_from_artifact(
++            modular_path,
++            reward_id=str(mod_ident.get("reward_id") or reward_id),
++            expected_identity=mod_ident,
++        )
++    else:
++        identity = build_identity(config, reward_id, scenario)
++        reward = make_event_aware_reward(reward_id)
++        mod_ident = None
++
+     _ensure_run_metadata(
+         candidate_root,
+         config=config,
+@@ -257,9 +331,10 @@ def execute_shared_segment(
+         attempt_id=attempt_id,
+         candidate_id=candidate_id,
+         execution_id=execution_id,
++        modular_identity=mod_ident,
++        modular_artifact=str(modular_path) if modular_path else None,
+     )
+ 
+-    reward = make_event_aware_reward(reward_id)
+     fingerprints: dict[str, Any] = {}
+     shared_diag: list[dict] = []
+     fingerprint_steps = set(fingerprint_steps or set()) | {int(target)}

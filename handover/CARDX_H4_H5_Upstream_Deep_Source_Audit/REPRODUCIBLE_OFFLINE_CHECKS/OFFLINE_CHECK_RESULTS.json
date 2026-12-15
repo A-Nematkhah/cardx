@@ -1,0 +1,70 @@
+{
+  "n_checks": 7,
+  "n_pass": 7,
+  "checks": [
+    {
+      "name": "h4_parent_child_immutability",
+      "pass": true,
+      "parent_digest": "f3fd43224d1f53d4dfcd5fe7498648bc237a55033968b25b84bb9220a539274e",
+      "child_digest": "f36412970bd30b5408939f3e0e5b1f528c9f3682ca5bb4676e9c384e975842c9",
+      "note": "Child weight edit yields new digest; parent digest unchanged."
+    },
+    {
+      "name": "sdkre_importance_correlational_heuristic",
+      "pass": true,
+      "uses_corrcoef": true,
+      "heuristic_thresholds": true,
+      "causal_ablation_in_analyzer": false,
+      "source": "SOURCE_BUNDLE\\upstream_permitted\\SD-KRE_8179ceb\\component_analyzer.py"
+    },
+    {
+      "name": "diagnostic_paper_flooding_and_weak_heuristics",
+      "pass": true,
+      "flooding_flag": true,
+      "weak_shaping_flag": false,
+      "thresholds": {
+        "mean_reward_gt": 0.5,
+        "success_lt": 0.2,
+        "weak_both_lt": 0.1
+      },
+      "provenance": "PAPER_ONLY arXiv:2605.28918 \u00a73.4 (Table 17 thresholds cited in paper)"
+    },
+    {
+      "name": "lares_elite_reward_mix_semantics",
+      "pass": true,
+      "transfers": {
+        "factual_transitions": true,
+        "multi_reward_labels_in_buffer": true,
+        "policy_optimizer_in_this_file": false
+      },
+      "source": "SOURCE_BUNDLE\\upstream_permitted\\LaRes_ba7f452\\replay_buffer.py"
+    },
+    {
+      "name": "pebble_relabel_and_critic_reset",
+      "pass": true,
+      "applies_to_immutable_typed_child": false,
+      "reason": "PEBBLE updates a learned reward model and relabels; CARDX H5 creates a new typed child identity.",
+      "source": "SOURCE_BUNDLE\\upstream_permitted\\BPref_f3ece2e\\train_PEBBLE.py"
+    },
+    {
+      "name": "rda_official_artifacts_are_reward_examples",
+      "pass": true,
+      "n_reward_files": 16,
+      "framework_present_in_bundle": false,
+      "note": "Official nitinkamra1992/reward-design-agent provides generated reward snippets + website; not executable RDA loop."
+    },
+    {
+      "name": "matched_budget_episode_accounting",
+      "pass": true,
+      "iterative_total_episodes": 4500,
+      "continuation_arm_episodes": 4500,
+      "note": "MiniGrid numbers from Diagnostic paper \u00a79.5; CARDX must substitute its own fidelity units."
+    }
+  ],
+  "constraints": {
+    "no_simulator": true,
+    "no_llm": true,
+    "no_training": true,
+    "no_gradient": true
+  }
+}

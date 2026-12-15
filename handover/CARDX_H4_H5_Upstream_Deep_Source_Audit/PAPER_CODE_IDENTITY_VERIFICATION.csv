@@ -1,0 +1,15 @@
+method,paper_id,authors,official_repo_url,identity_evidence,commit_or_status,completeness,verdict
+Diagnostic-Driven Refinement,arXiv:2605.28918,Wang et al.,,Paper claims supplementary release; no URL/GitHub located via arXiv/HTML/author emails search,none,paper+claimed_supplement_unavailable,PAPER_ONLY
+MLREF,arXiv:2608.18827,"Liu, Wang, Chen, Li, Huang",,jk21lcl.github.io publication page has Download Paper only; no code link,none,paper_only,PAPER_ONLY
+R*,PMLR v267/li25v,"Li, Hao, Tang, Yuan, Qiao, Dong, Zheng",,geaming.cn post Code&Data=/; yeshenpy Awesome: Not found; LaRes is different paper,none,paper_only,PAPER_ONLY
+RDA,arXiv:2606.01672,Lee et al. / Kamra,https://github.com/nitinkamra1992/reward-design-agent,Author GitHub + project page; MIT; contains rewards/rda and site; no agent loop source,0b5c2ed3fed47084ae16b8bbbad23ffab0824301,examples+website_not_framework,OFFICIAL_PARTIAL
+Eureka,arXiv:2310.12931,Ma et al.,https://github.com/eureka-research/Eureka,Project page + paper,9eee42808b52d8abc14845d1547bfde886403ccc,full_framework_isaac,OFFICIAL_PINNED
+CARD,arXiv:2410.14660,Sun et al.,https://github.com/ShengjieSun419/CARD,Paper-linked author repo,6e1df1c6046229501ba2be55c28526760a842e89,framework_root_license_unknown,OFFICIAL_PINNED_REFERENCE_ONLY
+SD-KRE,CMC 2026 DOI 10.32604/cmc.2026.086261,Cao et al.,https://github.com/Candacexx/SD-KRE,Publisher/paper GitHub,8179ceb6b44412b2e966ad3cef5e5d6bb8522367,framework_isaac,OFFICIAL_PINNED
+URDP,TMLR/OpenReview / arXiv:2507.02256,Yang et al.,https://github.com/Yy12136/URDP,Paper-linked,d967e727d4e4ed4cf423a5347810072957b1c9b7,framework_isaac,OFFICIAL_PINNED
+Text2Reward,arXiv:2309.11489,Xie et al.,https://github.com/xlang-ai/text2reward,Project page,e7f57efcf76b22bbfb7c3eb9d67d98ff2765a926,framework_root_license_unknown,OFFICIAL_PINNED_REFERENCE_ONLY
+RF-Agent,arXiv:2602.23876 / NeurIPS 2025,Gao et al.,https://github.com/deng-ai-lab/RF-Agent,Paper-linked,7e99ca92d95d30eb0c639f240b5bbee0f9fc5c5d,framework_root_license_unknown,OFFICIAL_PINNED_REFERENCE_ONLY
+LaRes,NeurIPS 2025,Li et al.,https://github.com/yeshenpy/LaRes,Author repo for LaRes paper; NOT R*,ba7f452b7bec472854a35329394042778a71d37f,framework,OFFICIAL_PINNED_NOT_RSTAR
+PEBBLE/B-Pref,arXiv:2106.05091 / 2111.03026,Lee et al.,https://github.com/rll-research/BPref,Author BPref hosts PEBBLE,f3ece2ecf04b5d11b276d9bbb19b8004c29429d1,benchmark+PEBBLE,OFFICIAL_PINNED
+ORSO,arXiv:2410.13837,Zhang et al.,https://github.com/Improbable-AI/orso,Project site,2be5e520f4dc4159b2061e94dd98f4580858720f,framework,OFFICIAL_PINNED_ADDITIONAL
+BIRD/ERA,arXiv:2610.04364,safety-research,https://github.com/safety-research/bird,Own paper; reimplements configs of others,a24ef8257bb0b86726154b55da66ef1732589769,benchmark_harness,UNOFFICIAL_FOR_THIRD_PARTY_METHODS

@@ -1,0 +1,22 @@
+{
+  "active_wall_seconds": 7200,
+  "additional_disk_footprint_gib": 5,
+  "attempted_gradients": 8800,
+  "committed_training": 7000,
+  "cpu_seconds": 7200,
+  "development_evaluation_episodes": 240,
+  "development_evaluation_interactions_max": 48000,
+  "elapsed_seconds": 14400,
+  "episode_max_steps": 200,
+  "min_available_ram_gib": 3,
+  "min_free_disk_gib": 15,
+  "note": "Proposed ceilings only; not self-authorized. Reduced horizons are engineering-only.",
+  "paid_services": 0,
+  "physical_training_including_failed_attempts": 9000,
+  "process_rss_hard_gib": 8,
+  "provider_calls": 0,
+  "reconstruction": 2000,
+  "total_physical_interactions": 99000,
+  "verification_evaluation_episodes": 200,
+  "verification_evaluation_interactions_max": 40000
+}

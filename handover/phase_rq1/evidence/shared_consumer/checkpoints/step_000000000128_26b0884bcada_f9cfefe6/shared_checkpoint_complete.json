@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "sidecar": "shared_experience.pkl",
+  "sidecar_sha256_file": "shared_experience.pkl.sha256",
+  "bank_content_digest": "9c73883cdfc22cd46e64cb344946424a4de9df50ece302da8f20446e9936ad33",
+  "shared_ratio": 0.5,
+  "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809"
+}

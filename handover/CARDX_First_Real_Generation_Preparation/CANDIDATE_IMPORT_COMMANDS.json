@@ -1,0 +1,35 @@
+{
+  "provider_calls_by_cardx": 0,
+  "steps": [
+    {
+      "id": 1,
+      "action": "Export / confirm input packet",
+      "command": "python -m cardx.integrated.external_llm_interface --export-packet handover/CARDX_First_Real_Generation_Preparation/llm_input_packet"
+    },
+    {
+      "id": 2,
+      "action": "Obtain three-slot EXTERNAL_GENUINE response file outside CARDX (immutable)",
+      "note": "Do not fabricate provenance. Record provider_response_id, model_id, created_at_utc, content SHA256."
+    },
+    {
+      "id": 3,
+      "action": "Validate response file",
+      "command": "python -m cardx.integrated.external_llm_interface --validate PATH/TO/response.json --kind EXTERNAL_GENUINE --expected-digest DIGEST"
+    },
+    {
+      "id": 4,
+      "action": "Admit three slots (optional one bounded repair file)",
+      "command": "python -m cardx.integrated.external_llm_interface --admit PATH/TO/response.json --kind EXTERNAL_GENUINE --expected-digest DIGEST [--repairs PATH/TO/repairs.json]"
+    },
+    {
+      "id": 5,
+      "action": "Seal admitted artifacts into generation root (after researcher authorization)",
+      "note": "Use admit_and_seal_accepted_only / seal_modular_artifact with overwrite=False. Do not launch rejected/duplicate slots."
+    }
+  ],
+  "distinctions": {
+    "EXTERNAL_GENUINE": "researcher-supplied immutable LLM response files with provenance",
+    "ARCHIVED": "historical CARD++ mappings — not LLM provenance",
+    "MOCK": "engineering fixtures only — cannot authorize scientific pilot"
+  }
+}

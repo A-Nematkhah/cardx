@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-14T23:38:33.809786+03:30",
+  "killed_pids": [
+    10304
+  ],
+  "freed_nonbarrier": 1596365694,
+  "freed_extra": 227215993,
+  "before_free_gib": 48.33531951904297,
+  "after_free_gib": 50.03433609008789,
+  "disk_ok": true,
+  "orphan_settle": {
+    "settled_keys": [
+      "train_IV_B_150000"
+    ],
+    "remaining": {
+      "train_probe": 860653,
+      "development": 137591,
+      "reconstruction": 14925
+    },
+    "unknown_reserved": {},
+    "committed": {
+      "train_probe": 450000,
+      "development": 22409,
+      "reconstruction": 1063
+    }
+  }
+}

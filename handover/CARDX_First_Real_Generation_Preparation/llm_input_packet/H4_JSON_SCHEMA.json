@@ -1,0 +1,52 @@
+{
+  "schema_version": "h4_modular_v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "components"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "h4_modular_v1"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "component",
+          "params",
+          "weight"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "component": {
+            "type": "string",
+            "enum": [
+              "clearance_linear@1",
+              "clearance_normalized@1",
+              "clearance_quadratic@1",
+              "goal_distance_penalty@1",
+              "legacy_absolute_alignment@1",
+              "progress_clip@1",
+              "progress_delta@1",
+              "stall@1"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "weight": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "archive_only_forbidden_for_external": [
+    "legacy_absolute_alignment@1"
+  ]
+}

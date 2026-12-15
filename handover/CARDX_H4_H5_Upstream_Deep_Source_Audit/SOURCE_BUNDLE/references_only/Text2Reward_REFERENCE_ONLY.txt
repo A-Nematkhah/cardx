@@ -1,0 +1,1 @@
+﻿Text2Reward commit e7f57efcf76b22bbfb7c3eb9d67d98ff2765a926 — root license UNKNOWN; local D:\Thesis\Implementation\cardx_upstream\Text2Reward

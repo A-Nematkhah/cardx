@@ -1,0 +1,24 @@
+{
+  "experiment_id": "h4-live-engineering-qualification-v1",
+  "arms": [
+    "arm_A_legacy_C",
+    "arm_B_modular_C",
+    "arm_C_modular_C_interrupt"
+  ],
+  "horizon": 4000,
+  "shared_ratio": 0.5,
+  "matched_seeds": {
+    "network_seed": 7400001,
+    "learner_seed": 7400002,
+    "train_env_seed": 7400003,
+    "validation_seed": 8400001
+  },
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "ceilings": {
+    "train_probe": 12000,
+    "development": 0,
+    "reconstruction": 1200
+  },
+  "expected_nominal_gradients": 11700,
+  "wall_ceiling_seconds": 5400
+}

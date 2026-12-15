@@ -1,0 +1,21 @@
+{
+  "episodes": 20,
+  "clean_successes": 15,
+  "unsafe_episodes": 0,
+  "episode_clean_success_rate": 0.75,
+  "episode_unsafe_rate": 0.0,
+  "mean_goal_progress": 0.9443587044140763,
+  "feasible_task_a": true,
+  "priority_key": [
+    0,
+    0,
+    -15,
+    0,
+    3
+  ],
+  "reward_id": "event_aware_v1__iv_d_hist_llm_r94a8d024_v0",
+  "wall_seconds": 7.4264568999933545,
+  "checkpoint_step": 200000,
+  "total_eval_steps": 2117,
+  "evaluation_receipt": "runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_D/evaluation/000000200000.json"
+}

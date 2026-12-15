@@ -1,0 +1,127 @@
+[
+  {
+    "bytes": 935,
+    "path": "src/cardx/h5/__init__.py",
+    "sha256": "0ef21a79e165fd6f49b2d6cf2d5c65ad3ed2bf14323231909a6e1abfc40d6073"
+  },
+  {
+    "bytes": 2453,
+    "path": "src/cardx/h5/contracts.py",
+    "sha256": "9c3d5e80b793f1e3cf6afe73503d6d7716419d05e967179603c7a1e5a7b61af7"
+  },
+  {
+    "bytes": 18651,
+    "path": "src/cardx/h5/feedback.py",
+    "sha256": "a047089a784cb3493642de6139add272ca39bb6c12caa47fd548c451347df26b"
+  },
+  {
+    "bytes": 9205,
+    "path": "src/cardx/h5/decision.py",
+    "sha256": "df238d637b76b6f7caf31b7749540ea0a74e1dd19c34227b6ff7c223c61146fe"
+  },
+  {
+    "bytes": 9224,
+    "path": "src/cardx/h5/patch.py",
+    "sha256": "9da0d291c8842e1a2081a17f85eb0ddb25aaf49c348ecf83c83182bafbacc61f"
+  },
+  {
+    "bytes": 6935,
+    "path": "src/cardx/h5/lineage.py",
+    "sha256": "546af28bd71c51dfe0774b5e5910c5878e255c75c4e73e07df4caa5d318593c0"
+  },
+  {
+    "bytes": 6748,
+    "path": "src/cardx/h5/offline.py",
+    "sha256": "308010fb17c63dce6d4e071956d827b939c2128141ed6011f3ef57ea27de7ddc"
+  },
+  {
+    "bytes": 7500,
+    "path": "src/cardx/h5/retrospective.py",
+    "sha256": "b4bcadc5bb02ea0bec95476e692e9c577f0f271b249dd79fadb224ec6285e96f"
+  },
+  {
+    "bytes": 3583,
+    "path": "src/cardx/h5/generation_adapter.py",
+    "sha256": "679a7134afd903f07564157929a27decef1b685b5f46fdd85c13671a89769254"
+  },
+  {
+    "bytes": 9511,
+    "path": "src/cardx/h5/transaction.py",
+    "sha256": "4365282997dd63142af7408a48b21a944a199c1cf31779a44677e61683546307"
+  },
+  {
+    "bytes": 219,
+    "path": "src/cardx/integrated/__init__.py",
+    "sha256": "73a1f1e92bf0931a491014814e972e5dc7ebffd5c79e849cf760906563561771"
+  },
+  {
+    "bytes": 10277,
+    "path": "src/cardx/integrated/pipeline.py",
+    "sha256": "47fa33b2fcef38f7bc6b4c65145e642236c58d7d8b548f9266a4f50f7e37a505"
+  },
+  {
+    "bytes": 10382,
+    "path": "src/cardx/h4/contracts.py",
+    "sha256": "02af1e2d9954e7f9bf15edc72003209f8bc52923674cde3cf002e9f80dc862f0"
+  },
+  {
+    "bytes": 8375,
+    "path": "src/cardx/h4/composer.py",
+    "sha256": "d844ef4d1102eee3a2a6d5dc012009b7a1c966040a0ea20e080c50ba3ba5189e"
+  },
+  {
+    "bytes": 6826,
+    "path": "src/cardx/h4/generation.py",
+    "sha256": "0292457aadb7c1f9625eeee129640052267699e2934e02c2e66bf8231ede1c8a"
+  },
+  {
+    "bytes": 4950,
+    "path": "src/cardx/h4/components.py",
+    "sha256": "12287428202791706b381d6243fb19f357e4a18145b83a868ad336d9bd3a81c9"
+  },
+  {
+    "bytes": 13385,
+    "path": "src/cardx/h4/integration.py",
+    "sha256": "4982f0dc497db12497d4370c94efb485e1b73fc0002b65d8036ab5b5bb6d8570"
+  },
+  {
+    "bytes": 8970,
+    "path": "src/cardx/h2/contracts.py",
+    "sha256": "e2bbcfa624751ed37dfd8aba30535d7507f06f6a17f7ca1e9a36d585106bfd25"
+  },
+  {
+    "bytes": 18523,
+    "path": "src/cardx/h2/policy.py",
+    "sha256": "f3bbc4503570868a2eeff3c5faa232292e477de790a0da772118eaa5bdeddb93"
+  },
+  {
+    "bytes": 14083,
+    "path": "src/cardx/h2/engine.py",
+    "sha256": "054bec109aa540bc831187936278978a5b1ddd384e9ad962cc32b3c13bc83be2"
+  },
+  {
+    "bytes": 9703,
+    "path": "tests/test_h5_integrity_corrections.py",
+    "sha256": "dd54ebed5d375219d06a7f80b1fb7565c256f03a3b1a226508f5cb44199987c8"
+  },
+  {
+    "bytes": 4567,
+    "path": "tests/test_h5_offline_v01.py",
+    "sha256": "b6e1a7bf456e39872781eeeffa2f51394c691867a2f8b963ac4f7a4340e6a26a"
+  },
+  {
+    "bytes": 1208,
+    "path": "tests/test_integrated_offline_pipeline.py",
+    "sha256": "f6d282b4b05c857b8964795e9dbe405060e7b588f04fd337e2869d923f855f11"
+  },
+  {
+    "bytes": 15078,
+    "path": "scripts/build_integrated_offline_preflight.py",
+    "sha256": "70ea35a4977a22fd618bdea26bc6077fa586b35f1ecfb68d25d8bab1ef70bc33"
+  },
+  {
+    "bytes": 2696,
+    "path": "handover/CARDX_H4_Deep_Research_and_Modular_Reward_Architecture/ARCHIVED_REWARD_MAPPING.json",
+    "sha256": "23bab12217d8576e72cb2442d9b2ed79c9084679b4ee4708e3c47e432788586a"
+  }
+]

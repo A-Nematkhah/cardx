@@ -1,0 +1,23 @@
+{
+  "authorization_reference": null,
+  "child_executable_sha256": "b6a3708640a77feaf44dc417da3b705a9762183646833c70983dafb7d98b2898",
+  "child_spec_sha256": "90567c1cd33601c57ee5cf29f09efb3882985c3d36859499cc99b2e0781ec887",
+  "complete": true,
+  "cost_accounting_note": "future experiments must charge diagnostics, failed edits, generation, relabel, train, eval, reconstruction; logical vs physical shared-prefix costs reported separately",
+  "evidence_digest": "offline_demo_evidence",
+  "lineage_digest": "b479687e6e97c5e729e0c636ef53c75e5bb54b4e55729a0cefbe6c103e24f538",
+  "parent_executable_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e",
+  "parent_spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+  "patch_digest": "91d511565a457f41a10f9e71abdc4f2b2064f590d2055a52c8e58ba2b4c81246",
+  "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+  "review_id": "h5_v01_offline_demo",
+  "schema_version": "h5_lineage_v0.1",
+  "scientific_notes": {
+    "child_fresh_learner": true,
+    "heuristic_gate_not_causal": true,
+    "no_weight_transfer": true,
+    "operational_rollback": "to independently verified frozen parent policy only",
+    "scientific_comparator": "equal-budget continued-parent branch required"
+  },
+  "status": "PROPOSED_OFFLINE_ONLY"
+}

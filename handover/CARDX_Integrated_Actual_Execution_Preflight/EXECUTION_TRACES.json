@@ -1,0 +1,107 @@
+{
+  "thin_search": {
+    "search_id": "trace",
+    "policy": "SHARED_THIN_3_SMOKE_V1",
+    "case": "inject",
+    "selected": "r0",
+    "abstained": false,
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H",
+    "committed_train": 3500,
+    "attempted_train": 3500,
+    "donor_train": 0,
+    "recipient_train": 3500,
+    "protected_probe_train": 0,
+    "gradient_updates": 3200,
+    "evaluation_interactions": 18000,
+    "evaluation_episodes": 120,
+    "wall_s": 224.0,
+    "cpu_s": 219.51999999999998,
+    "at_H": "r0",
+    "retained_at_H": [
+      "r0"
+    ],
+    "ages": {
+      "r0": 2000,
+      "r1": 1000,
+      "r2": 500
+    },
+    "attempts": 6,
+    "trace": [
+      {
+        "attempt": 1,
+        "id": "r0",
+        "t": 500,
+        "event": "thin3-screen",
+        "clean": 15,
+        "unsafe": 0
+      },
+      {
+        "attempt": 2,
+        "id": "r1",
+        "t": 500,
+        "event": "thin3-screen",
+        "clean": 14,
+        "unsafe": 0
+      },
+      {
+        "attempt": 3,
+        "id": "r2",
+        "t": 500,
+        "event": "thin3-screen",
+        "clean": 13,
+        "unsafe": 1
+      },
+      {
+        "attempt": 4,
+        "id": "r0",
+        "t": 1000,
+        "event": "thin3-promote",
+        "clean": 12,
+        "unsafe": 0
+      },
+      {
+        "attempt": 5,
+        "id": "r1",
+        "t": 1000,
+        "event": "thin3-promote",
+        "clean": 11,
+        "unsafe": 0
+      },
+      {
+        "attempt": 6,
+        "id": "r0",
+        "t": 2000,
+        "event": "thin3-full",
+        "clean": 14,
+        "unsafe": 0
+      }
+    ],
+    "regime_set": [
+      "ISOLATED_REPLAY"
+    ],
+    "verification_passed": true,
+    "runner_up_release": false,
+    "resource_owner": "BudgetJournal",
+    "authorization_sha256": "0a6dbdc3b8660062584e0eab39e20bbe6e923d6116a868461b9b0ba29f0cec48",
+    "h3_enabled": false,
+    "component_cache": "OFF",
+    "dev_episodes_per_look": 20,
+    "episode_max_steps": 200
+  },
+  "owner_traces": [
+    {
+      "event": "admit_and_seal",
+      "generation_id": "trace_gen",
+      "status": "complete"
+    },
+    {
+      "event": "thin_search",
+      "search_id": "trace",
+      "selected": "r0",
+      "abstained": false,
+      "stop_reason": "TASK_A_MIN_PRIORITY_AT_H",
+      "committed_train": 3500,
+      "policy": "SHARED_THIN_3_SMOKE_V1"
+    }
+  ]
+}

@@ -5,6 +5,8 @@ from typing import Optional, Sequence
 
 from cardx.h2.contracts import (
     ALL_POLICIES,
+    H,
+    POLICY_MILESTONES,
     ArmRuntime,
     ArmSpec,
     DonorProvenance,
@@ -71,6 +73,9 @@ def admit_search(
         )
         for a in arms
     }
+    horizon = H
+    if policy in POLICY_MILESTONES:
+        horizon = int(POLICY_MILESTONES[policy]["full"])
     return SearchState(
         search_id=search_id,
         task=task,
@@ -79,6 +84,7 @@ def admit_search(
         arms=runtimes,
         donor=donor,
         live_execution_enabled=False,
+        horizon=horizon,
     )
 
 

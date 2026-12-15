@@ -1,0 +1,133 @@
+{
+  "boundary": "WAIT_AT_CARDX_FIRST_REAL_GENERATION_REWARD_ADMISSION",
+  "files": [
+    {
+      "path": "BOUNDARY.txt",
+      "sha256": "44fe33a7a65809916f141c7f41c438ed87f14231eeb2fa7a63a4638f2eb425df"
+    },
+    {
+      "path": "CANDIDATE_IMPORT_COMMANDS.json",
+      "sha256": "8677fa931caf8ab9234c94c55fce624a4b57d4526823213ce0c7f48e76ddaeb7"
+    },
+    {
+      "path": "G1_TRAIN_4_RETRY_RECONCILIATION.json",
+      "sha256": "6c77e4a467ed1a1ca943e69d91d1731a37b5ebbb2968344d1ec0117d8648031f"
+    },
+    {
+      "path": "INTEGRITY_CORRECTIONS.md",
+      "sha256": "8992d4652d137f59bb60e21d46588e8d813f41da41cac3130ab05b9e5862d38f"
+    },
+    {
+      "path": "llm_input_packet/ACTIVE_COMPONENT_REGISTRY.json",
+      "sha256": "26f213447c0fab56adccd164dff0e9e488670a7e7808849aa3c99280eacbc674"
+    },
+    {
+      "path": "llm_input_packet/GENERATION_PROMPT_PACKET.json",
+      "sha256": "bbad2ce8896705b4429e360fcc3445f61b83cbefb3c05e4cb9d7835165340f67"
+    },
+    {
+      "path": "llm_input_packet/H4_JSON_SCHEMA.json",
+      "sha256": "09d73e81d51482408634ffb2710f28a889c53771764edc4f122d3de78b6c50b5"
+    },
+    {
+      "path": "llm_input_packet/PROTECTED_EVENT_CONTRACT.json",
+      "sha256": "26ab0688ef9b7dc1db7aad761a95c7e02fb8b0801e973fcc4c1c11b1690db7ae"
+    },
+    {
+      "path": "llm_input_packet/PROVENANCE_REQUIREMENTS.json",
+      "sha256": "5ad4d6f8a032248c26c4222dfecdeacc44304a54d30be8d38b1d831f5ccfc6d5"
+    },
+    {
+      "path": "regression/FOCUSED_REGRESSION.txt",
+      "sha256": "79fba570b4d2b088c55d418c440a2cb4f6106f22a044d97fa15afe628cdaee1f"
+    },
+    {
+      "path": "REGRESSION_RECEIPT.json",
+      "sha256": "41433276737fcde6797a2c9bc4e0e437798c2bc9314adc4eedb9d9ba76dc4b2b"
+    },
+    {
+      "path": "reproducible_source/scripts/_integrated_live_eval_worker.py",
+      "sha256": "565b99a8c965bb27ba9ff767775830b2906de6ae28d02fdf0afdff60c4797eb8"
+    },
+    {
+      "path": "reproducible_source/scripts/_integrated_live_segment_worker.py",
+      "sha256": "e88a2de6f1f7cbe9d47b397921e38d77e723d4781070ec4904feb551cd22f56d"
+    },
+    {
+      "path": "reproducible_source/scripts/build_first_real_generation_preparation.py",
+      "sha256": "a89d742b0ddfc1dad628d6720afc7456961a98008b59ca48d736be5fc7dbbdfb"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/campaign_ledger.py",
+      "sha256": "af08fa08ee27538bd00e79c13d6316443c32707764ae69d695b27408cfa0be13"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/execution.py",
+      "sha256": "5725ce4c355f40d00a18e2a039f62f912f0ce2c928e576d7975fd8da48b680fc"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/external_llm_interface.py",
+      "sha256": "2beba47e41ed64890c8d07e0fcaee52d108fb0ef5796e12dfbb426d567f32ec7"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/live_driver.py",
+      "sha256": "f0431851144519701ef92ba10754e7fc12e040372266bd98c6c88aec02be0038"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/live_smoke.py",
+      "sha256": "55585ab679450695e8124fb9910faec539b0496939e5930a06407d3261c29ea2"
+    },
+    {
+      "path": "reproducible_source/src/cardx/integrated/verification.py",
+      "sha256": "58ca061fbeaf0ce2aea9b0df6ff2c4b1ccc8b3bbe5f7ef5e4ff1388be03fa49e"
+    },
+    {
+      "path": "reproducible_source/tests/test_integrated_integrity_corrections.py",
+      "sha256": "99a9bc26abda9c66b597f104e2b959e314d0490aa2637e5ff8356fbc58a365a4"
+    },
+    {
+      "path": "reproducible_source/tests/test_integrated_live_gates.py",
+      "sha256": "cb82fbc212a673b1fbb5cef19d8fd1928d03dd7d632d8b36b92577179ee993dd"
+    },
+    {
+      "path": "SCIENTIFIC_PILOT_AUTHORIZATION_PROPOSAL.json",
+      "sha256": "b803815ec37797c08367a45e41260d824d0b89107f1ec9f13e4c77ed178d7e0f"
+    },
+    {
+      "path": "SCIENTIFIC_PILOT_CONFIGURATION.json",
+      "sha256": "582cd1c19f1cbd68e888e7378e6c094df5a0f23eb9ba90e407ba0cbf297f60ed"
+    },
+    {
+      "path": "smoke_closure/COMPLETE.json",
+      "sha256": "038c93a2e29d243379af5901d09f83c00cb0256f870396b3237e32d70e35af07"
+    },
+    {
+      "path": "smoke_closure/EXECUTION_AUTHORIZATION.json",
+      "sha256": "03230b6e5f6009fa6654a636a17b8dba5aaa4881151ce3cea504a147ff7d4cde"
+    },
+    {
+      "path": "smoke_closure/LIVE_SMOKE_SUMMARY.json",
+      "sha256": "038c93a2e29d243379af5901d09f83c00cb0256f870396b3237e32d70e35af07"
+    },
+    {
+      "path": "smoke_closure/RESOURCE_RECONCILIATION.json",
+      "sha256": "d26210bc4427fb4c162e6a7453f698d0a92f6d0ddd27a9be373aa06145713f7d"
+    },
+    {
+      "path": "smoke_closure/SCIENTIFIC_LIMITATIONS.md",
+      "sha256": "1664159acc8d5dd53ea7a58c1060547d5173cbe554c9726d60a03b02788a3671"
+    },
+    {
+      "path": "smoke_closure/SMOKE_CLOSURE.json",
+      "sha256": "3ae00f093da2756f1b2146b4417e3d0bc02143501ffdd113dde9cd2d9a7d1a2a"
+    },
+    {
+      "path": "smoke_closure/VERDICTS.json",
+      "sha256": "7ceb98d7974281ee12c46a8eb73347a0a57868ae69c76248d01f9ca423e89fe2"
+    },
+    {
+      "path": "SMOKE_CLOSURE.json",
+      "sha256": "3ae00f093da2756f1b2146b4417e3d0bc02143501ffdd113dde9cd2d9a7d1a2a"
+    }
+  ]
+}

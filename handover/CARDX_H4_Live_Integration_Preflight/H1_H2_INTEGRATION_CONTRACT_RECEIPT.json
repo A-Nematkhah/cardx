@@ -1,0 +1,20 @@
+{
+  "abi": "event_aware_v1",
+  "live_launch": "forbidden_until_authorization",
+  "no_second_engine": true,
+  "paths": {
+    "EventAware_surface": "cardx.h4.integration.ModularEventAwareReward",
+    "H2_registry_live": "cardx.h4.integration.h2_reward_spec_for_live -> reject_live_launch",
+    "RelabelCache": "cardx.experience.relabel.RelabelCache (modular_json binding)",
+    "RewardSpec": "cardx.experience.relabel.h4_modular_reward_spec",
+    "checkpoint_sidecar": "reward_sha256 / reward_abi mismatch rejects restore",
+    "fresh_process": "load_modular_reward_spec_from_artifact(sealed JSON)"
+  },
+  "preserves": [
+    "unsafe_-20_precedence",
+    "success_+10_when_not_unsafe",
+    "timeout_truncation_bootstrap_masks_unchanged",
+    "legacy_reward_hashes_unchanged"
+  ],
+  "representation": "h4_modular_v1"
+}

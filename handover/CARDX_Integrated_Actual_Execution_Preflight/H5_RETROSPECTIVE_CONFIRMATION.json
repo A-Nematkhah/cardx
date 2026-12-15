@@ -1,0 +1,11 @@
+{
+  "note": "Descriptive retrospective preserved; not re-run as new scientific experiment.",
+  "operational_authorized_historically": false,
+  "prior_descriptive_counts": {
+    "ALLOW_GOAL_EDIT": 1,
+    "CONTINUE_OR_DEFER": 3,
+    "NO_EDIT": 8
+  },
+  "selective_edit": "ADD progress_clip@1 clip_m=0.25 weight=2.0",
+  "thresholds_unchanged": true
+}

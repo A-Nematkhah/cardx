@@ -1,0 +1,17 @@
+{
+  "ceilings_proposed": {
+    "evaluation": 0,
+    "llm": 0,
+    "min_available_ram_gib": 3,
+    "min_free_disk_gib": 50,
+    "paid": 0,
+    "physical_training_interactions": 12000,
+    "reconstruction": 1200,
+    "rss_gib": 8,
+    "wall_seconds": 5400
+  },
+  "execute_now": false,
+  "notes": "Numerical ceilings to be sealed only with explicit researcher authorization",
+  "scope": "CARDX_INTEGRATED_LIVE_SMOKE",
+  "status": "PROPOSED_NOT_CONSUMED"
+}

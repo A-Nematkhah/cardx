@@ -1,0 +1,11 @@
+{
+  "active_computation_seconds": 19.740835900011007,
+  "evaluation_rollouts": 0,
+  "gradient_updates": 0,
+  "h4_live_mutated": false,
+  "historical_evidence_mutated": false,
+  "paid_usd": 0,
+  "provider_calls": 0,
+  "sac_training": 0,
+  "simulator_interactions": 0
+}

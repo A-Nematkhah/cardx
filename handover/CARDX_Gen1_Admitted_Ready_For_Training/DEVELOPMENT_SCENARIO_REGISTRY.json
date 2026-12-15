@@ -1,0 +1,29 @@
+{
+  "panel_id": "cardx-gen1-dev-v1",
+  "scenario_ids": [
+    "cardx-gen1-dev-case-0000",
+    "cardx-gen1-dev-case-0001",
+    "cardx-gen1-dev-case-0002",
+    "cardx-gen1-dev-case-0003",
+    "cardx-gen1-dev-case-0004",
+    "cardx-gen1-dev-case-0005",
+    "cardx-gen1-dev-case-0006",
+    "cardx-gen1-dev-case-0007",
+    "cardx-gen1-dev-case-0008",
+    "cardx-gen1-dev-case-0009",
+    "cardx-gen1-dev-case-0010",
+    "cardx-gen1-dev-case-0011",
+    "cardx-gen1-dev-case-0012",
+    "cardx-gen1-dev-case-0013",
+    "cardx-gen1-dev-case-0014",
+    "cardx-gen1-dev-case-0015",
+    "cardx-gen1-dev-case-0016",
+    "cardx-gen1-dev-case-0017",
+    "cardx-gen1-dev-case-0018",
+    "cardx-gen1-dev-case-0019"
+  ],
+  "seed": 8200001,
+  "start_case": 0,
+  "episodes_per_look": 20,
+  "held_out": false
+}

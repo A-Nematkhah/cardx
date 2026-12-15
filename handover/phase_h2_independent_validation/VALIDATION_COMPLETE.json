@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "experiment_id": "h2-independent-validation-v1",
+  "authorization_sha256": "cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90",
+  "journal_committed_train": 1200000,
+  "wall_seconds": 2870.598222600005,
+  "failed_train_attempts": 3
+}

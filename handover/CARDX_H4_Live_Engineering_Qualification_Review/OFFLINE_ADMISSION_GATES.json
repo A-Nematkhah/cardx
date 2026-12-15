@@ -1,0 +1,80 @@
+{
+  "gates": {
+    "DISK_FLOOR_50GIB": {
+      "free_gib": 96.46416091918945,
+      "pass": true
+    },
+    "H4_AUTHORIZED_LIVE_ADMISSION": {
+      "authorized_admitted_digest": "3a147d16f36cdb3d8b6303bc86d53b6c8ae492129d508b1a14333d54f9b0a79f",
+      "pass": true,
+      "unauthorized_rejected": true
+    },
+    "H4_DEEP_IMMUTABILITY": {
+      "digest_stable": true,
+      "mutation_succeeded": false,
+      "pass": true
+    },
+    "H4_EXECUTABLE_IDENTITY_BINDING": {
+      "composer_sha256": "3a147d16f36cdb3d8b6303bc86d53b6c8ae492129d508b1a14333d54f9b0a79f",
+      "identity_version": "h4_modular_identity_v2",
+      "pass": true
+    },
+    "H4_OFFLINE_TESTS": {
+      "exit": 0,
+      "pass": true
+    },
+    "H4_SEALED_ARTIFACT_INTEGRITY": {
+      "artifact": "handover/CARDX_H4_Live_Engineering_Qualification_Review/sealed/modular_reward_c.json",
+      "identity": {
+        "composer_sha256": "3a147d16f36cdb3d8b6303bc86d53b6c8ae492129d508b1a14333d54f9b0a79f",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "fixed_task_version": "fixed_task_v0",
+        "identity_version": "h4_modular_identity_v2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "registry_version": "h4_catalog_design_v0.1",
+        "representation": "h4_modular_v1",
+        "reward_abi": "event_aware_v1",
+        "reward_id": "h4_mod_c_gate",
+        "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+      },
+      "mutation_rejected": true,
+      "pass": true
+    },
+    "LEGACY_REWARD_IDENTITIES_UNCHANGED": {
+      "pass": true,
+      "reference_composer_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+      "reward_c_composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2"
+    },
+    "MODE_A_DONOR_IDENTITY": {
+      "expected": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "pass": true
+    },
+    "REWARD_C_TARGETED_PARITY": {
+      "full_donor_rescan": "NOT_REPEATED_semantics_unchanged_prior_300k_PASS",
+      "legacy_f32": 0.2740800082683563,
+      "modular_f32": 0.2740800082683563,
+      "pass": true
+    }
+  },
+  "integrity_offline_pass": true,
+  "live_admission_pass": true,
+  "live_blocked_reason": null,
+  "live_exact_learning_equivalence": true,
+  "live_executed": true,
+  "sealed_modular_c": {
+    "composer_sha256": "3a147d16f36cdb3d8b6303bc86d53b6c8ae492129d508b1a14333d54f9b0a79f",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "fixed_task_version": "fixed_task_v0",
+    "identity_version": "h4_modular_identity_v2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "registry_version": "h4_catalog_design_v0.1",
+    "representation": "h4_modular_v1",
+    "reward_abi": "event_aware_v1",
+    "reward_id": "h4_mod_c_gate",
+    "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+  }
+}

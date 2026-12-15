@@ -132,7 +132,10 @@ class LiveExecutionAdapter:
         # clearing require_immutable_digest.
         from cardx.auth_seal import AuthorizationImmutabilityError, verify_authorization_digest
 
-        if auth.get("execution_mode") == "LIVE_SMOKE" or auth.get("interaction_limits") or auth.get("require_immutable_digest"):
+        mode = auth.get("execution_mode")
+        if mode not in (None, "LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT"):
+            raise LiveExecutionDenied(f"H2 live adapter denied: unsupported execution_mode={mode}")
+        if mode in ("LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT") or auth.get("interaction_limits") or auth.get("require_immutable_digest"):
             if not auth.get("authorization_sha256"):
                 raise LiveExecutionDenied("H2 live adapter denied: missing authorization_sha256")
             try:
@@ -144,6 +147,31 @@ class LiveExecutionAdapter:
                     "H2 live adapter denied: require_immutable_digest=false cannot bypass "
                     "scientific interaction_limits admission"
                 )
+        # Narrow H4 modular qualification: require nested qualification fields when enabled.
+        if auth.get("modular_live_enabled") is True or auth.get("modular_candidate_ids"):
+            if auth.get("h4_qualification") != "H4_LIVE_ENGINEERING_QUALIFICATION":
+                raise LiveExecutionDenied(
+                    "H2 live adapter denied: modular_live_enabled requires "
+                    "h4_qualification=H4_LIVE_ENGINEERING_QUALIFICATION"
+                )
+            if auth.get("modular_live_enabled") is not True:
+                raise LiveExecutionDenied("H2 live adapter denied: modular_candidate_ids without modular_live_enabled")
+            by_cand = auth.get("modular_by_candidate") or {}
+            if by_cand:
+                for cid in auth.get("modular_candidate_ids") or []:
+                    entry = by_cand.get(cid) or {}
+                    if not entry.get("identity") or not entry.get("spec_sha256") or not entry.get("artifact"):
+                        raise LiveExecutionDenied(
+                            f"H2 live adapter denied: modular_by_candidate[{cid}] incomplete"
+                        )
+            else:
+                if not auth.get("modular_reward_identity") or not auth.get("modular_spec_sha256"):
+                    raise LiveExecutionDenied("H2 live adapter denied: missing sealed modular reward identity")
+                if not auth.get("modular_artifact"):
+                    raise LiveExecutionDenied("H2 live adapter denied: missing modular_artifact path")
+            donor = auth.get("donor") or {}
+            if not donor.get("expected_digest"):
+                raise LiveExecutionDenied("H2 live adapter denied: missing donor.expected_digest for H4 modular")
         return auth
 
     def register_binding(self, candidate_id: str, *, authorization_id: str) -> SharedBindingIdentity:
@@ -175,9 +203,10 @@ class LiveExecutionAdapter:
     def train_until(self, candidate_id: str, target: int) -> dict[str, Any]:
         """Execute absolute train_until via LearnerSession — blocked unless authorized.
 
-        When authorization.execution_mode == LIVE_SMOKE, executes Shared-SAC training
-        through cardx.h2.live_train (requires active BudgetJournal reservation).
-        Otherwise returns the session construction payload only (unit-test path).
+        When authorization.execution_mode is LIVE_SMOKE or LIVE_SCIENTIFIC_PILOT,
+        executes Shared-SAC training through cardx.h2.live_train (requires active
+        BudgetJournal reservation). Otherwise returns the session construction
+        payload only (unit-test path).
         """
         auth = self._require_authorization()
         if int(target) > H:
@@ -191,8 +220,8 @@ class LiveExecutionAdapter:
         arm.lifecycle = Lifecycle.ACTIVE
         arm.paused = False
 
-        if auth.get("execution_mode") == "LIVE_SMOKE":
-            return self._execute_live_smoke(candidate_id, int(target), auth, bind)
+        if auth.get("execution_mode") in ("LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT"):
+            return self._execute_live_path(candidate_id, int(target), auth, bind)
 
         from cardx.session import LearnerSession, absolute_train_until
 
@@ -205,17 +234,29 @@ class LiveExecutionAdapter:
         )
         return {"session": session, "binding": bind.as_dict(), "target": int(target), "helper": absolute_train_until}
 
-    def _donor_bundle(self, reward_id: str):
+    def _donor_bundle(
+        self,
+        reward_id: str,
+        *,
+        authorization: dict | None = None,
+        modular_artifact: str | None = None,
+        candidate_id: str | None = None,
+    ):
         """Bank is cached once; reward specs are per reward_id (no redundant donor reload)."""
-        from cardx.h2.live_train import load_frozen_donor_bank_only, reward_spec_for
+        from cardx.h2.live_train import load_frozen_donor_bank_only, reward_spec_for_authorized
 
         repo = Path(self.config.repo_root or Path.cwd())
         bank_key = "_frozen_donor_bank"
         if bank_key not in self._bank_cache:
             self._bank_cache[bank_key] = load_frozen_donor_bank_only(repo)
-        return self._bank_cache[bank_key], reward_spec_for(reward_id)
+        return self._bank_cache[bank_key], reward_spec_for_authorized(
+            reward_id,
+            authorization=authorization,
+            modular_artifact=modular_artifact,
+            candidate_id=candidate_id,
+        )
 
-    def _execute_live_smoke(
+    def _execute_live_path(
         self,
         candidate_id: str,
         target: int,
@@ -226,18 +267,30 @@ class LiveExecutionAdapter:
         from cardx.h2.live_train import execute_shared_segment
         from cardx.resources import current_attempt
 
+        mode = auth.get("execution_mode")
         if current_attempt() is None:
-            raise LiveExecutionDenied("H2 live smoke denied: no journaled BudgetJournal reservation")
+            raise LiveExecutionDenied(f"H2 {mode} denied: no journaled BudgetJournal reservation")
         arm = self.state.arms[candidate_id]
         if arm.regime != ReplayRegime.FROZEN_SHARED_REPLAY:
-            raise ValueError("LIVE_SMOKE path currently supports FROZEN_SHARED_REPLAY only")
+            raise ValueError(f"{mode} path currently supports FROZEN_SHARED_REPLAY only")
         cfgs = auth["candidate_configs"][candidate_id]
         config = Config(**cfgs["config"])
         scenario = dict(cfgs["scenario"])
         horizon = int(cfgs["horizon"])
         if int(target) > horizon:
-            raise ValueError("smoke target exceeds candidate horizon")
-        bank, spec = self._donor_bundle(arm.spec.reward_id)
+            raise ValueError("target exceeds candidate horizon")
+        modular_ids = set(auth.get("modular_candidate_ids") or [])
+        modular_artifact = None
+        if candidate_id in modular_ids or str(arm.spec.reward_id).startswith("h4_modular_v1"):
+            modular_artifact = cfgs.get("modular_artifact") or auth.get("modular_artifact")
+            if not modular_artifact:
+                raise LiveExecutionDenied("modular candidate missing sealed modular_artifact path")
+        bank, spec = self._donor_bundle(
+            arm.spec.reward_id,
+            authorization=auth if modular_artifact else None,
+            modular_artifact=modular_artifact,
+            candidate_id=candidate_id,
+        )
         cand_root = self.root / "candidates" / candidate_id
         resume = (cand_root / "checkpoint_link.json").is_file()
         fingerprint_steps = set(int(x) for x in (cfgs.get("fingerprint_steps") or []))
@@ -262,6 +315,14 @@ class LiveExecutionAdapter:
             reward_spec=spec,
             fingerprint_steps=fingerprint_steps,
             recovery_every=recovery_every,
+            modular_artifact=modular_artifact,
+            modular_identity=(
+                ((auth.get("modular_by_candidate") or {}).get(candidate_id) or {}).get("identity")
+                or auth.get("modular_reward_identity")
+            )
+            if modular_artifact
+            else None,
+            authorization=auth if modular_artifact else None,
         )
         arm.age = int(result["step"])
         bind = self.register_binding(
@@ -304,11 +365,15 @@ class LiveExecutionAdapter:
             "candidate_id": candidate_id,
             "target": int(target),
             "age": arm.age,
-            "execution_mode": "LIVE_SMOKE",
+            "execution_mode": mode,
             "train_delta": delta,
             "updates_delta": updates_delta,
         })
-        return {"binding": bind.as_dict(), "target": int(target), "result": result, "mode": "LIVE_SMOKE"}
+        return {"binding": bind.as_dict(), "target": int(target), "result": result, "mode": mode}
+
+    # Backward-compatible alias for historical smoke callers/tests.
+    def _execute_live_smoke(self, candidate_id: str, target: int, auth: dict, bind: SharedBindingIdentity):
+        return self._execute_live_path(candidate_id, target, auth, bind)
 
     def pause_active(self, reason: str = "worker_switch") -> Optional[str]:
         cid = self.active_candidate

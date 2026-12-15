@@ -1,0 +1,11 @@
+method,modular_structure,persistent_module_pool,weight_optimization,feedback,proposed_adaptation,evidence_limit
+MLREF,yes,yes,hybrid credit,reflection and rollback,immutable registry and lineage,no verified public source repository
+SD-KRE,yes,yes,importance guided,component log analysis,structural telemetry and evidence reuse,correlation not causality
+URDP,yes,not established here,uncertainty aware BO,sample uncertainty,structure weight separation,extra optimization expensive; frequency not safety
+R-star,yes,maintains reward population,preference alignment,LLM critic,structure weight separation,no verified official code
+Text2Reward,free-form code,no claim,LLM,human feedback,protected numeric fallback,paper-level audit
+Eureka,code with components,no module registry,LLM,task and component logs,compact real feedback,pinned source reviewed
+CARD,iterative code,no claim,LLM,dynamic feedback,vanilla comparator,paper-level audit
+PBRS,potential term,not applicable,no,not applicable,separate optional control,theorem not finite-budget safety
+EPIC/STARC,metric not generator,not applicable,no,not applicable,diagnostics only,no predictive claim for CARDX
+H4 proposed,typed and parameterized,immutable registry,no optimizer in v01,component and task evidence,H1-compatible exact relabeling and H5 handoff,engineering hypothesis only

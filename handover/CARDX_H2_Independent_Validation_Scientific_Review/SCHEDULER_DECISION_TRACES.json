@@ -1,3 +1,495 @@
 {
-  "status": "NOT_STARTED"
+  "SHARED_100K_TOP2_ADAPT": {
+    "abstained": false,
+    "ages": {
+      "IV_A": 300000,
+      "IV_B": 100000,
+      "IV_C": 100000,
+      "IV_D": 300000
+    },
+    "committed_train": 800000,
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "top2-screen-100000",
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "top2-screen-100000",
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "top2-screen-100000",
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "top2-screen-100000",
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "top2-finish-100000",
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "top2-finish-100000",
+        "target": 300000
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "IV_A",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H"
+      }
+    ],
+    "protected_probe_train": 0,
+    "selected": "IV_A",
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_PPT_NO_PROBE_V1": {
+    "abstained": false,
+    "ages": {
+      "IV_A": 300000,
+      "IV_B": 50000,
+      "IV_C": 300000,
+      "IV_D": 50000
+    },
+    "committed_train": 700000,
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-screen-50k",
+        "revision": 0,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-screen-50k",
+        "revision": 1,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-screen-50k",
+        "revision": 2,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-screen-50k",
+        "revision": 3,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-continue-100k",
+        "revision": 4,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-continue-100k",
+        "revision": 5,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 6,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-finish",
+        "revision": 7,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 8,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-finish",
+        "revision": 9,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 10,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-finish",
+        "revision": 11,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 12,
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-finish",
+        "revision": 13,
+        "target": 300000
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "IV_A",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H",
+        "revision": 14,
+        "target": 300000
+      }
+    ],
+    "protected_probe_train": 0,
+    "selected": "IV_A",
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_PPT_V1": {
+    "abstained": false,
+    "ages": {
+      "IV_A": 300000,
+      "IV_B": 50000,
+      "IV_C": 100000,
+      "IV_D": 300000
+    },
+    "committed_train": 750000,
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-screen-50k",
+        "revision": 0,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-screen-50k",
+        "revision": 1,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-screen-50k",
+        "revision": 2,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-screen-50k",
+        "revision": 3,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-continue-100k",
+        "revision": 4,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-continue-100k",
+        "revision": 5,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-protected-probe",
+        "revision": 6,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 7,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-finish",
+        "revision": 8,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 9,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-finish",
+        "revision": 10,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 11,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-finish",
+        "revision": 12,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-finish",
+        "revision": 13,
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-finish",
+        "revision": 14,
+        "target": 300000
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "IV_A",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H",
+        "revision": 15,
+        "target": 300000
+      }
+    ],
+    "protected_probe_train": 50000,
+    "selected": "IV_A",
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  },
+  "SHARED_UNIFORM_FULL": {
+    "abstained": false,
+    "ages": {
+      "IV_A": 300000,
+      "IV_B": 300000,
+      "IV_C": 300000,
+      "IV_D": 300000
+    },
+    "committed_train": 1200000,
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 0,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 1,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 2,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 3,
+        "target": 50000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 4,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 5,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 6,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 7,
+        "target": 100000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 8,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 9,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 10,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 11,
+        "target": 150000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 12,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 13,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 14,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 15,
+        "target": 200000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 16,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 17,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 18,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 19,
+        "target": 250000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_A",
+        "reason": "shared-uniform",
+        "revision": 20,
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_B",
+        "reason": "shared-uniform",
+        "revision": 21,
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_C",
+        "reason": "shared-uniform",
+        "revision": 22,
+        "target": 300000
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "IV_D",
+        "reason": "shared-uniform",
+        "revision": 23,
+        "target": 300000
+      },
+      {
+        "action": "LOCK",
+        "candidate_id": "IV_A",
+        "reason": "TASK_A_MIN_PRIORITY_AT_H",
+        "revision": 24,
+        "target": 300000
+      }
+    ],
+    "protected_probe_train": 0,
+    "selected": "IV_A",
+    "stop_reason": "TASK_A_MIN_PRIORITY_AT_H"
+  }
 }

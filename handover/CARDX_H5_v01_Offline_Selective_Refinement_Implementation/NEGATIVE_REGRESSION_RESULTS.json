@@ -1,0 +1,23 @@
+{
+  "covered": [
+    "eligibility",
+    "improving",
+    "severe_unsafe",
+    "missing_data",
+    "checkpoint",
+    "duplicate_scenario",
+    "population",
+    "nonfinite_progress",
+    "persistent_no_progress",
+    "noop_invalid",
+    "parent_immutable",
+    "tampered_lineage",
+    "slot_cap",
+    "stale_evidence",
+    "fresh_identity",
+    "integrity_hold",
+    "no_live_authority"
+  ],
+  "h4_pytest_exit": 0,
+  "h5_pytest_exit": 0
+}

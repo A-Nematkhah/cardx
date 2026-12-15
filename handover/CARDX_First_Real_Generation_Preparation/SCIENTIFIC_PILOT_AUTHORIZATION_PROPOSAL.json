@@ -1,0 +1,72 @@
+{
+  "proposal_id": "cardx-first-real-generation-pilot-auth-proposal-v1",
+  "status": "PROPOSED_NOT_SEALED",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+  "live_execution_enabled": true,
+  "authorizes_policy_release": false,
+  "scientific_qualification_claimed": false,
+  "allow_physical_operation_retries": false,
+  "provider_calls": 0,
+  "paid_services": 0,
+  "h3_enabled": false,
+  "component_cache": "OFF",
+  "policy": "SHARED_THIN_3_V1",
+  "generations_authorized": 1,
+  "episode_max_steps": 200,
+  "interaction_limits": {
+    "train_probe": 520000,
+    "development": 120000,
+    "reconstruction": 20000
+  },
+  "ceilings": {
+    "committed_training": 450000,
+    "physical_training_including_unsuccessful": 520000,
+    "attempted_gradient_updates": 500000,
+    "development_episodes": 400,
+    "development_interactions_conservative": 80000,
+    "independent_verification_episodes": 200,
+    "independent_verification_interactions_conservative": 40000,
+    "reconstruction_interactions": 20000,
+    "total_physical_interactions": 660000,
+    "active_wall_seconds": 172800,
+    "cpu_seconds": 172800,
+    "total_elapsed_seconds": 345600,
+    "process_tree_rss_bytes": 12884901888,
+    "min_available_ram_bytes": 3221225472,
+    "max_additional_disk_bytes": 21474836480,
+    "min_preflight_free_disk_bytes": 53687091200
+  },
+  "donor_inclusive_accounting": {
+    "recharge_historical_donor_acquisition": false,
+    "report_donor_inclusive_separately": true,
+    "incremental_recipient_only_default": true,
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
+  },
+  "runtime_estimate": {
+    "basis": "integrated_live_smoke_v1 wall 289.9s for 5000 committed train + 200 eval episodes",
+    "smoke_train_rate_interactions_per_wall_second": 17.25,
+    "naive_450k_train_wall_hours_at_smoke_rate": 7.25,
+    "uncertainty_factors": [
+      "checkpoint restore reconstruction cost grows with age",
+      "evaluation wall not linear with episode count under load",
+      "host contention and disk I/O",
+      "smoke used SHARED_THIN_3_SMOKE_V1 short horizons only"
+    ],
+    "planning_band_wall_hours": {"low": 8, "central": 18, "high": 40},
+    "confidence": "LOW_EXTRAPOLATION_FROM_SMOKE"
+  },
+  "development_scenario_registry": {
+    "panel_id": "cardx-first-real-gen1-dev",
+    "must_be_defined_before_training": true,
+    "held_out_forbidden": true
+  },
+  "independent_verification_registry": {
+    "panel_id": "cardx-first-real-gen1-verify",
+    "must_be_defined_before_training": true,
+    "disjoint_from_development": true,
+    "final_held_out": "SEALED"
+  },
+  "seal_before_launch": true,
+  "execute_now": false
+}

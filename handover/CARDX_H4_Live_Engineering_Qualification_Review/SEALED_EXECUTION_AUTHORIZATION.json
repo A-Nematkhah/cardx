@@ -1,0 +1,154 @@
+{
+  "authorized": true,
+  "status": "AUTHORIZED_H4_LIVE_ENGINEERING_QUALIFICATION",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "execution_mode": "LIVE_SMOKE",
+  "live_execution_enabled": true,
+  "require_immutable_digest": true,
+  "authorization_id": "h4-live-eng-qual-2026-12-15",
+  "attempt_id": "h4-live-001",
+  "experiment_id": "h4-live-engineering-qualification-v1",
+  "modular_live_enabled": true,
+  "modular_candidate_ids": [
+    "arm_B",
+    "arm_C"
+  ],
+  "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\runs\\h4\\live_qualification\\h4-live-engineering-qualification-v1\\sealed\\modular_reward_c.json",
+  "modular_reward_identity": {
+    "identity_version": "h4_modular_identity_v2",
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "representation": "h4_modular_v1",
+    "registry_version": "h4_catalog_design_v0.1",
+    "reward_id": "h4_modular_v1__reward_c_live",
+    "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "composer_sha256": "541f2b10423180a5b774c06cc429d223009db48132bafad16dae4758914be403"
+  },
+  "modular_spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "recharge_historical_acquisition": false
+  },
+  "interaction_limits": {
+    "train_probe": 12000,
+    "development": 0,
+    "reconstruction": 1200
+  },
+  "attempted_gradient_update_ceiling": 12000,
+  "expected_nominal_gradient_updates": 11700,
+  "wall_ceiling_seconds": 5400,
+  "peak_process_tree_ram_bytes": 8589934592,
+  "min_available_ram_bytes": 3221225472,
+  "min_free_disk_bytes": 53687091200,
+  "max_additional_disk_bytes": 2147483648,
+  "evaluation_interactions": 0,
+  "protocol_sha256": "ac207dd7346fd4612f5bc99da9f10fdbb9c0238e54386994ed512393e1f112bf",
+  "candidate_configs": {
+    "arm_A": {
+      "config": {
+        "seed": 7400001,
+        "steps": 4000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8400001,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h4-arm-A",
+        "network_seed": 7400001,
+        "learner_seed": 7400002,
+        "train_env_seed": 7400003,
+        "train_start_case": 0,
+        "validation_seed": 8400001,
+        "development_panel_id": "h4-live-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 4000,
+      "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+      "reward_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+      "fingerprint_steps": [
+        2000,
+        4000
+      ],
+      "recovery_every": 1000,
+      "execution_id": "A"
+    },
+    "arm_B": {
+      "config": {
+        "seed": 7400001,
+        "steps": 4000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8400001,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h4-arm-B",
+        "network_seed": 7400001,
+        "learner_seed": 7400002,
+        "train_env_seed": 7400003,
+        "train_start_case": 0,
+        "validation_seed": 8400001,
+        "development_panel_id": "h4-live-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 4000,
+      "reward_id": "h4_modular_v1__reward_c_live",
+      "reward_sha256": "541f2b10423180a5b774c06cc429d223009db48132bafad16dae4758914be403",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\runs\\h4\\live_qualification\\h4-live-engineering-qualification-v1\\sealed\\modular_reward_c.json",
+      "fingerprint_steps": [
+        2000,
+        4000
+      ],
+      "recovery_every": 1000,
+      "execution_id": "B"
+    },
+    "arm_C": {
+      "config": {
+        "seed": 7400001,
+        "steps": 4000,
+        "checkpoint_every": 1000,
+        "shard_size": 1000,
+        "threads": 1,
+        "validation_seed": 8400001,
+        "validation_episodes": 1,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "h4-arm-C",
+        "network_seed": 7400001,
+        "learner_seed": 7400002,
+        "train_env_seed": 7400003,
+        "train_start_case": 0,
+        "validation_seed": 8400001,
+        "development_panel_id": "h4-live-no-eval",
+        "evaluation_authorized": false
+      },
+      "horizon": 4000,
+      "reward_id": "h4_modular_v1__reward_c_live",
+      "reward_sha256": "541f2b10423180a5b774c06cc429d223009db48132bafad16dae4758914be403",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\runs\\h4\\live_qualification\\h4-live-engineering-qualification-v1\\sealed\\modular_reward_c.json",
+      "fingerprint_steps": [
+        2000,
+        4000
+      ],
+      "recovery_every": 1000,
+      "execution_id": "C"
+    }
+  },
+  "authorization_sha256": "990fb18f565db120dc75eba17ccb75074ae84a993e3f522665f6ba74f515671b"
+}

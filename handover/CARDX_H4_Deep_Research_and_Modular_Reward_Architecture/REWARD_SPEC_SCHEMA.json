@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "H4 modular reward proposal v0.1 (design prototype)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "components"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "h4_modular_v1"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "progress_delta@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 4.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "progress_clip@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "clip_m": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 1.0
+                  }
+                },
+                "required": [
+                  "clip_m"
+                ],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 4.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "goal_distance_penalty@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "clearance_linear@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "margin_m": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1.0
+                  },
+                  "floor_m": {
+                    "type": "number",
+                    "minimum": -1.0,
+                    "maximum": 0.0
+                  }
+                },
+                "required": [
+                  "margin_m",
+                  "floor_m"
+                ],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "clearance_normalized@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "margin_m": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1.0
+                  }
+                },
+                "required": [
+                  "margin_m"
+                ],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "clearance_quadratic@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "margin_m": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1.0
+                  }
+                },
+                "required": [
+                  "margin_m"
+                ],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "stall@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "speed_m_s": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 0.3
+                  },
+                  "goal_distance_m": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 3.0
+                  }
+                },
+                "required": [
+                  "speed_m_s",
+                  "goal_distance_m"
+                ],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1.0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component",
+              "params",
+              "weight"
+            ],
+            "properties": {
+              "component": {
+                "const": "legacy_absolute_alignment@1"
+              },
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1.0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "exists_in_h2_engine": false,
+  "nearest_difference": "SHARED_PPT uses 4 candidates and up to 2 finalists to 300k",
+  "nearest_policy": "SHARED_PPT_V1",
+  "provisional_engineering_baseline": "ENGINEERING_ONLY: 3 candidates to 50k; 2 promoted to 100k; at most 1 eligible finalist to 300k. Not present as a named H2 policy; not scientifically qualified.",
+  "scientific_qualification": "NOT_CLAIMED"
+}

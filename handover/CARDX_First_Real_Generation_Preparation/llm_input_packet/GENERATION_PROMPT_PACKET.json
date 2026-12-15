@@ -1,0 +1,32 @@
+{
+  "task": "circle-crossing-v0 CrowdNav continuous navigation",
+  "factual_observation_spec": {
+    "robot_pose_and_goal": "relative goal vector in observation",
+    "human_clearance": "minimum geometric clearance meters",
+    "speed": "robot speed m/s",
+    "episode_bound_steps": 200,
+    "success": "reach goal without collision/timeout",
+    "unsafe": "collision or geometric overlap"
+  },
+  "objective": "Propose exactly three distinct modular dense shaping rewards under h4_modular_v1. Do not invent components outside the active registry. Respect parameter units and bounds. Protected events must not be overridden by shaping.",
+  "exact_prompt": "You are generating CARD-X H4 modular reward specifications.\nSchema version: h4_modular_v1\nAllowed components: ['clearance_linear@1', 'clearance_normalized@1', 'clearance_quadratic@1', 'goal_distance_penalty@1', 'progress_clip@1', 'progress_delta@1', 'stall@1']\nWeight maxima: {'progress_delta@1': 4.0, 'progress_clip@1': 4.0, 'goal_distance_penalty@1': 1.0, 'clearance_linear@1': 5.0, 'clearance_normalized@1': 2.0, 'clearance_quadratic@1': 5.0, 'stall@1': 1.0}\nParam bounds: {'progress_clip@1': {'clip_m': (0.01, 1.0)}, 'clearance_linear@1': {'margin_m': (0.05, 1.0), 'floor_m': (-1.0, 0.0)}, 'clearance_normalized@1': {'margin_m': (0.05, 1.0)}, 'clearance_quadratic@1': {'margin_m': (0.05, 1.0)}, 'stall@1': {'speed_m_s': (0.01, 0.3), 'goal_distance_m': (0.1, 3.0)}}\nReturn a three-slot envelope JSON with keys slot_0, slot_1, slot_2.\nEach slot value must be {schema_version, components:[{component, params, weight}]}.\nSlots must be mutually distinct by content digest.\nDo not include archive-only components.\nDo not call tools or APIs; emit the envelope only.",
+  "three_slot_response_envelope": {
+    "slot_0": {
+      "schema_version": "h4_modular_v1",
+      "components": []
+    },
+    "slot_1": {
+      "schema_version": "h4_modular_v1",
+      "components": []
+    },
+    "slot_2": {
+      "schema_version": "h4_modular_v1",
+      "components": []
+    }
+  },
+  "bounded_repair_contract": {
+    "max_repairs_per_slot": 1,
+    "allowed": "schema/bounds/registry fixes only",
+    "forbidden": "new scientific mechanism, archive-only components, fourth slot"
+  }
+}

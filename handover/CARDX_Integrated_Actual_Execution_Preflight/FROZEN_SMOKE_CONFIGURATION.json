@@ -1,0 +1,28 @@
+{
+  "candidates_per_generation": 3,
+  "component_cache": "OFF",
+  "donor": {
+    "digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "mode": "EXISTING_FROZEN",
+    "shared_ratio": 0.5
+  },
+  "execute": false,
+  "forced_h5_fixture": {
+    "authorizes_policy_release": false,
+    "creates_scientific_evidence": false,
+    "enabled_if_needed": true,
+    "evidence_class": "engineering_forced_fixture"
+  },
+  "generations": 2,
+  "h3_enabled": false,
+  "max_nominal_committed_train_total": 7000,
+  "max_nominal_train_per_generation": 3500,
+  "milestones": {
+    "full": 2000,
+    "promote": 1000,
+    "screen": 500
+  },
+  "profile": "SHARED_THIN_3_SMOKE_V1",
+  "publish_policy": false,
+  "scientific_claim": "NONE"
+}

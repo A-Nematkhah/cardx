@@ -1,0 +1,148 @@
+{
+  "comparisons": {
+    "final_equal": true,
+    "updates_equal": true,
+    "timesteps_equal": true,
+    "final_diffs": {},
+    "snapshot_counts": {
+      "control": 48,
+      "interrupted": 48
+    }
+  },
+  "rejections": {
+    "missing_sidecar": "PASS:FileNotFoundError",
+    "corrupt_sidecar": "PASS:ValueError",
+    "incompatible_donor": "PASS:ValueError",
+    "unbound_bank_silent_fallback": "PASS:RuntimeError"
+  },
+  "resource": {
+    "attempted": {
+      "train_probe": 704,
+      "development": 0,
+      "reconstruction": 48
+    },
+    "remaining": {
+      "train_probe": 1344,
+      "development": 0,
+      "reconstruction": 952
+    },
+    "wall_seconds": 1.5337210000143386,
+    "peak_rss": 295247872
+  },
+  "continuous": {
+    "timesteps": 48,
+    "updates": 40,
+    "shared_batches": 40,
+    "final": {
+      "model": "41826f4bb2101dab598d23cf7b423e01630e1d2870b9e296a9ab29dc33217cee",
+      "entropy": "7e2063be70da592f220e678828a4fc38c065ae22ea4b307fc7d8376f039e7e65",
+      "ent_optimizer": "6820ce8a5de333e17e9949ba5dec52b71076e8493813454140331532d7df73c3",
+      "replay": "c7daba5407b83965d43c69b2cb1c9fdf428ca5961aa8eb792f3c2e3b649e2fa8",
+      "rng": "2b58fd24dd75c07f1c2d5103ee8c1b94856dfd296cc2728aeab83dac59b98691",
+      "observation": "0b97ea2c80a542ee9e74ac4322aa0211b7652a86dcdb5866e63e57f2e9b95dad",
+      "simulator": "fbc428f3e0fa5f94bdde6732a3ce0053c1a94a0f86ed7240e627f7a4c79b3e09",
+      "space_rng": "8272d6080e590632252b3f9e5147f1786a783d1418db301acb115342a1da8369",
+      "updates": 40,
+      "timesteps": 48,
+      "adapter_digest": "ff573d5a92412e633e9ea3d27bbe90ba2f90cc516d6613cbb41fc3bfd5494b53",
+      "reward_sha": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "sampler_stats": {
+        "configured_shared_ratio": 0.5,
+        "requested_batches": 40,
+        "requested_samples": 320,
+        "own_samples": 160,
+        "shared_samples": 160,
+        "fallback_own_samples": 0,
+        "fallback_shared_samples": 0,
+        "empty_own_events": 0,
+        "empty_shared_events": 0,
+        "actual_shared_ratio": 0.5
+      },
+      "gradient_batches_with_shared": 40,
+      "last_shared_transition_ids": [
+        "p03b-e2e-donor-seed2-cap64:14:aec68e9f0b677501",
+        "p03b-e2e-donor-seed2-cap64:54:c4dab7e2f86bf4c7",
+        "p03b-e2e-donor-seed2-cap64:31:8241a7a0cd348891",
+        "p03b-e2e-donor-seed2-cap64:9:bd43b70d2afa7cfe"
+      ],
+      "last_own_indices": [
+        44,
+        41,
+        45,
+        19
+      ],
+      "last_shared_indices": [
+        14,
+        54,
+        31,
+        9
+      ]
+    }
+  },
+  "interrupted": {
+    "timesteps": 48,
+    "updates": 40,
+    "shared_batches_before_resume": 16,
+    "shared_batches_after": 40,
+    "post_resume_shared_reached": true,
+    "final": {
+      "model": "41826f4bb2101dab598d23cf7b423e01630e1d2870b9e296a9ab29dc33217cee",
+      "entropy": "7e2063be70da592f220e678828a4fc38c065ae22ea4b307fc7d8376f039e7e65",
+      "ent_optimizer": "6820ce8a5de333e17e9949ba5dec52b71076e8493813454140331532d7df73c3",
+      "replay": "c7daba5407b83965d43c69b2cb1c9fdf428ca5961aa8eb792f3c2e3b649e2fa8",
+      "rng": "2b58fd24dd75c07f1c2d5103ee8c1b94856dfd296cc2728aeab83dac59b98691",
+      "observation": "0b97ea2c80a542ee9e74ac4322aa0211b7652a86dcdb5866e63e57f2e9b95dad",
+      "simulator": "fbc428f3e0fa5f94bdde6732a3ce0053c1a94a0f86ed7240e627f7a4c79b3e09",
+      "space_rng": "8272d6080e590632252b3f9e5147f1786a783d1418db301acb115342a1da8369",
+      "updates": 40,
+      "timesteps": 48,
+      "adapter_digest": "ff573d5a92412e633e9ea3d27bbe90ba2f90cc516d6613cbb41fc3bfd5494b53",
+      "reward_sha": "71744e7c868714c126e8730be79d307db0625e9dfac83ca2557db57d76f0e78d",
+      "sampler_stats": {
+        "configured_shared_ratio": 0.5,
+        "requested_batches": 40,
+        "requested_samples": 320,
+        "own_samples": 160,
+        "shared_samples": 160,
+        "fallback_own_samples": 0,
+        "fallback_shared_samples": 0,
+        "empty_own_events": 0,
+        "empty_shared_events": 0,
+        "actual_shared_ratio": 0.5
+      },
+      "gradient_batches_with_shared": 40,
+      "last_shared_transition_ids": [
+        "p03b-e2e-donor-seed2-cap64:14:aec68e9f0b677501",
+        "p03b-e2e-donor-seed2-cap64:54:c4dab7e2f86bf4c7",
+        "p03b-e2e-donor-seed2-cap64:31:8241a7a0cd348891",
+        "p03b-e2e-donor-seed2-cap64:9:bd43b70d2afa7cfe"
+      ],
+      "last_own_indices": [
+        44,
+        41,
+        45,
+        19
+      ],
+      "last_shared_indices": [
+        14,
+        54,
+        31,
+        9
+      ]
+    },
+    "checkpoint": "handover/phase_03b/evidence/checkpoint_e2e/ckpt_v3_step_24"
+  },
+  "status": "PASS",
+  "rejection_resource": {
+    "attempted": {
+      "train_probe": 704,
+      "development": 0,
+      "reconstruction": 66
+    },
+    "remaining": {
+      "train_probe": 1344,
+      "development": 0,
+      "reconstruction": 934
+    }
+  }
+}

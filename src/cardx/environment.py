@@ -60,7 +60,12 @@ class SACEnvironment(gym.Env):
             role = "reconstruction" if getattr(self, "reconstructing", False) else None
             obs, reward, done, info = self.env.step(action, budget_role=role)
         events = None
-        if isinstance(self.reward_fn, EventAwareReward):
+        # EventAwareReward and ModularEventAwareReward share event_aware_v1 ABI
+        # (callable(pre, action, next, events)); modular must not fall through to
+        # the 3-arg path.
+        if isinstance(self.reward_fn, EventAwareReward) or getattr(
+            self.reward_fn, "abi", None
+        ) == "event_aware_v1":
             # Canonical factual events BEFORE reward calculation (RQ-1 contract).
             events = build_events_from_sim(self.env.sim, info, done)
             reward = _scalar_reward(self.reward_fn(self.previous_obs, action, obs, events))

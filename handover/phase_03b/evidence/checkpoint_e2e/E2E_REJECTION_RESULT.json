@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "rejections": {
+    "missing_sidecar": "PASS:FileNotFoundError",
+    "corrupt_sidecar": "PASS:ValueError",
+    "incompatible_donor": "PASS:ValueError",
+    "unbound_bank_silent_fallback": "PASS:RuntimeError"
+  },
+  "budget_attempted": {
+    "train_probe": 704,
+    "development": 0,
+    "reconstruction": 66
+  },
+  "budget_remaining": {
+    "train_probe": 1344,
+    "development": 0,
+    "reconstruction": 934
+  }
+}

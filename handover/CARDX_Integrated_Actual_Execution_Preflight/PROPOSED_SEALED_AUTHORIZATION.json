@@ -1,0 +1,17 @@
+{
+  "authorizes_policy_release": false,
+  "component_cache": "OFF",
+  "generations_authorized": 2,
+  "h3_enabled": false,
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "interaction_limits": {
+    "development": 88000,
+    "reconstruction": 2000,
+    "train_probe": 9000
+  },
+  "policy": "SHARED_THIN_3_SMOKE_V1",
+  "scientific_qualification_claimed": false,
+  "scope": "CARDX_INTEGRATED_LIVE_SMOKE",
+  "slots_per_generation": 3,
+  "status": "PROPOSED_NOT_SEALED_BY_RESEARCHER"
+}

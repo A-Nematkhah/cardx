@@ -1,0 +1,1 @@
+Component cache remains OFF.

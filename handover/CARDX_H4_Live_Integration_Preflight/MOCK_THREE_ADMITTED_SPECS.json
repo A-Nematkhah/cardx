@@ -1,0 +1,130 @@
+{
+  "admission": {
+    "digests": [
+      "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+      "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+      "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+    ],
+    "provider_calls": 0,
+    "receipt_sha256": "105124601cc4b0bf0aaed7b6f3add6084f92e8dbf99230fef7e8855cbf66b98f",
+    "slots": [
+      {
+        "identity": {
+          "composer_sha256": "dd087cec5bd5250439b58b1d9edacb666cf814f7cf6dd68c089e80180fb979fb",
+          "fixed_task_version": "fixed_task_v0",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "live_launch": "forbidden_offline_only",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+          "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_0",
+        "spec_digest": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "status": "admitted"
+      },
+      {
+        "identity": {
+          "composer_sha256": "456962b0e502284690065c85ace12b51c60849d460a77f800761e7fcd2a84c13",
+          "fixed_task_version": "fixed_task_v0",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "live_launch": "forbidden_offline_only",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__18833545b3abcddd",
+          "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_1",
+        "spec_digest": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+        "status": "admitted"
+      },
+      {
+        "identity": {
+          "composer_sha256": "ce4fe4edfbf9ef0ea9dbcddd814316fbe71b12b1d9c0bbf79434ad92135fa2df",
+          "fixed_task_version": "fixed_task_v0",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "live_launch": "forbidden_offline_only",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__96d1f0786e9d75db",
+          "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_2",
+        "spec_digest": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+        "status": "admitted"
+      }
+    ],
+    "status": "complete"
+  },
+  "note": "Full modular RewardSpec objects, not digests-only",
+  "slot_0": {
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2.0
+      }
+    ],
+    "schema_version": "h4_modular_v1"
+  },
+  "slot_1": {
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2.0
+      },
+      {
+        "component": "clearance_normalized@1",
+        "params": {
+          "margin_m": 0.25
+        },
+        "weight": 0.25
+      }
+    ],
+    "schema_version": "h4_modular_v1"
+  },
+  "slot_2": {
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2.0
+      },
+      {
+        "component": "clearance_quadratic@1",
+        "params": {
+          "margin_m": 0.3
+        },
+        "weight": 0.8
+      },
+      {
+        "component": "stall@1",
+        "params": {
+          "goal_distance_m": 1.0,
+          "speed_m_s": 0.05
+        },
+        "weight": 0.05
+      }
+    ],
+    "schema_version": "h4_modular_v1"
+  }
+}

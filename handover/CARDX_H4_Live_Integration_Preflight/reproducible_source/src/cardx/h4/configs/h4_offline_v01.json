@@ -1,0 +1,14 @@
+{
+  "stage": "H4_v0.1_offline_modular",
+  "live_launch": "forbidden",
+  "h3_status": "frozen_v0.2",
+  "schema_version": "h4_modular_v1",
+  "registry_version": "h4_catalog_design_v0.1",
+  "component_cache_default": false,
+  "max_donor_scan_rows": 300000,
+  "max_formula_evaluations": 4800000,
+  "wall_seconds_cap": 1200,
+  "provider_calls": 0,
+  "new_rl_training": false,
+  "new_simulator_interactions": 0
+}

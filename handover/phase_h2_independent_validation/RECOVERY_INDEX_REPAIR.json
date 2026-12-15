@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-12-14T23:44:41.398810+03:30",
+  "reason": "REPAIR_RECOVERY_INDEX_AFTER_DISK_RECLAIM",
+  "candidates": [
+    {
+      "candidate": "IV_A",
+      "intact": [
+        150000
+      ],
+      "kept_after": [
+        150000
+      ],
+      "removed": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000,
+        130000,
+        140000
+      ],
+      "marked_pruned": [
+        140000
+      ],
+      "link_step": 150000
+    },
+    {
+      "candidate": "IV_B",
+      "intact": [
+        100000,
+        110000
+      ],
+      "kept_after": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000
+      ],
+      "removed": [],
+      "marked_pruned": [
+        90000
+      ],
+      "link_step": 110000
+    },
+    {
+      "candidate": "IV_C",
+      "intact": [
+        100000
+      ],
+      "kept_after": [
+        100000
+      ],
+      "removed": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000
+      ],
+      "marked_pruned": [
+        90000
+      ],
+      "link_step": 100000
+    },
+    {
+      "candidate": "IV_D",
+      "intact": [
+        100000
+      ],
+      "kept_after": [
+        100000
+      ],
+      "removed": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000
+      ],
+      "marked_pruned": [
+        90000
+      ],
+      "link_step": 100000
+    }
+  ],
+  "budget": {
+    "settled": [],
+    "unknown_reserved": {},
+    "remaining": {
+      "train_probe": 850653,
+      "development": 137591,
+      "reconstruction": 14905
+    },
+    "committed": {
+      "train_probe": 460000,
+      "development": 22409,
+      "reconstruction": 1083
+    }
+  },
+  "progress_completed": [
+    "50000:IV_A",
+    "50000:IV_B",
+    "50000:IV_C",
+    "50000:IV_D",
+    "100000:IV_A",
+    "100000:IV_B",
+    "100000:IV_C",
+    "100000:IV_D",
+    "150000:IV_A"
+  ],
+  "failed_train_attempts": 3,
+  "free_disk_gib": 49.93805694580078
+}

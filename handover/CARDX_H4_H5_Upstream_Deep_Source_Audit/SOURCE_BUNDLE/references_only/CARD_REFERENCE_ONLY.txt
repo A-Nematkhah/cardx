@@ -1,0 +1,6 @@
+﻿CARD commit 6e1df1c6046229501ba2be55c28526760a842e89 — root license UNKNOWN; local path D:\Thesis\Implementation\cardx_upstream\CARD
+Do not redistribute source into CARDX. Inspect locally:
+- code_generation/self_reflection/generation.py
+- code_generation/self_reflection/benchmark_prompt/common_prompt.py
+- code_generation/self_reflection/metaworld_exp_one_step.py
+- code_generation/self_reflection/maniskill_exp_one_step.py

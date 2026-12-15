@@ -1,0 +1,25 @@
+fidelity,candidate_id,reward_id,clean_successes,unsafe_episodes,feasible_task_a,episode_clean_success_rate,episode_unsafe_rate,mean_goal_progress,priority_key,wall_seconds,total_eval_steps
+50000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,7,1,False,0.35,0.05,0.8498744617329514,"[0, 0, -7, 1, 0]",11.319419799983734,3030
+50000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,15,5,False,0.75,0.25,0.8871255346549034,"[1, 3, -15, 5, 1]",3.6592703000060283,988
+50000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,0,0,False,0.0,0.0,-4.207983351687431,"[0, 0, 0, 0, 2]",14.06483930000104,3940
+50000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,11,3,False,0.55,0.15,0.8671393094723546,"[1, 1, -11, 3, 3]",8.13704509998206,2259
+100000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,14,0,True,0.7,0.0,0.9413564360545813,"[0, 0, -14, 0, 0]",8.34978299998329,2293
+100000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,17,3,False,0.85,0.15,0.9233226096911524,"[1, 1, -17, 3, 1]",3.6290435999981128,958
+100000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,0,0,False,0.0,0.0,-2.4128385747586645,"[0, 0, 0, 0, 2]",14.420161799993366,3940
+100000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,14,2,True,0.7,0.1,0.9092239631889016,"[0, 0, -14, 2, 3]",8.120432099996833,2138
+150000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,13,0,True,0.65,0.0,0.9348556717961127,"[0, 0, -13, 0, 0]",10.653817799990065,2863
+150000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,17,3,False,0.85,0.15,0.9247892273504214,"[1, 1, -17, 3, 1]",3.7506887999770697,968
+150000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,2,0,False,0.1,0.0,-2.2137115690092535,"[0, 0, -2, 0, 2]",13.127235700027086,3674
+150000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,18,0,True,0.9,0.0,0.968393675828849,"[0, 0, -18, 0, 3]",7.659998199989786,2132
+200000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,16,0,True,0.8,0.0,0.9506827546110914,"[0, 0, -16, 0, 0]",9.925313399988227,2793
+200000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,18,2,True,0.9,0.1,0.9288938596334868,"[0, 0, -18, 2, 1]",3.663825199997518,1028
+200000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,1,0,False,0.05,0.0,-2.4547658737355222,"[0, 0, -1, 0, 2]",13.388889499998186,3922
+200000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,15,0,True,0.75,0.0,0.9443587044140763,"[0, 0, -15, 0, 3]",7.4264568999933545,2117
+250000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,19,0,True,0.95,0.0,0.9574939158432253,"[0, 0, -19, 0, 0]",6.9473857000120915,1992
+250000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,18,2,True,0.9,0.1,0.9481869459124119,"[0, 0, -18, 2, 1]",3.4530551999923773,978
+250000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,0,1,False,0.0,0.05,-2.742011155178213,"[0, 0, 0, 1, 2]",12.951082300016424,3768
+250000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,19,1,True,0.95,0.05,0.960394706698129,"[0, 0, -19, 1, 3]",5.676947300002212,1633
+300000,IV_A,event_aware_v1__iv_a_ctrl_dense_progress_v0,18,0,True,0.9,0.0,0.9733919347209614,"[0, 0, -18, 0, 0]",7.010189499997068,1929
+300000,IV_B,event_aware_v1__iv_b_ctrl_goal_oriented_v0,18,2,True,0.9,0.1,0.9236933225800135,"[0, 0, -18, 2, 1]",3.661170300008962,978
+300000,IV_C,event_aware_v1__iv_c_ctrl_safety_oriented_v0,0,1,False,0.0,0.05,-1.619241562236764,"[0, 0, 0, 1, 2]",13.523913399985759,3771
+300000,IV_D,event_aware_v1__iv_d_hist_llm_r94a8d024_v0,18,2,True,0.9,0.1,0.9178344681222571,"[0, 0, -18, 2, 3]",6.099258399975952,1615

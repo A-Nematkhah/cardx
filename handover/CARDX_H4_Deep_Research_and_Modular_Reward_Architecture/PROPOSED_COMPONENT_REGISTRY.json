@@ -1,0 +1,144 @@
+{
+  "registry_version": "h4_catalog_design_v0.1",
+  "bounds_status": "PROPOSED_NOT_TRAINING_VALIDATED",
+  "components": {
+    "progress_delta@1": {
+      "params": {},
+      "features": [
+        "pre_position",
+        "pre_goal",
+        "post_position",
+        "post_goal"
+      ],
+      "units": "m",
+      "raw_sign": "signed",
+      "weight_max": 4.0,
+      "formula": "d_pre-d_post",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "progress_clip@1": {
+      "params": {
+        "clip_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0
+        }
+      },
+      "features": [
+        "pre_position",
+        "pre_goal",
+        "post_position",
+        "post_goal"
+      ],
+      "units": "m",
+      "raw_sign": "signed",
+      "weight_max": 4.0,
+      "formula": "clip(d_pre-d_post,-clip_m,clip_m)",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "goal_distance_penalty@1": {
+      "params": {},
+      "features": [
+        "post_position",
+        "post_goal"
+      ],
+      "units": "m",
+      "raw_sign": "nonpositive",
+      "weight_max": 1.0,
+      "formula": "-d_post",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "clearance_linear@1": {
+      "params": {
+        "margin_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0
+        },
+        "floor_m": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 0.0
+        }
+      },
+      "features": [
+        "canonical_minimum_clearance"
+      ],
+      "units": "m",
+      "raw_sign": "nonpositive",
+      "weight_max": 5.0,
+      "formula": "-max(0,margin_m-max(c,floor_m))",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "clearance_normalized@1": {
+      "params": {
+        "margin_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0
+        }
+      },
+      "features": [
+        "canonical_minimum_clearance"
+      ],
+      "units": "dimensionless",
+      "raw_sign": "nonpositive",
+      "weight_max": 2.0,
+      "formula": "-clip((margin_m-c)/margin_m,0,1)",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "clearance_quadratic@1": {
+      "params": {
+        "margin_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0
+        }
+      },
+      "features": [
+        "canonical_minimum_clearance"
+      ],
+      "units": "m^2",
+      "raw_sign": "nonpositive",
+      "weight_max": 5.0,
+      "formula": "-max(0,margin_m-c)^2",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "stall@1": {
+      "params": {
+        "speed_m_s": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.3
+        },
+        "goal_distance_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3.0
+        }
+      },
+      "features": [
+        "post_velocity",
+        "post_position",
+        "post_goal"
+      ],
+      "units": "dimensionless",
+      "raw_sign": "nonpositive",
+      "weight_max": 1.0,
+      "formula": "-1 if speed<threshold and d_post>goal_distance else 0",
+      "status": "PROPOSAL_ENABLED"
+    },
+    "legacy_absolute_alignment@1": {
+      "params": {},
+      "features": [
+        "post_velocity",
+        "post_goal"
+      ],
+      "units": "m/s",
+      "raw_sign": "signed",
+      "weight_max": 1.0,
+      "formula": "dot(v,g)/(norm(g)+1e-6)",
+      "status": "ARCHIVE_REPRODUCTION_ONLY"
+    }
+  }
+}

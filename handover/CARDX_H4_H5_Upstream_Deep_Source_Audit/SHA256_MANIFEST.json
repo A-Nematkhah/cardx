@@ -1,0 +1,450 @@
+{
+  "n_files": 89,
+  "files": [
+    {
+      "path": "ADDENDA/ADDENDUM_EUREKA_CARD_LARES_TRACE.md",
+      "sha256": "317d79c7f3824c077f85989a254c9d0ef28695955ef5544632eddc6451909e53",
+      "bytes": 2277
+    },
+    {
+      "path": "ADDENDA/ADDENDUM_SDKRE_URDP_RFAGENT_TRACE.md",
+      "sha256": "7568e628f7866e571d600b4a2d372abffbd0e1127951740d4662f48565797d98",
+      "bytes": 2386
+    },
+    {
+      "path": "ADDENDA/ADDENDUM_TEXT2REWARD_PEBBLE_TRACE.md",
+      "sha256": "36f1e6366ba44b53509187535c8659cfa9e743c1dd9dc07536eaa5e6c54f5ed7",
+      "bytes": 1880
+    },
+    {
+      "path": "ALGORITHM_CALL_GRAPH.md",
+      "sha256": "c351d950cb2060109a86cd633dd7ec0dea250b637744d657a93381157a5abfba",
+      "bytes": 6893
+    },
+    {
+      "path": "CARDX_H4_H5_COMPATIBILITY_MATRIX.csv",
+      "sha256": "10bcab325e233048d98642ae8a221d88674564f46003d524a576213a9cd05af5",
+      "bytes": 1636
+    },
+    {
+      "path": "CARDX_IMPLEMENTATION_READINESS_NOTES.md",
+      "sha256": "ab6e2f78f578c8c390cb1d0a702a4f800a74900513b43026d17c890eeb6628cb",
+      "bytes": 1296
+    },
+    {
+      "path": "COMPUTATIONAL_COST_COMPARISON.csv",
+      "sha256": "b0b4b2f762c243413b2c030ca841d3b7be703d2c87628c8900573a4e6850970d",
+      "bytes": 617
+    },
+    {
+      "path": "EXECUTIVE_SUMMARY_FA.md",
+      "sha256": "20195e81a820e8ba3eba51ac6278cff875312af38a4089e226e1e6103a3e7cec",
+      "bytes": 3588
+    },
+    {
+      "path": "EXPERIENCE_TRANSFER_AND_REWARD_CHANGE_AUDIT.md",
+      "sha256": "91e0c7174a6cc35f0e4ae4ff471356a1678c9a79ecd707848b716f6d9ad6ab94",
+      "bytes": 2026
+    },
+    {
+      "path": "FAILURE_DIAGNOSTIC_TAXONOMY.md",
+      "sha256": "919ec58c8e311b99b3e23db3ebc22577a873e8804ceaf1a357e5bd9677d18f8b",
+      "bytes": 3006
+    },
+    {
+      "path": "FINAL_RESEARCH_RECOMMENDATION.md",
+      "sha256": "e54dc7e4779adf597110729c273f30bf3bf76a2db8968d56100378b75dc19dbb",
+      "bytes": 1660
+    },
+    {
+      "path": "LICENSE_AND_PROVENANCE_REPORT.md",
+      "sha256": "c12e3f2945035600e509a5cd1bdd2b7137e45adf79506a583599730a05903c81",
+      "bytes": 1410
+    },
+    {
+      "path": "MATCHED_BUDGET_EXPERIMENT_AUDIT.md",
+      "sha256": "072b393b586b2ce8f8107f4dbaf17268ac9fa593df0886ece063fffa48a0cf2d",
+      "bytes": 1680
+    },
+    {
+      "path": "NEAREST_COMPETITOR_AND_NOVELTY_MATRIX.md",
+      "sha256": "67dd49abdf7063ef4685b72dcf282ba8ef167fe9d139e875ba3cbe4f92ddcf4b",
+      "bytes": 1374
+    },
+    {
+      "path": "OFFICIAL_IMPLEMENTATION_DISCOVERY_REPORT.md",
+      "sha256": "0d40c4aff18d43980d39a7546372f16130cc4f449cc4ca10e2da6f907ada33f3",
+      "bytes": 5159
+    },
+    {
+      "path": "PAPER_CODE_IDENTITY_VERIFICATION.csv",
+      "sha256": "941f8fb3173b6c155ee9c816787919adfe089d62ad01c2288fcedd2243dd2cd1",
+      "bytes": 2801
+    },
+    {
+      "path": "PROMPT_AND_FEEDBACK_AUDIT.md",
+      "sha256": "398b9f022db29444ad28ffbb0bc852f822cd3484c53f2c99263a56f5770359ac",
+      "bytes": 1986
+    },
+    {
+      "path": "RECOMMENDED_H5_ARCHITECTURAL_CORRECTIONS.md",
+      "sha256": "41dcb3323a4af0339db4aef954ebdb0d608847b436f33efc4905b65443f1bfbc",
+      "bytes": 2493
+    },
+    {
+      "path": "REFINEMENT_DECISION_MECHANISM_MATRIX.csv",
+      "sha256": "bb8e2dd052858d2e40d254aab813bf4aee40573c633d3d80c8da48eab0e4a4c4",
+      "bytes": 2089
+    },
+    {
+      "path": "REPRODUCIBLE_OFFLINE_CHECKS/OFFLINE_CHECK_RESULTS.json",
+      "sha256": "0352944b81f2e6f07db0130b7d03f625022d5cbf43af52b47e0a974fa45599f1",
+      "bytes": 2475
+    },
+    {
+      "path": "REPRODUCIBLE_OFFLINE_CHECKS/run_offline_checks.py",
+      "sha256": "a320dc002f9f2e105f893118b4ef9bcc84948b5dbc830f694f1edc64e3432311",
+      "bytes": 7406
+    },
+    {
+      "path": "RESOURCE_AND_DOWNLOAD_LEDGER.json",
+      "sha256": "6ff8fda1b60df774268c05c52e705983f44453721dc2c2c40e832257c9322320",
+      "bytes": 1588
+    },
+    {
+      "path": "REWARD_COMPONENT_AND_PATCH_COMPARISON.md",
+      "sha256": "c52a72c8c4269df1ba8177d427f80146f589bd97fb7d754fad8bebbc01294961",
+      "bytes": 1697
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/FUTURE_H3_H5_INTERFACES.md",
+      "sha256": "493286f783e399e147b3350c4e8f436b43a25e21fec08df3fa5ee2ef37624ec0",
+      "bytes": 1298
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/H4_RECOMMENDED_ARCHITECTURE.md",
+      "sha256": "7510c0083d6e198c3318cda029790fb817f1cae642287608bea611ff74640655",
+      "bytes": 4445
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/__init__.py",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/__pycache__/__init__.cpython-310.pyc",
+      "sha256": "6922275539623cfc43186036439a353deb80da920343aacab1ca8f95dca756d9",
+      "bytes": 225
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/experience/relabel.py",
+      "sha256": "ca2fba1bd04cc4d46234ab06cfb286b311b13600147a8648748df85ab5456316",
+      "bytes": 19459
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/__init__.py",
+      "sha256": "990b9f22a36888cda92bb2558669309d1e5c9de984882dc53d635df4e2f0476e",
+      "bytes": 721
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/__pycache__/__init__.cpython-310.pyc",
+      "sha256": "ec212fcec267a523099f782df1c29e28dd32c7b2be81497b7b38030b1c3728fa",
+      "bytes": 778
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/__pycache__/composer.cpython-310.pyc",
+      "sha256": "9f84ffea8db0b8aad9861e4e6d404a860a2807a23298d95fc32f9973961d123d",
+      "bytes": 7582
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/__pycache__/contracts.cpython-310.pyc",
+      "sha256": "03629c4290d2cc7a4f4b0cdb41e3b43866432d807a21603871ea50c0289d92ac",
+      "bytes": 10543
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/cache.py",
+      "sha256": "fe28d8e16a7f19b4b90f416033cb47ceeb8de7ccaa61c49b5ee93200eb480145",
+      "bytes": 4748
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/components.py",
+      "sha256": "12287428202791706b381d6243fb19f357e4a18145b83a868ad336d9bd3a81c9",
+      "bytes": 4950
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/composer.py",
+      "sha256": "d844ef4d1102eee3a2a6d5dc012009b7a1c966040a0ea20e080c50ba3ba5189e",
+      "bytes": 8375
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/contracts.py",
+      "sha256": "02af1e2d9954e7f9bf15edc72003209f8bc52923674cde3cf002e9f80dc862f0",
+      "bytes": 10382
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/generation.py",
+      "sha256": "0292457aadb7c1f9625eeee129640052267699e2934e02c2e66bf8231ede1c8a",
+      "bytes": 6826
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/integration.py",
+      "sha256": "4982f0dc497db12497d4370c94efb485e1b73fc0002b65d8036ab5b5bb6d8570",
+      "bytes": 13385
+    },
+    {
+      "path": "SOURCE_BUNDLE/cardx_h4_snapshot/src/cardx/h4/telemetry.py",
+      "sha256": "bcb2afe008d0dc80b573be515703f892e3b85935c60acc19b9dce5573be83549",
+      "bytes": 4448
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/BIRD_LICENSE",
+      "sha256": "7b53c965202ee28dc772f37c96b573d066ed49f78bfbf7181fa68fbaf56c3743",
+      "bytes": 1094
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/BPref_LICENSE",
+      "sha256": "e1c42e955c04ea8918c3e5b59b6b796f01a27e5a747e6c7a9a36b05ce2e6477c",
+      "bytes": 1069
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/Eureka_LICENSE",
+      "sha256": "21f92ab927ed0138bd1e0f1644e447b9bb7e84744f2b7b02145b65688fa7c0bf",
+      "bytes": 1068
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/LaRes_LICENSE",
+      "sha256": "c79ea24325cae860c35d4a338e1b906249e4cd93b9cd9942335b769e9f34675d",
+      "bytes": 1066
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/ORSO_LICENSE",
+      "sha256": "9f5515330140ddc5bba32ff7a78afd64da2be88d9146484c7e1c0c835c6aa6d6",
+      "bytes": 1077
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/RDA_LICENSE",
+      "sha256": "63e8210e6bf3e8c032dc0c69b1d1d2e3ab72c14b02cabcc0dada2618bb188b97",
+      "bytes": 1109
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/SD-KRE_LICENSE",
+      "sha256": "767d2e45a0df5f9ad4765717aa5eac08e9a24326d868fab4aafee63b98280b74",
+      "bytes": 1068
+    },
+    {
+      "path": "SOURCE_BUNDLE/licenses/URDP_LICENSE.txt",
+      "sha256": "3ef819292c1955cbe7de4ba235a7ccddc5165c2a67e8bd3ad40a4087e9b6df38",
+      "bytes": 1064
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/BIRD_a24ef82_unofficial_IRD_benchmark/era_s.yaml",
+      "sha256": "f3d88e433f119d1276dbebd6d2a37276021a3f24194202471ede53cb53446c80",
+      "bytes": 767
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/BIRD_a24ef82_unofficial_IRD_benchmark/era_u.yaml",
+      "sha256": "8fd32a2b592ca728a0b979516549b3ab178953ea6758c8d1e787a1b79f5849db",
+      "bytes": 934
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/BIRD_a24ef82_unofficial_IRD_benchmark/eureka.yaml",
+      "sha256": "6287f49706833220c091e163a2debf20e4c323dec18695d7b9b7787c49f66668",
+      "bytes": 6877
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/BIRD_a24ef82_unofficial_IRD_benchmark/rda.yaml",
+      "sha256": "62ba5ff53582109db1e90b76daa826f0f38a5d193b1cc531a798d2245b56aa3c",
+      "bytes": 7620
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/BIRD_a24ef82_unofficial_IRD_benchmark/README.md",
+      "sha256": "27bae9a518aa1ea93ec465868442ef954b7819bdc6907a70fdb66c8c2514f1e3",
+      "bytes": 12241
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/CARD_REFERENCE_ONLY.txt",
+      "sha256": "00a21d2c30e9aa44ec8ef57e76303d751c09e1669d2441118ca30880721f6502",
+      "bytes": 431
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/RF-Agent_REFERENCE_ONLY.txt",
+      "sha256": "abbcdd8dad3b5269dadd555522e7835cc7cb1fade004582ace22f101ff8845e5",
+      "bytes": 142
+    },
+    {
+      "path": "SOURCE_BUNDLE/references_only/Text2Reward_REFERENCE_ONLY.txt",
+      "sha256": "0d523dd2940b44c10697b5d5c6b3abb6ad31653d2565c6c9d43ef029866f8b76",
+      "bytes": 148
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/BPref_f3ece2e/replay_buffer.py",
+      "sha256": "b73e93c3738fb0e727f4149288bcd1da7420c77ef5d3b7dbbfc119392ea3ccdb",
+      "bytes": 5988
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/BPref_f3ece2e/train_PEBBLE.py",
+      "sha256": "997693d09722ad6aaa0ec9570ac6362a3559f08495115d3be10f3795d53f99f9",
+      "bytes": 13424
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/code_feedback.txt",
+      "sha256": "48e6b9d470716865eaf27674e1b2cb383f795c6898f2d66ac0f9aa041235cc16",
+      "bytes": 870
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/code_output_tip.txt",
+      "sha256": "21490ce12e00d5eaee38593d671638e3e3897a8aa91a925e7f112149572caedc",
+      "bytes": 1151
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/execution_error_feedback.txt",
+      "sha256": "707de4efb2faf91496fac113753b208b283575c9de301cca46cab346e6bb3f26",
+      "bytes": 151
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/initial_system.txt",
+      "sha256": "46f3b1edbd67d98e984847e58877920c68c6916e71f5b804820f34f5d1b0e4b4",
+      "bytes": 694
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/initial_user.txt",
+      "sha256": "a296ae360f272b1597250c06f5623ed013c194bb856f31265efa0f1d3529cda7",
+      "bytes": 122
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/policy_feedback.txt",
+      "sha256": "54a51049021d6103b9dc62e2dd326a2f8207917d8e86e3adc5e030ae005a93df",
+      "bytes": 300
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/Eureka_9eee428/prompts/reward_signature.txt",
+      "sha256": "9259d36e1cb7b170001cc64d1d386429e1598a05c2eec82314a4ea5ec637e8b7",
+      "bytes": 173
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/LaRes_ba7f452/replay_buffer.py",
+      "sha256": "b72acad43a2f38437df89a4f8298670e8711c8b8b53cf88fd8bca98bee499746",
+      "bytes": 2709
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/ORSO_2be5e52/train_orso_budget.py",
+      "sha256": "317e91c4a3f5fbffe3c5fe5d49a37726c512f724d76bf23f15f5db9963b91749",
+      "bytes": 45767
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/index.html",
+      "sha256": "cb05ef0e2bd0fdf1b8d8822c8f84ece337edfd2d4c061fdbce7e57d08d0c3eee",
+      "bytes": 25994
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/h1hand-basketball-v0-1.txt",
+      "sha256": "1180cb5bdb5cdc080c2c0c9f19922c45007f2598810e8ec302d9cf78ca0d4498",
+      "bytes": 6644
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/h1hand-door-v0-1.txt",
+      "sha256": "6faa89fb817dd98e3e3b12d805488ef17e371d1f1cdfc4076afaa5c937380d77",
+      "bytes": 4701
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/h1hand-package-v0-1.txt",
+      "sha256": "85fc8ea200586155bee09185f26d748f6de799f746eb6a66b94970eb753dd433",
+      "bytes": 6028
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/h1hand-push-v0-1.txt",
+      "sha256": "2b0cfd5f567488ec4917af6c9b3e9d81014f1de62f47717f04bdc5b9110f4721",
+      "bytes": 5860
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/LiftPegUpright-v1-1.txt",
+      "sha256": "e99277d088c40a8e3375499e8d4f80015d6f927ccc838d6c9f8e6c24441a614f",
+      "bytes": 4383
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PegInsertionSide-v1-1.txt",
+      "sha256": "97362e5381af3f6d74b175807770e88cb7787e4716eaa820b027864cbb1fbef4",
+      "bytes": 5731
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PickCube-v1-1.txt",
+      "sha256": "d37016679e54b07722e2c3f657fafcdf77eb79c1ada3bbce779725119ebcbed9",
+      "bytes": 4238
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PlaceSphere-v1-1.txt",
+      "sha256": "c8818ac2dd43b2c99182ba65be8eef003e068a41e9543140e5586eccacdc3c6f",
+      "bytes": 5512
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PlugCharger-v1-1.txt",
+      "sha256": "f03821984d2d628423b8f725a3c8b15f8fe9b715f4e294ac34ea6b4345d265e7",
+      "bytes": 4943
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PokeCube-v1-1.txt",
+      "sha256": "ca6de428f2ab72b8ffabdeb43ba8dca733088019189d3a662efccfe52cd028c2",
+      "bytes": 4640
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PullCube-v1.txt",
+      "sha256": "0cd98857c06a31b172bf19269daa5891a9427bd285c41d8f98dde820c4af0e78",
+      "bytes": 4094
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PullCubeTool-v1-1.txt",
+      "sha256": "338b2ce5d76fac2520a4320759876be30ad4d7be45955734f0e8f2da21ee5632",
+      "bytes": 6241
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PushCube-v1-1.txt",
+      "sha256": "fd4887c953c124ae4c0e6173cac7fe49f285178fdff99a0abf60020e94d191f5",
+      "bytes": 5275
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/PushT-v1-1.txt",
+      "sha256": "1a3e12057f45675aaaf8deec87c1e0c49a0af2aa93c9763e282df7ca8b5cf717",
+      "bytes": 4861
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/RollBall-v1-1.txt",
+      "sha256": "a60ae2d8bef7902b604902af1dd51212f14e6a845a895132fa7caf9d814c547e",
+      "bytes": 6429
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/RDA_0b5c2ed/rewards_rda/StackCube-v1-1.txt",
+      "sha256": "463597148199cdf56ea2c8c57a1b0f4a294a53914c3dc8c4538a879a1742e725",
+      "bytes": 4125
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/SD-KRE_8179ceb/component_analyzer.py",
+      "sha256": "3d68002d525f88c34310a3e570728207ac4f919ea934f66b37416cb9d0b2acef",
+      "bytes": 20838
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/URDP_d967e72/bayesian_weight_optimizer.py",
+      "sha256": "1df2d839befa9fad0ed07ef62d23209b4b6ce5ce162321b6b5f4deb3fc3905ff",
+      "bytes": 6217
+    },
+    {
+      "path": "SOURCE_BUNDLE/upstream_permitted/URDP_d967e72/code_weight_reward.py",
+      "sha256": "c19c50740a0e3e81574b482c714c6a0f89597c70127c741ea519358a5ffad970",
+      "bytes": 4973
+    },
+    {
+      "path": "SOURCE_FILE_INDEX.csv",
+      "sha256": "02c0ab7cde3e056da7cb3e1fdb6df7f6e3132c71840ec9586cc694f7bc7230c2",
+      "bytes": 5776
+    },
+    {
+      "path": "UNRESOLVED_SOURCE_GAPS.md",
+      "sha256": "5b0bfdcc378db50c03938df3606aa22207c5a290b436b7a4287a6f2a0d7f4a0d",
+      "bytes": 1362
+    },
+    {
+      "path": "UPSTREAM_ACQUISITION_REGISTER.csv",
+      "sha256": "ed42d932424ceb45bb3d8ea464f433bf81854a7cb94bea36d2f53f4252fa2733",
+      "bytes": 2841
+    }
+  ]
+}

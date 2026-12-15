@@ -2,6 +2,18 @@
 
 CARD-X provides a recorded, CPU-based SAC foundation for flat CrowdNav H10. It runs independently of the CARD++ research repository.
 
+## Research and execution status
+
+The canonical status is [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.json); the permitted next action is recorded in [NEXT_ACTION.md](research/master_plan/NEXT_ACTION.md). As of 15 December 2026:
+
+- **H1:** Exploratory transfer evidence is promising, but scientific confirmation, broad generalization, and donor-inclusive savings are not verified. The recorded 617-interaction physical-budget excess remains disclosed.
+- **H2:** Engineering and panel-specific evidence support a research candidate, not scientific qualification. Integrated H1/H2 savings are not verified.
+- **H3:** The offline v0.2 validity correction found no reliable pooled advantage over H2-THIN; H3 is frozen, with no v0.3 or live-RL authorization.
+- **H4:** The bounded live engineering qualification passed its stated checks; learning quality and scientific benefit remain not verified.
+- **H5:** The offline selective-refinement mechanism is implemented, but child learning was not executed and scientific status remains not verified.
+
+The canonical state currently says Gen1 training is **not authorized** and waits at its authorization boundary, while `NEXT_ACTION.md` describes a Gen1 run as in progress. This discrepancy is unresolved. Do not start or resume additional work; preserve any existing run and its evidence until the authorization records are reconciled. These command examples are not authorization to execute experiments.
+
 ## Install
 
 Use Python 3.10 and a C++ toolchain compatible with that Python. On Windows, install MSVC Build Tools with the C++ workload. Run from this repository root.
@@ -18,6 +30,8 @@ $rvoWheel = (Get-ChildItem .t/wheels/pyrvo2-*.whl | Select-Object -First 1).Full
 The vendor build compiles the Python-RVO2 extension from the included Cython and C++ sources. Torch, Gym, Gymnasium, NumPy and SB3 versions are specified in [pyproject.toml](pyproject.toml). On Windows with Python 3.10, pass `--constraint requirements-win-py310.txt` to reproduce the tested dependency resolution. A PyTorch build with the same public version but a different backend needs its own parity check. The installation does not require the CARD++ working tree.
 
 ## Run a bounded native experiment
+
+The following are reproducibility examples only. Check the live authorization, resource ledger, and next action before any execution.
 
 ```powershell
 & $python -m cardx.cli train --config configs/native-h10-smoke.json --out runs/native-h10 --until 64
@@ -44,12 +58,12 @@ After installing this version, run the offline discovery experiment from the rep
 
 The Native foundation commands above train directly with the simulator reward. Use `configs/native-baseline.json` and `configs/vanilla-baseline.json` for the planned matched research comparison. The real-provider example is `configs/vanilla-real-llm.json`. It needs an explicit paid authorization flag in addition to the configured credential. See the [protocol](docs/vanilla_baseline/EXPERIMENT_PROTOCOL.md), [provider contract](docs/vanilla_baseline/LLM_INTERFACE.md) and [Persian report](docs/vanilla_baseline/BASELINE_REPORT_FA.md).
 
-## Post-H1 maintenance review
+## Research records
 
-Scientific execution remains paused. The scientific record stays at Block 2. See
-[the engineering review](handover/CARDX_Post_H1_Independent_Engineering_Audit.zip)
-for the independent maintenance decision. Historical launcher scripts contain
-fixed experiment paths and can publish evidence. Do not run them as diagnostics.
+H1–H5 implementation details, reports, resource accounting, and limitations are
+maintained in `handover/` and `research/`. Review the canonical state and phase
+authorization before using any launcher; historical scripts may have fixed
+experiment paths and are not diagnostic commands.
 
 ### Local verification on Windows
 

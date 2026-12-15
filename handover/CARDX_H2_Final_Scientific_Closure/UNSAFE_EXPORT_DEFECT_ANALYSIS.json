@@ -1,0 +1,296 @@
+{
+  "canonical": {
+    "checkpoint_groups": 24,
+    "episode_rows": 480,
+    "groups_where_metric_matches_canonical": 24,
+    "groups_where_prev_export_mismatched_canonical_unsafe": 13,
+    "unsafe_episode_true_count": 28
+  },
+  "classification": "EXPORT_DEFECT",
+  "group_compare": [
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 7,
+      "canonical_unsafe": 1,
+      "fidelity": 50000,
+      "metric_clean": 7,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 1,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 15,
+      "canonical_unsafe": 5,
+      "fidelity": 50000,
+      "metric_clean": 15,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 5,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 0,
+      "canonical_unsafe": 0,
+      "fidelity": 50000,
+      "metric_clean": 0,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 11,
+      "canonical_unsafe": 3,
+      "fidelity": 50000,
+      "metric_clean": 11,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 3,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 14,
+      "canonical_unsafe": 0,
+      "fidelity": 100000,
+      "metric_clean": 14,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 17,
+      "canonical_unsafe": 3,
+      "fidelity": 100000,
+      "metric_clean": 17,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 3,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 0,
+      "canonical_unsafe": 0,
+      "fidelity": 100000,
+      "metric_clean": 0,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 14,
+      "canonical_unsafe": 2,
+      "fidelity": 100000,
+      "metric_clean": 14,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 2,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 13,
+      "canonical_unsafe": 0,
+      "fidelity": 150000,
+      "metric_clean": 13,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 17,
+      "canonical_unsafe": 3,
+      "fidelity": 150000,
+      "metric_clean": 17,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 3,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 2,
+      "canonical_unsafe": 0,
+      "fidelity": 150000,
+      "metric_clean": 2,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 18,
+      "canonical_unsafe": 0,
+      "fidelity": 150000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 16,
+      "canonical_unsafe": 0,
+      "fidelity": 200000,
+      "metric_clean": 16,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 18,
+      "canonical_unsafe": 2,
+      "fidelity": 200000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 2,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 1,
+      "canonical_unsafe": 0,
+      "fidelity": 200000,
+      "metric_clean": 1,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 15,
+      "canonical_unsafe": 0,
+      "fidelity": 200000,
+      "metric_clean": 15,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 19,
+      "canonical_unsafe": 0,
+      "fidelity": 250000,
+      "metric_clean": 19,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 18,
+      "canonical_unsafe": 2,
+      "fidelity": 250000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 2,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 0,
+      "canonical_unsafe": 1,
+      "fidelity": 250000,
+      "metric_clean": 0,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 1,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 19,
+      "canonical_unsafe": 1,
+      "fidelity": 250000,
+      "metric_clean": 19,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 1,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_A",
+      "canonical_clean": 18,
+      "canonical_unsafe": 0,
+      "fidelity": 300000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 0,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": false
+    },
+    {
+      "candidate_id": "IV_B",
+      "canonical_clean": 18,
+      "canonical_unsafe": 2,
+      "fidelity": 300000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 2,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_C",
+      "canonical_clean": 0,
+      "canonical_unsafe": 1,
+      "fidelity": 300000,
+      "metric_clean": 0,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 1,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    },
+    {
+      "candidate_id": "IV_D",
+      "canonical_clean": 18,
+      "canonical_unsafe": 2,
+      "fidelity": 300000,
+      "metric_clean": 18,
+      "metric_matches_canonical": true,
+      "metric_unsafe": 2,
+      "prev_export_unsafe": 0,
+      "unsafe_export_mismatch_vs_canonical": true
+    }
+  ],
+  "not": [
+    "aggregation_defect",
+    "missing_original_evidence"
+  ],
+  "note": "Aggregates in METRICS matched canonical unsafe_episode; prior CSV mapped the wrong key.",
+  "previous_package_csv": {
+    "goal_progress_missing_count": 480,
+    "raw_unsafe_count_from_wrong_field": 0,
+    "rows": 480,
+    "unsafe_all_false_count": 480
+  },
+  "root_cause": {
+    "canonical_collision_field": "collision",
+    "canonical_field": "unsafe_episode",
+    "canonical_goal_progress_field": "normalized_goal_progress",
+    "previous_exporter_used_field": "unsafe",
+    "previous_goal_progress_field": "goal_progress",
+    "summary_logic_in_runner": "summarize_eval uses unsafe_episode / episode_clean_success"
+  },
+  "safety_dependent_results": "VERIFIABLE_FROM_CANONICAL_RECEIPTS"
+}

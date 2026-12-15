@@ -1,0 +1,109 @@
+{
+  "h5_edit": true,
+  "evidence_class": "engineering_forced_fixture",
+  "operational_authorized": false,
+  "creates_scientific_evidence": false,
+  "authorizes_policy_release": false,
+  "authorizes_training": false,
+  "child_identity": {
+    "identity_version": "h4_modular_identity_v2",
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "representation": "h4_modular_v1",
+    "registry_version": "h4_catalog_design_v0.1",
+    "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+    "spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "composer_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1"
+  },
+  "parent_unchanged_digest": "7c812075724b11772d9ca6abe4597963108d73e81b6b8430ad6edb365b591e11",
+  "generation_admission": {
+    "receipt": {
+      "status": "complete",
+      "provider_calls": 0,
+      "slots": [
+        {
+          "slot": "slot_0",
+          "status": "admitted",
+          "reason": "ok",
+          "spec_digest": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+          "identity": {
+            "identity_version": "h4_modular_identity_v2",
+            "reward_abi": "event_aware_v1",
+            "fixed_task_version": "fixed_task_v0",
+            "representation": "h4_modular_v1",
+            "registry_version": "h4_catalog_design_v0.1",
+            "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+            "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+            "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+            "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+            "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+            "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+            "composer_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9"
+          },
+          "repair_used": false
+        },
+        {
+          "slot": "slot_1",
+          "status": "admitted",
+          "reason": "ok",
+          "spec_digest": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+          "identity": {
+            "identity_version": "h4_modular_identity_v2",
+            "reward_abi": "event_aware_v1",
+            "fixed_task_version": "fixed_task_v0",
+            "representation": "h4_modular_v1",
+            "registry_version": "h4_catalog_design_v0.1",
+            "reward_id": "h4_modular_v1__18833545b3abcddd",
+            "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+            "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+            "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+            "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+            "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+            "composer_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5"
+          },
+          "repair_used": false
+        },
+        {
+          "slot": "slot_2",
+          "status": "admitted",
+          "reason": "ok",
+          "spec_digest": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+          "identity": {
+            "identity_version": "h4_modular_identity_v2",
+            "reward_abi": "event_aware_v1",
+            "fixed_task_version": "fixed_task_v0",
+            "representation": "h4_modular_v1",
+            "registry_version": "h4_catalog_design_v0.1",
+            "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+            "spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+            "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+            "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+            "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+            "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+            "composer_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1"
+          },
+          "repair_used": false
+        }
+      ],
+      "digests": [
+        "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+        "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322"
+      ],
+      "receipt_sha256": "1b9721bf97d2c152d8bf052e4c1a86094d600c6b3bace2b5aaa71b0cac20a56d"
+    },
+    "admitted_count": 3,
+    "complete": true,
+    "provider_calls": 0,
+    "full_training_candidates_max": 1,
+    "h5_authorizes_training": false,
+    "h5_authorizes_generation": false,
+    "h5_authorizes_release": false,
+    "notes": "At most one distinct candidate may later receive full training under H2 authority"
+  },
+  "note": "engineering fixture isolated from operational decision path"
+}

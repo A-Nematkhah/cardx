@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "donor_digest_ok": true,
+    "donor_count_ok": true,
+    "disk_ok": true,
+    "ram_ok": true,
+    "modular_artifact_exists": true,
+    "modular_identity_bound": true
+  },
+  "disk_free_gib": 96.46416091918945,
+  "ram_avail_gib": 6.145488739013672,
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "legacy_c": {
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "reward_id": "fixed_task_v0__progress_clip025_quadclear03_stall005_v0",
+    "unsafe_penalty": "-20.0",
+    "success_reward": "10.0",
+    "progress_scale": "2.0",
+    "progress_clip": "0.25",
+    "quad_clearance_margin_m": "0.3",
+    "quad_clearance_coeff": "0.8",
+    "stall_penalty": "0.05",
+    "stall_speed_threshold": "0.05",
+    "stall_goal_distance_m": "1.0",
+    "composer_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2"
+  },
+  "modular_c": {
+    "identity_version": "h4_modular_identity_v2",
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "representation": "h4_modular_v1",
+    "registry_version": "h4_catalog_design_v0.1",
+    "reward_id": "h4_modular_v1__reward_c_live",
+    "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "composer_sha256": "541f2b10423180a5b774c06cc429d223009db48132bafad16dae4758914be403"
+  },
+  "git_head": "710db5c24af91a1a5ce03e34a371839b2c543f80"
+}

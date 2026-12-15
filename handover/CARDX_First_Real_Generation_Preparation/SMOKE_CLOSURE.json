@@ -1,0 +1,31 @@
+{
+  "CARDX_INTEGRATED_SMOKE": "PASS_EXERCISED_PATH",
+  "CARDX_SCIENTIFIC_STATUS": "NOT_VERIFIED",
+  "package": "handover/CARDX_Integrated_Live_Smoke_Review.zip",
+  "package_sha256": "0d8e4f0e522eca82a87a7270f2b00164a9d4a9205c564d9809e360839b9b3fe5",
+  "manifest_entries_verified": 68,
+  "accepted": {
+    "generations_completed": 2,
+    "both_abstained": true,
+    "candidate_learner_executions": 6,
+    "committed_training_interactions": 5000,
+    "development_evaluation_episodes": 200,
+    "conservatively_charged_evaluation_interactions": 40000,
+    "charged_reconstruction_interactions": 359,
+    "wall_seconds": 289.895242700004,
+    "h5_engineering_child_trained_generation_2": true,
+    "provider_calls": 0,
+    "policy_publication": false
+  },
+  "not_qualified": [
+    "unexercised_finalist_path",
+    "live_independent_verification_path",
+    "scientific_H1_H2_H4_H5_superiority"
+  ],
+  "freeze": {
+    "do_not_repeat_small_smoke": true,
+    "historical_outcomes_immutable": true,
+    "run_directory": "runs/integrated/live_smoke_v1",
+    "authorization_sha256": "7b4b38802b86ed1ded0ecc77eb7ce48da1c124cc411c578e4ee62daeb5a46928"
+  }
+}

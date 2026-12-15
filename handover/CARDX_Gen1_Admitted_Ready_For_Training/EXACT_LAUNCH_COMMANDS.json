@@ -1,0 +1,8 @@
+{
+  "admit": "python -m cardx.integrated.scientific_pilot --admit-only --run-root runs\\integrated\\gen1_scientific_pilot --evidence handover\\CARDX_Gen1_Admitted_Ready_For_Training",
+  "offline_gates": "python -m cardx.integrated.scientific_pilot --offline-gates-only --evidence handover\\CARDX_Gen1_Admitted_Ready_For_Training",
+  "prepare_proposal": "python -m cardx.integrated.scientific_pilot --prepare-authorization-proposal --run-root runs\\integrated\\gen1_scientific_pilot --evidence handover\\CARDX_Gen1_Admitted_Ready_For_Training",
+  "execute_after_researcher_seal": "python -m cardx.integrated.scientific_pilot --execute --authorization PATH/TO/RESEARCHER_SEALED_AUTHORIZATION.json --run-root runs\\integrated\\gen1_scientific_pilot --evidence handover\\CARDX_Gen1_Admitted_Ready_For_Training",
+  "resume_note": "Resume uses the same --execute command; complete receipts are recovered without re-dispatch; failed attempts are not automatically retried.",
+  "training_authorized": false
+}

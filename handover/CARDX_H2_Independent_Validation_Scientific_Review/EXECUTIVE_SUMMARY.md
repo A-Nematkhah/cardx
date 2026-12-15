@@ -2,46 +2,47 @@
 
 ## Status
 
-**BLOCKED AT RESOURCE ADMISSION (FREE DISK)** before any new simulator / SAC spend.
+**COMPLETE** — 24/24 SHARED_UNIFORM_FULL segments; retrospective frozen-policy replay executed offline.
 
-## Completed before stop
+## Primary endpoint
 
-- Runtime reward composer hashes verified against preflight values.
-- Fresh seeds frozen: network=8314201, learner=8314202, train_env=8314203, validation=8314500.
-- Immutable authorization sealed (`cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90`).
-- Mandatory authorization-path launch checks: **PASS** (7/7).
-- Donor digest verified.
+Does SHARED_PPT_V1 retain the operational reference-horizon winner and return an eligible policy?
 
-## Not completed
+- Reference winner at H: **IV_A**
+- SHARED_PPT_V1 selected: **IV_A**
+- Winner retained: **True**
+- Selected feasible: **True**
+- Feasible-set recall at H: **0.6666666666666666**
 
-- No IV_A–IV_D training to 50k–300k.
-- No 480 development evaluations.
-- No retrospective SHARED_PPT replay.
-- No H2 scientific qualification.
+## Key secondary notes
 
-## Verdicts (evidence-supported)
+- IV_C not feasible at H (clean=0, unsafe=1)
+- 50k Spearman vs H (sci ranks): 0.316227766016838
+- 100k Spearman vs H (sci ranks): 0.632455532033676
+- Authorization digest unchanged: `cbe11c14b9faea2029861bc779ca0a48ddd98eea19eace2f42848c21afe71a90`
+- Closure recommendation code: **A**
+
+## Verdicts
 
 | Gate | Classification |
 |---|---|
-| AUTHORIZATION_COMPLIANCE | COMPLIANT_SO_FAR_NO_SPEND |
-| INDEPENDENT_VALIDATION_COMPLETENESS | BLOCKED_RESOURCE_ADMISSION_DISK |
-| REWARD_PANEL_DIVERSITY | PRECOMMITTED_NOT_TRAINED |
-| SHARED_REPLAY_INTEGRITY | NOT_EXERCISED_THIS_CAMPAIGN |
-| H2_50K_SCREENING_EVIDENCE | NOT_OBTAINED |
-| H2_100K_SCREENING_EVIDENCE | NOT_OBTAINED |
-| PROTECTED_PROBE_REPLICATION | NOT_OBTAINED |
-| REFERENCE_WINNER_RETENTION | NOT_OBTAINED |
-| FEASIBLE_SET_RECALL_CORRECTNESS | PRIOR_CORRECTION_STANDS_NOT_REAPPLIED |
-| H2_RECOMMENDED_POLICY | DEFERRED |
-| H2_SCIENTIFIC_STATUS | RESEARCH_CANDIDATE_NOT_QUALIFIED |
-| H1_H2_INTEGRATED_SAVINGS | NOT_VERIFIED |
-| H2_EXPLORATORY_CLOSURE_READINESS | NO_GO_PENDING_INDEPENDENT_CURVES |
-| H3_TRANSITION_RECOMMENDATION | DO_NOT_IMPLEMENT |
+| AUTHORIZATION_COMPLIANCE | COMPLIANT |
+| INDEPENDENT_VALIDATION_COMPLETENESS | COMPLETE |
+| REWARD_PANEL_DIVERSITY | STRUCTURAL_MIXED_LABEL_DIVERSITY_DOCUMENTED |
+| SHARED_REPLAY_INTEGRITY | PASS_MODE_A_CONTINUATION |
+| H2_50K_SCREENING_EVIDENCE | WEAK_DESCRIPTIVE |
+| H2_100K_SCREENING_EVIDENCE | SUPPORTIVE_DESCRIPTIVE |
+| PROTECTED_PROBE_REPLICATION | NEUTRAL_OR_ALIGNED |
+| REFERENCE_WINNER_RETENTION | PASS |
+| FEASIBLE_SET_RECALL_CORRECTNESS | PASS_COMPUTED_FROM_AT_H_RETENTION |
+| H2_RECOMMENDED_POLICY | SHARED_PPT_V1 |
+| H2_SCIENTIFIC_STATUS | RESEARCH_CANDIDATE_PROMISING_NOT_QUALIFIED |
+| H1_H2_INTEGRATED_SAVINGS | NOT_VERIFIED_NOMINAL_ONLY |
+| H2_EXPLORATORY_CLOSURE_READINESS | READY_FOR_SCIENTIFIC_REVIEW |
+| H3_TRANSITION_RECOMMENDATION | DO_NOT_IMPLEMENT_FREEZE_H3_V02 |
 
-## Next action
+## Recommendation
 
-Free ≥50 GiB on the campaign volume, then:
+Retain Shared PPT with protected probe as a promising research policy (on this panel).
 
-`python scripts/run_h2_independent_validation.py --execute`
-
-or `--continue` if partial progress exists. Do not rewrite the sealed authorization.
+H3 remains design-only; do not implement H3-v0.3. Preserve Master Plan v1.2 and H2_THIN_450K offline baseline.

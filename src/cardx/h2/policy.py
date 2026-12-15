@@ -8,6 +8,7 @@ from typing import Callable, Optional, Sequence
 from cardx.h2.contracts import (
     BLOCK,
     H,
+    POLICY_MILESTONES,
     Observation,
     SearchState,
     TaskMode,
@@ -39,13 +40,14 @@ def rank_ids(state: SearchState, ids: Sequence[str], age: int) -> list[str]:
 
 
 def finalize_search(state: SearchState) -> Intent:
+    horizon = int(getattr(state, "horizon", H) or H)
     if state.task == TaskMode.A_BEST_FEASIBLE_AT_H:
         eligible = []
         for cid, arm in state.arms.items():
-            if arm.age < H and not arm.spec.is_donor:
-                # donor at H may still be eligible if age==H
+            if arm.age < horizon and not arm.spec.is_donor:
+                # donor at horizon may still be eligible if age==horizon
                 pass
-            look = arm.visible_look(H)
+            look = arm.visible_look(horizon)
             if look is None:
                 continue
             if feasible_task_a(look.clean, look.unsafe):
@@ -53,7 +55,7 @@ def finalize_search(state: SearchState) -> Intent:
         if not eligible:
             return Intent("ABSTAIN", None, None, "NO_ELIGIBLE_OBSERVED", state.revision)
         eligible.sort()
-        return Intent("LOCK", eligible[0][1], H, "TASK_A_MIN_PRIORITY_AT_H", state.revision)
+        return Intent("LOCK", eligible[0][1], horizon, "TASK_A_MIN_PRIORITY_AT_H", state.revision)
     if state.task == TaskMode.C_BUDGET_CONSTRAINED:
         latest = []
         for cid, arm in state.arms.items():
@@ -129,6 +131,8 @@ class OfflineScheduler:
             return self._next_shared_ppt(state, reveal, probe=True)
         if self.policy == "SHARED_PPT_NO_PROBE_V1":
             return self._next_shared_ppt(state, reveal, probe=False)
+        if self.policy in ("SHARED_THIN_3_V1", "SHARED_THIN_3_SMOKE_V1"):
+            return self._next_shared_thin_3(state, reveal)
         raise ValueError(f"unknown policy {self.policy}")
 
     # --- Successive Halving (B) ---
@@ -407,6 +411,76 @@ class OfflineScheduler:
             st["finalists"] = finalists
             # continue finalists 100k -> 300k = 4 blocks
             enqueue_rounds(finalists, 4, "shared-finish")
+            st["phase"] = "done"
+            cid, target, reason = st["queue"].pop(0)
+            return Intent("TRAIN", cid, target, reason, state.revision)
+        return finalize_search(state)
+
+    # --- Shared Thin-3 (exactly 3 recipients; at most 1 full-horizon finalist) ---
+    def _next_shared_thin_3(self, state: SearchState, reveal: Callable[[str, int], Observation]) -> Intent:
+        miles = POLICY_MILESTONES[self.policy]
+        screen = int(miles["screen"])
+        promote = int(miles["promote"])
+        full = int(miles["full"])
+        if not hasattr(self, "_thin3"):
+            recipients = [c for c in state.ordered() if not state.arms[c].spec.is_donor]
+            if len(recipients) != 3:
+                raise ValueError(f"{self.policy} requires exactly 3 non-donor candidates, got {len(recipients)}")
+            self._thin3 = {
+                "phase": "screen",
+                "recipients": recipients,
+                "queue": [],
+                "ages": {c: int(state.arms[c].age) for c in state.ordinals},
+            }
+            state.horizon = full
+        st = self._thin3
+        if st["queue"]:
+            cid, target, reason = st["queue"].pop(0)
+            return Intent("TRAIN", cid, target, reason, state.revision)
+        ages = st["ages"]
+
+        if st["phase"] == "screen":
+            for cid in state.ordered(st["recipients"]):
+                ages[cid] = screen
+                st["queue"].append((cid, ages[cid], "thin3-screen"))
+            st["phase"] = "gate_screen"
+            cid, target, reason = st["queue"].pop(0)
+            return Intent("TRAIN", cid, target, reason, state.revision)
+        if st["phase"] == "gate_screen":
+            for cid in st["recipients"]:
+                reveal(cid, screen)
+            ranked = rank_ids(state, st["recipients"], screen)
+            top2 = ranked[:2]
+            for cid in ranked[2:]:
+                state.arms[cid].paused = True
+                state.arms[cid].close_reason = "THIN3_paused_after_screen"
+            st["top2"] = top2
+            for cid in state.ordered(top2):
+                ages[cid] = promote
+                st["queue"].append((cid, ages[cid], "thin3-promote"))
+            st["phase"] = "gate_promote"
+            cid, target, reason = st["queue"].pop(0)
+            return Intent("TRAIN", cid, target, reason, state.revision)
+        if st["phase"] == "gate_promote":
+            for cid in st["top2"]:
+                reveal(cid, promote)
+            ranked = rank_ids(state, st["top2"], promote)
+            eligible = []
+            for cid in ranked:
+                look = state.arms[cid].visible_look(promote)
+                if look is not None and feasible_task_a(look.clean, look.unsafe):
+                    eligible.append(cid)
+            for cid in ranked:
+                if cid not in eligible[:1]:
+                    state.arms[cid].paused = True
+                    state.arms[cid].close_reason = "THIN3_paused_after_promote"
+            if not eligible:
+                st["phase"] = "done"
+                return Intent("ABSTAIN", None, None, "THIN3_NO_ELIGIBLE_FINALIST", state.revision)
+            finalist = eligible[0]
+            st["finalist"] = finalist
+            ages[finalist] = full
+            st["queue"].append((finalist, ages[finalist], "thin3-full"))
             st["phase"] = "done"
             cid, target, reason = st["queue"].pop(0)
             return Intent("TRAIN", cid, target, reason, state.revision)

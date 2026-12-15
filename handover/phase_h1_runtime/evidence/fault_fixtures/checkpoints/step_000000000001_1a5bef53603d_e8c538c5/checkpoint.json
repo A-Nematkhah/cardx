@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "identity": {
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3"
+  },
+  "training_steps": 1,
+  "updates": 0,
+  "schedule_horizon": 128,
+  "files": {
+    "model.zip": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+    "replay.pkl.gz": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+    "state.pkl": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+  }
+}

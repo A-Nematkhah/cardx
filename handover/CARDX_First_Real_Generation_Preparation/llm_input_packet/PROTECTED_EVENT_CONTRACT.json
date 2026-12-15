@@ -1,0 +1,9 @@
+{
+  "rule": "unsafe_-20_precedes_success_+10; shaping suppressed on protected events",
+  "implementation": "cardx.h4.composer.compose_modular_reward / fixed_task_reward",
+  "invariants": [
+    "unsafe_event yields fixed -20 and suppresses shaping",
+    "success (when not unsafe) yields fixed +10 and suppresses shaping",
+    "ordinary steps apply modular dense shaping only"
+  ]
+}

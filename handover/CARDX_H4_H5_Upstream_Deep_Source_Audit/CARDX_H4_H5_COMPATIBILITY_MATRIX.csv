@@ -1,0 +1,17 @@
+h5_mechanism,nearest_upstream,exists_in_prior,cardx_support_today,decision,notes
+Verified evidence binding,H4 telemetry + Diagnostic metrics,PARTIAL,H4 telemetry + eval CSVs,ADAPT,Bind edits to evidence IDs
+Missing-data handling,H4 protected skip,PARTIAL,event_aware skip,ADOPT,Fail closed
+Two-look diagnostic gate,Diagnostic probes; Eureka fixed iters,PAPER_NEAREST,H2 fidelities; no H5 gate,ADAPT,Recalibrate thresholds
+Improvement veto,MLREF margin; ERA incumbent,PARTIAL,none,ADAPT,Keep parent unless child beats continuation
+Failure taxonomy,Diagnostic; Eureka/CARD tips,YES,none automated,ADAPT,Flooding/weak/API-misuse
+Local typed reward patch,MLREF ops; H4 ModularRewardSpec,PARTIAL,H4 contracts,ADOPT,Single-op child
+Single-operation bound,none exact,RARE,design only,ADOPT,Engineering bound
+Parent-child immutability,H4 digests,YES,YES,ADOPT,Offline check passed
+Reward lineage,RF-Agent; MLREF; H4 provenance,PARTIAL,parent_metadata,ADAPT,Lightweight not MCTS
+Fresh child learner,Eureka retrain vs LaRes elite,COMMON_RETRAIN,checkpoint identity,ADOPT,No resume changed reward
+Frozen donor reuse,LaRes multi-reward; PEBBLE relabel; H1/H2,YES,relabel modular path,ADAPT,Relabel under child ID
+Three slots / <=1 full train,H4 discovery,YES_H4,H4 generation,ADOPT,
+Independent verification,Eureka num_eval,YES,evaluation modules,ADOPT,
+Resource authorization,ORSO; CARDX auth,YES_CARDX,auth_seal,ADOPT,
+Rollback,MLREF pool; checkpoints,PARTIAL,checkpoint select,ADAPT,Select frozen parent
+Equal-budget continuation,Diagnostic 9.5; master-plan H5,PAPER_YES_CODE_RARE,not implemented,ADOPT,Scientifically mandatory

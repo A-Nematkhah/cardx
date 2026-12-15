@@ -1,0 +1,8 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZATION",
+  "offline_stage": {"new_simulator_interactions":0,"new_gradient_updates":0,"new_evaluation_rollouts":0,"new_llm_calls":0,"new_donor_acquisition":0,"paid_cost":0,"existing_donor_scan_max_rows":300000,"offline_formula_evaluations_reference_plus_proposed_max":4800000,"recommended_wall_seconds":1200,"additional_process_ram_bytes":2147483648,"component_cache_raw_bytes_cap":67108864,"additional_disk_bytes_cap":1000000000,"stop_on_cap":true},
+  "design_probe_executed": {"synthetic_formula_comparisons":160000,"synthetic_benchmark_rows":300000,"new_simulator_interactions":0,"new_gradient_updates":0,"new_llm_calls":0},
+  "future_live_engineering": {"status":"UNAUTHORIZED_DESIGN_ONLY","nominal_train_example":4000,"evaluation":0,"donor":"existing Mode A","require_separate_exact_budget":true},
+  "future_generation": {"status":"UNAUTHORIZED","slots_per_generation":3,"max_repair_per_invalid_slot_proposed":1,"require_provider_model_call_token_cost_authorization":true},
+  "future_scientific": {"status":"UNAUTHORIZED_DESIGN_ONLY","nominal_recipient_train_per_arm":450000,"nominal_paired_group":900000,"illustrative_three_paired_groups":2700000,"exclude_historical_donor_from_new_authorization_but_include_economics":true}
+}

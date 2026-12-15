@@ -1,0 +1,7 @@
+{
+  "command": "python -m cardx.integrated.live_smoke --config handover/CARDX_Integrated_Actual_Execution_Preflight/FROZEN_SMOKE_CONFIGURATION.json --authorization <RESEARCHER_SEALED_AUTHORIZATION.json>",
+  "entrypoint_module_status": "OFFLINE_OWNER_READY_LIVE_WRAPPER_PENDING_AUTH",
+  "note": "Do not launch until researcher seals authorization. Zero sim until then.",
+  "offline_owner": "cardx.integrated.execution.IntegratedExecutionOwner",
+  "status": "NOT_EXECUTED"
+}

@@ -1,0 +1,10 @@
+method,llm_calls_nominal,rl_trains_nominal,nested_extra,notes
+Eureka_default_cfg,1*3,3,0,cfg demo; paper often 5*16
+Eureka_paper_typical,5*16,80+eval,0,BIRD annotation
+CARD,~10 reflections,per reflection,0,
+URDP,iters*samples,upto_30_fresh_ShadowHand_default,HIGH_BO_10x3000xK,Addendum: 90k iters upper bound; num_eval unused
+RF-Agent,tree,per node,HIGH_TREE,Reject full tree
+RDA_paper,many VLM,5*(4-8)*10M-50M steps,video,No official loop
+ORSO,arm gen,shared budget,bandit,Selection
+Diagnostic_paper,1-4,probes+full or matched,0,Low-call
+CARDX_H5_target,bounded,<=1 child + matched continuation,0,Hard cap

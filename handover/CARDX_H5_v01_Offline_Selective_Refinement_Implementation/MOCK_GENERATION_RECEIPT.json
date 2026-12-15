@@ -1,0 +1,86 @@
+{
+  "admitted_count": 3,
+  "complete": true,
+  "envelope_digests": true,
+  "full_training_candidates_max": 1,
+  "h5_authorizes_generation": false,
+  "h5_authorizes_release": false,
+  "h5_authorizes_training": false,
+  "notes": "At most one distinct candidate may later receive full training under H2 authority",
+  "provider_calls": 0,
+  "receipt": {
+    "digests": [
+      "90567c1cd33601c57ee5cf29f09efb3882985c3d36859499cc99b2e0781ec887",
+      "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+      "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91"
+    ],
+    "provider_calls": 0,
+    "receipt_sha256": "b34859b143db2155a531aa46987179ba996d2aa103f857872ced8c181fe1f31d",
+    "slots": [
+      {
+        "identity": {
+          "composer_sha256": "c4d154a466c56813ebde7c1bf36346030acbab2bc78af6ed6de85041e00e9bcf",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "fixed_task_version": "fixed_task_v0",
+          "identity_version": "h4_modular_identity_v2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__90567c1cd33601c5",
+          "spec_sha256": "90567c1cd33601c57ee5cf29f09efb3882985c3d36859499cc99b2e0781ec887"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_0",
+        "spec_digest": "90567c1cd33601c57ee5cf29f09efb3882985c3d36859499cc99b2e0781ec887",
+        "status": "admitted"
+      },
+      {
+        "identity": {
+          "composer_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "fixed_task_version": "fixed_task_v0",
+          "identity_version": "h4_modular_identity_v2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+          "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_1",
+        "spec_digest": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "status": "admitted"
+      },
+      {
+        "identity": {
+          "composer_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "fixed_task_version": "fixed_task_v0",
+          "identity_version": "h4_modular_identity_v2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "registry_version": "h4_catalog_design_v0.1",
+          "representation": "h4_modular_v1",
+          "reward_abi": "event_aware_v1",
+          "reward_id": "h4_modular_v1__18833545b3abcddd",
+          "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91"
+        },
+        "reason": "ok",
+        "repair_used": false,
+        "slot": "slot_2",
+        "spec_digest": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+        "status": "admitted"
+      }
+    ],
+    "status": "complete"
+  }
+}

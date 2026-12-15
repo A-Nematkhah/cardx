@@ -1,0 +1,15 @@
+method,continue_train_A,collect_more_evidence_B,modify_reward_C,reject_abandon_D,retain_previous_E,decision_type,matched_budget_vs_continue,evidence_level
+Diagnostic paper,PAPER: stop if success>=tau else refine; Hopper matched-budget favors continue,PAPER: longer probes,YES paper algorithm,stop after K,not versioned lineage,heuristic_rules+LLM_rewrite,YES_IN_PAPER_9.5,PAPER_ONLY
+Eureka,NO explicit,NO,YES every iteration on best,all-fail repeats iter,tracks global best code path,fixed_iteration_schedule,NO,CODE
+CARD,NO,partial preference optional,YES reflection,invalid rejected,message history,error_repair+heuristic_reflection,NO,CODE
+MLREF,PAPER train variants,NO,YES module ops,discard below margin,PAPER pool rollback,evolutionary_pool+rollback,NOT_SHOWN_AS_CONTINUE_SAME_REWARD,PAPER_ONLY
+R*,PAPER population eval,trajectory labeling,YES evolve+align,fitness selection,archive,evolutionary+preference,NO_VERIFIED,PAPER_ONLY
+RDA,fixed evo iterations,VLM trajectory reports,YES,candidate selection,best-so-far implicit,fixed_evo+VLM_judge,NO_IN_OFFICIAL_ARTIFACTS,PAPER+EXAMPLES
+SD-KRE,NO,component logs,YES,best sample,component DB,fixed_iter+correlational_feedback,NO,CODE
+URDP,NO,frequency/usefulness,YES structure+BO,group prune,NO clear rollback,screening+nested_BO,NO,CODE
+RF-Agent,NO,tree expansion,YES,prune,YES parent nodes,tree_search,NO,CODE_REF_ONLY
+LaRes,population always trains,NO gate,YES mutate non-elites,non-elite replace,elite nets+multi-reward buffer,evolutionary_transfer,NO,CODE
+Text2Reward,NO,human feedback,YES,regen,human versions,human_in_loop,NO,CODE_REF_ONLY
+PEBBLE,YES policy continues,preference queries,YES reward model,NO,N/A in-place model,learned_reward_model,N/A_different_problem,CODE
+ORSO,YES selected arms,online bandit,generate new arms,starve poor arms,arm checkpoints,budgeted_selection,SHARED_BUDGET_ACROSS_REWARDS,CODE
+CARDX_H5_proposed,YES equal-budget arm,two-look / missing-data gate,YES single local typed patch,abstain / veto,YES frozen parent+rollback select,evidence_gated_selective,REQUIRED_BY_DESIGN,DESIGN_DOC

@@ -1,0 +1,56 @@
+{
+  "isolation": "sibling_directory_snapshot",
+  "isolated_root": "D:\\Thesis\\Implementation\\cardx_h5_v01_isolated",
+  "base_repo": "D:\\Thesis\\Implementation\\cardx",
+  "branch": "refactor/cardx-post-h1-engineering-hardening",
+  "head": "710db5c24af91a1a5ce03e34a371839b2c543f80",
+  "h4_live_qualification_preserved": true,
+  "h4_live_package": "handover/CARDX_H4_Live_Engineering_Qualification_Review.zip",
+  "h4_live_assumed_complete": false,
+  "h3_frozen": true,
+  "no_merge": true,
+  "no_remote_push": true,
+  "captured_at": "2026-12-15T07:18:37.251750+00:00",
+  "h4_source_files": [
+    {
+      "path": "src/cardx/h4/__init__.py",
+      "sha256": "990b9f22a36888cda92bb2558669309d1e5c9de984882dc53d635df4e2f0476e",
+      "bytes": 721
+    },
+    {
+      "path": "src/cardx/h4/cache.py",
+      "sha256": "fe28d8e16a7f19b4b90f416033cb47ceeb8de7ccaa61c49b5ee93200eb480145",
+      "bytes": 4748
+    },
+    {
+      "path": "src/cardx/h4/components.py",
+      "sha256": "12287428202791706b381d6243fb19f357e4a18145b83a868ad336d9bd3a81c9",
+      "bytes": 4950
+    },
+    {
+      "path": "src/cardx/h4/composer.py",
+      "sha256": "d844ef4d1102eee3a2a6d5dc012009b7a1c966040a0ea20e080c50ba3ba5189e",
+      "bytes": 8375
+    },
+    {
+      "path": "src/cardx/h4/contracts.py",
+      "sha256": "02af1e2d9954e7f9bf15edc72003209f8bc52923674cde3cf002e9f80dc862f0",
+      "bytes": 10382
+    },
+    {
+      "path": "src/cardx/h4/generation.py",
+      "sha256": "0292457aadb7c1f9625eeee129640052267699e2934e02c2e66bf8231ede1c8a",
+      "bytes": 6826
+    },
+    {
+      "path": "src/cardx/h4/integration.py",
+      "sha256": "4982f0dc497db12497d4370c94efb485e1b73fc0002b65d8036ab5b5bb6d8570",
+      "bytes": 13385
+    },
+    {
+      "path": "src/cardx/h4/telemetry.py",
+      "sha256": "bcb2afe008d0dc80b573be515703f892e3b85935c60acc19b9dce5573be83549",
+      "bytes": 4448
+    }
+  ]
+}

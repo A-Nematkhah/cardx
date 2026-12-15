@@ -1,0 +1,57 @@
+{
+  "archive_root": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+  "float32_mismatches": 0,
+  "float64_max_abs_diff": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "E": 1.1102230246251565e-16,
+    "IV_A": 0.0,
+    "IV_B": 0.0,
+    "IV_C": 0.0,
+    "IV_D": 0.0
+  },
+  "formula_evaluations": 4800000,
+  "mismatch_sample": [],
+  "parity_ok": true,
+  "per_reward": {
+    "A": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "B": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "C": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "E": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "IV_A": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "IV_B": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "IV_C": {
+      "compared": 300000,
+      "mismatches": 0
+    },
+    "IV_D": {
+      "compared": 300000,
+      "mismatches": 0
+    }
+  },
+  "prior_matched_v1_evidence": "handover/CARDX_H4_v01_Offline_Modular_Reward_Implementation/PARITY_AND_CACHE_REPORT.json",
+  "prior_matched_v1_label": "SEPARATE_TRAINING_ONLY_EVIDENCE_NOT_MODE_A_DONOR",
+  "reused_prior_scan": false,
+  "rows_compared": 300000,
+  "source": "frozen_mode_a_donor_rq2_fresh_postfrq",
+  "wall_s": 120.55151489999844
+}

@@ -22,9 +22,15 @@
 - Shared experience / controllers / modular LLM research modules are unimplemented.
 - Transition archive lacks several fields useful for future shared-bank research (components, event rows, donor ids).
 
-## Unresolved hypotheses
+## H1–H5 research status and unresolved hypotheses
 
-H1–H5 remain open proposals (`NOVELTY_REGISTER.md`). Novelty versus LaRes/ORSO/Eureka/CARD is unverified.
+- **H1:** Exploratory transfer is promising, but scientific confirmation, broad generalization, and donor-inclusive savings are not verified. The 617-interaction physical-budget excess is retained in the record.
+- **H2:** The shared policy remains a research candidate, not a qualified scientific result. Integrated H1/H2 savings are not verified.
+- **H3:** The corrected v0.2 offline analysis found no reliable pooled advantage over H2-THIN. H3 is frozen; no v0.3 or live-RL work is authorized.
+- **H4:** Engineering qualification is bounded to the recorded live path. Learning quality and scientific benefit remain not verified.
+- **H5:** The offline evidence-gate and typed-patch mechanism is implemented, but child learning was not executed and scientific status remains not verified.
+
+Novelty versus LaRes/ORSO/Eureka/CARD remains unverified. See the canonical project state and H3 worktree reports for the applicable phase boundaries.
 
 ## Unavailable or external evidence
 

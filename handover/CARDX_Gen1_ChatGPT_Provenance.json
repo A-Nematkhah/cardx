@@ -1,0 +1,27 @@
+{
+  "source": "ChatGPT chat, manually exported by assistant in current conversation",
+  "model_id": "GPT-6.2 (chat model identification, not API metadata)",
+  "provider_response_id": null,
+  "created_at_utc": null,
+  "provider_api_metadata_available": false,
+  "fabricated": false,
+  "provenance_status": "GENUINE_CHAT_OUTPUT_MANUAL_ATTESTATION_REQUIRED",
+  "intended_kind": "EXTERNAL_GENUINE",
+  "file_name": "CARDX_Gen1_ChatGPT_Response.json",
+  "content_sha256": "88dad305e3e3363fcfaaa46c99a94a7a4f2c39c6eb86e402aedc8562cf8d51ee",
+  "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+  "spec_sha256_by_slot": {
+    "slot_0": "6f62eeb38c07a2ee6229fa9f30f12641b759f9748b204da6d82ed26051e653eb",
+    "slot_1": "b15c3f477d3d5d14b3b3f5535e5a3f31ee00680f6b79ff8de8436404f333157d",
+    "slot_2": "82ea2e764555fcc7f6a485b2152e2a15db8109dc9fc415d6edb155fb01666c66"
+  },
+  "preparation_package_sha256": "caa2481bc493945d0a5578609da363fc25ba0b2501e9c47d6c89d5aca37642df",
+  "validation": {
+    "jsonschema": "PASS",
+    "actual_live_qualified_h4_contracts_parser": "PASS",
+    "distinct_spec_digests": "PASS",
+    "registry_digest_matches_packet": true,
+    "full_runtime_admission": "NOT_EXECUTED"
+  },
+  "generation_notes": "Generated with full packet and verified H4 kernel semantics, informed by prior CARDX context; not a blinded exact-prompt-only model call. No repair, no provider API call by CARDX. No simulator or learner execution. Missing provider ID/time must not be invented. Require explicit human attestation and manual chat provenance support before admission."
+}
