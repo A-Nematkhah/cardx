@@ -10,7 +10,7 @@
 - Runtime identity hashes broad package sources — small edits break resume identity.
 - Vanilla discovery uses default SAC profile `legacy` unless configuration is explicitly extended under an authorized protocol; Phase 1 benchmarks may use `explicit-sb3-2.9`.
 - Windows memory measurement path in `resources.memory_bytes`; non-Windows returns nulls.
-- Working tree may contain uncommitted Phase 1 artifacts relative to HEAD `654444d`.
+- Historical phase and baseline snapshots remain in the repository; use the live `PROJECT_STATE.json` and `NEXT_ACTION.md`, not snapshot wording, to determine current scope.
 
 ## Scientific
 
@@ -19,7 +19,7 @@
 - Unsafe event is an **endpoint proxy** (Native collision or post-step overlap), not continuous-time contact proof; timeout can mask Native classifications.
 - Confirmatory thresholds not frozen (`PROTOCOL_FREEZE.json`).
 - Real LLM behavior, token billing metadata, and provider reliability NOT_VERIFIED.
-- Shared experience / controllers / modular LLM research modules are unimplemented.
+- Shared experience, offline controller, modular reward, and selective-refinement engineering paths now exist, but their scientific efficacy is not established by implementation or smoke evidence.
 - Transition archive lacks several fields useful for future shared-bank research (components, event rows, donor ids).
 
 ## H1–H5 research status and unresolved hypotheses

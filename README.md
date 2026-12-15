@@ -49,7 +49,7 @@ The evaluator uses fresh native-reward validation scenarios and reports simulato
 
 ## Vanilla iterative reward discovery (v0.2)
 
-After installing this version, run the offline discovery experiment from the repository root with a new output path.
+The following are reproducibility examples, not current authorization to run an experiment. Check the live state, next action, and resource ledger first.
 
 ```powershell
 & $python -m cardx.discovery --config configs/vanilla-smoke.json --out runs/vanilla-demo

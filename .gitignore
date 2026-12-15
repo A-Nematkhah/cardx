@@ -42,6 +42,7 @@ handover/**/*.zip
 handover/**/*.log
 handover/**/*.log.*
 handover/**/*.err
+handover/**/.writer.lock
 handover/**/OFFLINE_TEST_RECEIPT.txt
 handover/**/TEST_RECEIPTS.txt
 handover/**/FOCUSED_TEST_OUTPUT.txt
