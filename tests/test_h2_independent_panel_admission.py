@@ -63,3 +63,25 @@ def test_admit_search_with_independent_panel_arms():
     assert len(state.arms) == 4
     assert all(abs(a.spec.shared_ratio - 0.5) < 1e-12 for a in state.arms.values())
     assert {a.spec.reward_id for a in state.arms.values()} == {r for _, r in PANEL}
+
+
+def test_independent_review_export_maps_canonical_fields(tmp_path):
+    import json
+    from pathlib import Path
+    from runpy import run_path
+    from unittest.mock import patch
+
+    script = Path(__file__).resolve().parents[1] / "scripts/build_h2_independent_validation_scientific_review.py"
+    load = run_path(str(script))["load_by_fidelity"]
+    metrics = tmp_path / "METRICS/fid_050000"
+    metrics.mkdir(parents=True)
+    (metrics / "IV_A.json").write_text(json.dumps({
+        "evaluation_receipt": "receipt.json", "reward_id": "test",
+    }), encoding="utf-8")
+    (tmp_path / "receipt.json").write_text(json.dumps({"episodes": [{
+        "unsafe_episode": True, "normalized_goal_progress": 0.75, "success": True,
+    }]}), encoding="utf-8")
+    with patch.dict(load.__globals__, {"EV": tmp_path, "ROOT": tmp_path, "GRID": (50000,), "CANDS": ("IV_A",)}):
+        _, rows = load()
+    assert rows[0]["unsafe"] is True
+    assert rows[0]["goal_progress"] == 0.75

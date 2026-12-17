@@ -557,6 +557,17 @@ def run_offline_gates(evidence: Path) -> dict[str, Any]:
     return results
 
 
+def _unapproved_smoke_proposal(auth: Mapping[str, Any]) -> dict[str, Any]:
+    proposal = {
+        **auth,
+        "authorized": False,
+        "researcher_approved": False,
+        "status": "PROPOSED_CARDX_INTEGRATED_LIVE_SMOKE",
+    }
+    proposal.pop("authorization_sha256", None)
+    return proposal
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorization", type=Path, default=None)
@@ -617,7 +628,9 @@ def main(argv: list[str] | None = None) -> int:
             raise H5Error(f"execute mode fail-closed: missing external authorization {auth_path}")
         auth = json.loads(auth_path.read_text(encoding="utf-8"))
         verify_authorization_digest(auth)
-        verify_external_authorization(auth)
+        verify_external_authorization(auth, allowed_execution_modes=("LIVE_SMOKE",))
+        if not auth.get("run_root") or Path(auth["run_root"]).resolve() != args.run_root.resolve():
+            raise H5Error("authorization run root mismatch")
         if not (args.run_root / "artifacts" / "gen1").exists():
             raise H5Error("execute mode requires previously sealed generation artifacts")
         g1 = _load_sealed_generation("gen1")
@@ -644,32 +657,15 @@ def main(argv: list[str] | None = None) -> int:
             sealed={**g1["sealed"], **{f"gen2_{k}": v for k, v in g2["sealed"].items()}},
             generation_slots={"gen1": g1["sealed"], "gen2": g2["sealed"]},
         )
-        auth["allow_physical_operation_retries"] = False
-        auth_path = args.run_root / "EXECUTION_AUTHORIZATION.json"
-        write_json(auth_path, auth)
-        write_json(args.evidence / "SEALED_EXECUTION_AUTHORIZATION.json", auth)
-        write_json(
-            args.evidence / "EXACT_LAUNCH_COMMAND.json",
-            {
-                "command": (
-                    f"python -m cardx.integrated.live_smoke --authorization {auth_path} "
-                    f"--run-root {args.run_root} --evidence {args.evidence} --execute"
-                ),
-                "offline_gates": "PASS",
-                "note": "prepare and execute are separate; execute never creates authorization",
-            },
-        )
-        print(
-            json.dumps(
-                {
-                    "status": "AUTHORIZATION_PREPARED",
-                    "authorization_sha256": auth["authorization_sha256"],
-                    "authorization_path": str(auth_path),
-                    "execute": False,
-                },
-                indent=2,
-            )
-        )
+        proposal = _unapproved_smoke_proposal(auth)
+        proposal_path = args.run_root / "PROPOSED_EXECUTION_AUTHORIZATION.json"
+        write_json(proposal_path, proposal)
+        write_json(args.evidence / "PROPOSED_EXECUTION_AUTHORIZATION.json", proposal)
+        print(json.dumps({
+            "status": proposal["status"],
+            "proposal_path": str(proposal_path),
+            "execute": False,
+        }, indent=2))
         return 0
     else:
         print(json.dumps({"status": "OFFLINE_GATES_PASS", "gates": gates, "execute": False}, indent=2))

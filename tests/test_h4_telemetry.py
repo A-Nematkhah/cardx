@@ -43,3 +43,21 @@ def test_telemetry_export_fields():
     assert "clearance_normalized@1" in out["terms"]
     assert out["canonical_fields"]["unsafe_episode"]
     assert "identity" in out
+
+
+def test_component_cache_scope_and_replacement():
+    import numpy as np
+    from cardx.h4.cache import ComponentColumnCache
+
+    table = {}
+    a = ComponentColumnCache("bank-a", "kernel-a", table)
+    b = ComponentColumnCache("bank-b", "kernel-a", table)
+    newer = ComponentColumnCache("bank-a", "kernel-b", table)
+    raw = np.array([3.0, 4.0])
+    assert a.put("progress_delta@1", {}, raw)
+    raw[0] = 100.0
+    assert a.get("progress_delta@1", {}).tolist() == [3.0, 4.0]
+    assert b.get("progress_delta@1", {}) is None
+    assert newer.get("progress_delta@1", {}) is None
+    assert a.put("progress_delta@1", {}, np.array([5.0]))
+    assert a.bytes_used == 8

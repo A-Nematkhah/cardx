@@ -4,7 +4,7 @@ Subordinate to PROJECT_STATE.json / NEXT_ACTION.md.
 
 - Canonical boundary: `WAIT_AT_CARDX_GEN1_TRAINING_AUTHORIZATION`
 - Gen1 training: `NOT_AUTHORIZED` in `PROJECT_STATE.json`
-- `NEXT_ACTION.md` separately reports a Gen1 run in progress; this conflict is unresolved. Preserve any existing run and do not start or resume another until the records are reconciled.
+- Historical Gen1 evidence records 250,000 journaled training interactions, five checkpoints and five development evaluations. The START heartbeat is stale. No completion or verified finalist receipt was found. Preserve the existing run for offline recovery review.
 - H1 exploratory transfer: promising; scientific confirmation, broad generalization, and donor-inclusive savings are not verified. A 617-interaction physical-budget excess remains recorded.
 - H2: research candidate, not scientifically qualified; integrated H1/H2 savings are not verified.
 - H3 v0.2: validity correction completed offline; no reliable pooled advantage over H2-THIN; frozen without live-RL authorization.

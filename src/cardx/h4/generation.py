@@ -62,10 +62,7 @@ class GenerationReceipt:
 
 def _try_parse(payload: Any) -> tuple[Any, str | None]:
     try:
-        if isinstance(payload, (str, bytes, bytearray)):
-            spec = parse_modular_spec(payload, allow_archive_only=False)
-        else:
-            spec = parse_modular_spec(payload, allow_archive_only=False)
+        spec = parse_modular_spec(payload, allow_archive_only=False, allow_parent_metadata=False)
         return spec, None
     except ModularSpecError as exc:
         return None, str(exc)

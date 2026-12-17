@@ -40,7 +40,7 @@ from cardx.integrated.verification import (
     begin_verification,
     bind_provisional_finalist,
 )
-from cardx.resources import BudgetExceeded
+from cardx.resources import AuthorizationLedger, BudgetExceeded
 
 
 EPISODE_MAX_STEPS = 200
@@ -152,7 +152,9 @@ def verify_external_authorization(
     expected_scope: str = "H2_LIVE_OR_SMOKE",
     allowed_execution_modes: tuple[str, ...] = ("LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT"),
 ) -> str:
-    if not auth.get("authorized"):
+    if auth.get("fixture_only") is True:
+        raise H5Error("offline fixture cannot authorize live execution")
+    if auth.get("authorized") is not True:
         raise H5Error("external authorization missing authorized=true")
     try:
         digest = verify_authorization_digest(auth)
@@ -189,6 +191,23 @@ def verify_external_authorization(
     if int(auth.get("provider_calls") if auth.get("provider_calls") is not None else (auth.get("ceilings") or {}).get("provider_calls", 0)) != 0:
         raise H5Error("provider_calls must be zero")
     return digest
+
+
+def gen1_launch_ledger(run_root: Path) -> AuthorizationLedger:
+    return AuthorizationLedger(run_root.resolve().parent / ".gen1_authorization_ledger" / "seals.jsonl")
+
+
+def require_gen1_worker_launch(auth: Mapping[str, Any], run_root: Path) -> None:
+    if auth.get("execution_mode") != "LIVE_SCIENTIFIC_PILOT":
+        return
+    digest = verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
+    if auth.get("researcher_approved") is not True:
+        raise H5Error("Gen1 worker requires researcher approval")
+    if not auth.get("run_root") or Path(auth["run_root"]).resolve() != run_root.resolve():
+        raise H5Error("authorization run root mismatch")
+    rows = gen1_launch_ledger(run_root).find(authorization_sha256=digest)
+    if len(rows) != 1 or rows[0]["attempt_key"] != str(run_root.resolve()):
+        raise H5Error("Gen1 worker requires the durable campaign launch seal")
 
 
 def admit_and_seal_accepted_only(

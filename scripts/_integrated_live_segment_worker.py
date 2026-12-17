@@ -70,6 +70,8 @@ def main(argv=None):
     started = perf_counter()
     auth = json.loads(args.authorization.read_text(encoding="utf-8"))
     verify_authorization_digest(auth)
+    if auth.get("fixture_only") is True and not args.preflight_admission_only:
+        raise SystemExit("offline fixture cannot authorize live training")
     mode = auth.get("execution_mode")
     if mode not in ("LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT"):
         raise SystemExit("worker requires LIVE_SMOKE or LIVE_SCIENTIFIC_PILOT authorization")
@@ -86,11 +88,15 @@ def main(argv=None):
     if int(auth.get("provider_calls") if auth.get("provider_calls") is not None else 0) != 0:
         raise SystemExit("worker requires provider_calls=0")
 
-    avail, _, _ = memory_bytes()
-    if avail is not None and avail < int(auth.get("min_available_ram_bytes") or (MIN_AVAIL_RAM_GIB << 30)):
-        raise SystemExit(f"INSUFFICIENT_AVAILABLE_RAM:{avail}")
-    if shutil.disk_usage(ROOT).free < int(auth.get("min_free_disk_bytes") or (MIN_DISK_GIB << 30)):
-        raise SystemExit("INSUFFICIENT_DISK")
+    if not args.preflight_admission_only:
+        from cardx.integrated.live_driver import require_gen1_worker_launch
+
+        require_gen1_worker_launch(auth, args.run_root)
+        avail, _, _ = memory_bytes()
+        if avail is not None and avail < int(auth.get("min_available_ram_bytes") or (MIN_AVAIL_RAM_GIB << 30)):
+            raise SystemExit(f"INSUFFICIENT_AVAILABLE_RAM:{avail}")
+        if shutil.disk_usage(ROOT).free < int(auth.get("min_free_disk_bytes") or (MIN_DISK_GIB << 30)):
+            raise SystemExit("INSUFFICIENT_DISK")
 
     donor = bind_existing_frozen_donor(
         path=str((auth.get("donor") or {}).get("path") or "runs/rq2/scout/attempt-fresh-postfrq/transitions"),
@@ -138,8 +144,7 @@ def main(argv=None):
         LiveAdapterConfig(authorization_path=args.authorization, require_live_flag=True, repo_root=ROOT),
     )
     # Fail-closed admission through the same adapter contract used for live dispatch.
-    adapter._require_authorization()
-    adapter.register_binding(cand, authorization_id=str(auth.get("authorization_id") or "unknown"))
+    adapter._require_authorization(preflight_only=args.preflight_admission_only)
 
     if args.preflight_admission_only:
         by = (auth.get("modular_by_candidate") or {}).get(cand) or {}
@@ -161,6 +166,7 @@ def main(argv=None):
         print(json.dumps({"ok": True, "preflight_admission_only": True, "candidate_id": cand}, indent=2))
         return 0
 
+    adapter.register_binding(cand, authorization_id=str(auth.get("authorization_id") or "unknown"))
     if args.resume:
         bind_path = args.run_root / "candidates" / cand / "h2_binding.json"
         stored = read_json(bind_path)

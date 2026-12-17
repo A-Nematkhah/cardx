@@ -34,8 +34,8 @@ from cardx.h2.source import bind_existing_frozen_donor
 
 RUN = ROOT / "runs/h2/independent_validation/h2-independent-validation-v1"
 EV = ROOT / "handover/phase_h2_independent_validation"
-OUT = ROOT / "handover/CARDX_H2_Independent_Validation_Scientific_Review"
-ZIP = ROOT / "handover/CARDX_H2_Independent_Validation_Scientific_Review.zip"
+OUT = ROOT / "handover/CARDX_H2_Independent_Validation_Scientific_Review_Rebuild"
+ZIP = OUT.with_suffix(".zip")
 CANDS = ("IV_A", "IV_B", "IV_C", "IV_D")
 ORD = {c: i for i, c in enumerate(CANDS)}
 GRID = (50_000, 100_000, 150_000, 200_000, 250_000, 300_000)
@@ -142,10 +142,10 @@ def load_by_fidelity() -> tuple[dict, list[dict]]:
                         "reward_id": m["reward_id"],
                         "scenario_case": ep.get("scenario_case"),
                         "clean_success": bool(ep.get("clean_success")),
-                        "unsafe": bool(ep.get("unsafe") or ep.get("sim_collision") or ep.get("overlap")),
+                        "unsafe": ep["unsafe_episode"],
                         "success": bool(ep.get("success")),
                         "steps": ep.get("steps"),
-                        "goal_progress": ep.get("goal_progress"),
+                        "goal_progress": ep["normalized_goal_progress"],
                     }
                 )
     return by_f, raw
@@ -268,6 +268,9 @@ def feasible_recall(selected, ages, feasible_H) -> float | None:
 
 
 def main() -> int:
+    if OUT.exists() or ZIP.exists():
+        raise FileExistsError("review rebuild output already exists")
+
     if not (RUN / "VALIDATION_COMPLETE.json").is_file():
         raise SystemExit("VALIDATION_COMPLETE.json missing")
 
@@ -738,9 +741,7 @@ H3 remains design-only; do not implement H3-v0.3. Preserve Master Plan v1.2 and 
         },
     )
 
-    if ZIP.exists():
-        ZIP.unlink()
-    with zipfile.ZipFile(ZIP, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(ZIP, "x", compression=zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(OUT.iterdir()):
             if path.is_file():
                 zf.write(path, arcname=path.name)

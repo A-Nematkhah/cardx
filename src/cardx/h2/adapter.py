@@ -117,12 +117,14 @@ class LiveExecutionAdapter:
     bindings: dict[str, SharedBindingIdentity] = field(default_factory=dict)
     _bank_cache: dict[str, Any] = field(default_factory=dict, repr=False)
 
-    def _require_authorization(self) -> dict:
+    def _require_authorization(self, *, preflight_only: bool = False) -> dict:
         if self.config.require_live_flag and not self.state.live_execution_enabled:
             raise LiveExecutionDenied("H2 live adapter denied: search.live_execution_enabled is false")
         if self.config.authorization_path is None or not Path(self.config.authorization_path).is_file():
             raise LiveExecutionDenied("H2 live adapter denied: missing separate signed authorization file")
         auth = json.loads(Path(self.config.authorization_path).read_text(encoding="utf-8"))
+        if auth.get("fixture_only") is True and not preflight_only:
+            raise LiveExecutionDenied("offline fixture cannot authorize live execution")
         if not auth.get("authorized") or auth.get("scope") != "H2_LIVE_OR_SMOKE":
             raise LiveExecutionDenied("H2 live adapter denied: authorization scope invalid")
         if auth.get("live_execution_enabled") is not True:

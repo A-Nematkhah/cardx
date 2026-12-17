@@ -12,7 +12,7 @@ The canonical status is [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.
 - **H4:** The bounded live engineering qualification passed its stated checks; learning quality and scientific benefit remain not verified.
 - **H5:** The offline selective-refinement mechanism is implemented, but child learning was not executed and scientific status remains not verified.
 
-The canonical state currently says Gen1 training is **not authorized** and waits at its authorization boundary, while `NEXT_ACTION.md` describes a Gen1 run as in progress. This discrepancy is unresolved. Do not start or resume additional work; preserve any existing run and its evidence until the authorization records are reconciled. These command examples are not authorization to execute experiments.
+The canonical state retains the Gen1 authorization wait. The historical Gen1 run has receipts for five training segments and five development evaluations, with no completion marker. Preserve its original checkout and run artifacts. Launch and recovery require separate authorization and qualification.
 
 ## Install
 

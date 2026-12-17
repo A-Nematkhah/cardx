@@ -204,3 +204,50 @@ def test_unwrapped_external_genuine_rejected(tmp_path: Path):
         response_path=path, provenance_kind="MOCK", expected_digest=digest
     )
     assert admitted["provider_calls"] == 0
+
+
+@pytest.mark.parametrize("value", [-1, float("nan"), float("inf")])
+def test_invalid_campaign_deltas_do_not_change_ledger(tmp_path, value):
+    with pytest.raises(H5Error):
+        record_campaign_event(
+            tmp_path, _full_auth(), event="train", delta={"committed_training": value}
+        )
+    assert load_campaign_ledger(tmp_path)["events"] == []
+
+
+def test_campaign_ram_and_disk_sum_is_not_the_peak(tmp_path):
+    for attempt in ("first", "second"):
+        ledger = record_campaign_event(
+            tmp_path, _full_auth(), event="resource_sample", attempt_id=attempt,
+            delta={"peak_process_tree_rss_bytes": 100, "additional_disk_bytes": 200},
+        )
+    assert ledger["totals"]["peak_process_tree_rss_bytes"] == 100
+    assert ledger["totals"]["additional_disk_bytes"] == 200
+
+
+def test_smoke_preparation_strips_live_authorization():
+    from cardx.integrated.live_driver import verify_external_authorization
+    from cardx.integrated.live_smoke import _unapproved_smoke_proposal
+
+    proposal = _unapproved_smoke_proposal({"authorized": True, "authorization_sha256": "a" * 64})
+    assert "authorization_sha256" not in proposal
+    assert proposal["researcher_approved"] is False
+    with pytest.raises(H5Error, match="authorized=true"):
+        verify_external_authorization(proposal)
+
+
+def test_external_admission_identity_is_bound_to_repaired_slot(tmp_path):
+    from cardx.h4.composer import archived_modular_specs
+
+    specs = archived_modular_specs()
+    response = tmp_path / "response.json"
+    repair = tmp_path / "repair.json"
+    write_json(response, {"slot_0": specs["A"].to_dict(), "slot_1": specs["A"].to_dict(),
+                          "slot_2": specs["C"].to_dict()})
+    write_json(repair, {"slot_1": specs["B"].to_dict()})
+    repaired_digest = specs["B"].content_digest()
+    result = admit_external_generation(response_path=response, provenance_kind="MOCK",
+                                       repairs_path=repair, expected_digest=sha256(response.read_bytes()).hexdigest(),
+                                       expected_spec_digests={"slot_1": repaired_digest})
+    assert result["identities"]["slot_1"]["spec_sha256"] == repaired_digest
+    assert result["admission"]["slots"][1]["status"] == "repaired_admitted"

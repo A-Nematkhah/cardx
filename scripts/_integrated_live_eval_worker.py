@@ -10,7 +10,6 @@ from time import perf_counter, process_time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cardx.auth_seal import verify_authorization_digest  # noqa: E402
 from cardx.checkpoint import load_frozen_model  # noqa: E402
 from cardx.evaluation import evaluate  # noqa: E402
 from cardx.files import file_sha256  # noqa: E402
@@ -96,9 +95,10 @@ def main(argv=None):
     t0 = perf_counter()
     cpu0 = process_time()
     auth = json.loads(args.authorization.read_text(encoding="utf-8"))
-    verify_authorization_digest(auth)
-    if auth.get("execution_mode") not in ("LIVE_SMOKE", "LIVE_SCIENTIFIC_PILOT"):
-        raise SystemExit("eval worker requires sealed live execution_mode")
+    from cardx.integrated.live_driver import require_gen1_worker_launch, verify_external_authorization
+
+    verify_external_authorization(auth)
+    require_gen1_worker_launch(auth, args.run_root)
 
     cfg = auth["candidate_configs"][args.candidate_id]
     cand_root = args.run_root / "candidates" / args.candidate_id

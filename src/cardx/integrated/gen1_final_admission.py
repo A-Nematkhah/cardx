@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from cardx.auth_seal import seal_authorization, verify_authorization_digest
@@ -15,7 +16,6 @@ from cardx.h4.generation import REQUIRED_SLOTS
 from cardx.h4.integration import verify_sealed_modular_artifact
 from cardx.h5.contracts import H5Error
 from cardx.integrated.campaign_ledger import record_campaign_event
-from cardx.integrated.external_llm_interface import load_json_strict
 from cardx.integrated.live_driver import verify_external_authorization
 from cardx.integrated.scientific_pilot import (
     EXPECTED_RESPONSE_SHA256,
@@ -25,7 +25,6 @@ from cardx.integrated.scientific_pilot import (
     arms_from_sealed,
     assert_consistent_authorization_limits,
     build_authorization_proposal,
-    seal_researcher_authorized_pilot,
 )
 from cardx.transitions import write_json
 
@@ -67,7 +66,25 @@ def _run_worker_preflight(auth_path: Path, run_root: Path, candidate_id: str, re
     return json.loads(receipt.read_text(encoding="utf-8"))
 
 
-def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, Any]:
+def run_final_admission_gates(
+    *, evidence: Path, run_root: Path, donor_path: str = EXPECTED_DONOR_PATH
+) -> dict[str, Any]:
+    """Run admission against disposable artifacts and publish only the gate report."""
+    if run_root.exists() and any(run_root.iterdir()):
+        raise H5Error("final admission requires an unused scratch run root")
+    report_path = evidence / "FINAL_ADMISSION_GATES.json"
+    if report_path.exists():
+        raise H5Error("final admission report already exists")
+    with TemporaryDirectory(prefix="cardx-gen1-preflight-") as scratch:
+        result = _exercise_admission(
+            evidence=Path(scratch) / "evidence", run_root=Path(scratch) / "run", donor_path=donor_path,
+        )
+    evidence.mkdir(parents=True, exist_ok=True)
+    write_json(report_path, result)
+    return result
+
+
+def _exercise_admission(*, evidence: Path, run_root: Path, donor_path: str) -> dict[str, Any]:
     evidence.mkdir(parents=True, exist_ok=True)
     run_root.mkdir(parents=True, exist_ok=True)
     results: dict[str, Any] = {"simulator_interactions": 0, "provider_calls": 0}
@@ -91,7 +108,7 @@ def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, An
         verify_sealed_modular_artifact(Path(sealed[slot]["path"]), allow_archive_only=False)
     results["h4_artifacts_verified"] = True
 
-    donor = bind_existing_frozen_donor(path=EXPECTED_DONOR_PATH, expected_digest=EXPECTED_DONOR_DIGEST, verify_filesystem=True)
+    donor = bind_existing_frozen_donor(path=donor_path, expected_digest=EXPECTED_DONOR_DIGEST, verify_filesystem=True)
     results["donor_digest_ok"] = donor.donor_digest == EXPECTED_DONOR_DIGEST
 
     proposal = build_authorization_proposal(run_root=run_root, sealed=sealed)
@@ -103,10 +120,22 @@ def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, An
         unauth_blocked = True
     results["unauthorized_blocked"] = unauth_blocked
 
-    auth = seal_researcher_authorized_pilot(proposal)
+    auth = seal_authorization({
+        **proposal,
+        "authorized": True,
+        "donor": {**proposal["donor"], "path": donor_path},
+        "status": "OFFLINE_GATE_ONLY_NOT_FOR_LIVE",
+        "fixture_only": True,
+        "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+    })
     assert_consistent_authorization_limits(auth)
     verify_authorization_digest(auth)
-    verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
+    try:
+        verify_external_authorization(auth)
+    except H5Error:
+        results["fixture_blocked_for_live"] = True
+    else:
+        results["fixture_blocked_for_live"] = False
     results["authorization_sealed"] = True
     results["h4_qualification"] = auth.get("h4_qualification")
     results["execution_mode"] = auth.get("execution_mode")
@@ -142,7 +171,6 @@ def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, An
 
     auth_path = run_root / "EXECUTION_AUTHORIZATION.json"
     write_json(auth_path, auth)
-    write_json(evidence / "SEALED_EXECUTION_AUTHORIZATION.json", auth)
 
     # Actual worker admission path (no simulator)
     receipts_dir = run_root / "receipts"
@@ -219,6 +247,7 @@ def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, An
             results["donor_digest_ok"],
             results["unauthorized_blocked"],
             results["authorization_sealed"],
+            results["fixture_blocked_for_live"],
             results["matched_seeds"],
             results["development_registry_ok"],
             results["verification_registry_ok"],
@@ -231,5 +260,4 @@ def run_final_admission_gates(*, evidence: Path, run_root: Path) -> dict[str, An
             auth.get("execution_mode") == "LIVE_SCIENTIFIC_PILOT",
         ]
     )
-    write_json(evidence / "FINAL_ADMISSION_GATES.json", results)
     return results

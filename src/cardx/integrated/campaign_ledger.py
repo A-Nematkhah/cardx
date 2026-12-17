@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from math import isfinite
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -82,6 +83,8 @@ def save_campaign_ledger(run_root: Path, ledger: Mapping[str, Any]) -> Path:
 def _require_number(value: Any, *, key: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise H5Error(f"campaign ceiling {key} must be a number")
+    if not isfinite(value):
+        raise H5Error(f"campaign ceiling {key} must be finite")
     return float(value)
 
 
@@ -184,9 +187,14 @@ def check_campaign_headroom(
     ceilings = ceilings_from_authorization(auth)
     totals = dict(ledger.get("totals") or _empty())
     for key, add in (delta or {}).items():
-        totals[key] = totals.get(key, 0) + add
+        if key in ("peak_process_tree_rss_bytes", "additional_disk_bytes"):
+            totals[key] = max(totals.get(key, 0), add)
+        else:
+            totals[key] = totals.get(key, 0) + add
     for key, ceiling in ceilings.items():
-        used = float(totals.get(key, 0))
+        used = _require_number(totals.get(key, 0), key=key)
+        if used < 0:
+            raise H5Error(f"campaign usage {key} cannot be negative")
         if key in ZERO_MEANS_FORBIDDEN:
             if used > ceiling:
                 raise BudgetExceeded(f"campaign ceiling exhausted: {key}")
@@ -224,14 +232,18 @@ def record_campaign_event(
         if journal_settlement.get("status") != "complete":
             raise H5Error(f"recovered attempt {attempt_id} settlement not complete")
         # Continue to charge exactly once below using provided delta.
-    if attempt_id is not None and attempt_id in settled:
-        raise H5Error(f"campaign attempt already settled: {attempt_id}")
+    for key, value in delta.items():
+        if key not in CAMPAIGN_KEYS or key == "total_physical_interactions":
+            raise H5Error(f"invalid campaign delta key: {key}")
+        if _require_number(value, key=key) < 0:
+            raise H5Error(f"campaign delta {key} cannot be negative")
     check_campaign_headroom(ledger, auth, delta=delta)
     totals = dict(ledger["totals"])
     for key, value in delta.items():
-        if key not in CAMPAIGN_KEYS:
-            raise H5Error(f"unknown campaign key: {key}")
-        totals[key] = totals.get(key, 0) + value
+        if key in ("peak_process_tree_rss_bytes", "additional_disk_bytes"):
+            totals[key] = max(totals.get(key, 0), value)
+        else:
+            totals[key] = totals.get(key, 0) + value
     totals["total_physical_interactions"] = (
         int(totals.get("physical_training_interactions") or 0)
         + int(totals.get("physical_evaluation_steps") or 0)

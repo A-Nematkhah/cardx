@@ -47,3 +47,15 @@ def test_reject_unexpected_fourth_slot():
     env["slot_3"] = maps["E"].to_dict()
     with pytest.raises(Exception):
         admit_three_slot_generation(env)
+
+
+def test_admission_rejects_proposed_or_repaired_parent_metadata():
+    maps = archived_modular_specs()
+    envelope = mock_three_valid_from_archive(maps)
+    original = envelope["slot_0"]
+    envelope["slot_0"] = {**original, "parent_metadata": {"parent": "untrusted"}}
+    receipt = admit_three_slot_generation(envelope, repairs={"slot_0": envelope["slot_0"]})
+    assert receipt.slots[0].status == "rejected"
+    assert "parent_metadata not allowed" in receipt.slots[0].reason
+    repaired = admit_three_slot_generation(envelope, repairs={"slot_0": original})
+    assert repaired.slots[0].status == "repaired_admitted"

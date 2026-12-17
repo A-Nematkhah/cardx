@@ -44,6 +44,7 @@ from cardx.integrated.live_driver import (
     DeterministicTestBackend,
     LiveThinDriver,
     admit_and_seal_accepted_only,
+    gen1_launch_ledger,
     resolve_genuine_checkpoint_digest,
     verify_external_authorization,
 )
@@ -382,25 +383,6 @@ def assert_consistent_authorization_limits(auth: Mapping[str, Any]) -> None:
     ceilings_from_authorization(auth)
 
 
-def seal_researcher_authorized_pilot(proposal: Mapping[str, Any]) -> dict[str, Any]:
-    """Activate researcher-approved Gen1 authorization (single immutable seal)."""
-    body = dict(proposal)
-    body["authorized"] = True
-    body["status"] = "AUTHORIZED_CARDX_GEN1_SCIENTIFIC_PILOT"
-    body["researcher_approved"] = True
-    body["seal_requires_researcher_approval"] = False
-    body["execute_now"] = True
-    body["h4_qualification"] = "H4_LIVE_ENGINEERING_QUALIFICATION"
-    body["allow_physical_operation_retries"] = False
-    body["provider_calls"] = 0
-    body.pop("authorization_sha256", None)
-    assert_consistent_authorization_limits(body)
-    sealed = seal_authorization(body)
-    verify_authorization_digest(sealed)
-    verify_external_authorization(sealed, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
-    return sealed
-
-
 def _plant_checkpoint(root: Path, candidate_id: str, train_age: int) -> str:
     directory = root / "candidates" / candidate_id / "checkpoints" / f"step-{train_age}"
     directory.mkdir(parents=True, exist_ok=True)
@@ -676,11 +658,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--response", type=Path, default=DEFAULT_RESPONSE)
     parser.add_argument("--provenance", type=Path, default=DEFAULT_PROVENANCE)
     parser.add_argument("--attestation", type=Path, default=None)
-    parser.add_argument("--admit-only", action="store_true")
-    parser.add_argument("--offline-gates-only", action="store_true")
-    parser.add_argument("--final-admission-gates", action="store_true")
-    parser.add_argument("--prepare-authorization-proposal", action="store_true")
-    parser.add_argument("--execute", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--admit-only", action="store_true")
+    action.add_argument("--offline-gates-only", action="store_true")
+    action.add_argument("--final-admission-gates", action="store_true")
+    action.add_argument("--prepare-authorization-proposal", action="store_true")
+    action.add_argument("--execute", action="store_true")
     args = parser.parse_args(argv)
 
     # Real training uses a fresh run root (preserve prior admission package/evidence).
@@ -690,34 +673,51 @@ def main(argv: list[str] | None = None) -> int:
         if args.run_root == DEFAULT_RUN:
             args.run_root = DEFAULT_REAL_RUN
 
-    args.evidence.mkdir(parents=True, exist_ok=True)
-    args.run_root.mkdir(parents=True, exist_ok=True)
+    if args.execute:
+        if args.authorization is None or not args.authorization.is_file():
+            raise H5Error("execute requires an explicit, existing researcher-approved authorization")
+        auth_path = args.authorization.resolve()
+        auth = load_json_strict(auth_path)
+        verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
+        if auth.get("status") != "AUTHORIZED_CARDX_GEN1_SCIENTIFIC_PILOT":
+            raise H5Error("execute requires a live Gen1 authorization")
+        if auth.get("researcher_approved") is not True:
+            raise H5Error("execute requires researcher_approved=true")
+        if not auth.get("run_root") or Path(auth["run_root"]).resolve() != args.run_root.resolve():
+            raise H5Error("authorization run root mismatch")
+        if any((args.run_root / name).exists() for name in (
+            "budget", "candidates", "receipts", "campaign_resource_ledger.json", "COMPLETE.json",
+        )):
+            raise H5Error("existing campaign requires separately qualified recovery")
+        if args.evidence.exists() and any(args.evidence.iterdir()):
+            raise H5Error("execute requires an unused evidence directory")
 
     if args.offline_gates_only:
         gates = run_offline_scientific_gates(args.evidence)
         print(json.dumps({"status": "OFFLINE_GATES", "pass": gates["all_offline_scientific_gates"]}, indent=2))
         return 0 if gates["all_offline_scientific_gates"] else 2
 
-    if args.final_admission_gates or args.execute:
+    if args.final_admission_gates:
         from cardx.integrated.gen1_final_admission import run_final_admission_gates
 
         final = run_final_admission_gates(evidence=args.evidence, run_root=args.run_root)
-        if not final.get("all_final_admission_gates"):
-            write_json(
-                args.evidence / "BLOCKER.json",
-                {"blocker": "FINAL_ADMISSION_GATES_FAILED", "gates": final},
-            )
-            print(json.dumps({"status": "FINAL_ADMISSION_BLOCKED", "gates": final}, indent=2))
-            return 3
-        if args.final_admission_gates and not args.execute:
-            print(json.dumps({"status": "FINAL_ADMISSION_PASS", "gates": final}, indent=2))
-            return 0
+        passed = final["all_final_admission_gates"]
+        print(json.dumps({"status": "FINAL_ADMISSION_PASS" if passed else "FINAL_ADMISSION_BLOCKED"}, indent=2))
+        return 0 if passed else 3
 
-        # Execute after gates: load sealed artifacts + researcher-activated authorization.
+    if args.execute:
         sealed = {}
         for slot in REQUIRED_SLOTS:
             path = args.run_root / "artifacts" / "gen1" / f"{slot}.reward.json"
             verified, meta = verify_sealed_modular_artifact(path, allow_archive_only=False)
+            binding = (auth.get("modular_by_candidate") or {}).get(f"gen1_{slot}") or {}
+            if (
+                not binding.get("artifact")
+                or Path(binding["artifact"]).resolve() != path.resolve()
+                or binding.get("spec_sha256") != verified.content_digest()
+                or binding.get("identity") != meta["identity"]
+            ):
+                raise H5Error(f"authorization reward binding mismatch for {slot}")
             sealed[slot] = {
                 "path": str(path),
                 "identity": meta["identity"],
@@ -727,12 +727,6 @@ def main(argv: list[str] | None = None) -> int:
         write_json(args.evidence / "DEVELOPMENT_SCENARIO_REGISTRY.json", DEVELOPMENT_SCENARIO_REGISTRY)
         write_json(args.evidence / "VERIFICATION_SCENARIO_REGISTRY.json", VERIFICATION_SCENARIO_REGISTRY)
 
-        auth_path = Path(args.authorization) if args.authorization else (args.run_root / "EXECUTION_AUTHORIZATION.json")
-        if not auth_path.is_file():
-            raise H5Error("execute requires sealed EXECUTION_AUTHORIZATION.json from final admission")
-        auth = json.loads(auth_path.read_text(encoding="utf-8"))
-        verify_authorization_digest(auth)
-        verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
         assert_consistent_authorization_limits(auth)
         if int(auth.get("generations_authorized") or 0) != 1:
             raise H5Error("scientific pilot requires exactly one authorized generation")
@@ -757,14 +751,12 @@ def main(argv: list[str] | None = None) -> int:
                 "training_authorized": True,
             },
         )
-        (ROOT / "research" / "master_plan" / "NEXT_ACTION.md").write_text(
-            "# CARD-X Gen1 real training in progress\n\n"
-            f"Authorization: `{auth.get('authorization_sha256')}`\n"
-            f"Run root: `{args.run_root}`\n"
-            "Do not interrupt unless integrity/resource failure.\n",
-            encoding="utf-8",
+        gen1_launch_ledger(args.run_root).seal_open(
+            authorization_sha256=auth["authorization_sha256"],
+            attempt_key=str(args.run_root.resolve()),
+            interactions=auth["interaction_limits"],
+            metadata={"policy": auth["policy"]},
         )
-
         started = perf_counter()
         backend = SubprocessLiveBackend(
             authorization_path=auth_path,

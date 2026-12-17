@@ -39,7 +39,7 @@ class CacheDecision:
 
 @dataclass
 class ComponentColumnCache:
-    """In-memory float64 raw columns keyed by (bank_digest, component, param_digest)."""
+    """In-memory float64 raw columns bound to bank and kernel identities."""
 
     bank_digest: str
     kernel_digest: str
@@ -47,7 +47,12 @@ class ComponentColumnCache:
     bytes_used: int = 0
 
     def key(self, component: str, params: Mapping[str, float]) -> str:
-        payload = {"c": component, "p": {k: float(params[k]) for k in sorted(params)}}
+        payload = {
+            "bank": self.bank_digest,
+            "kernel": self.kernel_digest,
+            "c": component,
+            "p": {k: float(params[k]) for k in sorted(params)},
+        }
         return sha256(repr(sorted(payload.items())).encode("utf-8")).hexdigest()
 
     def get(self, component: str, params: Mapping[str, float]) -> np.ndarray | None:
@@ -55,11 +60,14 @@ class ComponentColumnCache:
 
     def put(self, component: str, params: Mapping[str, float], raw: np.ndarray) -> bool:
         arr = np.asarray(raw, dtype=np.float64)
-        need = int(arr.nbytes)
-        if self.bytes_used + need > RAW_CACHE_BYTES_CAP:
+        key = self.key(component, params)
+        previous = self.columns.get(key)
+        used = sum(column.nbytes for column in self.columns.values())
+        need = arr.nbytes - (previous.nbytes if previous is not None else 0)
+        if used + need > RAW_CACHE_BYTES_CAP:
             return False
-        self.columns[self.key(component, params)] = arr
-        self.bytes_used += need
+        self.columns[key] = np.frombuffer(arr.tobytes(), dtype=np.float64).reshape(arr.shape)
+        self.bytes_used = used + need
         return True
 
     def recombine(self, spec: ModularRewardSpec, fixed: np.ndarray) -> np.ndarray:

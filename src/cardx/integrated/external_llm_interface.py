@@ -270,7 +270,7 @@ def load_external_response_envelope(
         for slot, payload in envelope.items():
             if slot not in REQUIRED_SLOTS:
                 continue
-            parse_modular_spec(payload, allow_archive_only=False)
+            parse_modular_spec(payload, allow_archive_only=False, allow_parent_metadata=False)
 
     return {
         "path": str(path.resolve()),
@@ -308,14 +308,16 @@ def admit_external_generation(
         repairs = load_json_strict(repairs_path)
     receipt = admit_three_slot_generation(loaded["envelope"], repairs=repairs)
     identities: dict[str, Any] = {}
-    for slot in REQUIRED_SLOTS:
-        if slot not in loaded["envelope"]:
+    for result in receipt.slots:
+        slot = result.slot
+        digest = result.spec_digest
+        if result.status not in ("admitted", "repaired_admitted"):
+            if expected_spec_digests and slot in expected_spec_digests:
+                raise H5Error(f"expected spec not admitted for {slot}")
             continue
-        spec = parse_modular_spec(loaded["envelope"][slot], allow_archive_only=False)
-        digest = spec.content_digest()
         if expected_spec_digests and expected_spec_digests.get(slot) not in (None, digest):
             raise H5Error(f"spec digest mismatch for {slot}")
-        identities[slot] = modular_reward_identity(spec)
+        identities[slot] = dict(result.identity)
     return {
         "admission": receipt.to_dict(),
         "identities": identities,
