@@ -1,0 +1,29 @@
+{
+  "baseline": "46897cc2797d5eb9b20dd763448a7bd89ea277bd",
+  "authorization": "Follow-up request and user's delegation of the proposed bounded final test run",
+  "prior_stabilization_caps": {"training": 12000, "evaluation": 4000, "reconstruction": 1000},
+  "prior_accounting": {
+    "training_charged_upper": 2900,
+    "evaluation_charged_upper": 1000,
+    "reconstruction_original_reservations": 1000,
+    "reconstruction_reconciled_upper": 519,
+    "basis": {
+      "native_two_batches": 150,
+      "vanilla_discovery": 310,
+      "journaled_shared_workers_charged": 57,
+      "transition_archive_fixture": 2
+    },
+    "method": "Count episode prefixes at the observed checkpoint from verified fixture transition shards. Charge interrupted Shared-SAC work at journal upper bounds. The native 116-step validations used full model restoration and are included."
+  },
+  "single_final_suite_ceiling": {"training": 2500, "evaluation": 800, "reconstruction": 1000},
+  "additional_reconstruction_budget_used_from_delegated_limit": 519,
+  "remaining_old_reconstruction_budget_used": 481,
+  "full_suite_reconstruction_bound": {
+    "native_resume_and_validation": 174,
+    "vanilla_discovery_resume_validation_and_two_state_comparisons": 712,
+    "shared_subprocess_reservations_and_shared_sac_test": 68,
+    "transition_archive_fixture": 9
+  },
+  "permit": "One fresh active pytest suite on the final source commit. Paths are confined to .t/fq1. No scientific campaign, historical restore, real or local LLM, provider spend, or held-out evaluation. Standalone offline and Windows fixture qualification spend no simulator steps.",
+  "failure_rule": "Preserve raw receipts and journal evidence. A failed full-suite run does not renew or repeat the grant."
+}

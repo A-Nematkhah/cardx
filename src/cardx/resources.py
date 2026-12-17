@@ -71,6 +71,7 @@ class Attempt:
     publication_retry_seconds: float = 0.0
     runtime_guard: object = None
     progress: object = None
+    receipt_sha256: str | None = None
 
     def begin_updates(self, count):
         if type(count) is not int or count < 1:
@@ -184,9 +185,11 @@ class BudgetJournal:
             if (type(updates) is not int or type(completed) is not int
                     or not 0 <= completed <= updates <= maximum["train_probe"] or elapsed < 0):
                 raise ValueError("Invalid interrupted progress")
+            charged = {k: maximum[k] if k in reserve.get("charge_full", ()) else ceiling[k] for k in BUCKETS}
             self._append({
                 "kind": "settle", "attempt_id": key, "status": "interrupted_upper_bound",
-                "used": ceiling, "measured_lower": lower, "committed": committed,
+                "used": charged, "measured_lower": lower, "committed": committed,
+                "physical_upper": ceiling,
                 "updates_upper": updates, "updates_completed_lower": completed,
                 "wall_seconds": elapsed, "wall_basis": "includes downtime", "cpu_seconds": None,
             })
@@ -199,7 +202,7 @@ class BudgetJournal:
         atomic_write_bytes(self.path, prefix + row.encode("utf-8"))
 
     def snapshot(self):
-        reserved, settled, progress_tokens, purposes = {}, {}, {}, {}
+        reserved, settled, progress_tokens, metadata, full_charge = {}, {}, {}, {}, {}
         if self.reopening and (not self.path.is_file() or not self.path.stat().st_size):
             raise ValueError("Missing or empty resume journal")
         if self.path.is_file():
@@ -213,7 +216,10 @@ class BudgetJournal:
                     if key in reserved or event["limits"] != self.limits:
                         raise ValueError("Attempt journal identity or limits differ")
                     reserved[key] = _counts(event["reserved"])
-                    purposes[key] = (event.get("metadata") or {}).get("purpose", "unspecified")
+                    metadata[key] = event.get("metadata") or {}
+                    full_charge[key] = event.get("charge_full", ())
+                    if set(full_charge[key]) - set(BUCKETS):
+                        raise ValueError("Invalid fully charged buckets")
                     if "progress_token" in event:
                         progress_tokens[key] = event["progress_token"]
                 else:
@@ -240,7 +246,10 @@ class BudgetJournal:
                             physical = saved["used"]
                             if event["updates_completed"] != saved["updates_completed"]:
                                 raise ValueError("Update charge changed")
-                        if event["used"] != physical or event["committed"] != saved["committed"]:
+                        charged = {k: reserved[key][k] if k in full_charge[key] else physical[k] for k in BUCKETS}
+                        physical_field = "physical_upper" if event["status"] == "interrupted_upper_bound" else "physical"
+                        if (event["used"] != charged or event["committed"] != saved["committed"]
+                                or event.get(physical_field, physical) != physical):
                             raise ValueError("Settlement differs from durable progress")
                     settled[key] = event
         unknown = {k: v for k, v in reserved.items() if k not in settled}
@@ -251,7 +260,7 @@ class BudgetJournal:
             raise ValueError("Attempt journal exceeds authorization")
         by_purpose = {}
         for key, row in settled.items():
-            group = by_purpose.setdefault(purposes[key], _counts({}))
+            group = by_purpose.setdefault(metadata[key].get("purpose", "unspecified"), _counts({}))
             for bucket in BUCKETS:
                 group[bucket] += row["used"][bucket]
         failed = [row for row in settled.values() if row["status"] != "complete"]
@@ -259,14 +268,17 @@ class BudgetJournal:
                 "failed_subset": {k: sum(row["used"][k] for row in failed) for k in BUCKETS},
                 "uncommitted_upper": {k: totals[k] - committed[k] for k in BUCKETS},
                 "attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
+                "reservations": reserved, "metadata": metadata,
                 "settlements": settled, "wall_seconds": sum(row["wall_seconds"] for row in settled.values())}
 
     @contextmanager
     def reserve(self, attempt_id, *, maxima, metadata, scratch=None, runtime_guard=None,
-                startup_wall=0.0, startup_cpu=0.0, durable_progress=False):
+                startup_wall=0.0, startup_cpu=0.0, durable_progress=False, charge_full=()):
         if _ATTEMPT.get() is not None:
             raise RuntimeError("Nested simulator reservations are unsupported")
         maxima = _counts(maxima)
+        if set(charge_full) - set(BUCKETS) or (charge_full and not durable_progress):
+            raise ValueError("Full reservation charging requires valid buckets and durable progress")
         if not isinstance(metadata, dict) or not isinstance(metadata.get("purpose", ""), str):
             raise ValueError("Invalid attempt metadata")
         with writer_lock(self.root):
@@ -278,6 +290,8 @@ class BudgetJournal:
             attempt = Attempt(maxima, Path(scratch) if scratch is not None else None,
                               runtime_guard=runtime_guard)
             extra = {}
+            if charge_full:
+                extra["charge_full"] = sorted(set(charge_full))
             if durable_progress:
                 uid = uuid4().hex
                 extra["progress_token"] = uid
@@ -308,9 +322,12 @@ class BudgetJournal:
                 except OSError:
                     peak, end_bytes = None, None
                 runtime_measurements = getattr(runtime_guard, "receipt", None)
+                charged = {k: maxima[k] if k in charge_full else attempt.used[k] for k in BUCKETS}
                 self._append({
                     "kind": "settle", "attempt_id": attempt_id, "status": status,
-                    "used": attempt.used, "committed": attempt.committed,
+                    "used": charged, "committed": attempt.committed,
+                    **({"physical": attempt.used} if charge_full else {}),
+                    **({"receipt_sha256": attempt.receipt_sha256} if attempt.receipt_sha256 and status == "complete" else {}),
                     "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
                     "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
                     "wall_seconds": startup_wall + perf_counter() - wall,
@@ -341,6 +358,9 @@ class AuthorizationLedger:
         if not self.path.is_file():
             return []
         return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def entries(self):
+        return tuple(self._rows())
 
     def find(self, *, authorization_sha256=None, attempt_key=None):
         rows = self._rows()

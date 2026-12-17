@@ -220,6 +220,78 @@ def dummy_worker(heartbeat_path: Path, *, seconds: int = 90, interval: float = 2
     heartbeat_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def integrated(argv):
+    import argparse
+    from cardx.integrated.campaign_ledger import summarize_worker_journal
+    from cardx.integrated.external_llm_interface import load_json_strict
+    from cardx.integrated.live_driver import verify_campaign_grant
+    from cardx.transitions import write_json, writer_lock
+
+    parser = argparse.ArgumentParser(description="Detached CARD-X integrated campaign controller")
+    parser.add_argument("action", choices=("start", "resume", "status", "stop"))
+    parser.add_argument("--run-root", required=True, type=Path)
+    parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--authorization", type=Path)
+    parser.add_argument("--fixture", action="store_true")
+    args = parser.parse_args(argv)
+    run_root = args.run_root.resolve()
+    receipt = run_root / "launcher.json"
+    if args.action == "status":
+        payload = {}
+        for name in ("launcher.json", "HEARTBEAT.json", "COMPLETE.json"):
+            item = run_root / name
+            if item.is_file():
+                payload[name] = load_json_strict(item)
+        if args.authorization is not None:
+            auth = load_json_strict(args.authorization)
+            if Path(auth["run_root"]).resolve() != run_root:
+                parser.error("authorization is bound to another run root")
+            payload["accounting"] = summarize_worker_journal(run_root, auth)
+        print(json.dumps(payload, indent=2))
+        return 0
+    if args.action == "stop":
+        if not receipt.is_file() and not (run_root / "HEARTBEAT.json").is_file():
+            parser.error("run root has no controller evidence")
+        write_json(run_root / "STOP", {"requested_at": now_iso()})
+        return 0
+    if args.evidence is None:
+        parser.error("start and resume require --evidence")
+    if args.fixture and (args.action != "start" or args.authorization is not None):
+        parser.error("a fresh fixture start does not accept a live authorization")
+    if not args.fixture:
+        if args.authorization is None:
+            parser.error("live execution requires --authorization")
+        verify_campaign_grant(load_json_strict(args.authorization), run_root)
+
+    root = Path(__file__).resolve().parents[1]
+    cmd = [
+        sys.executable, "-B", "-m", "cardx.integrated.live_smoke",
+        "--run-root", str(run_root), "--evidence", str(args.evidence.resolve()),
+    ]
+    if args.fixture:
+        cmd.append("--offline-gates-only")
+    else:
+        cmd.extend(["--execute", "--authorization", str(args.authorization.resolve())])
+        if args.action == "resume":
+            cmd.append("--resume")
+    run_root.mkdir(parents=True, exist_ok=True)
+    owner = run_root / ".launcher"
+    owner.mkdir(exist_ok=True)
+    with writer_lock(owner):
+        if args.action == "start" and receipt.exists():
+            parser.error("run root already has a launch receipt")
+        if args.action == "resume" and receipt.exists():
+            previous = load_json_strict(receipt)
+            if previous.get("pid") and process_alive(previous["pid"]):
+                parser.error("previous launch PID is still active")
+        # A failed or ambiguous launch is recorded. Do not retry via Task Scheduler.
+        write_json(receipt, {"state": "launch_requested", "action": args.action, "at": now_iso()})
+        result = launch_breakaway(cmd, cwd=root, log_path=run_root / "controller.log")
+        write_json(receipt, result)
+    print(json.dumps(result, indent=2))
+    return 0 if result["ok"] else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -229,6 +301,8 @@ def main(argv=None):
         seconds = int(argv[2]) if len(argv) > 2 else 90
         dummy_worker(path, seconds=seconds)
         return 0
+    if argv[0] == "integrated":
+        return integrated(argv[1:])
     raise SystemExit(f"unknown role {argv[0]}")
 
 

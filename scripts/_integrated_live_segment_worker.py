@@ -6,20 +6,22 @@ from dataclasses import replace
 import json
 import shutil
 import sys
+from os import getpid
 from pathlib import Path
-from time import perf_counter, time
+from time import perf_counter, process_time, time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from cardx.auth_seal import verify_authorization_digest  # noqa: E402
+from cardx.files import file_sha256  # noqa: E402
 from cardx.h2.adapter import LiveAdapterConfig, LiveExecutionAdapter  # noqa: E402
 from cardx.h2.contracts import ArmSpec, Lifecycle, ReplayRegime, TaskMode  # noqa: E402
 from cardx.h2.registry import admit_search  # noqa: E402
 from cardx.h2.source import bind_existing_frozen_donor  # noqa: E402
 from cardx.instrumentation import process_tree_rss_bytes  # noqa: E402
-from cardx.integrated.campaign_ledger import conservative_reconstruction_budget  # noqa: E402
-from cardx.resources import BudgetExceeded, BudgetJournal, memory_bytes  # noqa: E402
+from cardx.recording import checkpoint_link  # noqa: E402
+from cardx.resources import BudgetExceeded, BudgetJournal, _disk_bytes, memory_bytes  # noqa: E402
 from cardx.run import deterministic_cpu  # noqa: E402
 from cardx.transitions import read_json, write_json  # noqa: E402
 
@@ -31,12 +33,27 @@ class WallGuard:
     def __init__(self, started_wall: float, authorization: dict, run_root: Path):
         self.started_wall = started_wall
         self.wall_ceiling = float(authorization["wall_ceiling_seconds"])
+        self.cpu_ceiling = float(authorization["cpu_ceiling_seconds"])
         self.min_ram = int(authorization["min_available_ram_bytes"])
         self.max_rss = int(authorization["peak_process_tree_ram_bytes"])
         self.min_disk = int(authorization["min_free_disk_bytes"])
         self.expiry = float(authorization["expires_epoch_seconds"])
         self.run_root = run_root
         self.peak_rss = 0
+        self.disk_ceiling = int(authorization["max_additional_disk_bytes"])
+        self.last_disk_check = 0.0
+        self.peak_disk = 0
+        journal_path = run_root / "budget" / "attempts.jsonl"
+        if journal_path.exists():
+            snapshot = BudgetJournal(run_root / "budget", authorization["interaction_limits"], create=False,
+                                     sealed_authorization=authorization).snapshot()
+            if snapshot["unknown_reserved"] or any(
+                row["status"] != "complete" or row.get("cpu_seconds") is None
+                for row in snapshot["settlements"].values()
+            ):
+                raise BudgetExceeded("Prior worker consumption is unresolved")
+            self.wall_ceiling -= snapshot["wall_seconds"]
+            self.cpu_ceiling -= sum(row["cpu_seconds"] for row in snapshot["settlements"].values())
 
     def __call__(self, *args, **kwargs):
         if time() >= self.expiry:
@@ -44,6 +61,8 @@ class WallGuard:
         elapsed = perf_counter() - self.started_wall
         if elapsed > self.wall_ceiling:
             raise BudgetExceeded(f"Wall ceiling exceeded: {elapsed:.1f}s")
+        if process_time() > self.cpu_ceiling:
+            raise BudgetExceeded("Campaign CPU allowance exhausted")
         avail, working, peak = memory_bytes()
         rss = process_tree_rss_bytes() or working or 0
         self.peak_rss = max(self.peak_rss, int(rss or 0), int(peak or 0))
@@ -53,6 +72,16 @@ class WallGuard:
             raise BudgetExceeded("Process RSS exceeded ceiling")
         if shutil.disk_usage(self.run_root).free < self.min_disk:
             raise BudgetExceeded("Free disk below authorization floor")
+        now = perf_counter()
+        if now - self.last_disk_check >= 5:
+            self.check_disk()
+
+    def check_disk(self):
+        used = _disk_bytes(self.run_root)
+        self.last_disk_check = perf_counter()
+        self.peak_disk = max(self.peak_disk, used)
+        if used > self.disk_ceiling:
+            raise BudgetExceeded("Campaign disk allowance exhausted")
 
 
 def main(argv=None):
@@ -75,6 +104,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     started = perf_counter()
+    cpu_started = process_time()
     auth = json.loads(args.authorization.read_text(encoding="utf-8"))
     verify_authorization_digest(auth)
     if auth.get("fixture_only") is True and not args.preflight_admission_only:
@@ -101,6 +131,8 @@ def main(argv=None):
         require_gen1_worker_launch(auth, args.run_root)
         claim_worker_dispatch(args.run_root, args.attempt_id, {
             "candidate_id": args.candidate_id, "step": args.target,
+        }, {
+            "train_probe": args.train_budget, "development": 0, "reconstruction": args.recon_budget,
         })
         avail, _, _ = memory_bytes()
         if avail is not None and avail < int(auth.get("min_available_ram_bytes") or (MIN_AVAIL_RAM_GIB << 30)):
@@ -178,8 +210,6 @@ def main(argv=None):
 
     binding = adapter.register_binding(cand, authorization_id=str(auth.get("authorization_id") or "unknown"))
     if args.resume:
-        from cardx.recording import checkpoint_link
-
         candidate_root = args.run_root / "candidates" / cand
         stored = read_json(candidate_root / "h2_binding.json")
         _, cursor = checkpoint_link(candidate_root)
@@ -204,30 +234,10 @@ def main(argv=None):
     )
     guard = WallGuard(started, auth, args.run_root)
     guard()
-    t0 = perf_counter()
-    prior = int(state.arms[cand].age)
-    # Prefix reconstruction is bounded by episode length — never by training age.
-    remaining_recon = int(journal.snapshot()["remaining"]["reconstruction"])
-    episode_bound = int(auth.get("episode_max_steps") or 200)
-    recon_need = int(args.recon_budget)
-    if args.resume:
-        recon_need = max(
-            recon_need,
-            conservative_reconstruction_budget(
-                resume=True,
-                episode_max_steps=episode_bound,
-                remaining_reconstruction=remaining_recon,
-            ),
-        )
-        recon_need = min(recon_need, remaining_recon)
     attempt_id = str(args.attempt_id)
     snap = journal.snapshot()
     # No automatic physical retries. Dispatcher may recover a complete receipt only.
     if attempt_id in snap.get("settlements", {}) or attempt_id in snap.get("unknown_reserved", {}):
-        prior = snap.get("settlements", {}).get(attempt_id)
-        if prior is not None and prior.get("status") == "complete" and Path(args.receipt).is_file():
-            print(json.dumps({"ok": True, "recovered_receipt": True, "attempt_id": attempt_id}, indent=2))
-            return 0
         raise SystemExit(
             f"attempt already present in journal (no automatic physical retry): {attempt_id}"
         )
@@ -246,63 +256,45 @@ def main(argv=None):
             maxima={
                 "train_probe": int(args.train_budget),
                 "development": 0,
-                "reconstruction": int(recon_need),
+                "reconstruction": args.recon_budget,
             },
             metadata={
                 "purpose": "integrated_live_smoke_train",
                 "segment": attempt_id,
                 "candidate": cand,
+                "target": args.target,
                 "authorization_id": auth.get("authorization_id"),
             },
             scratch=args.run_root,
             runtime_guard=guard,
+            startup_wall=perf_counter() - started,
+            startup_cpu=process_time() - cpu_started,
             durable_progress=True,
-        ):
+        ) as attempt:
             result = adapter.train_until(cand, int(args.target))
-        adapter.pause_active(f"{cand}_segment_complete")
-
-    bind = adapter.bindings.get(cand)
-    if bind is not None:
-        payload = bind.as_dict()
-        payload["absolute_committed_fidelity"] = int(state.arms[cand].age)
-        write_json(args.run_root / "candidates" / cand / "h2_binding.json", payload)
-
-    step = int(result["result"]["step"])
-    settle = journal.snapshot()["settlements"].get(attempt_id) or {}
-    if settle.get("status") != "complete":
-        raise SystemExit(f"missing complete BudgetJournal settlement for {attempt_id}")
-    used = settle.get("used") or {}
-    committed = settle["committed"]["train_probe"]
-    recon_charged = int(used.get("reconstruction") or 0)
-    train_charged = int(used["train_probe"])
-    updates_started = int(settle.get("updates_started") if settle.get("updates_started") is not None else -1)
-    if updates_started < 0:
-        raise SystemExit("settlement missing updates_started")
-    cpu_seconds = settle.get("cpu_seconds")
-    if cpu_seconds is None:
-        raise SystemExit("settlement missing cpu_seconds")
-    receipt = {
-        "pid": __import__("os").getpid(),
-        "candidate_id": cand,
-        "step": step,
-        "train_charged": train_charged,
-        "train_committed": committed,
-        "recon_charged": recon_charged,
-        "reconstruction_delta": int(result["result"].get("reconstruction_delta") or recon_charged),
-        "updates": int(result["result"].get("updates") or 0),
-        "updates_started": updates_started,
-        "updates_completed": int(settle.get("updates_completed") or 0),
-        "wall_seconds": float(settle.get("wall_seconds") or (perf_counter() - t0)),
-        "cpu_seconds": float(cpu_seconds),
-        "peak_rss_bytes": max(guard.peak_rss, int(settle.get("peak_working_set_bytes") or 0)),
-        "fresh_process": True,
-        "resume": bool(args.resume),
-        "settlement_status": "complete",
-        "attempt_id": attempt_id,
-        "execution_mode": mode,
-    }
-    write_json(args.receipt, receipt)
-    print(json.dumps({"ok": True, "step": step, "candidate_id": cand, "recon_charged": recon_charged}, indent=2))
+            adapter.pause_active(f"{cand}_segment_complete")
+            directory, cursor = checkpoint_link(args.run_root / "candidates" / cand)
+            step = int(result["result"]["step"])
+            if cursor["step"] != step or step != args.target:
+                raise ValueError("Trainer finished without the requested checkpoint")
+            guard()
+            guard.check_disk()
+            receipt = {
+                "pid": getpid(),
+                "candidate_id": cand, "step": step,
+                "train_charged": attempt.used["train_probe"],
+                "train_committed": attempt.committed["train_probe"],
+                "recon_charged": attempt.used["reconstruction"],
+                "checkpoint_directory": str(directory),
+                "checkpoint_digest": file_sha256(directory / "checkpoint.json"),
+                "shared_manifest_sha256": file_sha256(directory / "shared_checkpoint_complete.json"),
+                "updates": int(result["result"].get("updates") or 0),
+                "peak_rss_bytes": guard.peak_rss, "disk_bytes": guard.peak_disk, "resume": args.resume,
+                "attempt_id": attempt_id, "execution_mode": mode,
+            }
+            write_json(args.receipt, receipt)
+            attempt.receipt_sha256 = file_sha256(args.receipt)
+    print(json.dumps({"ok": True, "step": step, "candidate_id": cand}, indent=2))
     return 0
 
 

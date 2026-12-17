@@ -9,6 +9,7 @@ Provenance kinds:
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 from typing import Any, Mapping
@@ -52,6 +53,50 @@ def load_json_strict(path: Path) -> Any:
     """Parse JSON rejecting duplicate object keys before dict conversion."""
     text = Path(path).read_text(encoding="utf-8")
     return json.loads(text, object_pairs_hook=_reject_duplicate_keys)
+
+
+def admit_recorded_completion(
+    response: Path, *, response_sha256: str, prompt: Path, prompt_sha256: str,
+    model: str, request_id: str, max_input_tokens: int, max_output_tokens: int,
+) -> dict[str, Any]:
+    """Validate a captured Chat Completions body locally without claiming authenticated transport."""
+    raw_bytes = Path(response).read_bytes()
+    if len(raw_bytes) > 1_048_576 or sha256(raw_bytes).hexdigest() != response_sha256:
+        raise H5Error("recorded provider response size or digest mismatch")
+    if file_digest(prompt) != prompt_sha256:
+        raise H5Error("recorded provider prompt digest mismatch")
+    try:
+        raw = json.loads(raw_bytes.decode("utf-8"), object_pairs_hook=_reject_duplicate_keys)
+        choice, = raw["choices"]
+        message = choice["message"]
+        usage = raw["usage"]
+        input_count, output_count = usage["prompt_tokens"], usage["completion_tokens"]
+        if (
+            raw["model"] != model or not isinstance(raw["id"], str) or not raw["id"].strip()
+            or not isinstance(request_id, str) or not request_id.strip()
+            or type(raw["created"]) is not int or raw["created"] <= 0
+            or choice["finish_reason"] != "stop" or message["role"] != "assistant"
+            or message.get("refusal") or message.get("tool_calls")
+            or type(input_count) is not int or not 1 <= input_count <= max_input_tokens
+            or type(output_count) is not int or not 1 <= output_count <= max_output_tokens
+            or usage["total_tokens"] != input_count + output_count
+        ):
+            raise ValueError("provider identities, completion status or token bounds disagree")
+        created = datetime.fromtimestamp(raw["created"], timezone.utc).isoformat()
+        envelope = json.loads(message["content"], object_pairs_hook=_reject_duplicate_keys)
+        if not isinstance(envelope, dict) or set(envelope) != set(REQUIRED_SLOTS):
+            raise ValueError("recorded completion requires exactly three slots")
+    except (TypeError, ValueError, KeyError, OverflowError, OSError) as exc:
+        raise H5Error("invalid recorded provider completion") from exc
+    receipt = admit_three_slot_generation(envelope)
+    return {
+        "provenance_kind": "RECORDED_COMPLETION_LOCAL_ONLY",
+        "live_verified": False, "provider_calls": 0, "authorizes_execution": False,
+        "request_id": request_id, "response_id": raw["id"], "resolved_model": model,
+        "created_at_utc": created, "response_sha256": response_sha256, "prompt_sha256": prompt_sha256,
+        "input_tokens": input_count, "output_tokens": output_count,
+        "admission": receipt.to_dict(),
+    }
 
 
 def h4_json_schema() -> dict[str, Any]:
@@ -408,22 +453,30 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--export-packet", type=Path, default=None)
-    parser.add_argument("--validate", type=Path, default=None)
-    parser.add_argument("--admit", type=Path, default=None)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--export-packet", type=Path)
+    action.add_argument("--validate", type=Path)
+    action.add_argument("--admit", type=Path)
+    action.add_argument("--recorded", type=Path)
+    parser.add_argument("--recorded-contract", type=Path)
     parser.add_argument("--kind", default="EXTERNAL_GENUINE_MANUAL_CHAT")
     parser.add_argument("--expected-digest", default=None)
     parser.add_argument("--provenance", type=Path, default=None)
     parser.add_argument("--attestation", type=Path, default=None)
     parser.add_argument("--repairs", type=Path, default=None)
     args = parser.parse_args(argv)
+    if args.recorded:
+        if args.recorded_contract is None:
+            parser.error("--recorded requires --recorded-contract")
+        contract = load_json_strict(args.recorded_contract)
+        out = admit_recorded_completion(args.recorded, **contract)
+        print(json.dumps(out, indent=2))
+        return 0 if out["admission"]["status"] == "complete" else 2
     if args.export_packet:
         digests = export_input_packet(args.export_packet)
         print(json.dumps({"exported": digests}, indent=2))
         return 0
     path = args.admit or args.validate
-    if path is None:
-        parser.error("specify --export-packet, --validate, or --admit")
     if args.admit:
         out = admit_external_generation(
             response_path=path,

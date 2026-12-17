@@ -11,10 +11,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from dataclasses import asdict
 from pathlib import Path
-from time import perf_counter
 from typing import Any, Mapping
 
 from cardx.auth_seal import seal_authorization, verify_authorization_digest
@@ -44,19 +42,17 @@ from cardx.integrated.live_driver import (
     DeterministicTestBackend,
     LiveThinDriver,
     admit_and_seal_accepted_only,
-    gen1_launch_ledger,
-    verify_campaign_grant,
     resolve_genuine_checkpoint_digest,
     verify_external_authorization,
 )
-from cardx.integrated.live_smoke import SubprocessLiveBackend, verify_episode_bound
+from cardx.integrated.live_smoke import verify_episode_bound
 from cardx.integrated.verification import (
     FinalistStatus,
     apply_verification_evidence,
     begin_verification,
     bind_provisional_finalist,
 )
-from cardx.resources import BudgetExceeded, memory_bytes
+from cardx.resources import BudgetExceeded
 from cardx.transitions import write_json
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -189,7 +185,7 @@ def admit_gen1_rewards(
 
 
 def build_authorization_proposal(*, run_root: Path, sealed: Mapping[str, Any]) -> dict[str, Any]:
-    """Proposed numerical authorization — NOT sealed for execution without researcher approval."""
+    """Proposed numerical authorization â€” NOT sealed for execution without researcher approval."""
     verify_episode_bound()
     cfg = Config(
         seed=MATCHED_SEED_CONFIG["network_seed"],
@@ -240,7 +236,7 @@ def build_authorization_proposal(*, run_root: Path, sealed: Mapping[str, Any]) -
             "execution_id": cid,
         }
     first = next(iter(modular_by_candidate.values()))
-    # Historical long-horizon rate from H2 Shared 50k calibration (~960s / 50k ≈ 52 int/s).
+    # Historical long-horizon rate from H2 Shared 50k calibration (~960s / 50k â‰ˆ 52 int/s).
     rate = 50_000 / 960.059
     train_wall_central = 450_000 / rate
     body = {
@@ -325,7 +321,7 @@ def build_authorization_proposal(*, run_root: Path, sealed: Mapping[str, Any]) -
             "nominal_450k_train_wall_seconds_central": train_wall_central,
             "proposed_active_wall_seconds": 43_200,
             "proposed_elapsed_seconds": 86_400,
-            "uncertainty": "HIGH — eval/restore/contention; Thin schedule may abstain early",
+            "uncertainty": "HIGH â€” eval/restore/contention; Thin schedule may abstain early",
             "donor_inclusive_note": "Donor acquisition not recharged; report incremental recipient cost separately from donor-inclusive totals",
         },
         "seal_requires_researcher_approval": True,
@@ -399,7 +395,7 @@ def _plant_checkpoint(root: Path, candidate_id: str, train_age: int) -> str:
 
 
 def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
-    """Deterministic fixtures through scientific pilot path — zero simulator."""
+    """Deterministic fixtures through scientific pilot path â€” zero simulator."""
     evidence.mkdir(parents=True, exist_ok=True)
     tmp = evidence / "_offline_scientific_gates"
     tmp.mkdir()
@@ -476,7 +472,7 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
     results["train_reserved"] = any(c["op"] == "train" for c in backend.calls)
     results["eval_settled"] = any(c["op"] == "eval" for c in backend.calls)
 
-    # Failed verification → no runner-up
+    # Failed verification â†’ no runner-up
     backend_fail = DeterministicTestBackend()
     backend_fail.eval_plan = dict(backend.eval_plan)
     backend_fail.verify_plan[c0] = {
@@ -551,7 +547,7 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
         budget_blocked = True
     results["exhausted_budget_blocked"] = budget_blocked
 
-    # Abstention path: screen always promotes top-2; infeasible promote looks → ABSTAIN
+    # Abstention path: screen always promotes top-2; infeasible promote looks â†’ ABSTAIN
     backend_abs = DeterministicTestBackend()
     for cid in (c0, c1, c2):
         backend_abs.eval_plan[(cid, 50_000)] = eval_row(0, unsafe=5)
@@ -613,18 +609,6 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
     return results
 
 
-def _persist_monitor(run_root: Path, *, auth: Mapping[str, Any], driver: LiveThinDriver, phase: str) -> None:
-    state = {
-        "phase": phase,
-        "authorization_sha256": auth.get("authorization_sha256"),
-        "trace_events": len(driver.traces),
-    }
-    write_json(
-        run_root / "HEARTBEAT.json",
-        {**state, "wall_mono": perf_counter()},
-    )
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorization", type=Path, default=None)
@@ -649,13 +633,15 @@ def main(argv: list[str] | None = None) -> int:
         verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
         if auth.get("status") != "AUTHORIZED_CARDX_GEN1_SCIENTIFIC_PILOT":
             raise H5Error("execute requires a live Gen1 authorization")
-        verify_campaign_grant(auth, args.run_root)
-        if any((args.run_root / name).exists() for name in (
-            "budget", "candidates", "receipts", "campaign_resource_ledger.json", "COMPLETE.json",
-        )):
-            raise H5Error("existing campaign requires separately qualified recovery")
-        if args.evidence.exists() and any(args.evidence.iterdir()):
-            raise H5Error("execute requires an unused evidence directory")
+        assert_consistent_authorization_limits(auth)
+        if auth.get("generations_authorized") != 1:
+            raise H5Error("scientific pilot requires exactly one authorized generation")
+        from cardx.integrated.live_smoke import main as integrated_main
+
+        return integrated_main([
+            "--execute", "--authorization", str(auth_path),
+            "--run-root", str(args.run_root), "--evidence", str(args.evidence),
+        ])
 
     if args.offline_gates_only:
         gates = run_offline_scientific_gates(args.evidence)
@@ -669,107 +655,6 @@ def main(argv: list[str] | None = None) -> int:
         passed = final["all_final_admission_gates"]
         print(json.dumps({"status": "FINAL_ADMISSION_PASS" if passed else "FINAL_ADMISSION_BLOCKED"}, indent=2))
         return 0 if passed else 3
-
-    if args.execute:
-        sealed = {}
-        for slot in REQUIRED_SLOTS:
-            path = args.run_root / "artifacts" / "gen1" / f"{slot}.reward.json"
-            verified, meta = verify_sealed_modular_artifact(path, allow_archive_only=False)
-            binding = (auth.get("modular_by_candidate") or {}).get(f"gen1_{slot}") or {}
-            if (
-                not binding.get("artifact")
-                or Path(binding["artifact"]).resolve() != path.resolve()
-                or binding.get("spec_sha256") != verified.content_digest()
-                or binding.get("identity") != meta["identity"]
-            ):
-                raise H5Error(f"authorization reward binding mismatch for {slot}")
-            sealed[slot] = {
-                "path": str(path),
-                "identity": meta["identity"],
-                "spec_digest": verified.content_digest(),
-            }
-        write_json(args.evidence / "MATCHED_SEED_CONFIG.json", MATCHED_SEED_CONFIG)
-        write_json(args.evidence / "DEVELOPMENT_SCENARIO_REGISTRY.json", DEVELOPMENT_SCENARIO_REGISTRY)
-        write_json(args.evidence / "VERIFICATION_SCENARIO_REGISTRY.json", VERIFICATION_SCENARIO_REGISTRY)
-
-        assert_consistent_authorization_limits(auth)
-        if int(auth.get("generations_authorized") or 0) != 1:
-            raise H5Error("scientific pilot requires exactly one authorized generation")
-        if auth.get("policy") != "SHARED_THIN_3_V1":
-            raise H5Error("scientific pilot requires SHARED_THIN_3_V1")
-        if auth.get("h4_qualification") != "H4_LIVE_ENGINEERING_QUALIFICATION":
-            raise H5Error("scientific pilot requires h4_qualification")
-        avail, _, _ = memory_bytes()
-        if avail is not None and avail < int(auth["min_available_ram_bytes"]):
-            raise BudgetExceeded("preflight RAM floor")
-        if shutil.disk_usage(ROOT).free < int(auth["min_free_disk_bytes"]):
-            raise BudgetExceeded("preflight disk floor")
-
-        write_json(
-            args.evidence / "EXACT_LAUNCH_COMMANDS.json",
-            {
-                "execute": (
-                    f"python -m cardx.integrated.scientific_pilot --execute "
-                    f"--authorization {auth_path} --run-root {args.run_root} --evidence {args.evidence}"
-                ),
-                "authorization_sha256": auth.get("authorization_sha256"),
-                "training_authorized": True,
-            },
-        )
-        gen1_launch_ledger(args.run_root).seal_open(
-            authorization_sha256=auth["authorization_sha256"],
-            attempt_key=str(args.run_root.resolve()),
-            interactions=auth["interaction_limits"],
-            metadata={"policy": auth["policy"]},
-        )
-        started = perf_counter()
-        backend = SubprocessLiveBackend(
-            authorization_path=auth_path,
-            run_root=args.run_root,
-            search_id="cardx-gen1-scientific-pilot",
-        )
-        driver = LiveThinDriver(
-            authorization=auth, backend=backend, root=args.run_root, policy="SHARED_THIN_3_V1"
-        )
-        _persist_monitor(args.run_root, auth=auth, driver=driver, phase="START")
-        result = driver.run_generation(
-            search_id="cardx-gen1-scientific-pilot",
-            arms=arms_from_sealed(sealed),
-            generation_index=1,
-        )
-        _persist_monitor(args.run_root, auth=auth, driver=driver, phase="COMPLETE")
-        milestones = []
-        for event in driver.traces:
-            if event.get("event") == "train_eval":
-                milestones.append(
-                    {
-                        "candidate_id": event.get("candidate_id"),
-                        "train_age": event.get("target"),
-                        "clean": event.get("clean"),
-                        "unsafe": event.get("unsafe"),
-                        "physical_evaluation_steps": event.get("physical_evaluation_steps"),
-                        "charged_evaluation_interactions": event.get("charged_evaluation_interactions"),
-                        "resume": event.get("resume"),
-                    }
-                )
-        write_json(args.evidence / "MILESTONE_REPORTS.json", milestones)
-        write_json(args.evidence / "SCHEDULER_DECISIONS.json", result.get("decisions") or [])
-        summary = {
-            "status": "COMPLETE",
-            "wall_seconds": perf_counter() - started,
-            "result": result.get("status"),
-            "ages": result.get("ages"),
-            "publish_policy": False,
-            "provider_calls": 0,
-            "scientific_claim": "NONE",
-            "exploratory_only": True,
-            "authorization_sha256": auth.get("authorization_sha256"),
-        }
-        write_json(args.evidence / "PILOT_RESULT.json", result)
-        write_json(args.evidence / "PILOT_SUMMARY.json", summary)
-        write_json(args.run_root / "COMPLETE.json", summary)
-        print(json.dumps(summary, indent=2))
-        return 0
 
     admission = admit_gen1_rewards(
         evidence=args.evidence,

@@ -1,4 +1,4 @@
-"""Live Thin generation driver — real frontier observations only (no PrefixReplayer)."""
+"""Live Thin generation driver â€” real frontier observations only (no PrefixReplayer)."""
 from __future__ import annotations
 
 import json
@@ -65,7 +65,7 @@ def resolve_genuine_checkpoint_digest(*, run_root: Path, candidate_id: str, trai
     if not isinstance(rel, str) or not rel:
         raise H5Error(f"missing checkpoint path for {candidate_id}")
     directory = (cand_root / rel).resolve()
-    if not directory.is_dir():
+    if not directory.is_relative_to((cand_root / "checkpoints").resolve()) or not directory.is_dir():
         raise H5Error(f"checkpoint directory missing for {candidate_id}")
     ckpt_json = directory / "checkpoint.json"
     if not ckpt_json.is_file():
@@ -124,7 +124,7 @@ class LiveDispatchBackend(Protocol):
 
 @dataclass
 class FrontierObservationStore:
-    """Completed, paid observations only — future ages are invisible."""
+    """Completed, paid observations only â€” future ages are invisible."""
 
     _looks: dict[tuple[str, int], Observation] = field(default_factory=dict)
     _age: dict[str, int] = field(default_factory=dict)
@@ -216,17 +216,49 @@ def verify_campaign_grant(auth: Mapping[str, Any], run_root: Path) -> str:
     return digest
 
 
+def campaign_runtime_binding() -> dict[str, Any]:
+    import sys
+    from importlib.metadata import version
+    from cardx.checkpoint import resolve_identity
+    from cardx.run import deterministic_cpu
+
+    root = Path(__file__).resolve().parents[3]
+    with deterministic_cpu(1):
+        identity = resolve_identity("", "", "")
+    return {
+        key: identity[key] for key in ("runtime_source_sha256", "checkpoint_implementation_sha256",
+                                      "rvo2_binary_sha256", "runtime")
+    } | {
+        "interpreter_sha256": file_sha256(getattr(sys, "_base_executable", sys.executable)),
+        "cloudpickle_version": version("cloudpickle"),
+        "workers": {
+            name: file_sha256(root / "scripts" / name) for name in (
+                "_integrated_live_segment_worker.py", "_integrated_live_eval_worker.py",
+            )
+        },
+    }
+
+
+def verify_campaign_runtime(auth: Mapping[str, Any]) -> None:
+    if not auth.get("runtime_binding") or auth["runtime_binding"] != campaign_runtime_binding():
+        raise H5Error("campaign grant does not match the current Windows runtime and worker identities")
+
+
 def require_gen1_worker_launch(auth: Mapping[str, Any], run_root: Path) -> None:
     digest = verify_campaign_grant(auth, run_root)
     rows = gen1_launch_ledger(run_root).find(authorization_sha256=digest)
     if len(rows) != 1 or rows[0]["attempt_key"] != str(run_root.resolve()):
         raise H5Error("integrated worker requires the durable campaign launch seal")
+    verify_campaign_runtime(auth)
 
 
-def claim_worker_dispatch(run_root: Path, attempt_id: str, expected: Mapping[str, Any]) -> None:
+def claim_worker_dispatch(run_root: Path, attempt_id: str, expected: Mapping[str, Any],
+                          budgets: Mapping[str, int] | None = None) -> None:
     directory = run_root / ".dispatch"
     rows = AuthorizationLedger(directory / "claims.jsonl").find(attempt_key=attempt_id)
-    if len(rows) != 1 or rows[0]["metadata"] != dict(expected):
+    if len(rows) != 1 or rows[0]["metadata"] != dict(expected) or (
+        budgets is not None and rows[0]["interactions"] != dict(budgets)
+    ):
         raise H5Error(f"worker requires a matching dispatcher claim: {attempt_id}")
     AuthorizationLedger(directory / "started.jsonl").seal_open(
         authorization_sha256=attempt_id, attempt_key=attempt_id, interactions={},
@@ -285,6 +317,7 @@ class LiveThinDriver:
     _dev_episodes_used: int = 0
     _verify_episodes_used: int = 0
     _train_used: int = 0
+    _recovering: bool = field(default=False, init=False)
 
     def __post_init__(self) -> None:
         self.auth_digest = verify_external_authorization(self.authorization)
@@ -295,6 +328,15 @@ class LiveThinDriver:
         self.milestones = POLICY_MILESTONES[self.policy]
         self.campaign = load_campaign_ledger(self.root)
         check_campaign_headroom(self.campaign, self.authorization)
+
+    def prepare_recovery(self) -> None:
+        self.backend.prepare_recovery()
+        self._recovering = True
+
+    def _recover(self, attempt_id: str, expected: Mapping[str, Any]) -> dict[str, Any] | None:
+        if self._recovering:
+            return self.backend.recovery_receipt(attempt_id, expected)
+        return None
 
     def _trace(self, event: str, **payload: Any) -> None:
         self.traces.append({"event": event, **payload})
@@ -344,7 +386,7 @@ class LiveThinDriver:
         # A binding alone cannot reconstruct scheduler observations or settled work.
         for cid in state.arms:
             bind_path = self.root / "candidates" / cid / "h2_binding.json"
-            if bind_path.exists():
+            if bind_path.exists() and not self._recovering:
                 raise H5Error(f"existing binding for {cid} requires qualified campaign recovery")
         scheduler = OfflineScheduler(self.policy)
         attempt_n = 0
@@ -375,10 +417,12 @@ class LiveThinDriver:
                     and not restore_done
                 ):
                     restore_done = True
-                # Skip re-training when already at/above target; still require a development look.
                 train_attempt = f"g{generation_index}-train-{attempt_n}-{cid}-{target}"
                 eval_attempt = f"g{generation_index}-eval-{attempt_n}-{cid}-{target}"
-                if delta > 0:
+                if delta <= 0:
+                    raise H5Error("scheduler requested a nonadvancing training frontier")
+                train_receipt = self._recover(train_attempt, {"candidate_id": cid, "step": target})
+                if train_receipt is None:
                     self._check_budget(train=delta, development_eps=DEV_EPISODES)
                     ceilings = ceilings_from_authorization(self.authorization)
                     remaining_recon = int(
@@ -401,6 +445,7 @@ class LiveThinDriver:
                             "reconstruction_interactions": recon_budget,
                             "development_episodes": DEV_EPISODES,
                             "charged_evaluation_interactions": DEV_EPISODES * EPISODE_MAX_STEPS,
+                            "physical_evaluation_steps": DEV_EPISODES * EPISODE_MAX_STEPS,
                         },
                     )
                     train_receipt = self.backend.train_until(
@@ -411,51 +456,45 @@ class LiveThinDriver:
                         recon_budget=recon_budget,
                         resume=resume,
                     )
-                    recovered = bool(train_receipt.get("recovered_receipt"))
-                    if recovered and train_receipt.get("train_charged") is None:
-                        raise H5Error(f"recovered train receipt missing train_charged: {train_attempt}")
-                    charged = int(train_receipt.get("train_charged") or (0 if recovered else delta))
-                    if train_receipt.get("updates_started") is None and not recovered:
-                        # Prefer authoritative updates_started; fall back only for deterministic fixtures.
-                        attempted_updates = int(train_receipt.get("updates") or charged)
-                    elif train_receipt.get("updates_started") is None and recovered:
-                        raise H5Error(f"recovered train receipt missing updates_started: {train_attempt}")
-                    else:
-                        attempted_updates = int(train_receipt["updates_started"])
-                    if train_receipt.get("recon_charged") is None and recovered:
-                        raise H5Error(f"recovered train receipt missing recon_charged: {train_attempt}")
-                    if train_receipt.get("cpu_seconds") is None and recovered:
-                        raise H5Error(f"recovered train receipt missing cpu_seconds: {train_attempt}")
-                    recon = int(train_receipt.get("recon_charged") or train_receipt.get("reconstruction_delta") or 0)
-                    self._train_used += charged
-                    self.campaign = record_campaign_event(
-                        self.root,
-                        self.authorization,
-                        event="train_segment",
-                        attempt_id=train_attempt,
-                        recovered=recovered,
-                        journal_settlement=(
-                            {"status": train_receipt.get("settlement_status"), "attempt_id": train_attempt}
-                            if recovered
-                            else None
-                        ),
-                        delta={
-                            "committed_training": train_receipt.get("train_committed", charged),
-                            "physical_training_interactions": charged,
-                            "attempted_gradient_updates": attempted_updates,
-                            "reconstruction_interactions": recon,
-                            "wall_seconds": float(train_receipt.get("wall_seconds") or 0.0),
-                            "cpu_seconds": float(train_receipt.get("cpu_seconds") or 0.0),
-                            "peak_process_tree_rss_bytes": train_receipt.get("peak_rss_bytes", 0),
-                        },
-                    )
+                recovered = bool(train_receipt.get("recovered_receipt"))
+                if recovered and train_receipt.get("train_charged") is None:
+                    raise H5Error(f"recovered train receipt missing train_charged: {train_attempt}")
+                charged = int(train_receipt.get("train_charged") or (0 if recovered else delta))
+                if train_receipt.get("updates_started") is None and not recovered:
+                    # Prefer authoritative updates_started; fall back only for deterministic fixtures.
+                    attempted_updates = int(train_receipt.get("updates") or charged)
+                elif train_receipt.get("updates_started") is None and recovered:
+                    raise H5Error(f"recovered train receipt missing updates_started: {train_attempt}")
                 else:
-                    train_receipt = {
-                        "train_charged": 0,
-                        "wall_seconds": 0.0,
-                        "already_complete": True,
-                        "recovered_receipt": True,
-                    }
+                    attempted_updates = int(train_receipt["updates_started"])
+                if train_receipt.get("recon_charged") is None and recovered:
+                    raise H5Error(f"recovered train receipt missing recon_charged: {train_attempt}")
+                if train_receipt.get("cpu_seconds") is None and recovered:
+                    raise H5Error(f"recovered train receipt missing cpu_seconds: {train_attempt}")
+                recon = int(train_receipt.get("recon_charged") or train_receipt.get("reconstruction_delta") or 0)
+                self._train_used += charged
+                self.campaign = record_campaign_event(
+                    self.root,
+                    self.authorization,
+                    event="train_segment",
+                    attempt_id=train_attempt,
+                    recovered=recovered,
+                    journal_settlement=train_receipt.get("journal_settlement"),
+                    delta={
+                        "committed_training": train_receipt.get("train_committed", charged),
+                        "physical_training_interactions": charged,
+                        "attempted_gradient_updates": attempted_updates,
+                        "reconstruction_interactions": recon,
+                        "wall_seconds": float(train_receipt.get("wall_seconds") or 0.0),
+                        "cpu_seconds": float(train_receipt.get("cpu_seconds") or 0.0),
+                        "peak_process_tree_rss_bytes": train_receipt.get("peak_rss_bytes", 0),
+                        "additional_disk_bytes": train_receipt.get("disk_bytes", 0),
+                    },
+                )
+                eval_receipt = self._recover(eval_attempt, {
+                    "candidate_id": cid, "train_age": target, "episodes": DEV_EPISODES, "kind": "development",
+                })
+                if eval_receipt is None:
                     self._check_budget(development_eps=DEV_EPISODES)
                     check_campaign_headroom(
                         self.campaign,
@@ -463,15 +502,18 @@ class LiveThinDriver:
                         delta={
                             "development_episodes": DEV_EPISODES,
                             "charged_evaluation_interactions": DEV_EPISODES * EPISODE_MAX_STEPS,
+                            "physical_evaluation_steps": DEV_EPISODES * EPISODE_MAX_STEPS,
                         },
                     )
-                eval_receipt = self.backend.evaluate_development(
-                    candidate_id=cid,
-                    train_age=target,
-                    episodes=DEV_EPISODES,
-                    attempt_id=eval_attempt,
-                    development_budget=DEV_EPISODES * EPISODE_MAX_STEPS,
-                )
+                    eval_receipt = self.backend.evaluate_development(
+                        candidate_id=cid,
+                        train_age=target,
+                        episodes=DEV_EPISODES,
+                        attempt_id=eval_attempt,
+                        development_budget=DEV_EPISODES * EPISODE_MAX_STEPS,
+                    )
+                if train_receipt.get("checkpoint_digest") and eval_receipt.get("checkpoint_digest") != train_receipt["checkpoint_digest"]:
+                    raise H5Error("development evaluation differs from the settled training checkpoint")
                 if eval_receipt.get("settlement_status") != "complete":
                     raise H5Error("development evaluation settlement incomplete")
                 self._dev_episodes_used += DEV_EPISODES
@@ -487,11 +529,7 @@ class LiveThinDriver:
                     event="development_eval",
                     attempt_id=eval_attempt,
                     recovered=eval_recovered,
-                    journal_settlement=(
-                        {"status": eval_receipt.get("settlement_status"), "attempt_id": eval_attempt}
-                        if eval_recovered
-                        else None
-                    ),
+                    journal_settlement=eval_receipt.get("journal_settlement"),
                     delta={
                         "development_episodes": DEV_EPISODES,
                         "physical_evaluation_steps": physical_steps,
@@ -499,6 +537,7 @@ class LiveThinDriver:
                         "wall_seconds": float(eval_receipt.get("wall_seconds") or 0.0),
                         "cpu_seconds": float(eval_receipt.get("cpu_seconds") or 0.0),
                         "peak_process_tree_rss_bytes": eval_receipt.get("peak_rss_bytes", 0),
+                        "additional_disk_bytes": eval_receipt.get("disk_bytes", 0),
                     },
                 )
                 obs = Observation(
@@ -544,7 +583,7 @@ class LiveThinDriver:
             self._trace("generation_abstain", **result)
             return result
 
-        # Provisional finalist — not yet verified / not releasable.
+        # Provisional finalist â€” not yet verified / not releasable.
         cid = state.selected
         arm = state.arms[cid]
         resolved = resolve_genuine_checkpoint_digest(
@@ -563,23 +602,29 @@ class LiveThinDriver:
         )
         pending = begin_verification(provisional)
         verify_attempt = f"g{generation_index}-verify-{cid}"
-        self._check_budget(verify_eps=VERIFY_EPISODES)
-        check_campaign_headroom(
-            self.campaign,
-            self.authorization,
-            delta={
-                "verification_episodes": VERIFY_EPISODES,
-                "charged_evaluation_interactions": VERIFY_EPISODES * EPISODE_MAX_STEPS,
-            },
-        )
-        v_receipt = self.backend.evaluate_verification(
-            candidate_id=cid,
-            train_age=int(arm.age),
-            checkpoint_digest=ckpt,
-            episodes=VERIFY_EPISODES,
-            attempt_id=verify_attempt,
-            development_budget=VERIFY_EPISODES * EPISODE_MAX_STEPS,
-        )
+        v_receipt = self._recover(verify_attempt, {
+            "candidate_id": cid, "train_age": int(arm.age), "episodes": VERIFY_EPISODES,
+            "kind": "verification", "checkpoint_digest": ckpt,
+        })
+        if v_receipt is None:
+            self._check_budget(verify_eps=VERIFY_EPISODES)
+            check_campaign_headroom(
+                self.campaign,
+                self.authorization,
+                delta={
+                    "verification_episodes": VERIFY_EPISODES,
+                    "charged_evaluation_interactions": VERIFY_EPISODES * EPISODE_MAX_STEPS,
+                    "physical_evaluation_steps": VERIFY_EPISODES * EPISODE_MAX_STEPS,
+                },
+            )
+            v_receipt = self.backend.evaluate_verification(
+                candidate_id=cid,
+                train_age=int(arm.age),
+                checkpoint_digest=ckpt,
+                episodes=VERIFY_EPISODES,
+                attempt_id=verify_attempt,
+                development_budget=VERIFY_EPISODES * EPISODE_MAX_STEPS,
+            )
         self._verify_episodes_used += VERIFY_EPISODES
         physical_steps = int(v_receipt.get("physical_evaluation_steps") or 0)
         charged_eval = int(
@@ -593,11 +638,7 @@ class LiveThinDriver:
             event="verification_eval",
             attempt_id=verify_attempt,
             recovered=v_recovered,
-            journal_settlement=(
-                {"status": v_receipt.get("settlement_status"), "attempt_id": verify_attempt}
-                if v_recovered
-                else None
-            ),
+            journal_settlement=v_receipt.get("journal_settlement"),
             delta={
                 "verification_episodes": VERIFY_EPISODES,
                 "physical_evaluation_steps": physical_steps,
@@ -605,9 +646,10 @@ class LiveThinDriver:
                 "wall_seconds": float(v_receipt.get("wall_seconds") or 0.0),
                 "cpu_seconds": float(v_receipt.get("cpu_seconds") or 0.0),
                 "peak_process_tree_rss_bytes": v_receipt.get("peak_rss_bytes", 0),
+                "additional_disk_bytes": v_receipt.get("disk_bytes", 0),
             },
         )
-        # Consume identities from the verified evaluation receipt — not caller reconstruction alone.
+        # Consume identities from the verified evaluation receipt â€” not caller reconstruction alone.
         receipt_ckpt = str(v_receipt.get("checkpoint_digest") or "")
         receipt_exec = str(v_receipt.get("executable_sha256") or "")
         receipt_reward = str(v_receipt.get("reward_spec_sha256") or provisional["reward_spec_sha256"])
@@ -648,7 +690,7 @@ class LiveThinDriver:
 
 @dataclass
 class DeterministicTestBackend:
-    """Offline gate backend — injectable outcomes, zero simulator."""
+    """Offline gate backend â€” injectable outcomes, zero simulator."""
 
     train_plan: dict[tuple[str, int], dict[str, Any]] = field(default_factory=dict)
     eval_plan: dict[tuple[str, int], dict[str, Any]] = field(default_factory=dict)

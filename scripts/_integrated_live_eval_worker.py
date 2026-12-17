@@ -152,7 +152,9 @@ def main(argv=None):
     }
     if args.checkpoint_digest:
         expected_dispatch["checkpoint_digest"] = args.checkpoint_digest
-    claim_worker_dispatch(args.run_root, args.attempt_id, expected_dispatch)
+    claim_worker_dispatch(args.run_root, args.attempt_id, expected_dispatch, {
+        "train_probe": 0, "development": args.development_budget, "reconstruction": 0,
+    })
 
     cfg = auth["candidate_configs"][args.candidate_id]
     cand_root = args.run_root / "candidates" / args.candidate_id
@@ -222,8 +224,8 @@ def main(argv=None):
     seed = int(resolved["seed"])
     start_case = int(resolved["start_case"])
     charged = int(args.episodes) * EPISODE_MAX_STEPS
-    if charged > int(args.development_budget):
-        raise SystemExit("conservative charge exceeds development budget")
+    if charged != args.development_budget:
+        raise SystemExit("development budget must match the conservative panel charge")
 
     with deterministic_cpu(1):
         with journal.reserve(
@@ -245,7 +247,10 @@ def main(argv=None):
             },
             scratch=args.run_root,
             runtime_guard=guard,
+            startup_wall=perf_counter() - t0,
+            startup_cpu=process_time() - cpu0,
             durable_progress=True,
+            charge_full=("development",),
         ) as attempt:
             rows = evaluate(
                 model,
@@ -257,57 +262,50 @@ def main(argv=None):
             )
             if isinstance(rows, tuple):
                 rows, _ = rows
-            physical_steps = sum(int(r.get("steps") or 0) for r in rows)
-            attempt.used["development"] = charged
-            attempt.mark_committed(development=min(charged, int(args.development_budget)))
+            if len(rows) != int(args.episodes):
+                raise SystemExit(f"scenario_count mismatch {len(rows)} != {args.episodes}")
 
-    settle = journal.snapshot()["settlements"].get(args.attempt_id) or {}
-    if settle.get("status") != "complete":
-        raise SystemExit("evaluation settlement incomplete")
-    cpu_seconds = settle.get("cpu_seconds")
-    if cpu_seconds is None:
-        cpu_seconds = process_time() - cpu0
-    wall_seconds = float(settle.get("wall_seconds") or (perf_counter() - t0))
+            physical_steps = sum(row["steps"] for row in rows)
+            if physical_steps != attempt.used["development"]:
+                raise ValueError("Evaluation rows disagree with metered physical steps")
+            attempt.mark_committed(development=physical_steps)
+            rows = canonical_episode_rows(rows, resolved.get("scenario_ids"))
+            if any((row["scenario_case"], row["effective_seed"]) != (start_case + i, seed + start_case + i)
+                   for i, row in enumerate(rows)):
+                raise SystemExit("actual reset identity differs from the authorized panel")
+            unsafe = sum(row["unsafe_episode"] for row in rows)
+            clean = sum(row["clean_success"] for row in rows)
+            guard()
+            guard.check_disk()
 
-    if len(rows) != int(args.episodes):
-        raise SystemExit(f"scenario_count mismatch {len(rows)} != {args.episodes}")
-
-    rows = canonical_episode_rows(rows, resolved.get("scenario_ids"))
-    if any((row["scenario_case"], row["effective_seed"]) != (start_case + i, seed + start_case + i)
-           for i, row in enumerate(rows)):
-        raise SystemExit("actual reset identity differs from the authorized panel")
-    unsafe = sum(row["unsafe_episode"] for row in rows)
-    clean = sum(row["clean_success"] for row in rows)
-
-    receipt = {
-        "receipt_schema": RECEIPT_SCHEMA,
-        "candidate_id": args.candidate_id,
-        "train_age": int(args.train_age),
-        "kind": args.kind,
-        "clean": int(clean),
-        "unsafe": int(unsafe),
-        "episodes": int(args.episodes),
-        "scenario_count": len(rows),
-        "settlement_status": "complete",
-        "checkpoint_directory": str(directory),
-        "checkpoint_digest": actual_ckpt_digest,
-        "model_sha256": model_sha,
-        "expected_checkpoint_digest": expected or None,
-        "physical_evaluation_steps": int(physical_steps),
-        "charged_evaluation_interactions": int(charged),
-        "wall_seconds": wall_seconds,
-        "cpu_seconds": float(cpu_seconds),
-        "peak_rss_bytes": guard.peak_rss,
-        "rows": rows,
-        "reward_id": reward.reward_id,
-        "executable_sha256": expected_identity.get("composer_sha256") if expected_identity else None,
-        "reward_spec_sha256": by.get("spec_sha256") or expected_identity.get("spec_sha256"),
-        "scenario_panel_id": resolved["panel_id"],
-        "eval_seed": seed,
-        "start_case": start_case,
-        "attempt_id": args.attempt_id,
-    }
-    write_json(args.receipt, receipt)
+            receipt = {
+                "receipt_schema": RECEIPT_SCHEMA,
+                "candidate_id": args.candidate_id,
+                "train_age": int(args.train_age),
+                "kind": args.kind,
+                "clean": int(clean),
+                "unsafe": int(unsafe),
+                "episodes": int(args.episodes),
+                "scenario_count": len(rows),
+                "checkpoint_directory": str(directory),
+                "checkpoint_digest": actual_ckpt_digest,
+                "model_sha256": model_sha,
+                "expected_checkpoint_digest": expected or None,
+                "physical_evaluation_steps": int(physical_steps),
+                "charged_evaluation_interactions": int(charged),
+                "peak_rss_bytes": guard.peak_rss,
+                "disk_bytes": guard.peak_disk,
+                "rows": rows,
+                "reward_id": reward.reward_id,
+                "executable_sha256": expected_identity.get("composer_sha256") if expected_identity else None,
+                "reward_spec_sha256": by.get("spec_sha256") or expected_identity.get("spec_sha256"),
+                "scenario_panel_id": resolved["panel_id"],
+                "eval_seed": seed,
+                "start_case": start_case,
+                "attempt_id": args.attempt_id,
+            }
+            write_json(args.receipt, receipt)
+            attempt.receipt_sha256 = file_sha256(args.receipt)
     print(
         json.dumps(
             {

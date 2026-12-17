@@ -156,16 +156,13 @@ def test_receipt_recovery_does_not_require_retry_suffix(tmp_path: Path):
     with journal.reserve(attempt, maxima=auth["interaction_limits"], metadata={"purpose": "fixture"}) as reservation:
         reservation.used["train_probe"] = 500
         reservation.mark_committed(train_probe=500)
-    out = backend.train_until(
-        candidate_id="c0",
-        target=500,
-        attempt_id=attempt,
-        train_budget=500,
-        recon_budget=0,
-        resume=False,
-    )
+        reservation.receipt_sha256 = sha256((receipts / f"{attempt}.json").read_bytes()).hexdigest()
+    out = backend.recovery_receipt(attempt, {"candidate_id": "c0", "step": 500})
     assert out["recovered_receipt"] is True
     assert out["attempt_id"] == attempt
+    write_json(receipts / f"{attempt}.json", dict(payload, updates=999))
+    with pytest.raises(H5Error, match="unbound receipt"):
+        backend.recovery_receipt(attempt, {"candidate_id": "c0", "step": 500})
 
 
 def test_duplicate_json_keys_rejected(tmp_path: Path):

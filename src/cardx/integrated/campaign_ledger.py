@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from cardx.h5.contracts import H5Error
-from cardx.resources import BudgetExceeded
+from cardx.resources import AuthorizationLedger, BudgetExceeded, BudgetJournal
 from cardx.transitions import write_json, writer_lock
 
 LEDGER_NAME = "campaign_resource_ledger.json"
@@ -254,9 +254,11 @@ def _record_campaign_event(run_root, auth, *, event, delta, attempt_id, recovere
             raise H5Error(
                 f"recovered receipt for {attempt_id} lacks journal settlement; fail-closed"
             )
-        if journal_settlement.get("status") != "complete":
+        if journal_settlement.get("status") != "complete" or journal_settlement.get("attempt_id") != attempt_id:
             raise H5Error(f"recovered attempt {attempt_id} settlement not complete")
-        # Continue to charge exactly once below using provided delta.
+        journal = BudgetJournal(run_root / "budget", auth["interaction_limits"], create=False, sealed_authorization=auth)
+        if journal.snapshot()["settlements"].get(attempt_id) != journal_settlement:
+            raise H5Error(f"recovered attempt {attempt_id} does not match the durable journal")
     events = list(ledger.get("events") or [])
     row: dict[str, Any] = {"event": event, "delta": dict(delta), "recovered": bool(recovered)}
     if attempt_id is not None:
@@ -282,3 +284,73 @@ def conservative_reconstruction_budget(
     # episode prefix replay + fixed reset/fingerprint overhead
     need = int(episode_max_steps) + 64
     return max(0, min(need, int(remaining_reconstruction)))
+
+
+def summarize_worker_journal(root: Path, auth: Mapping[str, Any]) -> dict[str, Any]:
+    """Report durable costs, with unknown work kept reserved until reconciled."""
+    from time import time
+
+    directory = root / ".dispatch"
+    claims = AuthorizationLedger(directory / "claims.jsonl").entries()
+    starts = AuthorizationLedger(directory / "started.jsonl").entries()
+    limits = auth["interaction_limits"]
+    journal = BudgetJournal(root / "budget", limits, create=False, sealed_authorization=auth)
+    if not journal.path.exists():
+        journal.reopening = False
+    snapshot = journal.snapshot()
+    reservations = snapshot["reservations"]
+    settled = snapshot["settlements"]
+    order = [row["attempt_key"] for row in claims]
+    started = {row["attempt_key"] for row in starts}
+    if (
+        len(set(order)) != len(order) or len(started) != len(starts)
+        or not set(reservations) <= started <= set(order)
+    ):
+        raise H5Error("dispatch claims, worker starts and journal reservations disagree")
+    unreserved = {}
+    for row in claims:
+        key = row["attempt_key"]
+        grant = row["interactions"]
+        if key in reservations and reservations[key] != grant:
+            raise H5Error(f"worker reservation differs from dispatch claim: {key}")
+        if key not in reservations:
+            unreserved[key] = grant
+    unknown = {**snapshot["unknown_reserved"], **unreserved}
+    remaining = {
+        key: snapshot["remaining"][key] - sum(value[key] for value in unreserved.values())
+        for key in snapshot["remaining"]
+    }
+    if min(remaining.values()) < 0:
+        raise H5Error("unresolved dispatches exceed remaining authorization")
+    physical_lower = dict.fromkeys(remaining, 0)
+    physical_upper = dict.fromkeys(remaining, 0)
+    for row in settled.values():
+        lower = row.get("measured_lower", row.get("physical", row["used"]))
+        upper = row.get("physical_upper", row.get("physical", row["used"]))
+        for key in remaining:
+            physical_lower[key] += lower[key]
+            physical_upper[key] += upper[key]
+    for key in remaining:
+        physical_upper[key] += sum(value[key] for value in unknown.values())
+    return {
+        "reserved": reservations, "unknown_reserved": unknown,
+        "charged": snapshot["attempted"], "committed": snapshot["committed"],
+        "physical_lower": physical_lower, "physical_upper": physical_upper,
+        "uncertain_physical": {k: physical_upper[k] - physical_lower[k] for k in remaining},
+        "remaining_after_reservations": remaining,
+        "updates_started_upper": sum(
+            row.get("updates_upper", row.get("updates_started", 0)) for row in settled.values()
+        ) + sum(grant["train_probe"] for grant in unknown.values()),
+        "updates_completed_lower": sum(
+            row.get("updates_completed_lower", row.get("updates_completed", 0)) for row in settled.values()
+        ),
+        "settled_wall_seconds": snapshot["wall_seconds"],
+        "measured_cpu_seconds": sum(row["cpu_seconds"] for row in settled.values() if row.get("cpu_seconds") is not None),
+        "elapsed_since_grant_issue_seconds": (
+            max(0.0, time() - auth["issued_epoch_seconds"]) if "issued_epoch_seconds" in auth else None
+        ),
+        "cpu_unmeasured_attempts": sum(row.get("cpu_seconds") is None for row in settled.values()) + len(unknown),
+        "failed_attempts": {key: row["status"] for key, row in settled.items() if row["status"] != "complete"},
+        "unresolved_dispatch": [key for key in order if key not in settled],
+        "settled_dispatch_order": [key for key in order if key in settled],
+    }
