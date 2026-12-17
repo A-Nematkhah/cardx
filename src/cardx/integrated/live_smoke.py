@@ -218,7 +218,7 @@ class SubprocessLiveBackend:
 
     def __init__(self, *, authorization_path: Path, run_root: Path, search_id: str):
         self.authorization_path = Path(authorization_path)
-        self.run_root = Path(run_root)
+        self.run_root = Path(run_root).resolve()
         self.search_id = search_id
         self.worker = ROOT / "scripts" / "_integrated_live_segment_worker.py"
         self.eval_worker = ROOT / "scripts" / "_integrated_live_eval_worker.py"

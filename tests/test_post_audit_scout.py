@@ -253,7 +253,10 @@ def test_recovery_evaluation_fault_windows_and_retention(tmp_path, monkeypatch):
         scout.index_checkpoint(tmp_path, IDENTITY)
     linked = _link(tmp_path, 50_000)
     assert not scout._entry(tmp_path, 50_000).exists()
-    scout.index_checkpoint(tmp_path, IDENTITY)
+    with monkeypatch.context() as invocation:
+        invocation.chdir(tmp_path.parent)
+        assert scout.index_checkpoint(Path(tmp_path.name), IDENTITY) == 50_000
+    assert read_json(scout._entry(tmp_path, 50_000))["directory"] == "checkpoints/step-50000"
     with pytest.raises(ValueError, match="pending evaluation"):
         # Older full 50k must not be pruned until its receipt is published.
         original_latest = recording.checkpoint_link(tmp_path)

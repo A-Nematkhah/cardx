@@ -21,6 +21,12 @@
     "scope": "One full suite on the exact final source commit, including the existing physical Shared-SAC hard kill and exact continuation tests."
   },
   "unused_scope_buffer": {"training": 200, "evaluation": 0, "reconstruction": 100},
+  "separate_smoke_retry": {
+    "authority": "User separately approved exactly one fresh smoke after the original attempt failed on a relative-path checkpoint indexing defect.",
+    "training": 3500, "evaluation": 24000, "reconstruction": 800,
+    "previous_actual": {"training": 500, "evaluation": 0, "reconstruction": 0},
+    "constraints": "Same one-generation policy, fixed panel sizes and verification exclusion. Preserve and charge the first attempt separately."
+  },
   "provider_requests": 0,
   "policy_release": false,
   "historical_retraining": false,

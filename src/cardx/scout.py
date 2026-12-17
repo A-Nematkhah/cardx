@@ -517,6 +517,7 @@ def save_scene_receipt(root, role, scene):
 
 def index_checkpoint(root, identity):
     """Publish a verified ledger entry even if a process died just after linking."""
+    root = Path(root).resolve()
     directory, cursor = checkpoint_link(root)
     step = cursor["step"]
     manifest = verified_checkpoint(directory, identity)
