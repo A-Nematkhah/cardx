@@ -1,5 +1,5 @@
-# WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW
+# WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION
 
-Review the [final engineering qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md) for verified source `d8681790188d60787b6f97a4b66194886c5c17cf`. The isolated Windows suite passed 540 tests and the detached fixture completed. Gen1 remains closed with the original independent PASS and historical protocol FAIL.
+Review the [three-blocker qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md) at tested source `adfb88d86f830b68bdaa9506edfdf10160c71eeb`. The actual one-generation H10 smoke abstained at the unchanged eligibility gate. The full suite passed 547 tests.
 
-Overall engineering pilot readiness remains NO_GO. Budgeted physical integrated recovery, authorization and authenticated provider transport require separate qualification before a new live campaign.
+The [one-call proposal](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/PROPOSED_CONNECTIVITY_AUTHORIZATION.json) is ready for separate researcher approval. It specifies zero training, zero simulator steps, one provider request, zero retries and USD 0.32 maximum reserved at approved standard rates. Provider execution awaits that approval. The full real-LLM training campaign remains NO_GO.

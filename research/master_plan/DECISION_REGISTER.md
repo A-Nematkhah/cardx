@@ -166,3 +166,10 @@ LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
 - Historical native binary, interpreter and source identity found and verified by digest. No Gen1 policy restored.
 - Real-LLM engineering pilot readiness NO_GO pending a qualified physical integrated campaign, authenticated provider and resolution of interrupted physical work.
 - Boundary `WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW`. [Qualification evidence](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md).
+
+
+## 2026-12-18 — CARD-X three-blocker closure
+
+- Source `adfb88d86f830b68bdaa9506edfdf10160c71eeb` passed 547 tests. Actual H10 interruption recovery preserved its settled frontier. The live one-generation smoke abstained after five development looks at the frozen eligibility gate.
+- A single zero-simulator provider connectivity call is ready for separate authorization. Provenance remains NOT_VERIFIED. Full real-LLM training remains NO_GO.
+- Boundary `WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION`. [Qualification evidence](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md).

@@ -1,0 +1,7 @@
+{
+  "updated_at": "2026-12-18T00:13:35+03:30",
+  "phase": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION",
+  "status": "AWAITING_RESEARCHER_AUTHORIZATION",
+  "process_active": false,
+  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb"
+}

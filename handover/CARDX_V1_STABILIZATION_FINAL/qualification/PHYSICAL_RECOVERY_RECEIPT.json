@@ -1,0 +1,122 @@
+{
+  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+  "fixture": "test_independent_shared_workers",
+  "run_root": ".t/bf18/test_independent_shared_worker0",
+  "committed_resume_frontier": 12,
+  "final_frontier": 20,
+  "exact_resumed_trace_match": true,
+  "fault_modes": {
+    "cut": {
+      "observed_physical_steps": {
+        "train_probe": 14,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "charged_upper": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 32
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 12
+      },
+      "physically_started_updates_upper": 32,
+      "status": "interrupted_upper_bound",
+      "worker_pid": 14668
+    },
+    "bundle": {
+      "observed_physical_steps": {
+        "train_probe": 3,
+        "development": 0,
+        "reconstruction": 3
+      },
+      "charged_upper": {
+        "development": 0,
+        "reconstruction": 12,
+        "train_probe": 32
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "physically_started_updates_upper": 32,
+      "status": "interrupted_upper_bound",
+      "worker_pid": 4240
+    },
+    "side": {
+      "observed_physical_steps": {
+        "train_probe": 3,
+        "development": 0,
+        "reconstruction": 3
+      },
+      "charged_upper": {
+        "development": 0,
+        "reconstruction": 12,
+        "train_probe": 32
+      },
+      "committed": {
+        "development": 0,
+        "reconstruction": 0,
+        "train_probe": 0
+      },
+      "physically_started_updates_upper": 32,
+      "status": "interrupted_upper_bound",
+      "worker_pid": 13160
+    }
+  },
+  "restart_attempt": {
+    "attempt_id": "restart",
+    "checkpoint_seconds": 0.0,
+    "committed": {
+      "development": 0,
+      "reconstruction": 3,
+      "train_probe": 8
+    },
+    "cpu_seconds": 0.3125,
+    "kind": "settle",
+    "peak_working_set_bytes": 590442496,
+    "publication_retries": 0,
+    "publication_retry_seconds_subset_of_wall": 0.0,
+    "reset_calls": 2,
+    "scratch_bytes_at_end": null,
+    "status": "complete",
+    "updates_completed": 8,
+    "updates_started": 8,
+    "used": {
+      "development": 0,
+      "reconstruction": 3,
+      "train_probe": 8
+    },
+    "wall_seconds": 1.0221739999833517
+  },
+  "journal_sha256": "91e017156daff1da606c45e2172f0a91a020f08dc021df3494bf3a802ee919c2",
+  "control_result_sha256": "6e5eb13bc212d5e9f9ece6475bd3e1088f59362efbc6d8e351fd7b98a9eee631",
+  "resumed_result_sha256": "5b1f0309228e253e91e5d40dcfb2187e7d574b3d324f5db9b178fe0c0846cb7f",
+  "exact_trace_fields": [
+    "adapter_digest",
+    "clean",
+    "ent_optimizer",
+    "entropy",
+    "gradient_batches_with_shared",
+    "last_own_indices",
+    "last_shared_indices",
+    "last_shared_transition_ids",
+    "model",
+    "observation",
+    "optimizers",
+    "replay",
+    "reward_sha",
+    "rng",
+    "sampler_rng",
+    "sampler_stats",
+    "scenario_rng",
+    "simulator",
+    "space_rng",
+    "timesteps",
+    "updates"
+  ],
+  "scope": "Actual CPU H10 Shared-SAC subprocesses with a fixture donor. Learner-level parity. Final test deliberately corrupts a sidecar to assert detection."
+}

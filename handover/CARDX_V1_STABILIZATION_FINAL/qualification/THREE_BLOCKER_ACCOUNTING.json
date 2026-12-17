@@ -1,0 +1,124 @@
+{
+  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+  "prior_batches": [
+    {
+      "scratch": ".t/live18",
+      "physical": {
+        "train_probe": 164,
+        "development": 197,
+        "reconstruction": 84
+      },
+      "charged": {
+        "train_probe": 240,
+        "development": 197,
+        "reconstruction": 102
+      }
+    },
+    {
+      "scratch": ".t/f20",
+      "physical": {
+        "train_probe": 759,
+        "development": 336,
+        "reconstruction": 399
+      },
+      "charged": {
+        "train_probe": 835,
+        "development": 336,
+        "reconstruction": 417
+      }
+    },
+    {
+      "scratch": ".t/fq1",
+      "physical": {
+        "train_probe": 759,
+        "development": 336,
+        "reconstruction": 399
+      },
+      "charged": {
+        "train_probe": 835,
+        "development": 336,
+        "reconstruction": 417
+      }
+    }
+  ],
+  "current_batches": [
+    {
+      "scratch": ".t/b218",
+      "physical": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "charged": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      }
+    },
+    {
+      "scratch": ".t/b219",
+      "physical": {
+        "train_probe": 2500,
+        "development": 7725,
+        "reconstruction": 174
+      },
+      "charged": {
+        "train_probe": 2500,
+        "development": 20000,
+        "reconstruction": 174
+      }
+    },
+    {
+      "scratch": ".t/bf18",
+      "physical": {
+        "train_probe": 759,
+        "development": 336,
+        "reconstruction": 399
+      },
+      "charged": {
+        "train_probe": 835,
+        "development": 336,
+        "reconstruction": 417
+      }
+    }
+  ],
+  "prior_physical": {
+    "train_probe": 1682,
+    "development": 869,
+    "reconstruction": 882
+  },
+  "prior_charged_from_receipts": {
+    "train_probe": 1910,
+    "development": 869,
+    "reconstruction": 936
+  },
+  "prior_carried_conservative_charge": {
+    "training": 3735,
+    "evaluation": 1336,
+    "reconstruction": 936
+  },
+  "current_physical": {
+    "train_probe": 3759,
+    "development": 8061,
+    "reconstruction": 573
+  },
+  "current_charged": {
+    "train_probe": 3835,
+    "development": 20336,
+    "reconstruction": 591
+  },
+  "cumulative_physical": {
+    "train_probe": 5441,
+    "development": 8930,
+    "reconstruction": 1455
+  },
+  "cumulative_charged_from_receipts": {
+    "train_probe": 5745,
+    "development": 21205,
+    "reconstruction": 1527
+  },
+  "authorization_source": "THREE_BLOCKER_SCOPE.json",
+  "current_provider_requests": 0,
+  "current_api_cost_usd": 0,
+  "measurement_basis": "Native/discovery receipts, actual hard-kill pause reports, durable worker journal charges and verified action-prefix lengths. Pure mock simulator accounting is excluded."
+}

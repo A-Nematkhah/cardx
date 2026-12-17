@@ -1,0 +1,339 @@
+{
+  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+  "run_root": ".t/b219/r",
+  "authorization_sha256": "982e599144b5c215f55963e3d22018bfbb7751fc897fee93e037e8cd9a91b2f8",
+  "launch_seal_count": 1,
+  "admitted_candidate_details": {
+    "gen1_slot_0": {
+      "training_age": 1000,
+      "checkpoint_sha256": "2e92db4504ae19d5035aa73c291a43a224e8f470035a124ca253e2d27183ebe0",
+      "shared_manifest_sha256": "965153b73c63045ba2fb6e83d6271ea58ab20ef7396869ef1dccdb619562a036",
+      "bank_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+      "shared_final_batch": {
+        "n_own": 128,
+        "n_shared": 128,
+        "gradient_batches_with_shared": 900,
+        "actual_shared_ratio": 0.5
+      }
+    },
+    "gen1_slot_1": {
+      "training_age": 500,
+      "checkpoint_sha256": "597aa59bc825bad9034bdf5bd8cba89c59bf65d3e3b9c2f05a4dd2665dd7b401",
+      "shared_manifest_sha256": "e33bfdf820858640cf9bd23caa1f5cfb669ccb9d5002596bc3f156ccf2195d8b",
+      "bank_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_executable_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5",
+      "shared_final_batch": {
+        "n_own": 128,
+        "n_shared": 128,
+        "gradient_batches_with_shared": 400,
+        "actual_shared_ratio": 0.5
+      }
+    },
+    "gen1_slot_2": {
+      "training_age": 1000,
+      "checkpoint_sha256": "ab59333de97d60d0228bf08a503fbb9aa98964989c52e912853a89cc447f37e2",
+      "shared_manifest_sha256": "27d582b8fe5504acf68903cef5f008e970ea1a7f9a47ca867460335ce3d862e2",
+      "bank_content_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "reward_executable_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a",
+      "shared_final_batch": {
+        "n_own": 128,
+        "n_shared": 128,
+        "gradient_batches_with_shared": 900,
+        "actual_shared_ratio": 0.5
+      }
+    }
+  },
+  "outcome": {
+    "status": "ABSTAINED",
+    "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+    "selected_policy": false,
+    "authorizes_release": false,
+    "runner_up_release": false,
+    "publish_policy": false,
+    "candidate_id": null,
+    "committed_train": 2500,
+    "decisions": [
+      {
+        "action": "TRAIN",
+        "candidate_id": "gen1_slot_0",
+        "target": 500,
+        "reason": "thin3-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "gen1_slot_1",
+        "target": 500,
+        "reason": "thin3-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "gen1_slot_2",
+        "target": 500,
+        "reason": "thin3-screen"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "gen1_slot_0",
+        "target": 1000,
+        "reason": "thin3-promote"
+      },
+      {
+        "action": "TRAIN",
+        "candidate_id": "gen1_slot_2",
+        "target": 1000,
+        "reason": "thin3-promote"
+      },
+      {
+        "action": "ABSTAIN",
+        "candidate_id": null,
+        "target": null,
+        "reason": "THIN3_NO_ELIGIBLE_FINALIST"
+      }
+    ],
+    "ages": {
+      "gen1_slot_0": 1000,
+      "gen1_slot_1": 500,
+      "gen1_slot_2": 1000
+    },
+    "restore_exercised": true
+  },
+  "feedback": {
+    "generation": 1,
+    "status": "ABSTAINED",
+    "candidate_id": null,
+    "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+    "development_looks": [
+      {
+        "event": "train_eval",
+        "candidate_id": "gen1_slot_0",
+        "target": 500,
+        "clean": 0,
+        "unsafe": 17,
+        "resume": false,
+        "physical_evaluation_steps": 1504,
+        "charged_evaluation_interactions": 4000
+      },
+      {
+        "event": "train_eval",
+        "candidate_id": "gen1_slot_1",
+        "target": 500,
+        "clean": 0,
+        "unsafe": 18,
+        "resume": false,
+        "physical_evaluation_steps": 1490,
+        "charged_evaluation_interactions": 4000
+      },
+      {
+        "event": "train_eval",
+        "candidate_id": "gen1_slot_2",
+        "target": 500,
+        "clean": 0,
+        "unsafe": 17,
+        "resume": false,
+        "physical_evaluation_steps": 1427,
+        "charged_evaluation_interactions": 4000
+      },
+      {
+        "event": "train_eval",
+        "candidate_id": "gen1_slot_0",
+        "target": 1000,
+        "clean": 0,
+        "unsafe": 18,
+        "resume": true,
+        "physical_evaluation_steps": 1663,
+        "charged_evaluation_interactions": 4000
+      },
+      {
+        "event": "train_eval",
+        "candidate_id": "gen1_slot_2",
+        "target": 1000,
+        "clean": 0,
+        "unsafe": 17,
+        "resume": true,
+        "physical_evaluation_steps": 1641,
+        "charged_evaluation_interactions": 4000
+      }
+    ],
+    "execution_authorization_sha256": "982e599144b5c215f55963e3d22018bfbb7751fc897fee93e037e8cd9a91b2f8"
+  },
+  "development": [
+    {
+      "candidate_id": "gen1_slot_0",
+      "train_age": 500,
+      "clean": 0,
+      "unsafe": 17,
+      "episodes": 20,
+      "physical_steps": 1504,
+      "charged_steps": 4000
+    },
+    {
+      "candidate_id": "gen1_slot_1",
+      "train_age": 500,
+      "clean": 0,
+      "unsafe": 18,
+      "episodes": 20,
+      "physical_steps": 1490,
+      "charged_steps": 4000
+    },
+    {
+      "candidate_id": "gen1_slot_2",
+      "train_age": 500,
+      "clean": 0,
+      "unsafe": 17,
+      "episodes": 20,
+      "physical_steps": 1427,
+      "charged_steps": 4000
+    },
+    {
+      "candidate_id": "gen1_slot_0",
+      "train_age": 1000,
+      "clean": 0,
+      "unsafe": 18,
+      "episodes": 20,
+      "physical_steps": 1663,
+      "charged_steps": 4000
+    },
+    {
+      "candidate_id": "gen1_slot_2",
+      "train_age": 1000,
+      "clean": 0,
+      "unsafe": 17,
+      "episodes": 20,
+      "physical_steps": 1641,
+      "charged_steps": 4000
+    }
+  ],
+  "controller_interruption": {
+    "receipt": "g1-train-1-gen1_slot_0-500.json",
+    "receipt_sha256": "1460d221df4902be28ce3b30caa89f432c39dc82990951a878e3807176e1e74b",
+    "journal_sha256": "362b864ecfa55a43711a764cee22f804e70927aedb7e7dbd06bf1d88cad02081",
+    "controller_exit_code": 79,
+    "candidate": "gen1_slot_0",
+    "step": 500,
+    "checkpoint_digest": "4f5e9ac873f47d4937302322bcd67f729ad82bd3cce5b6124e8e8626da803825"
+  },
+  "unchanged_first_journal_prefix": true,
+  "unchanged_first_receipt": true,
+  "unique_dispatches": [
+    "g1-train-1-gen1_slot_0-500",
+    "g1-eval-1-gen1_slot_0-500",
+    "g1-train-2-gen1_slot_1-500",
+    "g1-eval-2-gen1_slot_1-500",
+    "g1-train-3-gen1_slot_2-500",
+    "g1-eval-3-gen1_slot_2-500",
+    "g1-train-4-gen1_slot_0-1000",
+    "g1-eval-4-gen1_slot_0-1000",
+    "g1-train-5-gen1_slot_2-1000",
+    "g1-eval-5-gen1_slot_2-1000"
+  ],
+  "accounting": {
+    "reserved": {
+      "g1-train-1-gen1_slot_0-500": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "g1-eval-1-gen1_slot_0-500": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      },
+      "g1-train-2-gen1_slot_1-500": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "g1-eval-2-gen1_slot_1-500": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      },
+      "g1-train-3-gen1_slot_2-500": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "g1-eval-3-gen1_slot_2-500": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      },
+      "g1-train-4-gen1_slot_0-1000": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 264
+      },
+      "g1-eval-4-gen1_slot_0-1000": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      },
+      "g1-train-5-gen1_slot_2-1000": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 264
+      },
+      "g1-eval-5-gen1_slot_2-1000": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      }
+    },
+    "unknown_reserved": {},
+    "charged": {
+      "train_probe": 2500,
+      "development": 20000,
+      "reconstruction": 174
+    },
+    "committed": {
+      "train_probe": 2500,
+      "development": 7725,
+      "reconstruction": 174
+    },
+    "physical_lower": {
+      "train_probe": 2500,
+      "development": 7725,
+      "reconstruction": 174
+    },
+    "physical_upper": {
+      "train_probe": 2500,
+      "development": 7725,
+      "reconstruction": 174
+    },
+    "uncertain_physical": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "remaining_after_reservations": {
+      "train_probe": 1000,
+      "development": 4000,
+      "reconstruction": 626
+    },
+    "updates_started_upper": 2200,
+    "updates_completed_lower": 2200,
+    "settled_wall_seconds": 131.19460090002394,
+    "measured_cpu_seconds": 125.375,
+    "elapsed_since_grant_issue_seconds": 222.32346653938293,
+    "cpu_unmeasured_attempts": 0,
+    "failed_attempts": {},
+    "unresolved_dispatch": [],
+    "settled_dispatch_order": [
+      "g1-train-1-gen1_slot_0-500",
+      "g1-eval-1-gen1_slot_0-500",
+      "g1-train-2-gen1_slot_1-500",
+      "g1-eval-2-gen1_slot_1-500",
+      "g1-train-3-gen1_slot_2-500",
+      "g1-eval-3-gen1_slot_2-500",
+      "g1-train-4-gen1_slot_0-1000",
+      "g1-eval-4-gen1_slot_0-1000",
+      "g1-train-5-gen1_slot_2-1000",
+      "g1-eval-5-gen1_slot_2-1000"
+    ]
+  },
+  "worker_log_sha256": "e58591f87c0a694ced383944467d0a21d61d71eea9fb0bce5ac1b0cebaccae42",
+  "journal_sha256": "f82895e6887859059c38935e5a9c54fcc5f0544440cf9f0f46d9bfeffb59e16b",
+  "provider_requests": 0,
+  "scientific_qualification": false
+}

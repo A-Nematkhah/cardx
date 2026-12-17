@@ -1,6 +1,6 @@
 # CARD-X v1 stabilization handover
 
-**Current review** · [Final engineering qualification](qualification/README.md) records the disposition at `WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW`. The real LLM engineering pilot remains `NO_GO`. The tables below preserve the earlier stabilization review at `46897cc`.
+**Current review** · [Three-blocker qualification](qualification/README.md#three-blocker-review--18-december-2026) records the disposition at `WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION`. The one-call connectivity pilot is ready for separate approval. Full real-LLM training remains `NO_GO`. The tables below preserve the earlier stabilization review at `46897cc`.
 
 Gen1 is closed. `gen1_slot_1` reached 300,000 cumulative steps and passed independent verification with **95 clean successes, 2 unsafe episodes and 3 timeouts in 100 episodes**. Historical protocol compliance remains **FAIL**. The scientific result remains **PASS_WITH_LIMITATIONS**. This candidate result leaves H1 through H5 scientific claims unverified. [Closure](../CARDX_GEN1_FINAL_CLOSURE/) · [Verification addendum](../CARDX_GEN1_VERIFICATION_ADDENDUM/) · [Evidence recheck](EVIDENCE_INTEGRITY.json)
 

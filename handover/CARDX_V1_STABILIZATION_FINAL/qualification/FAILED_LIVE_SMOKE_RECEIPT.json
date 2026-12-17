@@ -1,0 +1,67 @@
+{
+  "source_commit": "9c8784288ed74d455977c6466035ae8de85ffa30",
+  "run_root": ".t\\b218\\r",
+  "result": "FAILED_AFTER_CHECKPOINT_PUBLICATION",
+  "cause": "Resolved checkpoint directory relative to an unresolved run root",
+  "checkpoint_verified": true,
+  "checkpoint_step": 500,
+  "checkpoint_sha256": "4c2b2a18457689385df135ecb3ed1e86a89e70013996f8d756e58e4b8d52c640",
+  "worker_receipt_exists": false,
+  "recovery_refusal": "ambiguous or failed worker operation requires researcher reconciliation",
+  "journal_unchanged": true,
+  "worker_log_sha256": "6f071adcd718919993c8d4d0a1421327a0f1bc8c905a2fe0d3b72386d9ffba9f",
+  "journal_sha256": "a198b56df630693f1a779a6d2c895ad1b3bec808982e2678e8f3d08897120d71",
+  "accounting": {
+    "reserved": {
+      "g1-train-1-gen1_slot_0-500": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      }
+    },
+    "unknown_reserved": {},
+    "charged": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "physical_lower": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "physical_upper": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "uncertain_physical": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "remaining_after_reservations": {
+      "train_probe": 3000,
+      "development": 24000,
+      "reconstruction": 800
+    },
+    "updates_started_upper": 400,
+    "updates_completed_lower": 400,
+    "settled_wall_seconds": 17.783260500000324,
+    "measured_cpu_seconds": 15.921875,
+    "elapsed_since_grant_issue_seconds": 122.87636852264404,
+    "cpu_unmeasured_attempts": 0,
+    "failed_attempts": {
+      "g1-train-1-gen1_slot_0-500": "ValueError"
+    },
+    "unresolved_dispatch": [],
+    "settled_dispatch_order": [
+      "g1-train-1-gen1_slot_0-500"
+    ]
+  }
+}

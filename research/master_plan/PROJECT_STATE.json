@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-17T23:07:16+03:30",
+  "updated_at": "2026-12-18T00:13:35+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+  "phase_status": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION",
   "branch": "refactor/cardx-v1-stabilization",
-  "source_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
+  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+  "next_action": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -1208,6 +1208,20 @@
       "resource_accounting": "handover/CARDX_V1_STABILIZATION_FINAL/qualification/ACTUAL_RESOURCE_ACCOUNTING.json",
       "independent_windows_fixture": "PASS",
       "real_provider_verified": false
+    },
+    "three_blocker_closure": {
+      "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+      "status": "REVIEW_REQUIRED",
+      "full_suite_passed": 547,
+      "full_suite_failed": 0,
+      "live_smoke": "ABSTAINED",
+      "live_smoke_receipt": "handover/CARDX_V1_STABILIZATION_FINAL/qualification/INTEGRATED_LIVE_SMOKE_RECEIPT.json",
+      "provider_connectivity_readiness": "GO_FOR_CONTROLLED_PROVIDER_CONNECTIVITY_PILOT",
+      "provider_connectivity_execution_authorized": false,
+      "provider_provenance": "NOT_VERIFIED",
+      "full_real_llm_campaign": "NO_GO",
+      "actual_provider_requests": 0,
+      "next_action": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION"
     }
   }
 }

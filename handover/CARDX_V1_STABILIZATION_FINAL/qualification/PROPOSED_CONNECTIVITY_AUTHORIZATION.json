@@ -1,0 +1,18 @@
+{
+  "pilot_id": "cardx-h4-openai-connectivity-v1",
+  "purpose": "PROVIDER_CONNECTIVITY_AND_H4_ADMISSION_ONLY",
+  "provider": "openai",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "run_root": "D:\\Thesis\\Implementation\\cardx\\.t\\h4connect",
+  "request_sha256": "9c618778d576db88f0c7fe56ec409d14953781d0d56e00ea4573e0da7894ab20",
+  "max_requests": 1,
+  "max_retries": 0,
+  "max_cost_usd_cents": 32,
+  "timeout_seconds": 45,
+  "simulator_steps": 0,
+  "training_steps": 0,
+  "approved": false,
+  "issued_epoch_seconds": null,
+  "expires_epoch_seconds": null
+}
