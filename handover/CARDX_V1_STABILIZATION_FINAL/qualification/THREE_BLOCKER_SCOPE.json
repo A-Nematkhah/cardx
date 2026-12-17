@@ -1,0 +1,30 @@
+{
+  "baseline_head": "5e781ea76b05cd24348735627acde93c97c8cd8b",
+  "previous_qualified_source": "d8681790188d60787b6f97a4b66194886c5c17cf",
+  "prior_resource_reconciliation": {
+    "original_caps": {"training": 12000, "evaluation": 4000, "reconstruction": 1000},
+    "prior_charged_upper": {"training": 3735, "evaluation": 1336, "reconstruction": 936},
+    "basis": ["../RESOURCE_ACCOUNTING.json", "TEST_SCOPE.json", "ACTUAL_RESOURCE_ACCOUNTING.json"],
+    "old_grants_reused": false
+  },
+  "authorization": "User approved one engineering execution with the displayed limits on 2026-12-18.",
+  "caps": {"training": 6200, "evaluation": 24800, "reconstruction": 1900},
+  "integrated_smoke": {
+    "scope": "One generation with the installed Thin-3 smoke profile and three typed mock slots.",
+    "training": 3500, "evaluation": 24000, "reconstruction": 800,
+    "development": "Up to six unmodified 20-episode panels at 200 steps per episode.",
+    "failure_injection": "Terminate the controller once, after the first actual successful worker and durable settlement. Resume with that same launch seal.",
+    "verification": "Independent verification excluded. An eligible finalist exits as verification pending."
+  },
+  "full_suite_includes_physical_fault_tests": {
+    "training": 2500, "evaluation": 800, "reconstruction": 1000,
+    "scope": "One full suite on the exact final source commit, including the existing physical Shared-SAC hard kill and exact continuation tests."
+  },
+  "unused_scope_buffer": {"training": 200, "evaluation": 0, "reconstruction": 100},
+  "provider_requests": 0,
+  "policy_release": false,
+  "historical_retraining": false,
+  "real_generation_2": false,
+  "final_panel": false,
+  "failure_rule": "Preserve failed and ambiguous attempts. No automatic retry, grant renewal, or extra simulator use."
+}

@@ -146,6 +146,8 @@ def main(argv=None):
     from cardx.integrated.live_driver import claim_worker_dispatch, require_gen1_worker_launch
 
     require_gen1_worker_launch(auth, args.run_root)
+    if args.kind == "verification" and auth.get("independent_verification_authorized") is False:
+        raise SystemExit("Independent verification is outside the authorized scope")
     expected_dispatch = {
         "candidate_id": args.candidate_id, "train_age": args.train_age,
         "episodes": args.episodes, "kind": args.kind,

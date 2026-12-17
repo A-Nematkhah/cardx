@@ -601,6 +601,15 @@ class LiveThinDriver:
             train_age=int(arm.age),
         )
         pending = begin_verification(provisional)
+        if self.authorization.get("independent_verification_authorized") is False:
+            return {
+                **pending, "reason": "INDEPENDENT_VERIFICATION_REQUIRES_AUTHORIZATION",
+                "checkpoint_identity": resolved,
+                "committed_train": sum(int(a.age) for a in state.arms.values() if not a.spec.is_donor),
+                "decisions": list(state.decisions),
+                "ages": {c: int(a.age) for c, a in state.arms.items()},
+                "restore_exercised": restore_done, "publish_policy": False,
+            }
         verify_attempt = f"g{generation_index}-verify-{cid}"
         v_receipt = self._recover(verify_attempt, {
             "candidate_id": cid, "train_age": int(arm.age), "episodes": VERIFY_EPISODES,

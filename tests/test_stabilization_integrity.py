@@ -119,7 +119,8 @@ def test_recorded_completion_binds_prompt_and_admitted_reward_identities(tmp_pat
         admit_recorded_completion(response, **dict(fields, prompt_sha256="0" * 64))
 
 
-def test_settled_checkpoint_replays_across_new_controllers_and_generations(tmp_path):
+@pytest.mark.parametrize("verification_authorized", [True, False])
+def test_settled_checkpoint_replays_across_new_controllers_and_generations(tmp_path, verification_authorized):
     from cardx.checkpoint import SCHEMA_VERSION
     from cardx.files import file_sha256
     from cardx.integrated.live_driver import LiveThinDriver
@@ -133,6 +134,7 @@ def test_settled_checkpoint_replays_across_new_controllers_and_generations(tmp_p
         interaction_limits={"train_probe": 9000, "development": 88000, "reconstruction": 2000},
         attempted_gradient_update_ceiling=9000, committed_training_ceiling=9000,
         development_episode_ceiling=240, verification_episode_ceiling=200, generations_authorized=2,
+        independent_verification_authorized=verification_authorized,
     )
     write_json(auth_file, auth)
     arms = {
@@ -228,7 +230,11 @@ def test_settled_checkpoint_replays_across_new_controllers_and_generations(tmp_p
     second.prepare_recovery()
     result = second.run_generation(search_id="g1", arms=arms[1], generation_index=1)
     first_generation_dispatches = len(sent)
-    assert result["status"] == "VERIFIED"
+    if verification_authorized:
+        assert result["status"] == "VERIFIED"
+    else:
+        assert result["status"] == "VERIFICATION_PENDING" and not result["publish_policy"]
+        assert not any("-verify-" in key for key in sent)
     link = root / "candidates" / result["candidate_id"] / "h2_binding.json"
     original = link.read_bytes()
     write_json(link, {"absolute_committed_fidelity": 1})

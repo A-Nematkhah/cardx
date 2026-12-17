@@ -899,9 +899,15 @@ def _execute_smoke(args, auth_path, auth, g1, g2, started):
         force_restore_candidate=arms1[0].candidate_id,
     )
     write_json(args.evidence / "GENERATION_1_RESULT.json", gen1_result)
+    write_json(args.evidence / "GENERATION_1_FEEDBACK.json", {
+        "generation": 1, "status": gen1_result["status"],
+        "candidate_id": gen1_result.get("candidate_id"), "reason": gen1_result.get("reason"),
+        "development_looks": [row for row in driver.traces if row["event"] == "train_eval"],
+        "execution_authorization_sha256": auth["authorization_sha256"],
+    })
 
     gen2_result = None
-    if g2 is not None:
+    if g2 is not None and gen1_result["status"] != "VERIFICATION_PENDING":
         gen2_result = driver.run_generation(
             search_id="integrated-live-smoke-g2",
             arms=arms_from_sealed("gen2", g2["sealed"]),
