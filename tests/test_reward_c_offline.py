@@ -273,8 +273,8 @@ def test_donor_schema_relabel_sample():
     assert len(bank) == 512
 
 
-def test_write_qualification_sidecar(tmp_path=None):
-    """Emit machine-readable offline qualification summary for the handover package."""
+def test_write_qualification_sidecar(tmp_path):
+    """Verify the qualification summary in isolated scratch storage."""
     identity = candidate_c_reward_identity()
     payload = {
         "reward_id": CANDIDATE_C_REWARD_ID,
@@ -291,8 +291,7 @@ def test_write_qualification_sidecar(tmp_path=None):
         },
         "status": "OFFLINE_IMPLEMENTED",
     }
-    out = Path("handover/CARDX_Reward_C_Offline_Qualification")
-    out.mkdir(parents=True, exist_ok=True)
-    # Keep a live identity hint for packaging scripts; formal JSON written later.
-    (out / "_identity_probe.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    probe = tmp_path / "_identity_probe.json"
+    probe.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    assert json.loads(probe.read_text(encoding="utf-8")) == payload
     assert payload["reward_a_sha256_unchanged"] and payload["reward_b_sha256_unchanged"]

@@ -8,9 +8,12 @@ from typing import Any, Mapping
 
 from cardx.h5.contracts import H5Error
 from cardx.resources import BudgetExceeded
-from cardx.transitions import write_json
+from cardx.transitions import write_json, writer_lock
 
 LEDGER_NAME = "campaign_resource_ledger.json"
+PEAK_KEYS = frozenset({"peak_process_tree_rss_bytes", "additional_disk_bytes"})
+DURATION_KEYS = frozenset({"wall_seconds", "cpu_seconds", "elapsed_seconds"})
+PHYSICAL_KEYS = ("physical_training_interactions", "physical_evaluation_steps", "reconstruction_interactions")
 
 CAMPAIGN_KEYS = (
     "committed_training",
@@ -110,7 +113,7 @@ def ceilings_from_authorization(auth: Mapping[str, Any]) -> dict[str, float]:
     if auth.get("charged_evaluation_interaction_ceiling") is not None:
         charged = auth.get("charged_evaluation_interaction_ceiling")
     elif nested_dev is not None and nested_ver is not None:
-        charged = float(nested_dev) + float(nested_ver)
+        charged = _require_number(nested_dev, key="development") + _require_number(nested_ver, key="verification")
     elif limits.get("development") is not None:
         charged = limits.get("development")
     else:
@@ -149,7 +152,9 @@ def ceilings_from_authorization(auth: Mapping[str, Any]) -> dict[str, float]:
             raw.get("reconstruction_interactions"),
         ]
         if all(p is not None for p in parts):
-            raw["total_physical_interactions"] = float(parts[0]) + float(parts[1]) + float(parts[2])
+            raw["total_physical_interactions"] = sum(
+                _require_number(part, key="total_physical_interactions") for part in parts
+            )
     missing = [k for k in MANDATORY_CEILING_KEYS if raw.get(k) is None]
     if missing:
         raise H5Error(f"authorization missing mandatory campaign ceilings: {missing}")
@@ -157,6 +162,8 @@ def ceilings_from_authorization(auth: Mapping[str, Any]) -> dict[str, float]:
     for k, v in out.items():
         if v < 0:
             raise H5Error(f"campaign ceiling {k} cannot be negative")
+        if k not in DURATION_KEYS and not v.is_integer():
+            raise H5Error(f"campaign ceiling {k} must be integral")
         if k in ZERO_MEANS_FORBIDDEN:
             continue
         if k in (
@@ -178,6 +185,21 @@ def ceilings_from_authorization(auth: Mapping[str, Any]) -> dict[str, float]:
     return out
 
 
+def _project_totals(totals: Mapping[str, Any], delta: Mapping[str, Any]) -> dict[str, Any]:
+    projected = _empty()
+    for key in (*totals, *delta):
+        if key not in CAMPAIGN_KEYS or (key in delta and key == "total_physical_interactions"):
+            raise H5Error(f"invalid campaign delta key: {key}")
+        used, add = totals.get(key, 0), delta.get(key, 0)
+        for value in (used, add):
+            number = _require_number(value, key=key)
+            if number < 0 or (key not in DURATION_KEYS and not number.is_integer()):
+                raise H5Error(f"invalid campaign quantity for {key}: {value}")
+        projected[key] = max(used, add) if key in PEAK_KEYS else used + add
+    projected["total_physical_interactions"] = sum(projected[k] for k in PHYSICAL_KEYS)
+    return projected
+
+
 def check_campaign_headroom(
     ledger: Mapping[str, Any],
     auth: Mapping[str, Any],
@@ -185,20 +207,9 @@ def check_campaign_headroom(
     delta: Mapping[str, int | float] | None = None,
 ) -> None:
     ceilings = ceilings_from_authorization(auth)
-    totals = dict(ledger.get("totals") or _empty())
-    for key, add in (delta or {}).items():
-        if key in ("peak_process_tree_rss_bytes", "additional_disk_bytes"):
-            totals[key] = max(totals.get(key, 0), add)
-        else:
-            totals[key] = totals.get(key, 0) + add
+    totals = _project_totals(ledger.get("totals", {}), delta or {})
     for key, ceiling in ceilings.items():
         used = _require_number(totals.get(key, 0), key=key)
-        if used < 0:
-            raise H5Error(f"campaign usage {key} cannot be negative")
-        if key in ZERO_MEANS_FORBIDDEN:
-            if used > ceiling:
-                raise BudgetExceeded(f"campaign ceiling exhausted: {key}")
-            continue
         if used > ceiling:
             raise BudgetExceeded(f"campaign ceiling exhausted: {key}")
 
@@ -220,9 +231,23 @@ def record_campaign_event(
     - If recovered receipt has authoritative journal settlement not yet charged → charge once.
     - If recovered but settlement missing/inconsistent → fail closed.
     """
+    run_root.mkdir(parents=True, exist_ok=True)
+    with writer_lock(run_root):
+        return _record_campaign_event(
+            run_root, auth, event=event, delta=delta, attempt_id=attempt_id,
+            recovered=recovered, journal_settlement=journal_settlement,
+        )
+
+
+def _record_campaign_event(run_root, auth, *, event, delta, attempt_id, recovered, journal_settlement):
     ledger = load_campaign_ledger(run_root)
     settled = list(ledger.get("settled_attempt_ids") or [])
+    totals = _project_totals(ledger["totals"], delta)
     if attempt_id is not None and attempt_id in settled:
+        rows = [row for row in ledger["events"] if row.get("attempt_id") == attempt_id]
+        if len(rows) != 1 or rows[0]["event"] != event or rows[0]["delta"] != dict(delta):
+            raise H5Error(f"conflicting campaign settlement: {attempt_id}")
+        check_campaign_headroom(ledger, auth)
         return ledger
     if recovered:
         if journal_settlement is None:
@@ -232,24 +257,6 @@ def record_campaign_event(
         if journal_settlement.get("status") != "complete":
             raise H5Error(f"recovered attempt {attempt_id} settlement not complete")
         # Continue to charge exactly once below using provided delta.
-    for key, value in delta.items():
-        if key not in CAMPAIGN_KEYS or key == "total_physical_interactions":
-            raise H5Error(f"invalid campaign delta key: {key}")
-        if _require_number(value, key=key) < 0:
-            raise H5Error(f"campaign delta {key} cannot be negative")
-    check_campaign_headroom(ledger, auth, delta=delta)
-    totals = dict(ledger["totals"])
-    for key, value in delta.items():
-        if key in ("peak_process_tree_rss_bytes", "additional_disk_bytes"):
-            totals[key] = max(totals.get(key, 0), value)
-        else:
-            totals[key] = totals.get(key, 0) + value
-    totals["total_physical_interactions"] = (
-        int(totals.get("physical_training_interactions") or 0)
-        + int(totals.get("physical_evaluation_steps") or 0)
-        + int(totals.get("reconstruction_interactions") or 0)
-    )
-    check_campaign_headroom({"totals": totals}, auth)
     events = list(ledger.get("events") or [])
     row: dict[str, Any] = {"event": event, "delta": dict(delta), "recovered": bool(recovered)}
     if attempt_id is not None:
@@ -258,6 +265,8 @@ def record_campaign_event(
     events.append(row)
     out = {"version": 1, "totals": totals, "events": events, "settled_attempt_ids": settled}
     save_campaign_ledger(run_root, out)
+    # Work has already happened. Preserve its accounting even when it exposes an overrun.
+    check_campaign_headroom(out, auth)
     return out
 
 

@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Any, Optional
 
 from cardx.h2.contracts import (
-    EXPECTED_DONOR_DIGEST,
     H,
     Lifecycle,
     ReplayRegime,
@@ -19,6 +18,7 @@ from cardx.h2.contracts import (
 )
 from cardx.h2.engine import LiveExecutionDenied
 from cardx.h2.registry import pause_candidate, resume_candidate
+from cardx.transitions import write_json
 
 
 @dataclass(frozen=True)
@@ -199,7 +199,7 @@ class LiveExecutionAdapter:
         # Refresh absolute fidelity from runtime age.
         payload = bind.as_dict()
         payload["absolute_committed_fidelity"] = int(self.state.arms[candidate_id].age)
-        bind_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        write_json(bind_path, payload)
         return bind_path
 
     def train_until(self, candidate_id: str, target: int) -> dict[str, Any]:
@@ -397,9 +397,9 @@ class LiveExecutionAdapter:
         if expected.regime == ReplayRegime.FROZEN_SHARED_REPLAY.value:
             if expected.donor_digest != (self.state.donor.donor_digest if self.state.donor else None):
                 raise ValueError("restore rejected: search donor changed")
-            if expected.donor_digest != EXPECTED_DONOR_DIGEST and auth.get("allow_nondefault_donor") is not True:
-                if not str(expected.donor_digest or "").startswith(auth.get("donor_digest_prefix", "")):
-                    pass
+            sealed_donor = (auth.get("donor") or {}).get("expected_digest")
+            if sealed_donor and expected.donor_digest != sealed_donor:
+                raise ValueError("restore rejected: donor differs from authorization")
         resume_candidate(self.state, candidate_id, "restore_for_continuation")
         self.state.cost.restore_ops += 1
         self.active_candidate = candidate_id

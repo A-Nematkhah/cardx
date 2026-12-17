@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Optional, Sequence
 
+from cardx.files import file_sha256
 from cardx.h2.contracts import (
     EXPECTED_DONOR_DIGEST,
     EXPECTED_DONOR_PATH,
@@ -19,6 +20,7 @@ from cardx.h2.contracts import (
 
 
 ROOT = Path(__file__).resolve().parents[3]
+FROZEN_DONOR_MANIFEST_SHA256 = "9231f30033b4f2c47ca174ab807a66913367a7e729cafb1aed7efd43f2d1307a"
 
 
 def pool_digest(candidate_ids: Sequence[str]) -> str:
@@ -81,14 +83,21 @@ def bind_existing_frozen_donor(
         archive = ROOT / path
         if not archive.exists():
             raise FileNotFoundError(f"donor archive missing: {archive}")
-        # Prefer packaged digest verification over rehashing entire bank in offline tests.
-        # If a content digest file exists beside the archive, prefer it; else trust expected.
+        if expected_digest != EXPECTED_DONOR_DIGEST:
+            raise ValueError("no content manifest pin for the requested frozen donor")
+        manifest_path = archive / "manifest.json"
+        if file_sha256(manifest_path) != FROZEN_DONOR_MANIFEST_SHA256:
+            raise ValueError("frozen donor manifest digest mismatch")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for shard in manifest["shards"]:
+            if shard["active"] and file_sha256(archive / shard["file"]) != shard["sha256"]:
+                raise ValueError(f"frozen donor shard digest mismatch: {shard['file']}")
         sidecar = archive.parent / "DONOR_DIGEST.txt"
         if sidecar.is_file():
             digest = sidecar.read_text(encoding="utf-8").strip()
             if digest != expected_digest:
                 raise ValueError(f"donor digest mismatch: {digest} != {expected_digest}")
-        notes = "filesystem_path_verified; digest_checked_against_expected_or_sidecar"
+        notes = "frozen_manifest_and_active_shards_verified"
     return DonorProvenance(
         mode=DonorMode.EXISTING_FROZEN,
         selection_policy=DonorSelectionPolicy.EXPLICIT,

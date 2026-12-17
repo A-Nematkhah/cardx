@@ -4,7 +4,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Mapping, Optional
 
-from cardx.h2.contracts import VERIFY_MAX_UNSAFE, VERIFY_MIN_CLEAN
+from cardx.h2.contracts import VERIFY_EPISODES, VERIFY_MAX_UNSAFE, VERIFY_MIN_CLEAN
 from cardx.h5.contracts import H5Error
 
 
@@ -73,6 +73,8 @@ def apply_verification_evidence(
         raise H5Error("verification reward identity mismatch")
     if settlement_status != "complete":
         raise H5Error("verification settlement incomplete")
+    if type(episodes) is not int or episodes != VERIFY_EPISODES or type(scenario_count) is not int:
+        raise H5Error("verification requires the frozen independent panel size")
     if not isinstance(clean, int) or not isinstance(unsafe, int) or isinstance(clean, bool) or isinstance(unsafe, bool):
         raise H5Error("verification counts must be exact integers")
     if clean < 0 or unsafe < 0 or clean + unsafe > episodes:

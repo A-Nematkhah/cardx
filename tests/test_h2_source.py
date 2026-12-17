@@ -31,6 +31,12 @@ def test_existing_frozen_donor_digest():
     assert prov.donor_digest == EXPECTED_DONOR_DIGEST
 
 
+def test_frozen_donor_preflight_rejects_replaced_manifest(tmp_path):
+    (tmp_path / "manifest.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="frozen donor manifest digest mismatch"):
+        bind_existing_frozen_donor(path=str(tmp_path), verify_filesystem=True)
+
+
 def test_seal_in_search():
     prov = select_donor(["c0", "c1"], policy=DonorSelectionPolicy.EXPLICIT, explicit_id="c1")
     sealed = seal_in_search_donor(prov, published_digest="ab" * 32, path="runs/fake/transitions")

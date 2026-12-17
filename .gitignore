@@ -18,7 +18,6 @@ __pycache__/
 *.pyd
 *.so
 vendor/python-rvo2/src/rvo2.cpp
-handover/*.zip
 
 # Local credentials and machine-specific settings
 .env
@@ -29,7 +28,6 @@ handover/*.zip
 *.pfx
 *.key
 credentials.json
-**/credentials.json
 *.local
 *.user
 *.suo

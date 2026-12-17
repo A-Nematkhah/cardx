@@ -15,11 +15,38 @@ from cardx.evaluation import evaluate  # noqa: E402
 from cardx.files import file_sha256  # noqa: E402
 from cardx.h4.integration import make_modular_event_aware_from_artifact  # noqa: E402
 from cardx.resources import BudgetJournal  # noqa: E402
+from cardx.scenarios import CASE_SIZES, MAX_SEED, OFFSETS  # noqa: E402
 from cardx.run import deterministic_cpu  # noqa: E402
 from cardx.recording import checkpoint_link  # noqa: E402
 from cardx.transitions import read_json, write_json  # noqa: E402
 
 EPISODE_MAX_STEPS = 200
+RECEIPT_SCHEMA = "cardx-integrated-evaluation-v1"
+
+
+def canonical_episode_rows(rows, scenario_ids):
+    """Keep actual reset identities and distinguish native and clean outcomes."""
+    episodes = []
+    seen = set()
+    if scenario_ids is not None and len(scenario_ids) != len(rows):
+        raise ValueError("scenario registry count does not match evaluation rows")
+    for index, row in enumerate(rows):
+        identity = (row["scenario_case"], row["effective_seed"])
+        if identity in seen:
+            raise ValueError("repeated actual evaluation case and seed")
+        seen.add(identity)
+        if any(len(row[key]) != 64 for key in ("initial_state_sha256", "initial_observation_sha256")):
+            raise ValueError("missing evaluation reset digest")
+        unsafe = bool(row["unsafe_episode"] or row["collision"] or row["geometric_overlap_steps"] > 0)
+        episodes.append({
+            **row, "registry_index": index,
+            "registry_scenario_id": scenario_ids[index] if scenario_ids is not None else None,
+            "native_success": bool(row["success"]), "native_collision": bool(row["collision"]),
+            "geometric_unsafe": row["geometric_overlap_steps"] > 0,
+            "unsafe_episode": unsafe, "clean_success": bool(row["success"]) and not unsafe,
+            "episode_clean_success": bool(row["success"]) and not unsafe,
+        })
+    return episodes
 
 
 def resolve_eval_scenario(auth: dict, cfg: dict, *, kind: str) -> dict:
@@ -54,9 +81,7 @@ def resolve_eval_scenario(auth: dict, cfg: dict, *, kind: str) -> dict:
             or 0
         )
         start_case = int(
-            scenario.get("verification_start_case")
-            or registry.get("start_case")
-            or 10_000
+            scenario.get("verification_start_case", registry.get("start_case", 0))
         )
         panel_id = scenario.get("verification_panel_id") or registry.get("panel_id")
         scenario_ids = scenario.get("verification_scenario_ids") or registry.get("scenario_ids")
@@ -78,6 +103,29 @@ def resolve_eval_scenario(auth: dict, cfg: dict, *, kind: str) -> dict:
     raise SystemExit(f"unknown eval kind {kind}")
 
 
+def require_reserved_panel(auth, cfg, selected, episodes):
+    from cardx.h2.contracts import DEV_EPISODES, VERIFY_EPISODES
+    from cardx.scenarios import Reservation, check_isolation
+
+    panels = {}
+    for kind, role, count in (("development", "development", DEV_EPISODES), ("verification", "validation", VERIFY_EPISODES)):
+        panel = selected if selected["kind"] == kind else resolve_eval_scenario(auth, cfg, kind=kind)
+        if not 0 <= panel["start_case"] < panel["start_case"] + count <= CASE_SIZES["val"]:
+            raise ValueError(f"{kind} panel wraps simulator cases")
+        if selected["kind"] == kind and episodes != count:
+            raise ValueError(f"{kind} requires {count} episodes")
+        panels[role] = [Reservation("val", panel["seed"], panel["start_case"], count, CASE_SIZES["val"])]
+    panels["train"] = []
+    for candidate in auth["candidate_configs"].values():
+        scenario = candidate["scenario"]
+        first = int(scenario.get("train_start_case", 0))
+        seed, resets = int(scenario["train_env_seed"]), int(candidate["horizon"]) + 1
+        if not 0 <= first < first + resets <= CASE_SIZES["train"] or seed + first + resets + OFFSETS["train"] - 1 > MAX_SEED:
+            raise ValueError("training panel may wrap or exceed the effective seed range")
+        panels["train"].append(Reservation("train", seed, first, resets, CASE_SIZES["train"]))
+    check_isolation(panels)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--authorization", type=Path, required=True)
@@ -95,10 +143,16 @@ def main(argv=None):
     t0 = perf_counter()
     cpu0 = process_time()
     auth = json.loads(args.authorization.read_text(encoding="utf-8"))
-    from cardx.integrated.live_driver import require_gen1_worker_launch, verify_external_authorization
+    from cardx.integrated.live_driver import claim_worker_dispatch, require_gen1_worker_launch
 
-    verify_external_authorization(auth)
     require_gen1_worker_launch(auth, args.run_root)
+    expected_dispatch = {
+        "candidate_id": args.candidate_id, "train_age": args.train_age,
+        "episodes": args.episodes, "kind": args.kind,
+    }
+    if args.checkpoint_digest:
+        expected_dispatch["checkpoint_digest"] = args.checkpoint_digest
+    claim_worker_dispatch(args.run_root, args.attempt_id, expected_dispatch)
 
     cfg = auth["candidate_configs"][args.candidate_id]
     cand_root = args.run_root / "candidates" / args.candidate_id
@@ -139,7 +193,16 @@ def main(argv=None):
         raise SystemExit("reward_sha256 mismatch vs candidate config")
 
     resolved = resolve_eval_scenario(auth, cfg, kind=args.kind)
+    require_reserved_panel(auth, cfg, resolved, args.episodes)
+    if __package__:
+        from ._integrated_live_segment_worker import WallGuard
+    else:
+        from _integrated_live_segment_worker import WallGuard
+
+    guard = WallGuard(t0, auth, args.run_root)
+    guard()
     model = load_frozen_model(directory, identity)
+    guard()
 
     limits = dict(auth["interaction_limits"])
     journal_path = args.run_root / "budget" / "attempts.jsonl"
@@ -181,6 +244,7 @@ def main(argv=None):
                 "start_case": start_case,
             },
             scratch=args.run_root,
+            runtime_guard=guard,
             durable_progress=True,
         ) as attempt:
             rows = evaluate(
@@ -189,7 +253,7 @@ def main(argv=None):
                 int(args.episodes),
                 start_case=start_case,
                 frozen=True,
-                event_sink=None,
+                capture_events=True,
             )
             if isinstance(rows, tuple):
                 rows, _ = rows
@@ -205,42 +269,18 @@ def main(argv=None):
         cpu_seconds = process_time() - cpu0
     wall_seconds = float(settle.get("wall_seconds") or (perf_counter() - t0))
 
-    unsafe = sum(
-        1
-        for r in rows
-        if r.get("unsafe_episode")
-        or r.get("collision")
-        or int(r.get("geometric_overlap_steps") or 0) > 0
-    )
-    clean = sum(
-        1
-        for r in rows
-        if bool(r.get("success"))
-        and not (
-            r.get("unsafe_episode")
-            or r.get("collision")
-            or int(r.get("geometric_overlap_steps") or 0) > 0
-        )
-    )
     if len(rows) != int(args.episodes):
         raise SystemExit(f"scenario_count mismatch {len(rows)} != {args.episodes}")
 
-    # Bind actual episode identities from evaluated rows when present.
-    episode_identities = []
-    for i, row in enumerate(rows):
-        episode_identities.append(
-            {
-                "registry_index": i,
-                "scenario_id": (resolved.get("scenario_ids") or [None] * len(rows))[i]
-                if resolved.get("scenario_ids")
-                else None,
-                "case": int(row.get("case") if row.get("case") is not None else start_case + i),
-                "initial_state_sha256": row.get("initial_state_sha256"),
-                "initial_observation_sha256": row.get("initial_observation_sha256"),
-            }
-        )
+    rows = canonical_episode_rows(rows, resolved.get("scenario_ids"))
+    if any((row["scenario_case"], row["effective_seed"]) != (start_case + i, seed + start_case + i)
+           for i, row in enumerate(rows)):
+        raise SystemExit("actual reset identity differs from the authorized panel")
+    unsafe = sum(row["unsafe_episode"] for row in rows)
+    clean = sum(row["clean_success"] for row in rows)
 
     receipt = {
+        "receipt_schema": RECEIPT_SCHEMA,
         "candidate_id": args.candidate_id,
         "train_age": int(args.train_age),
         "kind": args.kind,
@@ -257,6 +297,7 @@ def main(argv=None):
         "charged_evaluation_interactions": int(charged),
         "wall_seconds": wall_seconds,
         "cpu_seconds": float(cpu_seconds),
+        "peak_rss_bytes": guard.peak_rss,
         "rows": rows,
         "reward_id": reward.reward_id,
         "executable_sha256": expected_identity.get("composer_sha256") if expected_identity else None,
@@ -264,7 +305,6 @@ def main(argv=None):
         "scenario_panel_id": resolved["panel_id"],
         "eval_seed": seed,
         "start_case": start_case,
-        "episode_identities": episode_identities,
         "attempt_id": args.attempt_id,
     }
     write_json(args.receipt, receipt)

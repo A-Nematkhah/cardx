@@ -371,6 +371,7 @@ def execute_shared_segment(
                 model = restore_shared_checkpoint(
                     directory, env, identity, bank=bank, reward_spec=reward_spec,
                 )
+                attempt.guard()
                 fp = detailed_state_fingerprint(model, env)
                 fingerprints[str(step)] = fp
                 write_json(candidate_root / f"state_fingerprint_{step:012d}.json", fp)
@@ -422,6 +423,7 @@ def execute_shared_segment(
                 scientific=True,
             )
 
+        attempt.guard()
         with open_recorder(
             candidate_root / "transitions",
             identity,
@@ -467,7 +469,10 @@ def execute_shared_segment(
                     fp = detailed_state_fingerprint(model, env)
                     fingerprints[str(step)] = fp
                     write_json(candidate_root / f"state_fingerprint_{step:012d}.json", fp)
-                prune_recovery(candidate_root, identity)
+                # Integrated Thin-3 evaluates its scheduled frontiers. Scout's
+                # 50k retention rule assumes a different evaluation protocol.
+                if (authorization or {}).get("execution_mode") != "LIVE_SCIENTIFIC_PILOT":
+                    prune_recovery(candidate_root, identity)
 
         diag_path = candidate_root / "shared_sampling_diagnostics.json"
         prior = read_json(diag_path) if diag_path.is_file() else []

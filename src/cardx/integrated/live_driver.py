@@ -197,17 +197,40 @@ def gen1_launch_ledger(run_root: Path) -> AuthorizationLedger:
     return AuthorizationLedger(run_root.resolve().parent / ".gen1_authorization_ledger" / "seals.jsonl")
 
 
-def require_gen1_worker_launch(auth: Mapping[str, Any], run_root: Path) -> None:
-    if auth.get("execution_mode") != "LIVE_SCIENTIFIC_PILOT":
-        return
-    digest = verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
+def verify_campaign_grant(auth: Mapping[str, Any], run_root: Path) -> str:
+    from math import isfinite
+    from time import time
+
+    digest = verify_external_authorization(auth)
     if auth.get("researcher_approved") is not True:
-        raise H5Error("Gen1 worker requires researcher approval")
+        raise H5Error("integrated worker requires researcher approval")
     if not auth.get("run_root") or Path(auth["run_root"]).resolve() != run_root.resolve():
         raise H5Error("authorization run root mismatch")
+    issued, expires = auth.get("issued_epoch_seconds"), auth.get("expires_epoch_seconds")
+    if not all(type(value) in (float, int) and isfinite(value) for value in (issued, expires)):
+        raise H5Error("campaign grant requires a finite issuance and expiry")
+    if not issued <= time() < expires:
+        raise H5Error("campaign grant is outside its authorized time window")
+    if expires - issued > ceilings_from_authorization(auth)["elapsed_seconds"]:
+        raise H5Error("campaign grant window exceeds the elapsed ceiling")
+    return digest
+
+
+def require_gen1_worker_launch(auth: Mapping[str, Any], run_root: Path) -> None:
+    digest = verify_campaign_grant(auth, run_root)
     rows = gen1_launch_ledger(run_root).find(authorization_sha256=digest)
     if len(rows) != 1 or rows[0]["attempt_key"] != str(run_root.resolve()):
-        raise H5Error("Gen1 worker requires the durable campaign launch seal")
+        raise H5Error("integrated worker requires the durable campaign launch seal")
+
+
+def claim_worker_dispatch(run_root: Path, attempt_id: str, expected: Mapping[str, Any]) -> None:
+    directory = run_root / ".dispatch"
+    rows = AuthorizationLedger(directory / "claims.jsonl").find(attempt_key=attempt_id)
+    if len(rows) != 1 or rows[0]["metadata"] != dict(expected):
+        raise H5Error(f"worker requires a matching dispatcher claim: {attempt_id}")
+    AuthorizationLedger(directory / "started.jsonl").seal_open(
+        authorization_sha256=attempt_id, attempt_key=attempt_id, interactions={},
+    )
 
 
 def admit_and_seal_accepted_only(
@@ -318,16 +341,11 @@ class LiveThinDriver:
         if generation_index > gens:
             raise H5Error("generation exceeds authorized allocation")
         state = self.build_state(arms, search_id=search_id)
-        # Idempotent resume: seed ages from existing checkpoint bindings without replaying training.
-        for cid, arm in state.arms.items():
+        # A binding alone cannot reconstruct scheduler observations or settled work.
+        for cid in state.arms:
             bind_path = self.root / "candidates" / cid / "h2_binding.json"
-            if bind_path.is_file():
-                import json as _json
-
-                stored = _json.loads(bind_path.read_text(encoding="utf-8"))
-                age = int(stored.get("absolute_committed_fidelity") or 0)
-                if age > 0:
-                    arm.age = age
+            if bind_path.exists():
+                raise H5Error(f"existing binding for {cid} requires qualified campaign recovery")
         scheduler = OfflineScheduler(self.policy)
         attempt_n = 0
         restore_done = False
@@ -422,12 +440,13 @@ class LiveThinDriver:
                             else None
                         ),
                         delta={
-                            "committed_training": charged,
+                            "committed_training": train_receipt.get("train_committed", charged),
                             "physical_training_interactions": charged,
                             "attempted_gradient_updates": attempted_updates,
                             "reconstruction_interactions": recon,
                             "wall_seconds": float(train_receipt.get("wall_seconds") or 0.0),
                             "cpu_seconds": float(train_receipt.get("cpu_seconds") or 0.0),
+                            "peak_process_tree_rss_bytes": train_receipt.get("peak_rss_bytes", 0),
                         },
                     )
                 else:
@@ -479,6 +498,7 @@ class LiveThinDriver:
                         "charged_evaluation_interactions": charged_eval,
                         "wall_seconds": float(eval_receipt.get("wall_seconds") or 0.0),
                         "cpu_seconds": float(eval_receipt.get("cpu_seconds") or 0.0),
+                        "peak_process_tree_rss_bytes": eval_receipt.get("peak_rss_bytes", 0),
                     },
                 )
                 obs = Observation(
@@ -584,6 +604,7 @@ class LiveThinDriver:
                 "charged_evaluation_interactions": charged_eval,
                 "wall_seconds": float(v_receipt.get("wall_seconds") or 0.0),
                 "cpu_seconds": float(v_receipt.get("cpu_seconds") or 0.0),
+                "peak_process_tree_rss_bytes": v_receipt.get("peak_rss_bytes", 0),
             },
         )
         # Consume identities from the verified evaluation receipt — not caller reconstruction alone.

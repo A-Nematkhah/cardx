@@ -36,16 +36,15 @@ from cardx.integrated.live_driver import (
     DeterministicTestBackend,
     LiveThinDriver,
     admit_and_seal_accepted_only,
+    gen1_launch_ledger,
+    verify_campaign_grant,
     verify_external_authorization,
 )
 from cardx.integrated.verification import FinalistStatus
-from cardx.resources import BudgetExceeded, memory_bytes
+from cardx.resources import AuthorizationLedger, BudgetExceeded, BudgetJournal, memory_bytes
 from cardx.transitions import write_json
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_RUN = ROOT / "runs" / "integrated" / "live_smoke_v1"
-DEFAULT_EVIDENCE = ROOT / "handover" / "CARDX_Integrated_Live_Smoke_Review"
-
 
 def verify_episode_bound() -> int:
     from cardx.crowdnav import CROWDNAV_TASKS
@@ -174,6 +173,7 @@ def build_sealed_authorization(
         "provider_calls": 0,
         "allow_physical_operation_retries": False,
         "episode_max_steps": EPISODE_MAX_STEPS,
+        "verification_scenario_registry": {"panel_id": "integrated-smoke-verification", "seed": 9_300_001, "start_case": 0},
         "candidate_configs": candidate_configs,
         "run_root": str(run_root.resolve()),
     }
@@ -218,7 +218,7 @@ class SubprocessLiveBackend:
         self.worker = ROOT / "scripts" / "_integrated_live_segment_worker.py"
         self.eval_worker = ROOT / "scripts" / "_integrated_live_eval_worker.py"
 
-    def _run(self, cmd: list[str]) -> dict[str, Any]:
+    def _run(self, cmd: list[str]) -> None:
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
         proc = subprocess.run(cmd, cwd=str(ROOT), env=env, text=True, capture_output=True)
@@ -226,26 +226,50 @@ class SubprocessLiveBackend:
             raise RuntimeError(
                 f"worker failed rc={proc.returncode}\nstdout={proc.stdout[-2000:]}\nstderr={proc.stderr[-2000:]}"
             )
-        # Worker writes receipt path as last JSON line or via --receipt
-        return {"ok": True, "stdout": proc.stdout}
+
+    def _settled_receipt(self, receipt: Path, attempt_id: str, expected: Mapping[str, Any]) -> dict[str, Any]:
+        from cardx.integrated.external_llm_interface import load_json_strict
+
+        payload = load_json_strict(receipt)
+        auth = load_json_strict(self.authorization_path)
+        journal = BudgetJournal(
+            self.run_root / "budget", auth["interaction_limits"], create=False,
+            sealed_authorization=auth,
+        )
+        settlement = journal.snapshot()["settlements"].get(attempt_id)
+        if (
+            payload.get("attempt_id") != attempt_id
+            or payload.get("settlement_status") != "complete"
+            or any(payload.get(key) != value for key, value in expected.items())
+            or not settlement or settlement.get("status") != "complete"
+        ):
+            raise H5Error(f"unbound receipt or incomplete journal settlement: {attempt_id}")
+        used = settlement["used"]
+        if "step" in expected:
+            if (payload.get("train_charged") != used["train_probe"]
+                    or payload.get("train_committed") != settlement["committed"]["train_probe"]
+                    or payload.get("recon_charged") != used["reconstruction"]):
+                raise H5Error(f"training receipt disagrees with journal cost: {attempt_id}")
+        elif (
+            payload.get("charged_evaluation_interactions") != used["development"]
+            or not 0 <= payload.get("physical_evaluation_steps", -1) <= used["development"]
+        ):
+            raise H5Error(f"evaluation receipt disagrees with journal cost: {attempt_id}")
+        return payload
+
+    def _claim_dispatch(self, attempt_id: str, expected: Mapping[str, Any]) -> None:
+        # A crash before a receipt leaves an ambiguous dispatch. Keep the claim durable.
+        AuthorizationLedger(self.run_root / ".dispatch" / "claims.jsonl").seal_open(
+            authorization_sha256=attempt_id, attempt_key=attempt_id, interactions={}, metadata=dict(expected),
+        )
 
     def train_until(self, **kwargs) -> dict[str, Any]:
         attempt_id = str(kwargs["attempt_id"])
         receipt = self.run_root / "receipts" / f"{attempt_id}.json"
         receipt.parent.mkdir(parents=True, exist_ok=True)
-        # Receipt recovery only — do not re-dispatch completed physical work.
+        expected = {"candidate_id": kwargs["candidate_id"], "step": int(kwargs["target"])}
         if receipt.is_file():
-            prior = json.loads(receipt.read_text(encoding="utf-8"))
-            if prior.get("settlement_status") == "complete" or prior.get("step") is not None:
-                prior = dict(prior)
-                prior["recovered_receipt"] = True
-                return prior
-        journal = self.run_root / "budget" / "attempts.jsonl"
-        if journal.is_file() and attempt_id in journal.read_text(encoding="utf-8"):
-            raise RuntimeError(
-                f"attempt {attempt_id} already in journal without recoverable complete receipt; "
-                "automatic physical retries are disabled"
-            )
+            return {**self._settled_receipt(receipt, attempt_id, expected), "recovered_receipt": True}
         cand = kwargs["candidate_id"]
         link = self.run_root / "candidates" / cand / "checkpoint_link.json"
         resume = bool(kwargs.get("resume") or link.is_file())
@@ -274,8 +298,9 @@ class SubprocessLiveBackend:
         ]
         if resume:
             cmd.append("--resume")
+        self._claim_dispatch(attempt_id, expected)
         self._run(cmd)
-        return json.loads(receipt.read_text(encoding="utf-8"))
+        return self._settled_receipt(receipt, attempt_id, expected)
 
     def evaluate_development(self, **kwargs) -> dict[str, Any]:
         return self._eval(kind="development", **kwargs)
@@ -284,22 +309,17 @@ class SubprocessLiveBackend:
         return self._eval(kind="verification", **kwargs)
 
     def _eval(self, *, kind: str, **kwargs) -> dict[str, Any]:
-        receipt = self.run_root / "receipts" / f"{kwargs['attempt_id']}.json"
-        receipt.parent.mkdir(parents=True, exist_ok=True)
-        # Receipt recovery only — never invent a retry attempt id.
-        if receipt.is_file():
-            prior = json.loads(receipt.read_text(encoding="utf-8"))
-            if prior.get("settlement_status") == "complete" and "clean" in prior:
-                prior = dict(prior)
-                prior["recovered_receipt"] = True
-                return prior
         attempt_id = str(kwargs["attempt_id"])
-        journal = self.run_root / "budget" / "attempts.jsonl"
-        if journal.is_file() and attempt_id in journal.read_text(encoding="utf-8"):
-            raise RuntimeError(
-                f"attempt {attempt_id} already in journal without recoverable complete receipt; "
-                "automatic physical retries are disabled"
-            )
+        receipt = self.run_root / "receipts" / f"{attempt_id}.json"
+        receipt.parent.mkdir(parents=True, exist_ok=True)
+        expected = {
+            "candidate_id": kwargs["candidate_id"], "train_age": int(kwargs["train_age"]),
+            "episodes": int(kwargs["episodes"]), "kind": kind,
+        }
+        if kwargs.get("checkpoint_digest"):
+            expected["checkpoint_digest"] = kwargs["checkpoint_digest"]
+        if receipt.is_file():
+            return {**self._settled_receipt(receipt, attempt_id, expected), "recovered_receipt": True}
         cmd = [
             sys.executable,
             "-B",
@@ -325,8 +345,9 @@ class SubprocessLiveBackend:
         ]
         if kwargs.get("checkpoint_digest"):
             cmd.extend(["--checkpoint-digest", str(kwargs["checkpoint_digest"])])
+        self._claim_dispatch(attempt_id, expected)
         self._run(cmd)
-        return json.loads(receipt.read_text(encoding="utf-8"))
+        return self._settled_receipt(receipt, attempt_id, expected)
 
 
 def run_offline_gates(evidence: Path) -> dict[str, Any]:
@@ -344,9 +365,7 @@ def run_offline_gates(evidence: Path) -> dict[str, Any]:
         results["altered_auth_rejected"] = True
 
     tmp = evidence / "_offline_gate_workspace"
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
+    tmp.mkdir()
 
     proposals = mock_proposals()
     sealed = admit_and_seal_accepted_only(root=tmp, generation_id="g1", proposals=proposals)
@@ -477,13 +496,50 @@ def run_offline_gates(evidence: Path) -> dict[str, Any]:
         )
         return digest
 
-    _plant_genuine_checkpoint(drv3_root, "c0", 2000)
+    # Bind the successful fixture to the actual admitted reward identities.
+    backend_ok.eval_plan = {
+        (arms[int(cid[1:])].candidate_id, age): row
+        for (cid, age), row in backend_ok.eval_plan.items()
+    }
+    backend_ok.verify_plan = {arms[0].candidate_id: backend_ok.verify_plan["c0"]}
+    _plant_genuine_checkpoint(drv3_root, arms[0].candidate_id, 2000)
     driver3 = LiveThinDriver(authorization=auth3, backend=backend_ok, root=drv3_root, policy="SHARED_THIN_3_SMOKE_V1")
-    out = driver3.run_generation(search_id="gate-ok", arms=simple_arms, generation_index=1)
+    out = driver3.run_generation(search_id="gate-ok", arms=arms, generation_index=1)
     results["verified_or_failed_status"] = out["status"]
     results["no_policy_publish"] = out.get("publish_policy") is False
     results["train_ops_recorded"] = any(c["op"] == "train" for c in backend_ok.calls)
     results["eval_ops_recorded"] = any(c["op"] == "eval" for c in backend_ok.calls)
+
+    # A deterministic mock provider consumes verified feedback. Generation 2
+    # exercises admission and deliberate abstention with its own candidate IDs.
+    feedback = {
+        "generation": 1, "candidate_id": out["candidate_id"],
+        "status": out["status"], "reward_spec_sha256": out["reward_spec_sha256"],
+        "clean": out["verification_clean"], "unsafe": out["verification_unsafe"],
+    }
+    if feedback["status"] != FinalistStatus.VERIFIED.value:
+        raise H5Error("mock refinement requires verified feedback")
+    winner_slot = feedback["candidate_id"].removeprefix("g1_")
+    ordered = [spec for slot, spec in proposals.items() if slot != winner_slot]
+    ordered.append(proposals[winner_slot])
+    next_generation = admit_and_seal_accepted_only(
+        root=tmp, generation_id="g2", proposals=dict(zip(proposals, ordered)),
+    )
+    next_arms = arms_from_sealed("g2", next_generation["sealed"])
+    for arm in next_arms:
+        for age in (500, 1000, 2000):
+            backend_ok.eval_plan[(arm.candidate_id, age)] = {
+                "clean": 2, "unsafe": 3, "settlement_status": "complete",
+            }
+    second = driver3.run_generation(search_id="gate-ok-g2", arms=next_arms, generation_index=2)
+    results["mock_second_generation_abstained"] = second["status"] == FinalistStatus.ABSTAINED.value
+    write_json(evidence / "MOCK_PIPELINE_RECEIPT.json", {
+        "classification": "DETERMINISTIC_FIXTURE",
+        "gen1_admission": sealed["admission"], "gen1_result": out,
+        "feedback": feedback, "gen2_admission": next_generation["admission"],
+        "gen2_result": second, "dispatch": backend_ok.calls,
+        "simulator_interactions": 0, "real_provider_calls": 0, "policy_release": False,
+    })
 
     # Gen2 without auth allocation rejected
     auth1 = dict(auth3)
@@ -547,6 +603,7 @@ def run_offline_gates(evidence: Path) -> dict[str, Any]:
             results["missing_budget_blocks_dispatch"],
             results["train_ops_recorded"],
             results["eval_ops_recorded"],
+            results["mock_second_generation_abstained"],
             results["gen2_without_allocation_blocked"],
             results["engineering_fixture_not_operational"],
             results["mismatched_verification_rejected"],
@@ -571,12 +628,26 @@ def _unapproved_smoke_proposal(auth: Mapping[str, Any]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorization", type=Path, default=None)
-    parser.add_argument("--run-root", type=Path, default=DEFAULT_RUN)
-    parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--run-root", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--offline-gates-only", action="store_true")
     parser.add_argument("--prepare-authorization-only", action="store_true")
     parser.add_argument("--execute", action="store_true", help="Execute live smoke after gates")
     args = parser.parse_args(argv)
+
+    if args.execute:
+        if args.authorization is None or not args.authorization.is_file():
+            raise H5Error("execute mode requires --authorization pointing to an existing sealed file")
+        from cardx.integrated.external_llm_interface import load_json_strict
+
+        auth_path = args.authorization.resolve()
+        auth = load_json_strict(auth_path)
+        verify_external_authorization(auth, allowed_execution_modes=("LIVE_SMOKE",))
+        digest = verify_campaign_grant(auth, args.run_root)
+        if any((args.run_root / name).exists() for name in (
+            "budget", "candidates", "receipts", "campaign_resource_ledger.json", "COMPLETE.json",
+        )):
+            raise H5Error("existing campaign requires separately qualified recovery")
 
     started = perf_counter()
     args.evidence.mkdir(parents=True, exist_ok=True)
@@ -621,16 +692,6 @@ def main(argv: list[str] | None = None) -> int:
         return {"sealed": sealed, "admission": {"status": "complete"}}
 
     if args.execute:
-        if args.authorization is None:
-            raise H5Error("execute mode requires --authorization pointing to an existing sealed file")
-        auth_path = Path(args.authorization)
-        if not auth_path.is_file():
-            raise H5Error(f"execute mode fail-closed: missing external authorization {auth_path}")
-        auth = json.loads(auth_path.read_text(encoding="utf-8"))
-        verify_authorization_digest(auth)
-        verify_external_authorization(auth, allowed_execution_modes=("LIVE_SMOKE",))
-        if not auth.get("run_root") or Path(auth["run_root"]).resolve() != args.run_root.resolve():
-            raise H5Error("authorization run root mismatch")
         if not (args.run_root / "artifacts" / "gen1").exists():
             raise H5Error("execute mode requires previously sealed generation artifacts")
         g1 = _load_sealed_generation("gen1")
@@ -680,6 +741,10 @@ def main(argv: list[str] | None = None) -> int:
     if disk.free < int(auth["min_free_disk_bytes"]):
         raise BudgetExceeded("preflight disk floor")
 
+    gen1_launch_ledger(args.run_root).seal_open(
+        authorization_sha256=digest, attempt_key=str(args.run_root.resolve()),
+        interactions=auth["interaction_limits"], metadata={"policy": auth["policy"]},
+    )
     backend = SubprocessLiveBackend(
         authorization_path=auth_path, run_root=args.run_root, search_id="integrated-live-smoke"
     )

@@ -45,6 +45,7 @@ from cardx.integrated.live_driver import (
     LiveThinDriver,
     admit_and_seal_accepted_only,
     gen1_launch_ledger,
+    verify_campaign_grant,
     resolve_genuine_checkpoint_digest,
     verify_external_authorization,
 )
@@ -59,10 +60,6 @@ from cardx.resources import BudgetExceeded, memory_bytes
 from cardx.transitions import write_json
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_RUN = ROOT / "runs" / "integrated" / "gen1_scientific_pilot"
-DEFAULT_REAL_RUN = ROOT / "runs" / "integrated" / "gen1_real_training_v1"
-DEFAULT_EVIDENCE = ROOT / "handover" / "CARDX_Gen1_Admitted_Ready_For_Training"
-DEFAULT_REAL_EVIDENCE = ROOT / "handover" / "CARDX_Gen1_Real_Training_Review"
 DEFAULT_RESPONSE = ROOT / "handover" / "CARDX_Gen1_ChatGPT_Response.json"
 DEFAULT_PROVENANCE = ROOT / "handover" / "CARDX_Gen1_ChatGPT_Provenance.json"
 EXPECTED_RESPONSE_SHA256 = "88dad305e3e3363fcfaaa46c99a94a7a4f2c39c6eb86e402aedc8562cf8d51ee"
@@ -405,9 +402,7 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
     """Deterministic fixtures through scientific pilot path — zero simulator."""
     evidence.mkdir(parents=True, exist_ok=True)
     tmp = evidence / "_offline_scientific_gates"
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
+    tmp.mkdir()
     results: dict[str, Any] = {"episode_max_steps": verify_episode_bound()}
 
     # Unauthorized execution rejected
@@ -567,37 +562,23 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
     ).run_generation(search_id="gen1-abs", arms=arms, generation_index=1)
     results["abstention"] = out_abs.get("status") == FinalistStatus.ABSTAINED.value
 
-    # Fresh-process continuation: already-complete age skips physical train
+    # An age-only binding cannot prove that a scheduler frontier was settled.
     root_resume = tmp / "resume"
-    _plant_checkpoint(root_resume, c0, 50_000)
+    binding = root_resume / "candidates" / c0 / "h2_binding.json"
+    binding.parent.mkdir(parents=True)
     write_json(
-        root_resume / "candidates" / c0 / "h2_binding.json",
+        binding,
         {"absolute_committed_fidelity": 50_000, "candidate_id": c0},
     )
     backend_resume = DeterministicTestBackend()
-    for cid, clean in ((c0, 14), (c1, 12), (c2, 10)):
-        backend_resume.eval_plan[(cid, 50_000)] = eval_row(clean)
-    backend_resume.eval_plan[(c0, 100_000)] = eval_row(15)
-    backend_resume.eval_plan[(c1, 100_000)] = eval_row(11)
-    backend_resume.eval_plan[(c0, 300_000)] = eval_row(16)
-    backend_resume.verify_plan[c0] = dict(backend.verify_plan[c0])
-    _plant_checkpoint(root_resume, c0, 300_000)
-    # Pre-seed age via binding for c0 only; driver should not re-train 0→50k for c0 if binding says 50k
-    # Actually binding is read at start; then scheduler may still train c0 50k→100k etc.
-    LiveThinDriver(
-        authorization=auth,
-        backend=backend_resume,
-        root=root_resume,
-        policy="SHARED_THIN_3_V1",
-    ).run_generation(
-        search_id="gen1-resume",
-        arms=arms,
-        generation_index=1,
-        force_restore_candidate=c0,
-    )
-    results["fresh_process_continuation"] = any(
-        c.get("op") == "train" and c.get("resume") for c in backend_resume.calls
-    ) or any(c.get("op") == "train" and int(c.get("train_budget") or 0) > 0 for c in backend_resume.calls)
+    try:
+        LiveThinDriver(
+            authorization=auth, backend=backend_resume, root=root_resume, policy="SHARED_THIN_3_V1",
+        ).run_generation(search_id="gen1-resume", arms=arms, generation_index=1)
+    except H5Error as exc:
+        results["ambiguous_resume_blocked"] = "requires qualified campaign recovery" in str(exc) and not backend_resume.calls
+    else:
+        results["ambiguous_resume_blocked"] = False
 
     # Gen2 blocked
     gen2_blocked = False
@@ -622,6 +603,7 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
             results["checkpoint_mismatch_rejected"],
             results["exhausted_budget_blocked"],
             results["abstention"],
+            results["ambiguous_resume_blocked"],
             results["second_generation_blocked"],
             results["train_reserved"],
             results["eval_settled"],
@@ -631,30 +613,23 @@ def run_offline_scientific_gates(evidence: Path) -> dict[str, Any]:
     return results
 
 
-def _persist_monitor(run_root: Path, evidence: Path, *, auth: Mapping[str, Any], driver: LiveThinDriver, phase: str) -> None:
-    from cardx.integrated.campaign_ledger import load_campaign_ledger
-
+def _persist_monitor(run_root: Path, *, auth: Mapping[str, Any], driver: LiveThinDriver, phase: str) -> None:
     state = {
         "phase": phase,
         "authorization_sha256": auth.get("authorization_sha256"),
-        "campaign": load_campaign_ledger(run_root),
-        "traces": list(driver.traces),
-        "provider_calls": 0,
+        "trace_events": len(driver.traces),
     }
-    write_json(run_root / "CAMPAIGN_STATE.json", state)
-    write_json(evidence / "CAMPAIGN_STATE.json", state)
     write_json(
         run_root / "HEARTBEAT.json",
-        {"phase": phase, "wall_mono": perf_counter(), "trace_events": len(driver.traces)},
+        {**state, "wall_mono": perf_counter()},
     )
-    write_json(evidence / "HEARTBEAT.json", {"phase": phase, "trace_events": len(driver.traces)})
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorization", type=Path, default=None)
-    parser.add_argument("--run-root", type=Path, default=DEFAULT_RUN)
-    parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--run-root", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--response", type=Path, default=DEFAULT_RESPONSE)
     parser.add_argument("--provenance", type=Path, default=DEFAULT_PROVENANCE)
     parser.add_argument("--attestation", type=Path, default=None)
@@ -666,13 +641,6 @@ def main(argv: list[str] | None = None) -> int:
     action.add_argument("--execute", action="store_true")
     args = parser.parse_args(argv)
 
-    # Real training uses a fresh run root (preserve prior admission package/evidence).
-    if args.execute or args.final_admission_gates:
-        if args.evidence == DEFAULT_EVIDENCE:
-            args.evidence = DEFAULT_REAL_EVIDENCE
-        if args.run_root == DEFAULT_RUN:
-            args.run_root = DEFAULT_REAL_RUN
-
     if args.execute:
         if args.authorization is None or not args.authorization.is_file():
             raise H5Error("execute requires an explicit, existing researcher-approved authorization")
@@ -681,10 +649,7 @@ def main(argv: list[str] | None = None) -> int:
         verify_external_authorization(auth, allowed_execution_modes=("LIVE_SCIENTIFIC_PILOT",))
         if auth.get("status") != "AUTHORIZED_CARDX_GEN1_SCIENTIFIC_PILOT":
             raise H5Error("execute requires a live Gen1 authorization")
-        if auth.get("researcher_approved") is not True:
-            raise H5Error("execute requires researcher_approved=true")
-        if not auth.get("run_root") or Path(auth["run_root"]).resolve() != args.run_root.resolve():
-            raise H5Error("authorization run root mismatch")
+        verify_campaign_grant(auth, args.run_root)
         if any((args.run_root / name).exists() for name in (
             "budget", "candidates", "receipts", "campaign_resource_ledger.json", "COMPLETE.json",
         )):
@@ -766,13 +731,13 @@ def main(argv: list[str] | None = None) -> int:
         driver = LiveThinDriver(
             authorization=auth, backend=backend, root=args.run_root, policy="SHARED_THIN_3_V1"
         )
-        _persist_monitor(args.run_root, args.evidence, auth=auth, driver=driver, phase="START")
+        _persist_monitor(args.run_root, auth=auth, driver=driver, phase="START")
         result = driver.run_generation(
             search_id="cardx-gen1-scientific-pilot",
             arms=arms_from_sealed(sealed),
             generation_index=1,
         )
-        _persist_monitor(args.run_root, args.evidence, auth=auth, driver=driver, phase="COMPLETE")
+        _persist_monitor(args.run_root, auth=auth, driver=driver, phase="COMPLETE")
         milestones = []
         for event in driver.traces:
             if event.get("event") == "train_eval":

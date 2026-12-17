@@ -119,9 +119,11 @@ def test_campaign_ledger_persists_and_enforces(tmp_path: Path):
         auth,
         event="train",
         attempt_id="a1",
-        delta={"committed_training": 1},
+        delta={"committed_training": 50, "physical_training_interactions": 50, "attempted_gradient_updates": 50},
     )
     assert again["totals"]["committed_training"] == 50  # no double-charge
+    with pytest.raises(H5Error, match="conflicting campaign settlement"):
+        record_campaign_event(tmp_path, auth, event="train", attempt_id="a1", delta={"committed_training": 1})
     with pytest.raises(BudgetExceeded, match="committed_training"):
         check_campaign_headroom(loaded, auth, delta={"committed_training": 40})
 
@@ -134,16 +136,26 @@ def test_recon_budget_bounded_by_episode_not_age():
 
 def test_receipt_recovery_does_not_require_retry_suffix(tmp_path: Path):
     from cardx.integrated.live_smoke import SubprocessLiveBackend
+    from cardx.resources import BudgetJournal
 
     run = tmp_path / "run"
     receipts = run / "receipts"
     receipts.mkdir(parents=True)
     attempt = "g1-train-1-c0-500"
-    payload = {"settlement_status": "complete", "step": 500, "train_charged": 500, "attempt_id": attempt}
+    payload = {"settlement_status": "complete", "step": 500, "train_charged": 500,
+               "train_committed": 500, "recon_charged": 0,
+               "attempt_id": attempt, "candidate_id": "c0"}
     write_json(receipts / f"{attempt}.json", payload)
+    auth_path = tmp_path / "auth.json"
+    auth = seal_authorization({"interaction_limits": {"train_probe": 500, "development": 0, "reconstruction": 0}})
+    write_json(auth_path, auth)
+    journal = BudgetJournal(run / "budget", auth["interaction_limits"], sealed_authorization=auth)
     backend = SubprocessLiveBackend(
-        authorization_path=tmp_path / "auth.json", run_root=run, search_id="t"
+        authorization_path=auth_path, run_root=run, search_id="t"
     )
+    with journal.reserve(attempt, maxima=auth["interaction_limits"], metadata={"purpose": "fixture"}) as reservation:
+        reservation.used["train_probe"] = 500
+        reservation.mark_committed(train_probe=500)
     out = backend.train_until(
         candidate_id="c0",
         target=500,

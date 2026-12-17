@@ -248,12 +248,7 @@ def load_archived_mapping(path: Path | None = None) -> dict[str, ModularRewardSp
     - floor_m=0 for E/IV_C matches ordinary non-overlap steps; unsafe suppresses shaping.
     """
     if path is None:
-        path = (
-            Path(__file__).resolve().parents[3]
-            / "handover"
-            / "CARDX_H4_Deep_Research_and_Modular_Reward_Architecture"
-            / "ARCHIVED_REWARD_MAPPING.json"
-        )
+        path = Path(__file__).with_name("configs") / "archived_reward_mapping.json"
     raw = json.loads(path.read_text(encoding="utf-8"))
     out = {}
     for slot, spec in raw.items():

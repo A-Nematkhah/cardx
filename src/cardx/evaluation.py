@@ -5,11 +5,12 @@ from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng,
 from cardx.scenarios import scene_identity
 from cardx.safety import EVENT_CONTRACT
 
-def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False, panels=None, event_sink=None):
+def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False,
+             panels=None, event_sink=None, capture_events=False):
     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""
     def run():
         env = PilotEnvironment("val", seed, reset_observer=reset_observer)
-        env.observe_events = event_sink is not None or panels is not None
+        env.observe_events = capture_events or event_sink is not None or panels is not None
         env.env.sim.case_counter["val"] = start_case
         rows = []
         try:
