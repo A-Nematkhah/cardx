@@ -1,6 +1,6 @@
 # CARD-X — Master Research & Implementation Plan v1.2
 
-**Status:** live authority is `PROJECT_STATE.json` / `NEXT_ACTION.md`. Phase 0 closed (engineering GO). Phase 1 accepted within verified CPU engineering scope. Native scientific / safety / compute-savings remain NO-GO. Real LLM NOT_VERIFIED. Phase 2A authorized; Phase 2B+ not authorized.
+**Status:** live authority is `PROJECT_STATE.json` / `NEXT_ACTION.md`. The current evidence and blockers are in the [final engineering qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md). Phase decisions below retain their original scope and date.
 **Revision v1.2 (2026-12-08):** incorporates reported Phase 0 completion, permanent pinned upstream library, mandatory local source-first workflow, and the narrower proposed Phase 1 budget. Preserves Phase 2–9 research hypotheses, dependencies and acceptance gates.  
 **Reconciliation (2026-12-08, post Phase 1 acceptance):** stale “Phase 1 awaiting authorization” wording below is historical. Do not treat section narrative as live authorization; use `PROJECT_STATE.json`.
 **Workspace:** `D:\Thesis\Implementation\cardx`  
@@ -10,7 +10,7 @@
 
 ## Live migration and authorization (8 December 2026)
 
-**Live update:** Phase 1 engineering was accepted; Phase 2A Native exploratory pilot is the only newly authorized scope. Phase 0 engineering GO / scientific NO-GO / real LLM NOT_VERIFIED remains closed. The literature matrix is in [references/](references/CARDX_Literature_Architecture_Decision_Matrix.md). Existing upstream policy remains in [the research register](UPSTREAM_RESEARCH_REGISTER.md) and [project instructions](../../AGENTS.md). Previous roadmap wording is preserved in [the pre-v1.2 snapshot](references/MASTER_IMPLEMENTATION_PLAN_pre_v1.2.md). Live state, approval and spend are governed by [PROJECT_STATE.json](PROJECT_STATE.json), [the ledger](RESOURCE_LEDGER.jsonl) and [NEXT_ACTION.md](NEXT_ACTION.md). Historical status language below describes the delivered draft and must not override live state.
+**Historical update for 8 December 2026.** Phase 1 engineering was accepted and the Phase 2A Native exploratory pilot was authorized at that boundary. The literature matrix is in [references/](references/CARDX_Literature_Architecture_Decision_Matrix.md). Existing upstream policy remains in [the research register](UPSTREAM_RESEARCH_REGISTER.md) and [project instructions](../../AGENTS.md). Previous roadmap wording is preserved in [the pre-v1.2 snapshot](references/MASTER_IMPLEMENTATION_PLAN_pre_v1.2.md). Current state, approval and spend are in [PROJECT_STATE.json](PROJECT_STATE.json), [the ledger](RESOURCE_LEDGER.jsonl) and [NEXT_ACTION.md](NEXT_ACTION.md).
 
 ## 0. How Cursor must use this document
 

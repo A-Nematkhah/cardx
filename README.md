@@ -4,7 +4,7 @@ CARD-X provides a recorded, CPU-based SAC foundation for flat CrowdNav H10. It r
 
 ## Research and execution status
 
-The current handover is [CARD-X v1 stabilization](handover/CARDX_V1_STABILIZATION_FINAL/README.md). Live scope is recorded in [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.json) and [NEXT_ACTION.md](research/master_plan/NEXT_ACTION.md).
+The current handover is [CARD-X v1 final engineering qualification](handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md). Live scope is recorded in [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.json) and [NEXT_ACTION.md](research/master_plan/NEXT_ACTION.md).
 
 - **H1:** Exploratory transfer evidence is promising, but scientific confirmation, broad generalization, and donor-inclusive savings are not verified. The recorded 617-interaction physical-budget excess remains disclosed.
 - **H2:** Engineering and panel-specific evidence support a research candidate, not scientific qualification. Integrated H1/H2 savings are not verified.
@@ -16,18 +16,7 @@ Gen1 is closed. Independent evaluation of the frozen `gen1_slot_1` finalist reco
 
 ## Install
 
-Use Python 3.10 and a C++ toolchain compatible with that Python. On Windows, install MSVC Build Tools with the C++ workload. Run from this repository root.
-
-```powershell
-python -m venv .venv
-$python = ".\.venv\Scripts\python.exe"
-& $python -m pip wheel --no-deps --wheel-dir .t/wheels .\vendor\python-rvo2
-$rvoWheel = (Get-ChildItem .t/wheels/pyrvo2-*.whl | Select-Object -First 1).FullName
-& $python -m pip install $rvoWheel ".[test]"
-& $python -m pip check
-```
-
-The vendor build compiles the Python-RVO2 extension from the included Cython and C++ sources. Torch, Gym, Gymnasium, NumPy and SB3 versions are specified in [pyproject.toml](pyproject.toml). On Windows with Python 3.10, pass `--constraint requirements-win-py310.txt` to reproduce the tested dependency resolution. A PyTorch build with the same public version but a different backend needs its own parity check. The installation does not require the CARD++ working tree.
+Use the isolated Windows Python 3.10 environment and wheel identities documented in the [runbook](handover/CARDX_V1_STABILIZATION_FINAL/RUNBOOK.md). The runtime is pinned in [requirements-win-py310.txt](requirements-win-py310.txt). The runbook's `$python` variable is used by the examples below. Building Python-RVO2 from vendored source requires compatible Windows C++ Build Tools, Cython and a new native binary qualification.
 
 ## Run a bounded native experiment
 

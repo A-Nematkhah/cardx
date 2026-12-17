@@ -7,3 +7,8 @@ INDEX,handover/,HISTORICAL_EVIDENCE,"Original folders, snapshots and archives re
 PRESERVE,runs/,HISTORICAL_EVIDENCE,"All original and failed attempts, donor and checkpoint files",0,"Largest artifacts remain on disk by design"
 PRESERVE,research/master_plan.rar,UNCERTAIN,"Present at session start",0,"Archive remains at original path"
 PRESERVE,.t/,TEMPORARY,"Pre-existing work and new bounded test evidence",0,"Retained so reported checks and measured spend remain reproducible"
+CONSOLIDATE,src/cardx/integrated/scientific_pilot.py,ACTIVE,Historical command now delegates to the canonical controller,0,Removed duplicate execute/reporting code
+REMOVE,.t/qwheel/,TEMPORARY,Empty directory created by this campaign during offline installer resolution,0,No files removed
+RETAIN,.t/final-wheels/,REGENERABLE,qualification/RUNTIME_RECEIPT.json pins all wheel digests,0,Portable installation inputs including the large Torch wheel
+RETAIN,.t/final-env/,REGENERABLE,Clean separated Windows test runtime,0,Current CPU environment and test dependencies
+RETAIN,.t/fq1/,HISTORICAL_EVIDENCE,Exact source active-suite artifacts and accounting,0,Retained while qualification is under review

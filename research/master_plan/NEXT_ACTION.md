@@ -1,5 +1,5 @@
-# WAIT_AT_CARDX_V1_STABILIZATION_REVIEW
+# WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW
 
-Review the [stabilization handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) at the current source identity recorded in PROJECT_STATE.json. The readiness verdict is NO_GO for real provider execution. Gen1 is closed with a passed candidate gate and failed historical protocol compliance.
+Review the [final engineering qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md) for verified source `d8681790188d60787b6f97a4b66194886c5c17cf`. The isolated Windows suite passed 540 tests and the detached fixture completed. Gen1 remains closed with the original independent PASS and historical protocol FAIL.
 
-Open qualification work includes integrated restart and resource reconciliation, detached operation, prospective panel/runtime binding, and independently approved provider execution. The proposed caps and configuration are planning inputs.
+Overall engineering pilot readiness remains NO_GO. Budgeted physical integrated recovery, authorization and authenticated provider transport require separate qualification before a new live campaign.

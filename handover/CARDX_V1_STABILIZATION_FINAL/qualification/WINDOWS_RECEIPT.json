@@ -1,0 +1,23 @@
+{
+  "source_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
+  "command": "python -B scripts/detached_launch.py integrated start --fixture --run-root .t/w27 --evidence .t/we27",
+  "launch": {
+    "ok": true,
+    "method": "breakaway_popen",
+    "pid": 17976,
+    "creationflags": 150995464,
+    "log": "D:\\Thesis\\Implementation\\cardx\\.t\\w27\\controller.log",
+    "launched_at": "2026-12-17T23:02:01.811356+03:30"
+  },
+  "heartbeat_after_launcher_exit": {
+    "phase": "COMPLETE",
+    "controller_pid": 12212,
+    "epoch_seconds": 1797535926.61784
+  },
+  "duplicate_launch_exit_code": 2,
+  "duplicate_launch_message": "run root already has a launch receipt",
+  "controller_log_sha256": "0a4af810c209917746a5c7ff42c2677878c145b468d3b3cd044c57bb40a76860",
+  "earlier_agent_job_probe": "Popen returned success but the job ended before a heartbeat was published (.t/w25).",
+  "scope": "Actual detached Windows process, deterministic integrated fixture only.",
+  "simulator_steps": 0
+}

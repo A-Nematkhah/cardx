@@ -1,5 +1,7 @@
 # Environment and provenance
 
+The [final qualification](qualification/README.md) established a separate clean environment and located the original Gen1 native binary. Use its [current runtime receipt](qualification/RUNTIME_RECEIPT.json) and [historical runtime receipt](qualification/HISTORICAL_RUNTIME_RECEIPT.json) for the applicable identity. The bullets below describe the earlier stabilization environment.
+
 - The test interpreter was CPython 3.10.11 on Windows x64. The underlying interpreter digest `3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260` matches the Gen1 verification record. The local venv wrapper has its own identity.
 - Resolved runtime versions were NumPy 1.26.4, Gym 0.15.7, Gymnasium 1.3.0, SB3 2.9.0, Torch 2.11.0+cu128 and pytest 9.1.1. The learner fixtures used CPU. CUDA learning and a fresh portable installation remain unqualified.
 - Installed RVO2 digest was `167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a`. Historical Gen1 binds `5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a`. The available vendor build has the same digest as the current installation. Historical checkpoint compatibility is verified at the byte-manifest level. Restoration requires the original native runtime.

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-17T19:18:06+03:30",
+  "updated_at": "2026-12-17T23:07:16+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_V1_STABILIZATION_REVIEW",
+  "phase_status": "WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
   "branch": "refactor/cardx-v1-stabilization",
-  "source_commit": "1ca2099e03971009cdd197a9b6a4f52d8470e369",
+  "source_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_V1_STABILIZATION_REVIEW",
+  "next_action": "WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -1194,6 +1194,20 @@
     "overall": "NO_GO",
     "full_suite_passed": 529,
     "final_source_focused_passed": 37,
-    "verified_hash_pairs": 82
+    "verified_hash_pairs": 82,
+    "final_qualification": {
+      "baseline_commit": "46897cc2797d5eb9b20dd763448a7bd89ea277bd",
+      "source_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
+      "overall": "NO_GO",
+      "passed": 540,
+      "failed": 0,
+      "skipped": 0,
+      "collection_errors": 0,
+      "current_runtime": "ISOLATED_WIN_PY310_CPU_PASS",
+      "historical_runtime_identity": "MATCHED_WITHOUT_RESTORE",
+      "resource_accounting": "handover/CARDX_V1_STABILIZATION_FINAL/qualification/ACTUAL_RESOURCE_ACCOUNTING.json",
+      "independent_windows_fixture": "PASS",
+      "real_provider_verified": false
+    }
   }
 }

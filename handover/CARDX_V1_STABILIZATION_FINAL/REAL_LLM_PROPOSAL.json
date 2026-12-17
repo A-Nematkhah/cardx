@@ -3,6 +3,8 @@
   "status": "PROPOSED_NOT_AUTHORIZED",
   "provider": {
     "name": "openai",
+    "endpoint_family": "Chat Completions",
+    "credential_environment_variable": "OPENAI_API_KEY",
     "model": null,
     "model_requirement": "Researcher selects a pinned model and confirms current price and availability before a grant is issued.",
     "interface": "Typed H4 JSON envelope through an authenticated provider adapter. No generated Python.",
@@ -12,6 +14,9 @@
     "max_input_tokens_per_request": 10000,
     "max_total_cost_usd": 10,
     "retry_ambiguous_request": false,
+    "max_transport_retries": 0,
+    "recorded_validation_command": "python -B -m cardx.integrated.external_llm_interface --recorded .t/pq27/completion.json --recorded-contract .t/pq27/contract.json",
+    "request_gate": "Confirm price for pinned model and reserve the maximum charge before each request. Require separate authority to enable authenticated transport.",
     "provenance": ["prompt_sha256", "raw_response_sha256", "request_id", "response_id", "provider", "resolved_model", "provider_timestamp", "input_tokens", "output_tokens", "charged_cost", "admitted_spec_sha256", "executable_sha256"]
   },
   "policy": "SHARED_THIN_3_V1",
@@ -42,6 +47,12 @@
     "min_available_ram_bytes": 4294967296,
     "wall_seconds": 43200, "cpu_seconds": 43200, "elapsed_seconds": 86400,
     "qualification": "Budget arithmetic checked. RAM, storage, elapsed and retained-checkpoint throughput are hypotheses for environment qualification."
+  },
+  "execution": {
+    "start_command": "python -B scripts/detached_launch.py integrated start --run-root <run_root> --evidence <evidence> --authorization <grant>",
+    "resume_command": "python -B scripts/detached_launch.py integrated resume --run-root <run_root> --evidence <evidence> --authorization <original_grant>",
+    "resume_policy": "Replay only complete hash-bound journal settlements. Ambiguous operations keep their full reservations and require explicit reconciliation.",
+    "prerequisite": "Live authenticated provider and complete integrated physical campaign must be approved and qualified separately. The local adapter consumes recorded files."
   },
   "gates": [
     "Separate researcher authorization with exact source, run root, interpreter, native extension, bank, panel ranges and time window.",

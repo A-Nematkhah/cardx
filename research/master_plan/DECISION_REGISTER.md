@@ -158,3 +158,11 @@ LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
 - Gen1 remains closed with independent candidate PASS, historical protocol compliance FAIL and scientific PASS_WITH_LIMITATIONS. Source, data and resource evidence remain preserved.
 - Real-provider readiness NO_GO. Whole-campaign recovery and resource enforcement, provider provenance, clean installation and independent terminal operation remain open.
 - Boundary WAIT_AT_CARDX_V1_STABILIZATION_REVIEW. See the [handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md).
+
+
+## 2026-12-17 — CARD-X final engineering qualification
+
+- Final engineering source `d8681790188d60787b6f97a4b66194886c5c17cf`. Isolated Windows active suite 540 passed. Detached fixture completed and duplicate launch failed closed.
+- Historical native binary, interpreter and source identity found and verified by digest. No Gen1 policy restored.
+- Real-LLM engineering pilot readiness NO_GO pending a qualified physical integrated campaign, authenticated provider and resolution of interrupted physical work.
+- Boundary `WAIT_AT_CARDX_V1_FINAL_ENGINEERING_QUALIFICATION_REVIEW`. [Qualification evidence](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md).

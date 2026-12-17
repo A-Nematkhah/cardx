@@ -1,0 +1,33 @@
+{
+  "source_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
+  "test_wall_seconds": 183.42,
+  "physical_training_steps": 759,
+  "physical_evaluation_steps": 336,
+  "physical_reconstruction_steps": 399,
+  "conservatively_charged_training_steps": 835,
+  "conservatively_charged_reconstruction_steps": 417,
+  "components": {
+    "native_and_discovery_training": 564,
+    "transition_archive_training": 96,
+    "direct_H10_steps": 3,
+    "journaled_shared": {
+      "train_probe": {
+        "charged": 172,
+        "physical": 96
+      },
+      "reconstruction": {
+        "charged": 30,
+        "physical": 12
+      }
+    },
+    "other_reconstruction": {
+      "native": 75,
+      "discovery_resume_and_comparisons": 310,
+      "transition_archive": 2
+    }
+  },
+  "provider_requests": 0,
+  "api_cost_usd": 0,
+  "scratch": ".t/fq1",
+  "basis": "Run receipts, worker pause messages before the controller kill, durable journal charges, and action-prefix lengths derived from verified active transition shards. Pure dummy environment steps and synthetic reservation probes excluded."
+}

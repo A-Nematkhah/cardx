@@ -1,0 +1,26 @@
+No broken requirements found.
+source_commit=d8681790188d60787b6f97a4b66194886c5c17cf
+........................................................................ [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 40%]
+........................................................................ [ 53%]
+........................................................................ [ 66%]
+........................................................................ [ 80%]
+........................................................................ [ 93%]
+....................................                                     [100%]
+============================== warnings summary ===============================
+tests/test_discovery.py::test_interrupted_training_resumes_without_request_replay
+tests/test_foundation.py::test_native_entry_points_resume_and_validate
+tests/test_h4_integration_offline.py::test_sac_environment_dispatches_modular_event_aware_abi
+tests/test_phase1.py::test_native_timeout_precedence_and_post_step_event
+tests/test_phase1.py::test_terminal_observation_bootstraps_timeout_not_terminal
+tests/test_shared_experience.py::test_shared_sac_resume_and_donor_effect
+tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation
+  D:\Thesis\Implementation\cardx\.t\final-env\lib\site-packages\gym\logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+    warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+
+tests/test_shared_experience.py::test_03_invalid_nonfinite_reward_rejection
+  <numeric reward>:2: RuntimeWarning: invalid value encountered in scalar divide
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+540 passed, 8 warnings in 183.42s (0:03:03)

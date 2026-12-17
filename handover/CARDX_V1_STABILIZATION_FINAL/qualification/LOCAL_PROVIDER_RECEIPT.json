@@ -1,0 +1,89 @@
+{
+  "provenance_kind": "RECORDED_COMPLETION_LOCAL_ONLY",
+  "live_verified": false,
+  "provider_calls": 0,
+  "authorizes_execution": false,
+  "request_id": "fixture-local-request",
+  "response_id": "fixture-local-response",
+  "resolved_model": "fixture-model",
+  "created_at_utc": "2011-10-30T18:40:00+00:00",
+  "response_sha256": "35cc77f647c006fefea7a306f0ee00219d036479df36a34561dcffbafa72e168",
+  "prompt_sha256": "e8cff710f2953e704b40bfb527acff89efa86ae0863dc0b7aee8b43efe8ef176",
+  "input_tokens": 50,
+  "output_tokens": 120,
+  "admission": {
+    "status": "complete",
+    "provider_calls": 0,
+    "slots": [
+      {
+        "slot": "slot_0",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+          "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9"
+        },
+        "repair_used": false
+      },
+      {
+        "slot": "slot_1",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__18833545b3abcddd",
+          "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5"
+        },
+        "repair_used": false
+      },
+      {
+        "slot": "slot_2",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__96d1f0786e9d75db",
+          "spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a"
+        },
+        "repair_used": false
+      }
+    ],
+    "digests": [
+      "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+      "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+      "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+    ],
+    "receipt_sha256": "105124601cc4b0bf0aaed7b6f3add6084f92e8dbf99230fef7e8855cbf66b98f"
+  }
+}
