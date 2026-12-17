@@ -1,0 +1,31 @@
+{
+  "authorization": "2026-12-17 CARD-X v1 stabilization request",
+  "cumulative_caps": {"training": 12000, "evaluation": 4000, "reconstruction": 1000, "real_llm_requests": 0, "api_cost": 0},
+  "scope": "Fresh local pytest fixtures and synthetic subprocesses under .t. No historical run root, trained model, independent panel or final held-out panel.",
+  "live_batch": {
+    "id": "stabilization-native-shared-fault-v1",
+    "nodes": [
+      "tests/test_foundation.py::test_native_entry_points_resume_and_validate",
+      "tests/test_final_qualification.py::test_independent_shared_workers"
+    ],
+    "reserved_upper": {"training": 400, "evaluation": 200, "reconstruction": 300},
+    "basis": "Native fixture stops at 116 train steps and validates one episode of at most 200 steps. Shared fixture dispatches five workers with max 40 train and 12 reconstruct per attempt. Native prefix restoration is bounded by the step-58 and step-116 test checkpoints.",
+    "stop": "First failing node, unexpected historical path, or exhausted grant. Worker attempts use test reservations and subprocess timeouts. No automatic repeat."
+  },
+  "full_suite_batch": {
+    "id": "stabilization-active-suite-v1",
+    "nodes": "tests only. Live fixtures below are the approved simulator scope.",
+    "reserved_upper": {"training": 2500, "evaluation": 800, "reconstruction": 700},
+    "live_fixtures": {
+      "tests/test_foundation.py::test_native_entry_points_resume_and_validate": "116 training, at most 200 evaluation, up to 58 reconstruction",
+      "tests/test_discovery.py::test_interrupted_training_resumes_without_request_replay": "two local 224-step runs, at most two one-episode validation calls, plus a checkpoint-112 restore prefix and two final restore prefixes bounded by the episode limit",
+      "tests/test_final_qualification.py::test_independent_shared_workers": "five fresh subprocess reservations of 40 training and 12 reconstruction each",
+      "tests/test_phase1.py::test_native_timeout_precedence_and_post_step_event": "one train-role simulator step",
+      "tests/test_phase1.py::test_terminal_observation_bootstraps_timeout_not_terminal": "one train-role simulator step",
+      "tests/test_h4_integration_offline.py::test_sac_environment_dispatches_modular_event_aware_abi": "one train-role simulator step",
+      "tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation": "96 training steps and at most nine reconstruction steps",
+      "tests/test_shared_experience.py::test_shared_sac_resume_and_donor_effect": "48 training and eight reconstruction steps under fixture journal"
+    },
+    "stop": "First failing node or unexpected historical access. No automatic repeat. Output and pytest scratch run fresh."
+  }
+}

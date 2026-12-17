@@ -1,0 +1,28 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 68%]
+........................................................................ [ 81%]
+........................................................................ [ 95%]
+.........................                                                [100%]
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+tests/test_discovery.py::test_interrupted_training_resumes_without_request_replay
+tests/test_foundation.py::test_native_entry_points_resume_and_validate
+tests/test_h4_integration_offline.py::test_sac_environment_dispatches_modular_event_aware_abi
+tests/test_phase1.py::test_native_timeout_precedence_and_post_step_event
+tests/test_phase1.py::test_terminal_observation_bootstraps_timeout_not_terminal
+tests/test_shared_experience.py::test_shared_sac_resume_and_donor_effect
+tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\gym\logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+    warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+
+tests/test_shared_experience.py::test_03_invalid_nonfinite_reward_rejection
+  <numeric reward>:2: RuntimeWarning: invalid value encountered in scalar divide
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+529 passed, 9 warnings in 189.94s (0:03:09)

@@ -1,0 +1,12 @@
+..                                                                       [100%]
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+tests/test_foundation.py::test_native_entry_points_resume_and_validate
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\gym\logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+    warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 warnings in 72.81s (0:01:12)

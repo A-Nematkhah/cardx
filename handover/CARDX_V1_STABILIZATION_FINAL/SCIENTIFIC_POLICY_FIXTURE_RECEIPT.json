@@ -1,0 +1,26 @@
+{
+  "episode_max_steps": 200,
+  "unauthorized_rejected": true,
+  "three_rewards_admitted": true,
+  "no_historical_duplicates": true,
+  "verified_status": "VERIFIED",
+  "verified_ok": true,
+  "ages_ok": {
+    "gen1_slot_0": 300000,
+    "gen1_slot_1": 100000,
+    "gen1_slot_2": 50000
+  },
+  "one_full_horizon": true,
+  "train_reserved": true,
+  "eval_settled": true,
+  "verification_failed": true,
+  "no_runner_up": true,
+  "missing_verification_rejected": true,
+  "checkpoint_mismatch_rejected": true,
+  "exhausted_budget_blocked": true,
+  "abstention": true,
+  "ambiguous_resume_blocked": true,
+  "second_generation_blocked": true,
+  "provider_calls": 0,
+  "all_offline_scientific_gates": true
+}

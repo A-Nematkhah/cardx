@@ -1,0 +1,25 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+.........................................................F               [100%]
+================================== FAILURES ===================================
+________________________ test_offline_scientific_gates ________________________
+tests\test_scientific_pilot_gates.py:8: in test_offline_scientific_gates
+    results = run_offline_scientific_gates(tmp_path / "evidence")
+src\cardx\integrated\scientific_pilot.py:587: in run_offline_scientific_gates
+    LiveThinDriver(
+src\cardx\integrated\live_driver.py:323: in run_generation
+    if generation_index not in (1, 2):
+E   cardx.h5.contracts.H5Error: existing binding for gen1_slot_0 requires qualified campaign recovery
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_scientific_pilot_gates.py::test_offline_scientific_gates - ...
+1 failed, 489 passed, 4 deselected, 1 warning in 113.41s (0:01:53)

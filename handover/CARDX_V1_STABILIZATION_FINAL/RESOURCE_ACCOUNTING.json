@@ -1,0 +1,30 @@
+{
+  "scope": "ENGINEERING_TEST_SCOPE.json",
+  "records": [
+    {
+      "scratch": ".t\\live18",
+      "native_and_discovery_training_receipt_steps": 116,
+      "validation_receipt_steps": 197,
+      "shared_fixture_train_measured_min": 42,
+      "shared_fixture_train_charged": 124,
+      "shared_fixture_reconstruction_measured_min": 9,
+      "shared_fixture_reconstruction_charged": 27
+    },
+    {
+      "scratch": ".t\\f20",
+      "native_and_discovery_training_receipt_steps": 565,
+      "validation_receipt_steps": 336,
+      "shared_fixture_train_measured_min": 90,
+      "shared_fixture_train_charged": 172,
+      "shared_fixture_reconstruction_measured_min": 12,
+      "shared_fixture_reconstruction_charged": 30
+    }
+  ],
+  "known_validation_physical_steps": 533,
+  "cumulative_granted_upper_training": 2900,
+  "cumulative_granted_upper_evaluation": 1000,
+  "cumulative_granted_upper_reconstruction": 1000,
+  "real_llm_requests": 0,
+  "api_cost_usd": 0,
+  "note": "Counts from isolated native/discovery receipts and Shared-SAC journals. Native prefix work and direct environment-step regressions are not all journaled, so recorded values are lower bounds outside the reservations. Mock allocation totals are synthetic and not charged."
+}

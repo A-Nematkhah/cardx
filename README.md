@@ -4,7 +4,7 @@ CARD-X provides a recorded, CPU-based SAC foundation for flat CrowdNav H10. It r
 
 ## Research and execution status
 
-The canonical status is [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.json); the permitted next action is recorded in [NEXT_ACTION.md](research/master_plan/NEXT_ACTION.md). As of 15 December 2026:
+The current handover is [CARD-X v1 stabilization](handover/CARDX_V1_STABILIZATION_FINAL/README.md). Live scope is recorded in [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.json) and [NEXT_ACTION.md](research/master_plan/NEXT_ACTION.md).
 
 - **H1:** Exploratory transfer evidence is promising, but scientific confirmation, broad generalization, and donor-inclusive savings are not verified. The recorded 617-interaction physical-budget excess remains disclosed.
 - **H2:** Engineering and panel-specific evidence support a research candidate, not scientific qualification. Integrated H1/H2 savings are not verified.
@@ -12,7 +12,7 @@ The canonical status is [PROJECT_STATE.json](research/master_plan/PROJECT_STATE.
 - **H4:** The bounded live engineering qualification passed its stated checks; learning quality and scientific benefit remain not verified.
 - **H5:** The offline selective-refinement mechanism is implemented, but child learning was not executed and scientific status remains not verified.
 
-The canonical state retains the Gen1 authorization wait. The historical Gen1 run has receipts for five training segments and five development evaluations, with no completion marker. Preserve its original checkout and run artifacts. Launch and recovery require separate authorization and qualification.
+Gen1 is closed. Independent evaluation of the frozen `gen1_slot_1` finalist recorded 95 clean successes, two unsafe episodes and three timeouts at 300,000 cumulative training steps. Historical protocol compliance failed and the scientific outcome is `PASS_WITH_LIMITATIONS`. [Verification addendum](handover/CARDX_GEN1_VERIFICATION_ADDENDUM/EXECUTIVE_SUMMARY.md).
 
 ## Install
 

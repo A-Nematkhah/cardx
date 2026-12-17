@@ -1,0 +1,54 @@
+{
+  "schema": "cardx-engineering-proposal-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "provider": {
+    "name": "openai",
+    "model": null,
+    "model_requirement": "Researcher selects a pinned model and confirms current price and availability before a grant is issued.",
+    "interface": "Typed H4 JSON envelope through an authenticated provider adapter. No generated Python.",
+    "max_requests_per_generation": 4,
+    "max_requests_total": 8,
+    "max_output_tokens_per_request": 2048,
+    "max_input_tokens_per_request": 10000,
+    "max_total_cost_usd": 10,
+    "retry_ambiguous_request": false,
+    "provenance": ["prompt_sha256", "raw_response_sha256", "request_id", "response_id", "provider", "resolved_model", "provider_timestamp", "input_tokens", "output_tokens", "charged_cost", "admitted_spec_sha256", "executable_sha256"]
+  },
+  "policy": "SHARED_THIN_3_V1",
+  "task": "CrowdNav H10 / SAC CPU / Task A",
+  "candidates_per_generation": 3,
+  "generations": 2,
+  "screening": {"screen_age": 50000, "promoted": 2, "promotion_age": 100000},
+  "finalist_horizon": 300000,
+  "per_generation": {
+    "committed_training": 450000, "development_episodes": 120,
+    "independent_verification_episodes": 100, "development_interaction_ceiling": 24000,
+    "verification_interaction_ceiling": 20000, "reconstruction_ceiling": 2000,
+    "physical_interaction_ceiling": 496000
+  },
+  "total": {
+    "committed_training": 900000, "physical_training_ceiling": 900000,
+    "attempted_gradient_update_ceiling": 900000,
+    "development_interaction_ceiling": 48000, "verification_interaction_ceiling": 40000,
+    "reconstruction_ceiling": 4000, "physical_interaction_ceiling": 992000,
+    "historical_donor_train_once": 300000, "historical_donor_development_once": 15883,
+    "successful_donor_inclusive_interaction_ceiling": 1307883,
+    "ceiling_including_earlier_failed_donor_training": 1337883
+  },
+  "host_proposal": {
+    "peak_process_tree_rss_bytes": 12884901888,
+    "max_additional_disk_bytes": 42949672960,
+    "min_free_disk_bytes": 75161927680,
+    "min_available_ram_bytes": 4294967296,
+    "wall_seconds": 43200, "cpu_seconds": 43200, "elapsed_seconds": 86400,
+    "qualification": "Budget arithmetic checked. RAM, storage, elapsed and retained-checkpoint throughput are hypotheses for environment qualification."
+  },
+  "gates": [
+    "Separate researcher authorization with exact source, run root, interpreter, native extension, bank, panel ranges and time window.",
+    "Qualify provider request reservation and authenticated provenance independently from manual input.",
+    "Perform a new read-only panel preflight for disjoint actual seeds and physical-state digests. Thesis-level held-out panel remains sealed.",
+    "Use H4 component cache OFF. Keep H3, TAP, WRA and adaptive stopping disabled.",
+    "Qualified restart must reconcile the full journal plus linked checkpoints and receipts before another dispatch. Budget exhaustion, corruption or ambiguity stops the campaign.",
+    "Verification requires a separately bound finalist and panel. Policy release requires its own future decision."
+  ]
+}

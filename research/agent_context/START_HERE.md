@@ -46,4 +46,4 @@ Mandatory reading order for a new coding agent. Prefer live canonical files over
 
 ## 5. Default next action (verify live)
 
-As of Phase 2A authorization: **execute the Native exploratory pilot only; Phase 2B+ are not authorized.** Re-read `NEXT_ACTION.md` and `PROJECT_STATE.json` every session.
+Use [the v1 stabilization handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) for current implementation evidence and blockers. Re-read `NEXT_ACTION.md` and `PROJECT_STATE.json` every session.

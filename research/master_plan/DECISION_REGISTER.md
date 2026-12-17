@@ -150,3 +150,11 @@ LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
 - Training NOT started: free disk ~30.9GiB < authorized 50GiB floor (RAM OK).
 - Package: handover/CARDX_H2_Independent_Validation_Scientific_Review.zip
 - Boundary: WAIT_AT_H2_INDEPENDENT_VALIDATION_SCIENTIFIC_REVIEW
+
+
+## 2026-12-17 — CARD-X v1 stabilization review
+
+- Source 1ca2099e03971009cdd197a9b6a4f52d8470e369 on refactor/cardx-v1-stabilization. The active suite passed 529 tests and the final-source targeted suite passed 37.
+- Gen1 remains closed with independent candidate PASS, historical protocol compliance FAIL and scientific PASS_WITH_LIMITATIONS. Source, data and resource evidence remain preserved.
+- Real-provider readiness NO_GO. Whole-campaign recovery and resource enforcement, provider provenance, clean installation and independent terminal operation remain open.
+- Boundary WAIT_AT_CARDX_V1_STABILIZATION_REVIEW. See the [handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md).

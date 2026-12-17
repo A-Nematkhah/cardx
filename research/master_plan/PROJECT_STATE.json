@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-15T13:30:00+03:30",
+  "updated_at": "2026-12-17T19:18:06+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_GEN1_TRAINING_AUTHORIZATION",
-  "branch": "refactor/cardx-post-h1-engineering-hardening",
-  "source_commit": "710db5c24af91a1a5ce03e34a371839b2c543f80",
+  "phase_status": "WAIT_AT_CARDX_V1_STABILIZATION_REVIEW",
+  "branch": "refactor/cardx-v1-stabilization",
+  "source_commit": "1ca2099e03971009cdd197a9b6a4f52d8470e369",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_GEN1_TRAINING_AUTHORIZATION",
+  "next_action": "WAIT_AT_CARDX_V1_STABILIZATION_REVIEW",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -1165,5 +1165,35 @@
   },
   "notes": [
     "Independent validation launch preflight PASS (40 offline tests); free disk now 11.8 GiB — seal EXACT_PROPOSED ceilings before train"
-  ]
+  ],
+  "v1_stabilization": {
+    "status": "REVIEW_REQUIRED",
+    "starting_head": "40ad83d",
+    "integration_commit": "2b00695",
+    "authority": "2026-12-17 stabilization request",
+    "closed_gen1": {
+      "finalist": "gen1_slot_1",
+      "training_age": 300000,
+      "verification": {
+        "episodes": 100,
+        "clean": 95,
+        "unsafe": 2,
+        "timeout": 3,
+        "result": "PASS"
+      },
+      "historical_compliance": "FAIL",
+      "scientific_outcome": "PASS_WITH_LIMITATIONS",
+      "verification_addendum": "handover/CARDX_GEN1_VERIFICATION_ADDENDUM/"
+    },
+    "resource_scope": "handover/CARDX_V1_STABILIZATION_FINAL/ENGINEERING_TEST_SCOPE.json",
+    "real_llm": false,
+    "held_out": false,
+    "policy_release": false,
+    "gen2": false,
+    "source_commit": "1ca2099e03971009cdd197a9b6a4f52d8470e369",
+    "overall": "NO_GO",
+    "full_suite_passed": 529,
+    "final_source_focused_passed": 37,
+    "verified_hash_pairs": 82
+  }
 }

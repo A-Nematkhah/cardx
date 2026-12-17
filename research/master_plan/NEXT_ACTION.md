@@ -1,6 +1,5 @@
-## Gen1 partial execution under review
+# WAIT_AT_CARDX_V1_STABILIZATION_REVIEW
 
-The canonical authorization gate remains WAIT_AT_CARDX_GEN1_TRAINING_AUTHORIZATION.
-The historical run gen1_real_training_v1 recorded five train/evaluation pairs and 250,000 journaled training interactions. Its START heartbeat does not establish process liveness. No completion marker or verified finalist receipt was found.
+Review the [stabilization handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) at the current source identity recorded in PROJECT_STATE.json. The readiness verdict is NO_GO for real provider execution. Gen1 is closed with a passed candidate gate and failed historical protocol compliance.
 
-Preserve the historical workspace, run and sealed authorization. This checkout is for offline remediation at WAIT_AT_CLAUDE_REMEDIATION_AND_RESEARCH_ROADMAP_REVIEW. Starting or resuming a campaign requires a separate recovery decision and authorization.
+Open qualification work includes integrated restart and resource reconciliation, detached operation, prospective panel/runtime binding, and independently approved provider execution. The proposed caps and configuration are planning inputs.
