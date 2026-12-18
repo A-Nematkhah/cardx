@@ -1,0 +1,20 @@
+{
+  "steps": {
+    "train_probe": 711,
+    "development": 336,
+    "reconstruction": 390
+  },
+  "cap": {
+    "train_probe": 715,
+    "development": 400,
+    "reconstruction": 912
+  },
+  "subprocess_reserved_upper": {
+    "train_probe": 200,
+    "development": 0,
+    "reconstruction": 48
+  },
+  "pytest_exit": 0,
+  "tests_collected": 559,
+  "tests_failed": 0
+}

@@ -1,0 +1,59 @@
+{
+  "scope_a": {
+    "physical": {
+      "train_probe": 2500,
+      "development": 7506,
+      "reconstruction": 174
+    },
+    "charged": {
+      "train_probe": 2500,
+      "development": 20000,
+      "reconstruction": 174
+    },
+    "ceiling": {
+      "train_probe": 3500,
+      "development": 24000,
+      "reconstruction": 600
+    }
+  },
+  "scope_b": {
+    "physical": {
+      "train_probe": 759,
+      "development": 336,
+      "reconstruction": 399
+    },
+    "charged": {
+      "train_probe": 835,
+      "development": 336,
+      "reconstruction": 417
+    },
+    "ceiling": {
+      "train_probe": 915,
+      "development": 400,
+      "reconstruction": 960
+    }
+  },
+  "new_physical": {
+    "train_probe": 3259,
+    "development": 7842,
+    "reconstruction": 573
+  },
+  "new_charged": {
+    "train_probe": 3335,
+    "development": 20336,
+    "reconstruction": 591
+  },
+  "cumulative_physical": {
+    "train_probe": 4518,
+    "development": 9693,
+    "reconstruction": 972
+  },
+  "cumulative_charged": {
+    "train_probe": 4670,
+    "development": 24672,
+    "reconstruction": 1008
+  },
+  "new_donor_training": 0,
+  "real_llm_requests": 0,
+  "api_cost_usd": 0
+}

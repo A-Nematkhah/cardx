@@ -1,0 +1,48 @@
+{
+  "code": "HOLD_SEVERE_UNSAFE",
+  "version": "h5_decision_v0.1_uncalibrated",
+  "h5_version": "h5_selective_refinement_v0.1",
+  "threshold_units": {
+    "clean_count": "episodes_out_of_20",
+    "unsafe_count": "episodes_out_of_20",
+    "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+    "safe_timeout_count": "episodes_out_of_20",
+    "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+  },
+  "look_a": {
+    "n": 20,
+    "clean": 0,
+    "unsafe": 19,
+    "safe_timeout": 1,
+    "negative_safe_timeout": 1,
+    "median_progress": 0.019336492006966875,
+    "mean_progress": 0.039009937608762854,
+    "evidence_digest": "260eb99abbea8ee109cdb3f2ec0dd4f741d82fba4273ff849a14fc563af96c77"
+  },
+  "look_b": {
+    "n": 20,
+    "clean": 0,
+    "unsafe": 18,
+    "safe_timeout": 2,
+    "negative_safe_timeout": 2,
+    "median_progress": -0.0020968229954804376,
+    "mean_progress": -0.02579076470458175,
+    "evidence_digest": "971a16f7ef18425ca281da23dd410e468f7088683490417d6d6b8e35a295c553"
+  },
+  "components_present": [
+    "clearance_normalized@1",
+    "stall@1",
+    "progress_clip@1"
+  ],
+  "goal_term_present": true,
+  "selective_add_permitted": false,
+  "is_authorization": false,
+  "heuristic_not_causal": true,
+  "notes": "latest unsafe=18 >= 16; H2 retains execution authority",
+  "parent_spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+  "parent_executable_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1",
+  "evidence_digest_a": "260eb99abbea8ee109cdb3f2ec0dd4f741d82fba4273ff849a14fc563af96c77",
+  "evidence_digest_b": "971a16f7ef18425ca281da23dd410e468f7088683490417d6d6b8e35a295c553",
+  "operational": true,
+  "decision_digest": "c3158d7313505b37e519f6f3de89fdd5e6a24781a9b2cc85a33f33e64bf27574"
+}

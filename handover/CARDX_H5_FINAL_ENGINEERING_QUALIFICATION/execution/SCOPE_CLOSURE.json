@@ -1,0 +1,17 @@
+{
+  "closed_at": "2026-12-18T14:03:44+03:30",
+  "scope_a": {
+    "authorization_sha256": "77b263359327cb96b219ddf61a0235035f6d1f1501f4ce6cd52c5c4c646378ed",
+    "status": "CLOSED_COMPLETE_ABSTAINED",
+    "unresolved_dispatch": []
+  },
+  "scope_b": {
+    "authorization_sha256": "5f4f4d629ab3e7563fb0bb50a6604a6c8775f5d9ad7af199dc7281febf94a5e2",
+    "status": "CLOSED_COMPLETE_559_PASS"
+  },
+  "remaining_executable_allowance": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 0
+  }
+}

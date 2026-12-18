@@ -1,0 +1,15 @@
+{
+  "authority": "User attachment 9a5b3da3-3549-4453-a8db-0828ef8f22ab, Scope B",
+  "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1",
+  "authorized": true,
+  "suite_runs": 1,
+  "interaction_limits": {
+    "train_probe": 915,
+    "development": 400,
+    "reconstruction": 960
+  },
+  "provider_calls": 0,
+  "new_donor_training": 0,
+  "scratch": ".t/h5final-pt",
+  "authorization_sha256": "5f4f4d629ab3e7563fb0bb50a6604a6c8775f5d9ad7af199dc7281febf94a5e2"
+}

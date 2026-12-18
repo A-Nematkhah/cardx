@@ -1,0 +1,35 @@
+{
+  "attempt_id": "g1-eval-5-gen1_slot_2-1000",
+  "checkpoint_seconds": 0.0,
+  "committed": {
+    "development": 1164,
+    "reconstruction": 0,
+    "train_probe": 0
+  },
+  "completed_epoch_seconds": 1797589835.965144,
+  "cpu_seconds": 5.03125,
+  "kind": "settle",
+  "peak_working_set_bytes": 571211776,
+  "physical": {
+    "development": 1164,
+    "reconstruction": 0,
+    "train_probe": 0
+  },
+  "publication_retries": 0,
+  "publication_retry_seconds_subset_of_wall": 0.0,
+  "receipt_sha256": "96d24ad880d85dfbd136d406c17b585f7a4d56622077cb78cc0dc075a1fb4fed",
+  "reset_calls": 20,
+  "scratch_bytes_at_end": 146523763,
+  "status": "complete",
+  "updates_completed": 0,
+  "updates_started": 0,
+  "used": {
+    "development": 4000,
+    "reconstruction": 0,
+    "train_probe": 0
+  },
+  "wall_seconds": 5.4819281000236515,
+  "checkpoint_digest": "a627ecf18071e158b326a7db7ab231ce6a059aac0b90d6ae778341a0303b837e",
+  "evaluation_receipt_sha256": "699f299584595b6ef4674814e5a467cf26ea09c435a033716126ea09841b1fc8",
+  "completed_at": "2026-12-18T10:30:35.965144+00:00"
+}

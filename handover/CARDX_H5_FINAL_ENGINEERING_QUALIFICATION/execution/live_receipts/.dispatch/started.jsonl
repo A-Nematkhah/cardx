@@ -1,0 +1,10 @@
+{"attempt_key": "g1-train-1-gen1_slot_0-500", "authorization_sha256": "g1-train-1-gen1_slot_0-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-eval-1-gen1_slot_0-500", "authorization_sha256": "g1-eval-1-gen1_slot_0-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-train-2-gen1_slot_1-500", "authorization_sha256": "g1-train-2-gen1_slot_1-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-eval-2-gen1_slot_1-500", "authorization_sha256": "g1-eval-2-gen1_slot_1-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-train-3-gen1_slot_2-500", "authorization_sha256": "g1-train-3-gen1_slot_2-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-eval-3-gen1_slot_2-500", "authorization_sha256": "g1-eval-3-gen1_slot_2-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-train-4-gen1_slot_0-1000", "authorization_sha256": "g1-train-4-gen1_slot_0-1000", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-eval-4-gen1_slot_0-1000", "authorization_sha256": "g1-eval-4-gen1_slot_0-1000", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-train-5-gen1_slot_2-1000", "authorization_sha256": "g1-train-5-gen1_slot_2-1000", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}
+{"attempt_key": "g1-eval-5-gen1_slot_2-1000", "authorization_sha256": "g1-eval-5-gen1_slot_2-1000", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {}}

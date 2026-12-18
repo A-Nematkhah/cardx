@@ -1,0 +1,13 @@
+{
+  "run_id": "77b263359327cb96b219ddf61a0235035f6d1f1501f4ce6cd52c5c4c646378ed",
+  "candidate_id": "gen1_slot_2",
+  "train_age": 1000,
+  "chronological_cutoff": "2026-12-18T10:52:46.470684+00:00",
+  "look_index": 1,
+  "review_boundary_id": "h5_gen1_slot_2",
+  "checkpoint_digest": "a627ecf18071e158b326a7db7ab231ce6a059aac0b90d6ae778341a0303b837e",
+  "evaluation_receipt_sha256": "699f299584595b6ef4674814e5a467cf26ea09c435a033716126ea09841b1fc8",
+  "paid_receipt_sha256": "a9f7bc10fc3ee77a544101c71539fecd405ba5b01e72b90ebe64f8e1791b1302",
+  "expected_reward_spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+  "expected_executable_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5"
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "77b263359327cb96b219ddf61a0235035f6d1f1501f4ce6cd52c5c4c646378ed",
+  "candidate_id": "gen1_slot_1",
+  "train_age": 500,
+  "reward_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+  "executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+  "source_checkpoint_sha256": "fa41f03954a503caf723bfb38d353d7f1b72647e885a05da33534eb104ad6618",
+  "training_receipt_sha256": "aaf73582b2b455ad56687be3d142f4c86da6a99b8f14767b0285fc8d8ed61ca1"
+}

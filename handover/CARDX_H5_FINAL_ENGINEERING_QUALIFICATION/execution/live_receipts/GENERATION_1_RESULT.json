@@ -1,0 +1,54 @@
+{
+  "status": "ABSTAINED",
+  "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+  "selected_policy": false,
+  "authorizes_release": false,
+  "runner_up_release": false,
+  "publish_policy": false,
+  "candidate_id": null,
+  "committed_train": 2500,
+  "decisions": [
+    {
+      "action": "TRAIN",
+      "candidate_id": "gen1_slot_0",
+      "target": 500,
+      "reason": "thin3-screen"
+    },
+    {
+      "action": "TRAIN",
+      "candidate_id": "gen1_slot_1",
+      "target": 500,
+      "reason": "thin3-screen"
+    },
+    {
+      "action": "TRAIN",
+      "candidate_id": "gen1_slot_2",
+      "target": 500,
+      "reason": "thin3-screen"
+    },
+    {
+      "action": "TRAIN",
+      "candidate_id": "gen1_slot_0",
+      "target": 1000,
+      "reason": "thin3-promote"
+    },
+    {
+      "action": "TRAIN",
+      "candidate_id": "gen1_slot_2",
+      "target": 1000,
+      "reason": "thin3-promote"
+    },
+    {
+      "action": "ABSTAIN",
+      "candidate_id": null,
+      "target": null,
+      "reason": "THIN3_NO_ELIGIBLE_FINALIST"
+    }
+  ],
+  "ages": {
+    "gen1_slot_0": 1000,
+    "gen1_slot_1": 500,
+    "gen1_slot_2": 1000
+  },
+  "restore_exercised": true
+}

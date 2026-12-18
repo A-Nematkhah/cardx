@@ -1,0 +1,17 @@
+{
+  "pid": 13576,
+  "candidate_id": "gen1_slot_0",
+  "step": 1000,
+  "train_charged": 500,
+  "train_committed": 500,
+  "recon_charged": 64,
+  "checkpoint_directory": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000001000_ce9f36bd24f6_85980cda",
+  "checkpoint_digest": "8a587cc73f1e037af31538f46988544a25c34434291ed1d5e90ac24ece3ad0d2",
+  "shared_manifest_sha256": "eaa3ef1600dbd5ff4856094ff512a41e94abda4c9c3b16e812791ef084d339d9",
+  "updates": 900,
+  "peak_rss_bytes": 2354941952,
+  "disk_bytes": 108466347,
+  "resume": true,
+  "attempt_id": "g1-train-4-gen1_slot_0-1000",
+  "execution_mode": "LIVE_SMOKE"
+}

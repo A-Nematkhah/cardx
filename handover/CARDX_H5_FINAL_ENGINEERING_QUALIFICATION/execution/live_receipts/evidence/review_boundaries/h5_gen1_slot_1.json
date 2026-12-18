@@ -1,0 +1,18 @@
+{
+  "review_boundary_id": "h5_gen1_slot_1",
+  "authorized": true,
+  "look_index": 0,
+  "looks": {
+    "0": {
+      "train_age": 500,
+      "cutoff": "2026-12-18T10:42:46.470684+00:00"
+    },
+    "1": {
+      "train_age": 1000,
+      "cutoff": "2026-12-18T10:52:46.470684+00:00"
+    }
+  },
+  "run_id": "77b263359327cb96b219ddf61a0235035f6d1f1501f4ce6cd52c5c4c646378ed",
+  "candidate_id": "gen1_slot_1",
+  "scenario_registry_sha256": "dd99a44aff7ac3a3c82142d468dad6afba95d2c3035e1869ca7a50faf465e641"
+}

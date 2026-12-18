@@ -1,0 +1,163 @@
+{
+  "pid": 19228,
+  "steps": {
+    "train_probe": 3,
+    "development": 0,
+    "reconstruction": 3
+  },
+  "updates": 3,
+  "trace": [
+    {
+      "model": "349fe9936f584b36d631196c6a93bdcc581e8c76344d54de2aa7c64329f09b46",
+      "entropy": "dbdff06be1922124bb46a1ae735bf4dca8cd6038e091812b51906f12cabe3ab8",
+      "ent_optimizer": "d0f86c4e4f9341ca498ba15e3a296dc9e2deb578d500e643efac0e7ef5f98d65",
+      "replay": "864d0985c8ffccd600faebf6237343f6a490610c84078d6aa2eaeada6da80c59",
+      "rng": "9e00c8b26580773ebc37b7147b10a9902795497225b16b1f5982d61db5a413cf",
+      "observation": "df8d72ef241fc805490026635a7489f4203edea1f0ca290d0f182d29919fa3f3",
+      "simulator": "f9bce851dea2ad74af8a6fb78dae0514ca90a93705f3b1e2332edb7caeee22cc",
+      "space_rng": "8272d6080e590632252b3f9e5147f1786a783d1418db301acb115342a1da8369",
+      "updates": 5,
+      "timesteps": 13,
+      "adapter_digest": "35ae23a6592475ae7a59ad4e3e30e3d486306eee0ea34a3263eb3aac1c2283c6",
+      "reward_sha": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "sampler_stats": {
+        "configured_shared_ratio": 0.5,
+        "requested_batches": 5,
+        "requested_samples": 40,
+        "own_samples": 20,
+        "shared_samples": 20,
+        "fallback_own_samples": 0,
+        "fallback_shared_samples": 0,
+        "empty_own_events": 0,
+        "empty_shared_events": 0,
+        "actual_shared_ratio": 0.5
+      },
+      "gradient_batches_with_shared": 5,
+      "last_shared_transition_ids": [
+        "qualification:step:1:27f50ac05514eb91",
+        "qualification:step:6:e23fd24c90528564",
+        "qualification:step:2:d7bfa40561227d0b",
+        "qualification:step:3:1d4d86b37d9a0abc"
+      ],
+      "last_own_indices": [
+        5,
+        7,
+        2,
+        12
+      ],
+      "last_shared_indices": [
+        0,
+        5,
+        1,
+        2
+      ],
+      "sampler_rng": "1a68d6c33339cfced1bfa214723ea5ffeca3c4f41dd003b27435f5e676b7ec25",
+      "scenario_rng": "32df6aafd69598a9260d51aa67cbbcef5f6084a3f04b2f15ec89e2f54a9cf785",
+      "optimizers": "fc1a25667106cc9be3678eb1bb282521ea6aff64d38be7092fea2964dffc6461",
+      "clean": "5b9f31c14d65ea4ca39c4e4079f9a4e37267440ea08798bc4bdda756d22edd9b"
+    },
+    {
+      "model": "927c98d497ec6389a5112bd35b2a7a03bec0b2607f2cf67ca02cc14c2ef32c13",
+      "entropy": "8a06c845660309af82a79fbfbd394428b5976fb1a091d4823528e9c0a585a51c",
+      "ent_optimizer": "afe763ef6e5c4597876908d7ede75db7cbc6ba89a60891704d72f4789a5a064b",
+      "replay": "3d1cfb16139aea11b3aebd90cb896ee75b16937cdc6410be17a5ce486a85f989",
+      "rng": "d2e12c6c26d16a2b65a59bd22276ed2536634044cdc3063a3fbd40a46af9d1d6",
+      "observation": "05c95bb20bbdefd1d28d3fa7ccbd245f3036ff5e8443c702947a7323f2c91333",
+      "simulator": "aade9cce93a88313251bb90ec14c7f733ad3df38a0e2169fdfd9b2334bdcd84c",
+      "space_rng": "8272d6080e590632252b3f9e5147f1786a783d1418db301acb115342a1da8369",
+      "updates": 6,
+      "timesteps": 14,
+      "adapter_digest": "35ae23a6592475ae7a59ad4e3e30e3d486306eee0ea34a3263eb3aac1c2283c6",
+      "reward_sha": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "sampler_stats": {
+        "configured_shared_ratio": 0.5,
+        "requested_batches": 6,
+        "requested_samples": 48,
+        "own_samples": 24,
+        "shared_samples": 24,
+        "fallback_own_samples": 0,
+        "fallback_shared_samples": 0,
+        "empty_own_events": 0,
+        "empty_shared_events": 0,
+        "actual_shared_ratio": 0.5
+      },
+      "gradient_batches_with_shared": 6,
+      "last_shared_transition_ids": [
+        "qualification:step:7:8f93bf2631840fe8",
+        "qualification:step:5:337550b4bbeeef45",
+        "qualification:step:5:337550b4bbeeef45",
+        "qualification:step:7:8f93bf2631840fe8"
+      ],
+      "last_own_indices": [
+        1,
+        12,
+        8,
+        6
+      ],
+      "last_shared_indices": [
+        6,
+        4,
+        4,
+        6
+      ],
+      "sampler_rng": "de95583f8d3bea66583a26d50a48db725b8d27682fcd65f83d4264154cdf46e1",
+      "scenario_rng": "32df6aafd69598a9260d51aa67cbbcef5f6084a3f04b2f15ec89e2f54a9cf785",
+      "optimizers": "69ed57167d18823a73504d4e0b1bd17444c72ca6a63e392cfbe919f37db021a2",
+      "clean": "bfff1e39420a9404cdf6d5e4c54cbe6b15188ac689f74848921a6b036735eb3f"
+    },
+    {
+      "model": "030fa7ae3cc84ee3dd4f9f509f5f78159f505907d13b8af7efc6719a221e5b3d",
+      "entropy": "6319cba22a7902f3a238f55e3d29b2889c358946b6437caf3986356f6d516157",
+      "ent_optimizer": "45c0daa1e276c00810f6605d3ef16d5b89a0740ee925791ccfd553f6d6d0d83e",
+      "replay": "8f798538b52001a26d6b0df4527a85eb802eb068fc580d0feb76327c15b44d7b",
+      "rng": "28f40653554f8fbcdf70d224e6d56b50e4f8f75fcea175fbf4abb0642aa305e9",
+      "observation": "59808b6182d05508114c43c3748a0a94a966e966218a4da79364b73945fc8fa8",
+      "simulator": "a28b52fcb882954627f3cf5d620ff3587d612f344dd7e413dcfd1d36cc2f2f9a",
+      "space_rng": "8272d6080e590632252b3f9e5147f1786a783d1418db301acb115342a1da8369",
+      "updates": 7,
+      "timesteps": 15,
+      "adapter_digest": "35ae23a6592475ae7a59ad4e3e30e3d486306eee0ea34a3263eb3aac1c2283c6",
+      "reward_sha": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+      "sampler_stats": {
+        "configured_shared_ratio": 0.5,
+        "requested_batches": 7,
+        "requested_samples": 56,
+        "own_samples": 28,
+        "shared_samples": 28,
+        "fallback_own_samples": 0,
+        "fallback_shared_samples": 0,
+        "empty_own_events": 0,
+        "empty_shared_events": 0,
+        "actual_shared_ratio": 0.5
+      },
+      "gradient_batches_with_shared": 7,
+      "last_shared_transition_ids": [
+        "qualification:step:8:93e0009374c2986c",
+        "qualification:step:6:e23fd24c90528564",
+        "qualification:step:7:8f93bf2631840fe8",
+        "qualification:step:5:337550b4bbeeef45"
+      ],
+      "last_own_indices": [
+        7,
+        6,
+        8,
+        1
+      ],
+      "last_shared_indices": [
+        7,
+        5,
+        6,
+        4
+      ],
+      "sampler_rng": "3a5e33b4bd9b3c8b3653295d87652a72ac13818323e95e5d29b6fb0668276223",
+      "scenario_rng": "32df6aafd69598a9260d51aa67cbbcef5f6084a3f04b2f15ec89e2f54a9cf785",
+      "optimizers": "12569d46b27898d9925e5a57ff08f5ad150b18832101deb92311c8025bf924f4",
+      "clean": "14b90875c328ebeb37e49948bb0bab4a216bf0875fbbc970ed876e3e56ac27d3"
+    }
+  ],
+  "identity": {
+    "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+    "donor": "35ae23a6592475ae7a59ad4e3e30e3d486306eee0ea34a3263eb3aac1c2283c6",
+    "recipient": "e2e-32011"
+  }
+}

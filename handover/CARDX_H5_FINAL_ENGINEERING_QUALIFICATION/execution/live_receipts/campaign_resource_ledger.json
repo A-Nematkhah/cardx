@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "totals": {
+    "committed_training": 2500,
+    "physical_training_interactions": 2500,
+    "attempted_gradient_updates": 2200,
+    "development_episodes": 100,
+    "verification_episodes": 0,
+    "physical_evaluation_steps": 7506,
+    "charged_evaluation_interactions": 20000,
+    "reconstruction_interactions": 174,
+    "total_physical_interactions": 10180,
+    "wall_seconds": 131.16783429999487,
+    "cpu_seconds": 119.328125,
+    "elapsed_seconds": 0,
+    "peak_process_tree_rss_bytes": 2355175424,
+    "additional_disk_bytes": 146502651,
+    "provider_calls": 0
+  },
+  "events": [
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 500,
+        "physical_training_interactions": 500,
+        "attempted_gradient_updates": 400,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 18.25248730002204,
+        "cpu_seconds": 16.203125,
+        "peak_process_tree_rss_bytes": 1955373056,
+        "additional_disk_bytes": 23261938
+      },
+      "recovered": false,
+      "attempt_id": "g1-train-1-gen1_slot_0-500"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 1515,
+        "charged_evaluation_interactions": 4000,
+        "wall_seconds": 6.76911629998358,
+        "cpu_seconds": 6.359375,
+        "peak_process_tree_rss_bytes": 570888192,
+        "additional_disk_bytes": 23266303
+      },
+      "recovered": false,
+      "attempt_id": "g1-eval-1-gen1_slot_0-500"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 500,
+        "physical_training_interactions": 500,
+        "attempted_gradient_updates": 400,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 17.751210700022057,
+        "cpu_seconds": 15.90625,
+        "peak_process_tree_rss_bytes": 1955934208,
+        "additional_disk_bytes": 46602821
+      },
+      "recovered": false,
+      "attempt_id": "g1-train-2-gen1_slot_1-500"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 1275,
+        "charged_evaluation_interactions": 4000,
+        "wall_seconds": 6.302664799994091,
+        "cpu_seconds": 5.734375,
+        "peak_process_tree_rss_bytes": 570310656,
+        "additional_disk_bytes": 46606565
+      },
+      "recovered": false,
+      "attempt_id": "g1-eval-2-gen1_slot_1-500"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 500,
+        "physical_training_interactions": 500,
+        "attempted_gradient_updates": 400,
+        "reconstruction_interactions": 0,
+        "wall_seconds": 17.72388319997117,
+        "cpu_seconds": 15.921875,
+        "peak_process_tree_rss_bytes": 1953488896,
+        "additional_disk_bytes": 69992405
+      },
+      "recovered": false,
+      "attempt_id": "g1-train-3-gen1_slot_2-500"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 1618,
+        "charged_evaluation_interactions": 4000,
+        "wall_seconds": 6.8943652999878395,
+        "cpu_seconds": 6.421875,
+        "peak_process_tree_rss_bytes": 570519552,
+        "additional_disk_bytes": 69996144
+      },
+      "recovered": false,
+      "attempt_id": "g1-eval-3-gen1_slot_2-500"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 500,
+        "physical_training_interactions": 500,
+        "attempted_gradient_updates": 500,
+        "reconstruction_interactions": 64,
+        "wall_seconds": 22.21548630000325,
+        "cpu_seconds": 20.453125,
+        "peak_process_tree_rss_bytes": 2354941952,
+        "additional_disk_bytes": 108466347
+      },
+      "recovered": false,
+      "attempt_id": "g1-train-4-gen1_slot_0-1000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 1934,
+        "charged_evaluation_interactions": 4000,
+        "wall_seconds": 8.036360800004331,
+        "cpu_seconds": 7.359375,
+        "peak_process_tree_rss_bytes": 570544128,
+        "additional_disk_bytes": 108470104
+      },
+      "recovered": false,
+      "attempt_id": "g1-eval-4-gen1_slot_0-1000"
+    },
+    {
+      "event": "train_segment",
+      "delta": {
+        "committed_training": 500,
+        "physical_training_interactions": 500,
+        "attempted_gradient_updates": 500,
+        "reconstruction_interactions": 110,
+        "wall_seconds": 21.740331499982858,
+        "cpu_seconds": 19.9375,
+        "peak_process_tree_rss_bytes": 2355175424,
+        "additional_disk_bytes": 146498884
+      },
+      "recovered": false,
+      "attempt_id": "g1-train-5-gen1_slot_2-1000"
+    },
+    {
+      "event": "development_eval",
+      "delta": {
+        "development_episodes": 20,
+        "physical_evaluation_steps": 1164,
+        "charged_evaluation_interactions": 4000,
+        "wall_seconds": 5.4819281000236515,
+        "cpu_seconds": 5.03125,
+        "peak_process_tree_rss_bytes": 569987072,
+        "additional_disk_bytes": 146502651
+      },
+      "recovered": false,
+      "attempt_id": "g1-eval-5-gen1_slot_2-1000"
+    }
+  ],
+  "settled_attempt_ids": [
+    "g1-train-1-gen1_slot_0-500",
+    "g1-eval-1-gen1_slot_0-500",
+    "g1-train-2-gen1_slot_1-500",
+    "g1-eval-2-gen1_slot_1-500",
+    "g1-train-3-gen1_slot_2-500",
+    "g1-eval-3-gen1_slot_2-500",
+    "g1-train-4-gen1_slot_0-1000",
+    "g1-eval-4-gen1_slot_0-1000",
+    "g1-train-5-gen1_slot_2-1000",
+    "g1-eval-5-gen1_slot_2-1000"
+  ]
+}
