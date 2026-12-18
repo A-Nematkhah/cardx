@@ -1,0 +1,2 @@
+{"attempt_key": "g1-train-1-gen1_slot_0-500", "authorization_sha256": "g1-train-1-gen1_slot_0-500", "interactions": {"development": 0, "reconstruction": 0, "train_probe": 500}, "kind": "open", "metadata": {"candidate_id": "gen1_slot_0", "step": 500}}
+{"attempt_key": "g1-eval-1-gen1_slot_0-500", "authorization_sha256": "g1-eval-1-gen1_slot_0-500", "interactions": {"development": 4000, "reconstruction": 0, "train_probe": 0}, "kind": "open", "metadata": {"candidate_id": "gen1_slot_0", "episodes": 20, "kind": "development", "train_age": 500}}

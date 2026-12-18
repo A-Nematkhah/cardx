@@ -1,0 +1,23 @@
+{
+  "CARDX_H5_Deep_Research_and_Selective_Refinement_Design.zip": {
+    "archive_sha256": "3d806f692534517e8218b26307b1a50da67d504e0fba32ef558fa0762d205198",
+    "manifest_entries_verified": 5
+  },
+  "CARDX_H2_Final_Scientific_Closure.zip": {
+    "archive_sha256": "cd0ca0e54d8d5327ff6cae1e29e89813968145a7efa8a83c9e0d9bf37469b78b",
+    "manifest_entries_verified": 20
+  },
+  "CARDX_H4_Deep_Research_and_Modular_Reward_Architecture.zip": {
+    "archive_sha256": "265f2140067dd2c3c583fa8e7753011b7e3c3dfc2f38238dfaa896d8764359dd",
+    "manifest_entries_verified": 25
+  },
+  "canonical_decision_counts": {
+    "NO_EDIT_EMPIRICALLY_ELIGIBLE": 8,
+    "CONTINUE_OR_DEFER_IMPROVING": 3,
+    "ALLOW_ONE_GOAL_TERM_EDIT_NEXT_GENERATION": 1
+  },
+  "windows": 12,
+  "all_design_columns_match": true,
+  "original_probe_csv_byte_exact": true,
+  "original_probe_layout_compatibility": "The probe expects a nested ZIP member. The authenticated H4 mapping bytes were copied unchanged to a nested name in a temporary archive."
+}

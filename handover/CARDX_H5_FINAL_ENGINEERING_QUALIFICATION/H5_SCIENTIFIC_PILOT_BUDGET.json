@@ -1,0 +1,51 @@
+{
+  "status": "PROPOSED_NOT_EXECUTED",
+  "blocks": 2,
+  "logical_arms_per_block": 3,
+  "parent_prefix_per_arm": 100000,
+  "remaining_training_per_arm": 200000,
+  "training": {
+    "logical_total": 1800000,
+    "physical_if_selective_equivalent_to_comparator": 1000000,
+    "physical_if_third_suffix_distinct": 1400000,
+    "physical_if_no_reuse": 1800000,
+    "optional_restart_only_additional": 400000,
+    "new_donor_training": 0
+  },
+  "evaluation": {
+    "development_episodes_per_look": 20,
+    "development_looks_per_prefix": 2,
+    "endpoint_episodes_per_arm": 100,
+    "reserved_steps_per_episode": 200,
+    "logical_episode_count": 840,
+    "logical_max_interactions": 168000,
+    "physical_max_with_reused_selective_and_prefix": 96000,
+    "physical_max_with_distinct_selective_and_shared_prefix": 136000,
+    "physical_max_without_reuse": 168000,
+    "optional_restart_only_additional_max_interactions": 40000,
+    "final_held_out_access": false
+  },
+  "updates": {
+    "reserve_one_per_fresh_step_under_existing_one_step_profile": true,
+    "physical_ceiling_by_plan": [1000000, 1400000, 1800000],
+    "settle_actual_attempted_and_completed": true
+  },
+  "reconstruction_plan": {
+    "steps_per_authorized_continuation_upper": 200,
+    "minimal_shared_prefix_and_two_parent_continuations_upper": 800,
+    "fully_separate_logical_prefixes_and_up_to_four_parent_continuations_upper": 2000,
+    "extra_retries": 0
+  },
+  "proposals": {
+    "programmatic_provider_calls": 0,
+    "manual_responses_physical_at_most": 2,
+    "logical_opportunities": 6,
+    "actual_external_cost": "REQUIRES_RESEARCHER_ATTESTATION"
+  },
+  "planning_hours_before_manual_latency": {
+    "training_only_at_50000_steps_per_960_seconds": [5.3, 7.5, 9.6],
+    "historical_active_wall_scale_at_1p2m_steps_per_54917_seconds": [12.7, 17.8, 22.9],
+    "note": "The slower source includes historical checks, development evaluation and recovery. The pilot adds 100-episode endpoint panels. These are planning references and require a launch-specific elapsed cap."
+  },
+  "launch_authorized": false
+}

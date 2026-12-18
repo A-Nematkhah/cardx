@@ -1,0 +1,21 @@
+{
+  "authorized_retry": false,
+  "scope": "Replay settled prefix under original exhausted grant and check that no physical dispatch occurs",
+  "before": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "8936ADC909DCD9A687F95CDE7FF8918B6614161CB0166B422654428842840A36",
+      "Path": "D:\\Thesis\\Implementation\\cardx\\.t\\h5l\\r\\.dispatch\\claims.jsonl"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "3EAC30958FE49E5C67C3E94E287BD330CD6EF59AA66BEAE065BF63E0A41DF703",
+      "Path": "D:\\Thesis\\Implementation\\cardx\\.t\\h5l\\r\\budget\\attempts.jsonl"
+    }
+  ],
+  "maximum_new_interactions": {
+    "development": 0,
+    "reconstruction": 0,
+    "train_probe": 0
+  }
+}

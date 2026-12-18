@@ -1,5 +1,3 @@
-# WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW
+# WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW
 
-Review the local `cardx-v1.0.0-rc.1` baseline tagged on `refactor/cardx-v1-stabilization`. Qualified source `adfb88d86f830b68bdaa9506edfdf10160c71eeb` passed 547 tests. The release verdict is `CARDX_V1_ENGINEERING_BASELINE_FROZEN`. [Baseline manifest](../../handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json) · [Master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md)
-
-The researcher deferred the provider connectivity pilot. Hosted provenance remains `NOT_VERIFIED` and autonomous real-LLM training remains `NO_GO`. The current scope ends at baseline review. Future provider, simulator or training work requires a separate approval. Historical grants and proposals remain evidence.
+Review the isolated H5 branch and the engineering receipts. The forced child reached the first live frontier and the existing cap stopped further dispatch. The scientific pilot verdict is `NO_GO` pending production evidence ingestion and completion of the live generation gate. [H5 summary](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/EXECUTIVE_SUMMARY.md) · [H5 review boundary](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/NEXT_ACTION.md)

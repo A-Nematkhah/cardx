@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "D:\Thesis\Implementation\cardx\src\cardx\integrated\live_smoke.py", line 938, in <module>
+    raise SystemExit(main())
+  File "D:\Thesis\Implementation\cardx\src\cardx\integrated\live_smoke.py", line 874, in main
+    return _execute_smoke(args, auth_path, auth, g1, g2, started)
+  File "D:\Thesis\Implementation\cardx\src\cardx\integrated\live_smoke.py", line 895, in _execute_smoke
+    gen1_result = driver.run_generation(
+  File "D:\Thesis\Implementation\cardx\src\cardx\integrated\live_driver.py", line 426, in run_generation
+    self._check_budget(train=delta, development_eps=DEV_EPISODES)
+  File "D:\Thesis\Implementation\cardx\src\cardx\integrated\live_driver.py", line 347, in _check_budget
+    raise BudgetExceeded("train_probe exhausted before dispatch")
+cardx.resources.BudgetExceeded: train_probe exhausted before dispatch
+Dispatch and budget journal hashes unchanged.

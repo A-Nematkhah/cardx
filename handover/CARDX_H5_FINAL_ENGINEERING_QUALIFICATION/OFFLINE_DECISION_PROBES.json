@@ -1,0 +1,9 @@
+{
+  "zero_success_but_improving": "CONTINUE_OR_DEFER_IMPROVING",
+  "severe_unsafe_precedence": "HOLD_SEVERE_UNSAFE",
+  "insufficient_persistent_timeout_pattern": "DEFER_UNRESOLVED",
+  "missing_or_stale": "HOLD_MISSING_OR_STALE",
+  "duplicate_scenario": "duplicate scenario identity in look",
+  "invalid_child": "ModularSpecError: weight out of range for progress_clip@1",
+  "multiple_operations": "AttributeError: 'list' object has no attribute 'operation'"
+}

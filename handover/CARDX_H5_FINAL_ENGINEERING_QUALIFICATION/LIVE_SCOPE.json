@@ -1,0 +1,22 @@
+{
+  "source_commit": "40cf76b56232cb701476b1372f0982decc841316",
+  "authority": "H5 user mission, sections 10 and 11. One forced-mechanics frontier on isolated source.",
+  "authorization_sha256": "d094021afc7698da401b693bd4067e58de1f671655c11996bb2ea1f27c43374f",
+  "run_root": ".t/h5l/r",
+  "offline_gates_sha256": "7fe60d42d41fe8f43eee975ab2d913071295066f2955c8016dee57de2a9441c5",
+  "reserved": {
+    "train_probe": 500,
+    "development": 4000,
+    "reconstruction": 0
+  },
+  "outstanding_regression_upper": {
+    "train_probe": 2500,
+    "development": 800,
+    "reconstruction": 1000
+  },
+  "scope": "Forced child occupies first of three sealed next-generation slots. Train and evaluate the first frontier only with original Thin-3 policy and stop safely at the next dispatch cap.",
+  "reconstruction_note": "Legacy campaign field requires a positive ceiling. Authoritative worker interaction budget has zero reconstruction and the fresh child dispatch reserves zero.",
+  "independent_verification": false,
+  "provider_requests": 0,
+  "new_donor_training": 0
+}

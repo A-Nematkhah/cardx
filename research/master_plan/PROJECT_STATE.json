@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-18T12:25:55+03:30",
+  "updated_at": "2026-12-18T12:53:34+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
-  "branch": "refactor/cardx-v1-stabilization",
-  "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+  "phase_status": "WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+  "branch": "feature/h5-final-qualification",
+  "source_commit": "40cf76b56232cb701476b1372f0982decc841316",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
@@ -162,10 +162,10 @@
     "H4_RESOURCE_COMPLIANCE": "PASS",
     "H4_ENGINEERING_READINESS": "GO_LIVE_ENGINEERING_QUALIFICATION_COMPLETE",
     "H4_SCIENTIFIC_STATUS": "NOT_VERIFIED",
-    "H5_STATUS": "OPERATIONAL_TRUSTED_EVIDENCE_AND_DURABLE_TX_BOUND",
+    "H5_STATUS": "OFFLINE_QUALIFIED_FORCED_CHILD_FRONTIER_VERIFIED_PHYSICAL_EVIDENCE_BRIDGE_PENDING",
     "H5_MECHANISM": "EVIDENCE_GATE_PLUS_ONE_TYPED_PATCH",
     "H5_LIVE_AUTHORITY": "NONE",
-    "H5_CHILD_LEARNING": "NOT_EXECUTED",
+    "H5_CHILD_LEARNING": "ENGINEERING_FORCED_FIXTURE_ONLY_500_STEPS",
     "H5_SCIENTIFIC_STATUS": "NOT_VERIFIED",
     "H3_STATUS": "FROZEN",
     "INTEGRATED_OFFLINE_PREFLIGHT": "PARTIAL_SUPERSEDED_BY_ACTUAL_ENGINE",
@@ -640,7 +640,7 @@
     ]
   },
   "baseline_development_revision": "v0.3-pre",
-  "recommended_next": "Review the frozen engineering baseline, then define and separately authorize the next research phase.",
+  "recommended_next": "Review the H5 qualification handover and the open production evidence and generation integration gates.",
   "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
   "authorization_request": "handover/phase_rq3_execution/AUTHORIZATION.json",
   "active_rq2_execution": {
@@ -1223,6 +1223,24 @@
       "actual_provider_requests": 0,
       "next_action": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION"
     }
+  },
+  "h5_final_engineering_qualification": {
+    "boundary": "WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+    "verdict": "NO_GO",
+    "package": "handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/",
+    "source_commit": "40cf76b56232cb701476b1372f0982decc841316",
+    "baseline_tag": "cardx-v1.0.0-rc.1",
+    "full_regression_passed": 552,
+    "historical_windows_reproduced": 12,
+    "live_forced_fixture": "CHILD_FRONTIER_PASS_GENERATION_CAP_STOP",
+    "live_grant_available": false,
+    "scientific_pilot_authorized": false,
+    "final_held_out_authorized": false,
+    "physical": {"train_probe": 1211, "development": 1851, "reconstruction": 396},
+    "charged": {"train_probe": 1287, "development": 4336, "reconstruction": 414},
+    "provider_requests": 0,
+    "api_cost_usd": 0,
+    "new_donor_training": 0
   },
   "engineering_baseline_release": {
     "version": "CARD-X v1.0.0-rc.1",

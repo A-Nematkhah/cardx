@@ -1,0 +1,79 @@
+{
+  "ceiling": {
+    "train_probe": 3000,
+    "development": 24000,
+    "reconstruction": 1000
+  },
+  "regression": {
+    "physical": {
+      "train_probe": 711,
+      "development": 336,
+      "reconstruction": 396
+    },
+    "charged": {
+      "train_probe": 787,
+      "development": 336,
+      "reconstruction": 414
+    },
+    "wall_seconds": 117.9,
+    "receipt_native_discovery_training": 564,
+    "receipt_native_discovery_evaluation": 336,
+    "receipt_native_discovery_updates": 264,
+    "transition_recording_training_steps": 96,
+    "direct_H10_steps": 3,
+    "checkpoint_action_prefix_steps": {
+      "foundation_resume": 58,
+      "discovery_resume": 13,
+      "discovery_checkpoint_comparison": 198,
+      "transition_recording_resume": 2,
+      "foundation_validation_restore": 17,
+      "discovery_validation_restore": 99
+    },
+    "shared_fault_fixtures_physical": {
+      "train_probe": 48,
+      "development": 0,
+      "reconstruction": 9
+    },
+    "shared_fault_fixtures_charged": {
+      "train_probe": 124,
+      "development": 0,
+      "reconstruction": 27
+    },
+    "shared_fault_fixtures_confirmed_updates": 32,
+    "basis": "Physical native and discovery receipts, deterministic transition fixture counts, verified checkpoint action prefixes, atomic worker pause receipts, and durable settlements. Mock and dummy simulator events excluded."
+  },
+  "live_forced_fixture": {
+    "physical": {
+      "train_probe": 500,
+      "development": 1515,
+      "reconstruction": 0
+    },
+    "charged": {
+      "train_probe": 500,
+      "development": 4000,
+      "reconstruction": 0
+    },
+    "updates": 400,
+    "worker_wall_seconds": 25.005355700006476,
+    "replay_new_interactions": 0
+  },
+  "campaign_physical": {
+    "train_probe": 1211,
+    "development": 1851,
+    "reconstruction": 396
+  },
+  "campaign_charged": {
+    "train_probe": 1287,
+    "development": 4336,
+    "reconstruction": 414
+  },
+  "unused_ceiling": {
+    "train_probe": 1713,
+    "development": 19664,
+    "reconstruction": 586
+  },
+  "unused_ceiling_available_to_existing_live_grant": false,
+  "new_donor_training": 0,
+  "provider_requests": 0,
+  "api_cost": 0
+}

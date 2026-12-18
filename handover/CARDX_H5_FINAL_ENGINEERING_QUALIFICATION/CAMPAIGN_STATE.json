@@ -1,0 +1,39 @@
+{
+  "campaign": "H5_FINAL_ENGINEERING_QUALIFICATION",
+  "baseline_tag": "cardx-v1.0.0-rc.1",
+  "baseline_commit": "5e28b19d3a66c5414d589aa4909ed29026daf955",
+  "status": "WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+  "authorization": "User mission attachment sections 9\u201311 and 14",
+  "ceilings": {
+    "train_probe": 3000,
+    "development": 24000,
+    "reconstruction": 1000,
+    "new_donor_training": 0,
+    "provider_requests": 0,
+    "api_cost": 0
+  },
+  "full_regression_reservation": {
+    "train_probe": 2500,
+    "development": 800,
+    "reconstruction": 1000
+  },
+  "regression_reservation_basis": "Bounded physical fixtures and envelope from THREE_BLOCKER_SCOPE.json at the tagged baseline. All new H5 test cases use file-backed synthetic evidence only.",
+  "failure_accounting": "Keep the reservation charged until successful fixtures and any unresolved work are reconciled. Preserve every failure and avoid replacement attempts.",
+  "offline_acceptance": "Production development evidence must bind metered evaluator results to predeclared reviews. The forced-engineering lane may exercise child mechanics only after its own qualification gates and explicit resource dispatch checks.",
+  "scratch": ".t/h5fr",
+  "next_boundary": "WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW",
+  "updated_at": "2026-12-18T12:53:34+03:30",
+  "live_grant_status": "CLOSED_EXHAUSTED",
+  "status_reason": "NO_GO",
+  "source_commit": "40cf76b56232cb701476b1372f0982decc841316",
+  "physical": {
+    "train_probe": 1211,
+    "development": 1851,
+    "reconstruction": 396
+  },
+  "charged": {
+    "train_probe": 1287,
+    "development": 4336,
+    "reconstruction": 414
+  }
+}

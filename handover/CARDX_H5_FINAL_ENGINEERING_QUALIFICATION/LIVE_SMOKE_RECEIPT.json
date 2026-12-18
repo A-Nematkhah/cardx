@@ -1,0 +1,130 @@
+{
+  "scope": "ENGINEERING_FORCED_FIXTURE_ONLY",
+  "status": "CHILD_FRONTIER_PASS_GENERATION_CAP_STOP",
+  "source_commit": "40cf76b56232cb701476b1372f0982decc841316",
+  "root": ".t/h5l/r",
+  "authorization_sha256": "d094021afc7698da401b693bd4067e58de1f671655c11996bb2ea1f27c43374f",
+  "authorization_file_sha256": "237040fb0fe3b2b79efe1958051981034b43b9f974ef3b25f4440dc3c0082085",
+  "three_sealed_slots": [
+    "gen1_slot_0",
+    "gen1_slot_1",
+    "gen1_slot_2"
+  ],
+  "trained_slots": [
+    "gen1_slot_0"
+  ],
+  "fresh_from_zero": true,
+  "learner_initialization": {
+    "parameters": "1cb11dd31802b04053587aa700ad49044191f9cad551d473adef80a4a6dcf31c",
+    "network_seed": 9100001,
+    "learner_seed": 9100101,
+    "train_env_seed": 9100201,
+    "candidate_id": "gen1_slot_0",
+    "execution_id": "gen1_slot_0"
+  },
+  "candidate_binding": {
+    "search_id": "integrated-live-smoke",
+    "candidate_id": "gen1_slot_0",
+    "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+    "reward_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1",
+    "regime": "FROZEN_SHARED_REPLAY",
+    "shared_ratio": 0.5,
+    "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "own_replay_id": "integrated-live-smoke:gen1_slot_0:own",
+    "shared_sidecar_id": "integrated-live-smoke:gen1_slot_0:shared:9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "resource_authorization_id": "h5-final-qualification-single-frontier",
+    "absolute_committed_fidelity": 500
+  },
+  "parent_artifact_sha256_before_and_after": "7c812075724b11772d9ca6abe4597963108d73e81b6b8430ad6edb365b591e11",
+  "child_lineage_digest": "a3468d71dc2755cb62a964cb34cfe235e72fafac5507b0b8fcf987c505f84f26",
+  "checkpoint_sha256": "94907910b0613e5336611e1c3500abbb00177159bc4d95b1f3cd2240bb0a97a5",
+  "shared_manifest_sha256": "d7add52b4c06b302b6c8c2e64729fcf7fd0ed07214389342d8c05dfd07e07dc0",
+  "train_receipt_file_sha256": "49a6e6dc13d44084f13bbe533979aa28585315af61f92d3f7a73fd76f3304a1b",
+  "evaluation_receipt_file_sha256": "d082110544d87b7712408ba21b9145c896925965f254d147222bcbb9aa83efb6",
+  "child_reward_cache": {
+    "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+    "reward_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1",
+    "reward_abi": "event_aware_v1",
+    "family": "h4_modular_v1",
+    "cache_size": 47130,
+    "hits": 4070,
+    "misses": 47130,
+    "rejects": 0
+  },
+  "shared_batch": {
+    "n_own": 128,
+    "n_shared": 128,
+    "actual_shared_ratio": 0.5,
+    "gradient_batches_with_shared": 400
+  },
+  "development_look": {
+    "clean": 0,
+    "unsafe": 19,
+    "episodes": 20,
+    "train_age": 500,
+    "physical_evaluation_steps": 1515,
+    "charged_evaluation_interactions": 4000
+  },
+  "controller_terminal_reason": "train_probe exhausted before dispatch",
+  "generation_abstention": "NOT_REACHED; no eligible finalist at the observed child frontier, full three-slot abstention gate unexercised",
+  "resume_replayed_settled_receipts_without_worker_dispatch": true,
+  "policy_published": false,
+  "payload_is_scientific_evidence": false,
+  "accounting": {
+    "reserved": {
+      "g1-train-1-gen1_slot_0-500": {
+        "train_probe": 500,
+        "development": 0,
+        "reconstruction": 0
+      },
+      "g1-eval-1-gen1_slot_0-500": {
+        "train_probe": 0,
+        "development": 4000,
+        "reconstruction": 0
+      }
+    },
+    "unknown_reserved": {},
+    "charged": {
+      "train_probe": 500,
+      "development": 4000,
+      "reconstruction": 0
+    },
+    "committed": {
+      "train_probe": 500,
+      "development": 1515,
+      "reconstruction": 0
+    },
+    "physical_lower": {
+      "train_probe": 500,
+      "development": 1515,
+      "reconstruction": 0
+    },
+    "physical_upper": {
+      "train_probe": 500,
+      "development": 1515,
+      "reconstruction": 0
+    },
+    "uncertain_physical": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "remaining_after_reservations": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "updates_started_upper": 400,
+    "updates_completed_lower": 400,
+    "settled_wall_seconds": 25.005355700006476,
+    "measured_cpu_seconds": 22.6875,
+    "elapsed_since_grant_issue_seconds": 238.8157341480255,
+    "cpu_unmeasured_attempts": 0,
+    "failed_attempts": {},
+    "unresolved_dispatch": [],
+    "settled_dispatch_order": [
+      "g1-train-1-gen1_slot_0-500",
+      "g1-eval-1-gen1_slot_0-500"
+    ]
+  }
+}

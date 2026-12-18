@@ -1,0 +1,17 @@
+{
+  "schema_version": "h5_feedback_evidence_v0.1",
+  "source": "src/cardx/h5/feedback.py and src/cardx/h5/evidence_store.py at 40cf76b56232cb701476b1372f0982decc841316",
+  "look_size": 20,
+  "evidence_classes": ["operational_verified", "retrospective_descriptive", "mock_fixture", "engineering_forced_fixture"],
+  "look_fields": ["schema_version", "evidence_class", "run_id", "candidate_id", "reward_spec_sha256", "executable_sha256", "checkpoint_digest", "train_age", "population", "evaluation_receipt_sha256", "paid_receipt_sha256", "chronological_cutoff", "look_index", "episodes", "missing_fields", "evidence_digest", "review_boundary_id", "allows_operational_refinement"],
+  "required_episode_fields": ["scenario_case", "effective_seed", "initial_state_sha256", "success", "collision", "timeout", "geometric_overlap_steps", "normalized_goal_progress", "unsafe_episode", "clean_success"],
+  "paired_looks": "Distinct digests, strictly ordered ages and cutoffs, consecutive look indices, and identical scenario-case, effective-seed and initial-state identities",
+  "operational_store_required_bindings": {
+    "boundary": ["review_boundary_id", "authorized", "run_id", "candidate_id", "looks[index].train_age", "looks[index].cutoff", "scenario_registry_sha256"],
+    "evaluation": ["review_boundary_id", "look_index", "run_id", "candidate_id", "train_age", "population", "checkpoint_digest", "reward_spec_sha256", "executable_sha256", "scenario_registry_sha256", "progress_units", "episodes"],
+    "settlement": ["attempt_id", "status", "completed_at", "used.development", "updates_completed", "checkpoint_digest", "evaluation_receipt_sha256"],
+    "progress_units": "unitless_normalized_goal_progress"
+  },
+  "telemetry": "Optional H4 step aggregates live outside the current H5 decision payload. Preserve availability explicitly and avoid causal attribution.",
+  "operational_limitation": "Authentic physical worker and journal receipt ingestion requires a production adapter. Synthetic fixture-store evidence tests the validation contract."
+}
