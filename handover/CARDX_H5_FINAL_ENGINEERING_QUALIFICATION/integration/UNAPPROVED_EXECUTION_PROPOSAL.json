@@ -1,0 +1,303 @@
+{
+  "authorized": false,
+  "status": "PROPOSED_H5_FINAL_LIVE_INTEGRATION_NOT_AUTHORIZED",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "execution_mode": "LIVE_SMOKE",
+  "live_execution_enabled": true,
+  "require_immutable_digest": true,
+  "authorization_id": "h5-final-live-integration-proposal",
+  "experiment_id": "h5-forced-child-three-slot",
+  "policy": "SHARED_THIN_3_SMOKE_V1",
+  "generations_authorized": 1,
+  "slots_per_generation": 3,
+  "h3_enabled": false,
+  "component_cache": "OFF",
+  "authorizes_policy_release": false,
+  "scientific_qualification_claimed": false,
+  "modular_live_enabled": true,
+  "modular_candidate_ids": [
+    "gen1_slot_0",
+    "gen1_slot_1",
+    "gen1_slot_2"
+  ],
+  "modular_by_candidate": {
+    "gen1_slot_0": {
+      "artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_0.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+        "spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1"
+      },
+      "spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322"
+    },
+    "gen1_slot_1": {
+      "artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_1.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+        "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9"
+      },
+      "spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4"
+    },
+    "gen1_slot_2": {
+      "artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_2.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__18833545b3abcddd",
+        "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5"
+      },
+      "spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91"
+    }
+  },
+  "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_0.reward.json",
+  "modular_reward_identity": {
+    "identity_version": "h4_modular_identity_v2",
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "representation": "h4_modular_v1",
+    "registry_version": "h4_catalog_design_v0.1",
+    "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+    "spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "composer_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1"
+  },
+  "modular_spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "shared_ratio": 0.5,
+    "recharge_historical_acquisition": false
+  },
+  "interaction_limits": {
+    "train_probe": 3500,
+    "development": 24000,
+    "reconstruction": 600
+  },
+  "development_episode_ceiling": 120,
+  "verification_episode_ceiling": 1,
+  "committed_training_ceiling": 3500,
+  "attempted_gradient_update_ceiling": 3500,
+  "wall_ceiling_seconds": 1200,
+  "elapsed_ceiling_seconds": 1800,
+  "cpu_ceiling_seconds": 1200,
+  "peak_process_tree_ram_bytes": 8589934592,
+  "min_available_ram_bytes": 3221225472,
+  "min_free_disk_bytes": 53687091200,
+  "max_additional_disk_bytes": 5368709120,
+  "provider_calls": 0,
+  "allow_physical_operation_retries": false,
+  "episode_max_steps": 200,
+  "verification_scenario_registry": {
+    "panel_id": "integrated-smoke-verification",
+    "seed": 9300001,
+    "start_case": 0
+  },
+  "candidate_configs": {
+    "gen1_slot_0": {
+      "config": {
+        "seed": 9100001,
+        "steps": 2000,
+        "checkpoint_every": 500,
+        "shard_size": 500,
+        "threads": 1,
+        "validation_seed": 9200001,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "gen1_slot_0",
+        "network_seed": 9100001,
+        "learner_seed": 9100101,
+        "train_env_seed": 9100201,
+        "train_start_case": 0,
+        "validation_seed": 9200001,
+        "development_panel_id": "integrated-live-smoke-dev",
+        "evaluation_authorized": true
+      },
+      "horizon": 2000,
+      "reward_id": "h4_modular_v1__45abe7441b91c2c3",
+      "reward_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_0.reward.json",
+      "fingerprint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "recovery_every": 500,
+      "execution_id": "gen1_slot_0"
+    },
+    "gen1_slot_1": {
+      "config": {
+        "seed": 9100001,
+        "steps": 2000,
+        "checkpoint_every": 500,
+        "shard_size": 500,
+        "threads": 1,
+        "validation_seed": 9200001,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "gen1_slot_1",
+        "network_seed": 9100002,
+        "learner_seed": 9100102,
+        "train_env_seed": 9100202,
+        "train_start_case": 0,
+        "validation_seed": 9200001,
+        "development_panel_id": "integrated-live-smoke-dev",
+        "evaluation_authorized": true
+      },
+      "horizon": 2000,
+      "reward_id": "h4_modular_v1__d5863d24066cf3c8",
+      "reward_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_1.reward.json",
+      "fingerprint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "recovery_every": 500,
+      "execution_id": "gen1_slot_1"
+    },
+    "gen1_slot_2": {
+      "config": {
+        "seed": 9100001,
+        "steps": 2000,
+        "checkpoint_every": 500,
+        "shard_size": 500,
+        "threads": 1,
+        "validation_seed": 9200001,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "gen1_slot_2",
+        "network_seed": 9100003,
+        "learner_seed": 9100103,
+        "train_env_seed": 9100203,
+        "train_start_case": 0,
+        "validation_seed": 9200001,
+        "development_panel_id": "integrated-live-smoke-dev",
+        "evaluation_authorized": true
+      },
+      "horizon": 2000,
+      "reward_id": "h4_modular_v1__18833545b3abcddd",
+      "reward_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\artifacts\\gen1\\slot_2.reward.json",
+      "fingerprint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "recovery_every": 500,
+      "execution_id": "gen1_slot_2"
+    }
+  },
+  "run_root": "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r",
+  "researcher_approved": false,
+  "independent_verification_authorized": false,
+  "h5_ingest_development": true,
+  "h5_development_review_templates": {
+    "gen1_slot_0": {
+      "review_boundary_id": "h5_gen1_slot_0",
+      "looks": [
+        {
+          "train_age": 500,
+          "cutoff_seconds_after_grant_issue": 900
+        },
+        {
+          "train_age": 1000,
+          "cutoff_seconds_after_grant_issue": 1500
+        }
+      ]
+    },
+    "gen1_slot_1": {
+      "review_boundary_id": "h5_gen1_slot_1",
+      "looks": [
+        {
+          "train_age": 500,
+          "cutoff_seconds_after_grant_issue": 900
+        },
+        {
+          "train_age": 1000,
+          "cutoff_seconds_after_grant_issue": 1500
+        }
+      ]
+    },
+    "gen1_slot_2": {
+      "review_boundary_id": "h5_gen1_slot_2",
+      "looks": [
+        {
+          "train_age": 500,
+          "cutoff_seconds_after_grant_issue": 900
+        },
+        {
+          "train_age": 1000,
+          "cutoff_seconds_after_grant_issue": 1500
+        }
+      ]
+    }
+  },
+  "h5_engineering_fixture_sha256": "03d83e94ca3b5981229a0b46e1663cc1bbd20a6e0051c0a656852cc5c3e7659a",
+  "h5_lineage_digest": "9f75d3eb1e897155224fc9d131ef54b223cd685e15165795983a4b5f462db35e",
+  "h5_parent_artifact_sha256": "7c812075724b11772d9ca6abe4597963108d73e81b6b8430ad6edb365b591e11",
+  "runtime_binding": {
+    "runtime_source_sha256": "d56d4cc903e5dda34f922e1726d361fc91f5005397f00d6d0fc17fbb3a895be6",
+    "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    },
+    "interpreter_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+    "cloudpickle_version": "1.2.2",
+    "workers": {
+      "_integrated_live_segment_worker.py": "46b4622afc3d2f01214c299576037713a924793d80c5b05c558ba8e770fd50e4",
+      "_integrated_live_eval_worker.py": "25d94edb149b94ad8e6fdf58c58f312efe6450b7215fd7fca3bcd39aae6ecbac"
+    }
+  },
+  "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1"
+}

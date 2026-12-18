@@ -1,0 +1,16 @@
+{
+  "base": "..",
+  "files": {
+    "FINAL_LIVE_INTEGRATION.md": "45881af74b2e4a5f8db8a36edaa060f6a7df8b620b9249a8a17c96116c009778",
+    "integration/AUTHENTIC_REPLAY.json": "1699f20de5e213026454acdeeceed2ce8a62c18a6c032115587b803848df3f5b",
+    "integration/FINAL_VERDICTS.json": "a5067a76c48598f65da394480a8c95a562aede0af3a6946eca518c19f90ab03e",
+    "integration/NEXT_ACTION.md": "21fb6ed51be05ea1086d4ed81ac06aca0051594f53f732f41fb75ca01fea31b9",
+    "integration/OFFLINE_REGRESSION.txt": "e98003f60b59a683787478f99d98053148052868483ac5e9703a7b01ff161acb",
+    "integration/PILOT_READINESS.md": "068b16a9ddfa6fbb9ffde480667524313244374418e275d1f2da3b28a7aefff8",
+    "integration/PREPARED_THREE_SLOT_ENVELOPE.json": "47649d8b7aeae67ac10544630a9c90e09d8d5904be049f9d4c7013ec0691772f",
+    "integration/PROPOSED_RESOURCE_SCOPE.json": "f35829dc4434da3798fa4445ef9df7c59f8577b0adc23057ee8772c8bdfda200",
+    "integration/replay_real_evaluations.py": "5825ae0ccbb13419d8202936c8d8bb5faef9a37d82f974e13b756aefc9658277",
+    "integration/RESOURCE_RECONCILIATION.json": "0ed8f7e448581a9dcf9f70297ac8c86b963d4a7436970d89645597034a90dafc",
+    "integration/UNAPPROVED_EXECUTION_PROPOSAL.json": "855c94b4ab02d4410d24ef8b018303dd4fde164f78cfa52445e67ad89415ba40"
+  }
+}

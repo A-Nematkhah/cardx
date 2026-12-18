@@ -1,0 +1,69 @@
+{
+  "status": "RECONCILED_PRIOR_SCOPE_CLOSED",
+  "prior_report": "../ACTUAL_RESOURCE_ACCOUNTING.json",
+  "prior_reported_physical": {
+    "train_probe": 1211,
+    "development": 1851,
+    "reconstruction": 396
+  },
+  "prior_reported_charged": {
+    "train_probe": 1287,
+    "development": 4336,
+    "reconstruction": 414
+  },
+  "correction": {
+    "reason": "Previously omitted physical Shared SAC donor and exact continuation regression fixture",
+    "physical_and_charged": {
+      "train_probe": 48,
+      "development": 0,
+      "reconstruction": 3
+    },
+    "source": ".t\\h5fr\\test_shared_sac_resume_and_don0\\journal\\attempts.jsonl",
+    "source_sha256": "539a69efdb0ad655715d8f9bcd64f014823d58a8314228d9fcc7aa931e1ae7e7",
+    "gradient_updates": 24
+  },
+  "corrected_prior_physical": {
+    "train_probe": 1259,
+    "development": 1851,
+    "reconstruction": 399
+  },
+  "corrected_prior_charged": {
+    "train_probe": 1335,
+    "development": 4336,
+    "reconstruction": 417
+  },
+  "prior_campaign_ceiling": {
+    "train_probe": 3000,
+    "development": 24000,
+    "reconstruction": 1000
+  },
+  "unspent_prior_campaign_arithmetic": {
+    "train_probe": 1665,
+    "development": 19664,
+    "reconstruction": 583
+  },
+  "live_grant": {
+    "sha256": "d094021afc7698da401b693bd4067e58de1f671655c11996bb2ea1f27c43374f",
+    "status": "TERMINAL_EXPIRED_AND_EXHAUSTED",
+    "expires_utc": "2026-12-18T09:36:05.251825+00:00",
+    "settled_attempts": [
+      "g1-train-1-gen1_slot_0-500",
+      "g1-eval-1-gen1_slot_0-500"
+    ],
+    "unresolved_dispatch": [],
+    "unknown_reserved": {},
+    "executable_allowance": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    }
+  },
+  "new_physical_and_charged": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "new_donor_training": 0,
+  "provider_calls": 0,
+  "api_cost_usd": 0
+}

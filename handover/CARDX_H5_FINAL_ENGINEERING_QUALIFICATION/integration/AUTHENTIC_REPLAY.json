@@ -1,0 +1,211 @@
+{
+  "source_receipts": [
+    {
+      "source": "stabilization",
+      "attempt_id": "g1-eval-1-gen1_slot_0-500",
+      "candidate_id": "gen1_slot_0",
+      "train_age": 500,
+      "checkpoint_digest": "4f5e9ac873f47d4937302322bcd67f729ad82bd3cce5b6124e8e8626da803825",
+      "evaluation_receipt_sha256": "a1039e4a54f528512f5a86a80bc33f370f1513692cf5046a9853f81a043240d6",
+      "executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+      "reward_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 17,
+      "timeout": 3
+    },
+    {
+      "source": "stabilization",
+      "attempt_id": "g1-eval-2-gen1_slot_1-500",
+      "candidate_id": "gen1_slot_1",
+      "train_age": 500,
+      "checkpoint_digest": "597aa59bc825bad9034bdf5bd8cba89c59bf65d3e3b9c2f05a4dd2665dd7b401",
+      "evaluation_receipt_sha256": "0cee95cd0f775c3b6253e1ead555b7c3c91cb9aadcd6f90c4b02d2c1b0ff9896",
+      "executable_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5",
+      "reward_spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 18,
+      "timeout": 2
+    },
+    {
+      "source": "stabilization",
+      "attempt_id": "g1-eval-3-gen1_slot_2-500",
+      "candidate_id": "gen1_slot_2",
+      "train_age": 500,
+      "checkpoint_digest": "5d3025ba74312c42c709d98209a3d4b8119558d05885a898e5956796a93c5881",
+      "evaluation_receipt_sha256": "167ad69cd38bbdfce55c157c71d137964a6475f6aea575cb1c8061bdc1ccab67",
+      "executable_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a",
+      "reward_spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 17,
+      "timeout": 3
+    },
+    {
+      "source": "stabilization",
+      "attempt_id": "g1-eval-4-gen1_slot_0-1000",
+      "candidate_id": "gen1_slot_0",
+      "train_age": 1000,
+      "checkpoint_digest": "2e92db4504ae19d5035aa73c291a43a224e8f470035a124ca253e2d27183ebe0",
+      "evaluation_receipt_sha256": "03d4f87cdf04c985a552151f67fa142da451afe842eb745a2912a6a6d56d1401",
+      "executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+      "reward_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 18,
+      "timeout": 2
+    },
+    {
+      "source": "stabilization",
+      "attempt_id": "g1-eval-5-gen1_slot_2-1000",
+      "candidate_id": "gen1_slot_2",
+      "train_age": 1000,
+      "checkpoint_digest": "ab59333de97d60d0228bf08a503fbb9aa98964989c52e912853a89cc447f37e2",
+      "evaluation_receipt_sha256": "9370ba7fe9d067ec722c2766d7ffae5a587c58bf763eba2702d95e52b30c7deb",
+      "executable_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a",
+      "reward_spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 17,
+      "timeout": 3
+    },
+    {
+      "source": "forced_child_frontier",
+      "attempt_id": "g1-eval-1-gen1_slot_0-500",
+      "candidate_id": "gen1_slot_0",
+      "train_age": 500,
+      "checkpoint_digest": "94907910b0613e5336611e1c3500abbb00177159bc4d95b1f3cd2240bb0a97a5",
+      "evaluation_receipt_sha256": "d082110544d87b7712408ba21b9145c896925965f254d147222bcbb9aa83efb6",
+      "executable_sha256": "ef9db81997147a3848bb745848024f67f8524e1b89aaec87e35f504bb4aadba1",
+      "reward_spec_sha256": "45abe7441b91c2c30498123063cb60b55a543a2fd7ac27001c1e1f1ea8f81322",
+      "actual_cases": 20,
+      "clean": 0,
+      "unsafe": 19,
+      "timeout": 1
+    }
+  ],
+  "paired_gate_decisions": [
+    {
+      "source": "stabilization",
+      "candidate": "gen1_slot_0",
+      "look_ages": [
+        500,
+        1000
+      ],
+      "decision": {
+        "code": "HOLD_SEVERE_UNSAFE",
+        "version": "h5_decision_v0.1_uncalibrated",
+        "h5_version": "h5_selective_refinement_v0.1",
+        "threshold_units": {
+          "clean_count": "episodes_out_of_20",
+          "unsafe_count": "episodes_out_of_20",
+          "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+          "safe_timeout_count": "episodes_out_of_20",
+          "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+        },
+        "look_a": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 17,
+          "safe_timeout": 3,
+          "negative_safe_timeout": 2,
+          "median_progress": 0.0279077073625488,
+          "mean_progress": 0.08217364059032312,
+          "evidence_digest": "4244836c7e2540357afdf1cbbb8d205294d16486690ec022600bb0324aa8f656"
+        },
+        "look_b": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 18,
+          "safe_timeout": 2,
+          "negative_safe_timeout": 2,
+          "median_progress": 0.05678278762875423,
+          "mean_progress": 0.012937573509466557,
+          "evidence_digest": "efc539aeda7214c9b7e21f15435ed2675b59905ca9f9fc8c651f7ca69ce2c7a7"
+        },
+        "components_present": [
+          "progress_clip@1"
+        ],
+        "goal_term_present": true,
+        "selective_add_permitted": false,
+        "is_authorization": false,
+        "heuristic_not_causal": true,
+        "notes": "latest unsafe=18 >= 16; H2 retains execution authority",
+        "parent_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+        "parent_executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+        "evidence_digest_a": "4244836c7e2540357afdf1cbbb8d205294d16486690ec022600bb0324aa8f656",
+        "evidence_digest_b": "efc539aeda7214c9b7e21f15435ed2675b59905ca9f9fc8c651f7ca69ce2c7a7",
+        "operational": false,
+        "decision_digest": "4c4df3b5de48e60af5a6832416241118c5e414298fd3399144f4e0da6fb0ad71"
+      },
+      "cutoff_basis": "journal ordinal represented in H5 date format"
+    },
+    {
+      "source": "stabilization",
+      "candidate": "gen1_slot_2",
+      "look_ages": [
+        500,
+        1000
+      ],
+      "decision": {
+        "code": "HOLD_SEVERE_UNSAFE",
+        "version": "h5_decision_v0.1_uncalibrated",
+        "h5_version": "h5_selective_refinement_v0.1",
+        "threshold_units": {
+          "clean_count": "episodes_out_of_20",
+          "unsafe_count": "episodes_out_of_20",
+          "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+          "safe_timeout_count": "episodes_out_of_20",
+          "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+        },
+        "look_a": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 17,
+          "safe_timeout": 3,
+          "negative_safe_timeout": 3,
+          "median_progress": 0.022853770818885354,
+          "mean_progress": 0.05279101084982794,
+          "evidence_digest": "762b51dc65464e9e90df51dda48d2bfefde760192616426e32980e2dc3a18d36"
+        },
+        "look_b": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 17,
+          "safe_timeout": 3,
+          "negative_safe_timeout": 0,
+          "median_progress": 0.13640815713210103,
+          "mean_progress": 0.14617353174177367,
+          "evidence_digest": "892df1c89b91304a35515c497eb8c8a80e38419467dadf6b84a18fd9464936d6"
+        },
+        "components_present": [
+          "progress_clip@1",
+          "clearance_quadratic@1",
+          "stall@1"
+        ],
+        "goal_term_present": true,
+        "selective_add_permitted": false,
+        "is_authorization": false,
+        "heuristic_not_causal": true,
+        "notes": "latest unsafe=17 >= 16; H2 retains execution authority",
+        "parent_spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d",
+        "parent_executable_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a",
+        "evidence_digest_a": "762b51dc65464e9e90df51dda48d2bfefde760192616426e32980e2dc3a18d36",
+        "evidence_digest_b": "892df1c89b91304a35515c497eb8c8a80e38419467dadf6b84a18fd9464936d6",
+        "operational": false,
+        "decision_digest": "b34741c78298f26121dcbd3b3d7874b3a4bd7b3d27ea8eb69d65da982d65ce78"
+      },
+      "cutoff_basis": "journal ordinal represented in H5 date format"
+    }
+  ],
+  "new_simulator_interactions": 0,
+  "retrospective": {
+    "windows": 12,
+    "decisions": {
+      "NO_EDIT_EMPIRICALLY_ELIGIBLE": 8,
+      "CONTINUE_OR_DEFER_IMPROVING": 3,
+      "ALLOW_ONE_GOAL_TERM_EDIT_NEXT_GENERATION": 1
+    }
+  }
+}

@@ -1,3 +1,3 @@
-# WAIT_AT_H5_FINAL_ENGINEERING_QUALIFICATION_REVIEW
+# WAIT_AT_H5_INTEGRATION_BLOCKER_REVIEW
 
-Review the isolated H5 branch and the engineering receipts. The forced child reached the first live frontier and the existing cap stopped further dispatch. The scientific pilot verdict is `NO_GO` pending production evidence ingestion and completion of the live generation gate. [H5 summary](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/EXECUTIVE_SUMMARY.md) · [H5 review boundary](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/NEXT_ACTION.md)
+Review the production evaluation adapter, authenticated archive replay and reconciled prior spending. A fresh grant is required for the prepared live three-slot engineering run and the eight outstanding physical regression tests. The scientific pilot remains unauthorized. [H5 live integration review](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/FINAL_LIVE_INTEGRATION.md) · [Proposed engineering grant](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/integration/PROPOSED_RESOURCE_SCOPE.json)

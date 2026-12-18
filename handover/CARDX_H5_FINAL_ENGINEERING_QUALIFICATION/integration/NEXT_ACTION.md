@@ -1,0 +1,5 @@
+# WAIT_AT_H5_INTEGRATION_BLOCKER_REVIEW
+
+Approve or revise a fresh, isolated engineering grant for the prepared three-slot envelope and the physical regression fixtures. The existing grant is terminal and all prior work stays settled. The attached proposal has no launch seal. A new signed scope needs the confirmed issue/expiry, the exact approved source/runtime binding and the two absolute review cutoffs per candidate from the predeclared templates.
+
+On approval, run the exact-source complete regression and then one live three-slot controller dispatch, using the existing Thin-3 milestones and the existing frozen donor. Use the already sealed engineering child as one slot. Verify each evaluation's authenticated H5 record and each available predeclared two-look decision. Settle the single generation as abstained or provisionally selected according to H2. Any further simulator dispatch or grant change remains subject to its own approved scope. Review [the proposed budgets](PROPOSED_RESOURCE_SCOPE.json) and [the acceptance matrix](../FINAL_LIVE_INTEGRATION.md).

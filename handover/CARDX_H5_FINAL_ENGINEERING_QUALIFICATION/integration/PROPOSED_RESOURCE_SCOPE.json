@@ -1,0 +1,37 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1",
+  "existing_executable_authority": {"training": 0, "evaluation": 0, "reconstruction": 0},
+  "fresh_h5_live_smoke": {
+    "prepared_run_root": ".t/h5fi_prepare/r",
+    "generations": 1,
+    "candidate_slots": 3,
+    "forced_h5_child_slots": 1,
+    "policy": "SHARED_THIN_3_SMOKE_V1",
+    "screen_train_age": 500,
+    "promotion_train_age": 1000,
+    "full_train_age": 2000,
+    "development_episodes_per_look": 20,
+    "max_charged_interactions_per_development_look": 4000,
+    "through_promotion_gate": {"training": 2500, "evaluation": 20000, "reconstruction": 400},
+    "conditional_finalist_frontier": {"training": 1000, "evaluation": 4000, "reconstruction": 200},
+    "total_ceiling": {"training": 3500, "evaluation": 24000, "reconstruction": 600},
+    "why_this_ceiling": "Three 500-step screens, two 500-step promotions and only an H2-eligible finalist can receive the final 1000 steps. Each of at most three resumed operations can reserve up to 200 reconstruction steps.",
+    "independent_verification": false,
+    "policy_release": false,
+    "retry_funds": 0,
+    "wall_seconds": 1200,
+    "elapsed_seconds": 1800
+  },
+  "fresh_complete_regression": {
+    "suites": 1,
+    "ceiling": {"training": 915, "evaluation": 400, "reconstruction": 960},
+    "last_measured_charges": {"training": 835, "evaluation": 336, "reconstruction": 417},
+    "basis": "Training allows 711 fixed non-hard-kill fixture steps plus up to five 40-step hard-kill worker reservations. Evaluation allows both native development episodes at 200 steps each. Reconstruction allows up to 174 native, 712 discovery, 14 transition-archive, 48 hard-kill worker and 8 Shared SAC fixture steps. No rerun authorization."
+  },
+  "new_donor_training": 0,
+  "real_llm_requests": 0,
+  "api_cost_usd": 0,
+  "final_held_out_access": false,
+  "scientific_pilot_execution": false
+}
