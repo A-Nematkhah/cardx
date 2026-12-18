@@ -46,4 +46,4 @@ Mandatory reading order for a new coding agent. Prefer live canonical files over
 
 ## 5. Default next action (verify live)
 
-Use [the v1 stabilization handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) for current implementation evidence and blockers. Re-read `NEXT_ACTION.md` and `PROJECT_STATE.json` every session.
+Begin with the [CARD-X v1.0.0-rc.1 master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) and [release manifest](../../handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json). The baseline awaits review at `WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW`. Re-read `NEXT_ACTION.md` and `PROJECT_STATE.json` every session.

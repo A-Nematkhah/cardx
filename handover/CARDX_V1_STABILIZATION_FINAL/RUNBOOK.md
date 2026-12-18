@@ -1,8 +1,10 @@
-# Windows execution and recovery
+# CARD-X v1.0.0-rc.1 Windows runbook
+
+Use the [master handover](README.md) and [release manifest](BASELINE_RELEASE_MANIFEST.json) to select the frozen source, runtime and configuration. Commands that exercise the simulator require a separate engineering grant.
 
 ## Installed environment
 
-The final tests use an isolated Python 3.10.11 venv at `.t/final-env`. A new installation can use the same local wheelhouse. Confirm wheel digests first and keep the original Python installation and historical runtime intact. [Wheel and runtime identities](qualification/RUNTIME_RECEIPT.json)
+The qualified runtime uses Windows x64, CPython 3.10.11 with system site-packages disabled, deterministic CPU SAC and one thread. Use the existing `.t/final-env` if its binding matches the manifest. For a fresh isolated environment, obtain the local `.t/final-wheels` wheelhouse and confirm every wheel digest listed in the runtime receipt. A rebuilt native extension needs its own qualification. [Wheel and runtime identities](qualification/RUNTIME_RECEIPT.json)
 
 ```powershell
 Set-Location 'D:\Thesis\Implementation\cardx'
@@ -11,6 +13,28 @@ $python = (Resolve-Path .\.t\qual-new\Scripts\python.exe).Path
 & $python -m pip --isolated --disable-pip-version-check install --no-index --no-cache-dir --find-links .t/final-wheels --constraint requirements-win-py310.txt pyrvo2==0.0.0 numpy==1.26.4 gym==0.15.7 gymnasium==1.3.0 stable-baselines3==2.9.0 'torch==2.11.0+cu128' pytest==9.1.1 setuptools==78.1.0
 & $python -m pip check
 ```
+
+## Test and inspect the baseline
+
+Run from the root with the selected interpreter. The path settings load the tagged source tree and fix CPU thread settings. The mock command uses deterministic file-backed fixtures and has no simulator or provider workload.
+
+```powershell
+$python = (Resolve-Path .\.t\final-env\Scripts\python.exe).Path
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$review = ".t\mock-$([guid]::NewGuid().ToString('N').Substring(0,8))"
+& $python -B -m cardx.integrated.live_smoke --offline-gates-only --run-root "$review\run" --evidence "$review\evidence"
+```
+
+The following full-suite command requires a fresh engineering grant because the tests include CPU SAC and physical simulator fixtures. Pytest clears its base directory. Use a fresh, short path.
+
+```powershell
+$testBase = ".t\pt-$([guid]::NewGuid().ToString('N').Substring(0,8))"
+& $python -B -m pytest -ra -xq --basetemp $testBase -p no:cacheprovider --tb=short tests
+```
+
+The recorded run on `adfb88d` passed 547 tests. Its grant applies only to that execution. [Test scope](qualification/THREE_BLOCKER_SCOPE.json) · [Test receipt](qualification/THREE_BLOCKER_FULL_TEST_SUITE.txt)
 
 ## Verified detached fixture
 
@@ -25,11 +49,9 @@ $review = ".t\wf-$([guid]::NewGuid().ToString('N').Substring(0,6))"
 Get-Content "$review\evidence\MOCK_PIPELINE_RECEIPT.json"
 ```
 
-The latest full suite used `python -m pytest -ra -xq --basetemp .t/bf18 -p no:cacheprovider --tb=short tests` on commit `adfb88d`. The suite includes metered simulator fixtures. The existing grant applies to the recorded run only. [Test scope](qualification/THREE_BLOCKER_SCOPE.json) · [Test receipt](qualification/THREE_BLOCKER_FULL_TEST_SUITE.txt)
-
 ## Future authorized live controller
 
-These are command templates for a future researcher-approved grant and exact runtime binding. The commands in this subsection were checked through file-backed fixtures and remain unqualified for a live integrated campaign.
+These are command templates for a future researcher-approved grant and exact runtime binding. The detached Windows lifecycle was tested with a file-backed fixture. The foreground integrated H10 smoke separately qualified settled-prefix recovery.
 
 ```powershell
 & $python -B scripts/detached_launch.py integrated start --run-root $runRoot --evidence $evidence --authorization $grant
@@ -38,30 +60,35 @@ These are command templates for a future researcher-approved grant and exact run
 & $python -B scripts/detached_launch.py integrated resume --run-root $runRoot --evidence $evidence --authorization $grant
 ```
 
-Stop requests take effect before the next dispatch and allow the active worker to settle. Reattach through status and the append-only worker log. Under the original unexpired grant, resume validates claim order, exact receipt digests and the latest committed checkpoint bundle. The controller rejects unresolved dispatches, failed or missing settlements and stale checkpoint bindings. Preserve those artifacts for reconciliation. The historical Gen1 recovery coordinator remains archived as a separate procedure.
+Stop requests take effect before the next dispatch and allow the active worker to settle. Reattach through status and the append-only worker log. Under the original unexpired grant, resume validates claim order, exact receipt digests and the latest committed checkpoint bundle. The controller rejects unresolved dispatches, failed or missing settlements and stale checkpoint bindings. Preserve those artifacts for reconciliation. Keep the original run root, append-only budget journal, authorization, checkpoint links, sidecars and worker receipts together. Confirm the writer lock is free before retrying. Restore only trusted local checkpoints. The original Gen1 artifacts require the [historical runtime binding](qualification/HISTORICAL_RUNTIME_RECEIPT.json) and their [archived recovery procedure](../CARDX_GEN1_VERIFICATION_ADDENDUM/). Arbitrary in-flight operation recovery and OS reboot survival remain unqualified.
 
-## Provider transport fixture
+## Recorded-response mode
 
 ```powershell
 & $python -B -m cardx.integrated.external_llm_interface --export-packet .t\provider-packet
 & $python -B -m cardx.integrated.external_llm_interface --recorded .t/pq27/completion.json --recorded-contract .t/pq27/contract.json
 ```
 
-Recorded completion files require a contract supplying `prompt`, `prompt_sha256`, `response_sha256`, `model`, `request_id`, `max_input_tokens` and `max_output_tokens`. The [provider proposal](REAL_LLM_PROPOSAL.json) records remaining production authorization and provenance requirements.
+The paths above identify the retained local fixture. To validate a different stored response, supply its response JSON and a matching contract with `prompt`, `prompt_sha256`, `response_sha256`, `model`, `request_id`, `max_input_tokens` and `max_output_tokens`. The importer checks hashes, provider metadata, token bounds and three typed slots locally. Its receipt uses `RECORDED_COMPLETION_LOCAL_ONLY`. Store recorded inputs outside the source tree and reuse the exact prompt bytes for their contract.
 
 ## Proposed one-call provider connectivity pilot
 
-The [connectivity authorization proposal](qualification/PROPOSED_CONNECTIVITY_AUTHORIZATION.json) is bound to the prepared request bytes in `.t/h4connect/request.json`. It allows one direct OpenAI Chat Completions request, with zero retries and zero simulator or training steps. The snapshot is `gpt-5.4-mini-2026-03-17`. The maximum reserved spend is **USD 0.32** at published standard pricing. The bound uses the whole 400,000-token input context at USD 0.75 per million and 2,048 output tokens at USD 4.50 per million. Confirm the snapshot, project access and current standard pricing before approving. [Model and pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini) · [Request options](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+The researcher deferred this pilot at the RC freeze. Hosted provenance remains `NOT_VERIFIED`. The [archived proposal](qualification/PROPOSED_CONNECTIVITY_AUTHORIZATION.json) identifies the intended snapshot, exact request digest, one-request limit, zero retries and zero simulator or training steps. The proposed maximum reservation was USD 0.32 under the proposal's historical pricing.
 
-After separate researcher approval, the operator supplies a copy of the exact proposal with `approved=true` and integer epoch issuance and expiry timestamps spanning at most one hour. The digest of that approved file is supplied independently to the command. Set `OPENAI_API_KEY` in the operator's PowerShell environment. The command records the provider request header and returned completion identity separately from its own client request ID. The reservation survives deletion of the output directory. Any missing reply, HTTP error, or invalid admission ends the single attempt. [Provider request IDs](https://developers.openai.com/api/reference/overview/)
+For a future pilot, set `$providerRunRoot` and `$proposal` to unused local paths. The prepare command writes the request and its unapproved proposal. Verify current availability and pricing before seeking a separate researcher approval. The approved copy at `$approval` must retain the exact proposal fields, set `approved=true` and add integer issue/expiry timestamps spanning at most one hour. Supply `OPENAI_API_KEY` through the operator environment and the approval digest independently. Keep credentials outside JSON, logs and Git.
 
 ```powershell
-$approval = '.t\h4connect-operator-approval.json'
-$approvalSha256 = (Get-FileHash -LiteralPath $approval -Algorithm SHA256).Hash.ToLowerInvariant()
-& $python -B -m cardx.integrated.provider_pilot --run-root .t/h4connect --execute $approval --approval-sha256 $approvalSha256
+& $python -B -m cardx.integrated.provider_pilot --run-root $providerRunRoot --prepare $proposal
 ```
 
-The stage only stores the typed admission receipt and raw successful response. The separate integrated RL launcher requires its own engineering and scientific authorization.
+After separate approval, use the same run root and the approved copy.
+
+```powershell
+$approvalSha256 = (Get-FileHash -LiteralPath $approval -Algorithm SHA256).Hash.ToLowerInvariant()
+& $python -B -m cardx.integrated.provider_pilot --run-root $providerRunRoot --execute $approval --approval-sha256 $approvalSha256
+```
+
+The transport records the provider request header and completion identity separately from its client request ID. It ends the attempt on a missing reply, HTTP error or invalid admission. Keep the reservation record if the outcome is uncertain. Integrated learning and verification require separate grants. The earlier [full campaign proposal](REAL_LLM_PROPOSAL.json) is historical.
 
 ## Physical smoke reproduction
 

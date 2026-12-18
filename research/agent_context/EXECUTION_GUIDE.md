@@ -1,6 +1,6 @@
 # CARD-X — Execution guide
 
-Commands below are grounded in `README.md`, `pyproject.toml` entry points, and module `__main__` / CLI parsers. Use an **unused** output directory. Do not run long training or paid APIs unless the live phase budget explicitly authorizes it.
+The [CARD-X v1.0.0-rc.1 runbook](../../handover/CARDX_V1_STABILIZATION_FINAL/RUNBOOK.md) owns the qualified installation, integrated entry point, mock and recorded modes, test command and recovery procedure. The examples below document the separate Native and Vanilla paths. Check the live grant and use a fresh output directory for any authorized execution.
 
 ## Install (from repository root)
 

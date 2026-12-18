@@ -1,5 +1,7 @@
 # CARD-X — Known limitations
 
+The [CARD-X v1.0.0-rc.1 master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md#review-and-next-research-phase) records the current integrated limits and research boundary.
+
 ## Engineering
 
 - Exact continuation is for deterministic **CPU**, matching installed build / identity; cross-machine and changed-reward resume are not qualified.

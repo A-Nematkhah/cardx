@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-18T00:13:35+03:30",
+  "updated_at": "2026-12-18T12:25:55+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION",
+  "phase_status": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
   "branch": "refactor/cardx-v1-stabilization",
   "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
-  "baseline_version": "0.3-pre",
+  "baseline_version": "1.0.0-rc.1",
   "verified_release_runtime_sha256": "7c486fb1590c2c71dea2e55b3338ad5d69c4265db2c30f8389a1d526ff75a3f0",
   "acceptance": {
     "phase_0_engineering": "GO",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION",
+  "next_action": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -640,7 +640,7 @@
     ]
   },
   "baseline_development_revision": "v0.3-pre",
-  "recommended_next": "Await independent strategic research review before any Reward C execution authorization; do not start H2",
+  "recommended_next": "Review the frozen engineering baseline, then define and separately authorize the next research phase.",
   "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
   "authorization_request": "handover/phase_rq3_execution/AUTHORIZATION.json",
   "active_rq2_execution": {
@@ -1222,6 +1222,33 @@
       "full_real_llm_campaign": "NO_GO",
       "actual_provider_requests": 0,
       "next_action": "WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION"
+    }
+  },
+  "engineering_baseline_release": {
+    "version": "CARD-X v1.0.0-rc.1",
+    "verdict": "CARDX_V1_ENGINEERING_BASELINE_FROZEN",
+    "boundary": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
+    "source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+    "local_tag": "cardx-v1.0.0-rc.1",
+    "manifest": "handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json",
+    "master_handover": "handover/CARDX_V1_STABILIZATION_FINAL/README.md",
+    "scope": "Read-only evidence verification and local documentation and Git release metadata.",
+    "provider_connectivity_pilot": "DEFERRED_BY_RESEARCHER",
+    "provider_connectivity_execution_authorized": false,
+    "real_provider_provenance": "NOT_VERIFIED",
+    "autonomous_real_llm_training_qualification": "NO_GO",
+    "new_simulation_or_rl_authorized": false,
+    "generation_2_authorized": false,
+    "final_held_out_authorized": false,
+    "policy_release_authorized": false,
+    "actual_usage": {
+      "provider_calls": 0,
+      "api_cost_usd": 0,
+      "physical": {
+        "train_probe": 0,
+        "development": 0,
+        "reconstruction": 0
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
-# WAIT_AT_CARDX_REAL_PROVIDER_PILOT_AUTHORIZATION
+# WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW
 
-Review the [three-blocker qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md) at tested source `adfb88d86f830b68bdaa9506edfdf10160c71eeb`. The actual one-generation H10 smoke abstained at the unchanged eligibility gate. The full suite passed 547 tests.
+Review the local `cardx-v1.0.0-rc.1` baseline tagged on `refactor/cardx-v1-stabilization`. Qualified source `adfb88d86f830b68bdaa9506edfdf10160c71eeb` passed 547 tests. The release verdict is `CARDX_V1_ENGINEERING_BASELINE_FROZEN`. [Baseline manifest](../../handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json) · [Master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md)
 
-The [one-call proposal](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/PROPOSED_CONNECTIVITY_AUTHORIZATION.json) is ready for separate researcher approval. It specifies zero training, zero simulator steps, one provider request, zero retries and USD 0.32 maximum reserved at approved standard rates. Provider execution awaits that approval. The full real-LLM training campaign remains NO_GO.
+The researcher deferred the provider connectivity pilot. Hosted provenance remains `NOT_VERIFIED` and autonomous real-LLM training remains `NO_GO`. The current scope ends at baseline review. Future provider, simulator or training work requires a separate approval. Historical grants and proposals remain evidence.

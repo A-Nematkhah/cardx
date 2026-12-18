@@ -1,6 +1,6 @@
 # CARD-X — Architecture map
 
-Distinguish **implemented now** from **proposed research architecture** in the master plan.
+See the [CARD-X v1.0.0-rc.1 master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md#supported-implementation) for the frozen integrated architecture and its qualification. This map indexes individual modules.
 
 ## Implemented (active `src/cardx`)
 

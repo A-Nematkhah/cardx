@@ -1,6 +1,6 @@
 # CARD-X — Master Research & Implementation Plan v1.2
 
-**Status:** live authority is `PROJECT_STATE.json` / `NEXT_ACTION.md`. The current evidence and blockers are in the [final engineering qualification](../../handover/CARDX_V1_STABILIZATION_FINAL/qualification/README.md). Phase decisions below retain their original scope and date.
+**Current baseline** is [CARD-X v1.0.0-rc.1](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md). See the [release manifest](../../handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json) for the frozen identities and `PROJECT_STATE.json` / `NEXT_ACTION.md` for current authorization. Phase proposals and past decisions below retain their original scope.
 **Revision v1.2 (2026-12-08):** incorporates reported Phase 0 completion, permanent pinned upstream library, mandatory local source-first workflow, and the narrower proposed Phase 1 budget. Preserves Phase 2–9 research hypotheses, dependencies and acceptance gates.  
 **Reconciliation (2026-12-08, post Phase 1 acceptance):** stale “Phase 1 awaiting authorization” wording below is historical. Do not treat section narrative as live authorization; use `PROJECT_STATE.json`.
 **Workspace:** `D:\Thesis\Implementation\cardx`  
@@ -365,6 +365,8 @@ Two protocols: (A) equal total search budget -> compare feasible success, unsafe
 **Acceptance:** verified evidence pipeline and parent rollback; measured improvement versus continuation, not just versus an undertrained parent. Outputs `FAILURE_TAXONOMY.md`, `FEEDBACK_SCHEMA.json`, `REFINEMENT_COMPARISON.csv`, `REWARD_LINEAGE.json`.
 
 ## 13. Phase 8 — Integrated CARD-X (v0.9)
+
+**Engineering baseline freeze.** `CARD-X v1.0.0-rc.1` preserves qualified source `adfb88d86f830b68bdaa9506edfdf10160c71eeb`. Review proceeds at `WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW`. The actual H10 smoke reached abstention and the real-provider pilot is deferred. For the next research phase, use the [master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) to scope the question, protocol, comparator and all-in cost accounting before seeking fresh authority.
 
 **December 17, 2026 reconciliation.** Gen1 is closed with a passed independent candidate gate and failed historical protocol compliance. The integrated Gen1 scheduler is `SHARED_THIN_3_V1`. Its nominal 450k fresh-step budget funds three 50k screens, two promotions to 100k and one finalist continuation to 300k. Developer and independent panels have distinct roles. H3, TAP, WRA and adaptive stopping remain deferred. H5 operational child learning, runtime recovery and autonomous provider execution remain separate qualification gates. Current decisions and results are in the [v1 stabilization handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md). The [future run proposal](../../handover/CARDX_V1_STABILIZATION_FINAL/REAL_LLM_PROPOSAL.json) grants no execution.
 
