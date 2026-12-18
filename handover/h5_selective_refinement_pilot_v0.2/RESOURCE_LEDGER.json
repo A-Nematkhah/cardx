@@ -1,0 +1,19 @@
+{
+  "study": "h5_selective_refinement_pilot_v0.2",
+  "status": "BLOCKED_BEFORE_DISPATCH_PARENT_POOL",
+  "boundary": "WAIT_AT_H5_V02_PROSPECTIVE_PILOT_REVIEW",
+  "blocks_required": 3,
+  "existing_suitable_parent_candidates": 1,
+  "missing_parent_proposals": 2,
+  "ceilings": {"committed_training": 300000, "charged_training": 360000, "charged_development": 24000, "reconstruction": 2000, "elapsed_hours": 8},
+  "physical": {"training": 0, "development": 0, "reconstruction": 0},
+  "charged": {"training": 0, "development": 0, "reconstruction": 0},
+  "new_donor_training": 0,
+  "real_llm_requests": 0,
+  "api_cost": 0,
+  "execution_grants_sealed": 0,
+  "launch_attempts": 0,
+  "recovery_attempts": 0,
+  "final_held_out_accessed": false,
+  "phase_b_started": false
+}
