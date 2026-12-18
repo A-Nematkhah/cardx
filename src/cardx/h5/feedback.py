@@ -350,6 +350,10 @@ def build_feedback_evidence(
         raise H5Error("review_boundary_id required")
 
     normalized = [validate_episode_row(e) for e in episodes]
+    if operational and normalized != [
+        validate_episode_row(e) for e in trusted_resolution.evaluation_receipt["episodes"]
+    ]:
+        raise H5Error("episode outcomes differ from the resolved evaluation receipt")
     cases = [_episode_case_id(e) for e in normalized]
     if len(set(cases)) != LOOK_SIZE:
         raise H5Error("duplicate scenario identity in look")

@@ -12,6 +12,7 @@ from cardx.h5.feedback import (
     EVIDENCE_ENGINEERING_FIXTURE,
     EVIDENCE_OPERATIONAL,
     FeedbackEvidence,
+    _parse_cutoff,
     build_feedback_evidence,
     validate_episode_row,
 )
@@ -207,8 +208,12 @@ class TrustedEvidenceStore:
             raise H5Error("settlement does not bind evaluation receipt")
         if str(settlement.get("checkpoint_digest") or "") != checkpoint_digest:
             raise H5Error("settlement does not bind checkpoint")
+        if settlement.get("status") != "complete":
+            raise H5Error("evaluation settlement is not complete")
 
         registry_sha = _digest_obj(registry)
+        if evaluation.get("scenario_registry_sha256") != registry_sha:
+            raise H5Error("evaluation does not bind the scenario registry")
         eval_cases = {
             (
                 str(e["scenario_case"]),
@@ -269,20 +274,34 @@ def load_operational_feedback_evidence(
         expected_executable_sha256=expected_executable_sha256,
         engineering_only=False,
     )
-    paired = resolution.review_boundary.get("paired_look_indices")
-    if paired is not None:
-        if int(look_index) not in {int(x) for x in paired}:
-            raise H5Error("look_index not in authorized paired review boundary")
-    elif int(resolution.review_boundary.get("look_index")) != int(look_index):
-        raise H5Error("look_index disagrees with authorized review boundary")
-    if str(resolution.checkpoint_receipt.get("run_id") or "") != run_id:
-        raise H5Error("run_id disagrees with checkpoint receipt")
-    if str(resolution.checkpoint_receipt.get("candidate_id") or "") != candidate_id:
-        raise H5Error("candidate_id disagrees with checkpoint receipt")
-    if int(resolution.checkpoint_receipt.get("train_age") or -1) != int(train_age):
-        raise H5Error("train_age disagrees with checkpoint receipt")
+    boundary = resolution.review_boundary
+    evaluation = resolution.evaluation_receipt
+    settlement = resolution.settlement_receipt
+    scheduled = boundary.get("looks", {}).get(str(look_index))
+    if scheduled != {"train_age": train_age, "cutoff": chronological_cutoff}:
+        raise H5Error("look age or cutoff disagrees with the predeclared review schedule")
+    for key, value in (("run_id", run_id), ("candidate_id", candidate_id)):
+        if any(record.get(key) != value for record in (boundary, evaluation, resolution.checkpoint_receipt)):
+            raise H5Error(f"{key} disagrees with review, checkpoint or evaluation identity")
+    if evaluation.get("train_age") != train_age or resolution.checkpoint_receipt.get("train_age") != train_age:
+        raise H5Error("train_age disagrees with checkpoint or evaluation receipt")
+    if evaluation.get("review_boundary_id") != review_boundary_id or evaluation.get("look_index") != look_index:
+        raise H5Error("evaluation belongs to a different review or look")
+    if population != "development" or evaluation.get("population") != population:
+        raise H5Error("operational evaluation must belong to the development population")
+    if evaluation.get("executable_sha256") != expected_executable_sha256:
+        raise H5Error("evaluation executable disagrees with requested look")
+    if boundary.get("scenario_registry_sha256") != resolution.scenario_registry_sha256:
+        raise H5Error("review does not bind the scenario registry")
+    if evaluation.get("progress_units") != "unitless_normalized_goal_progress":
+        raise H5Error("evaluation must declare normalized progress units")
+    if _parse_cutoff(str(settlement.get("completed_at", ""))) > _parse_cutoff(chronological_cutoff):
+        raise H5Error("evaluation settlement falls after the authorized cutoff")
+    paid_steps = settlement.get("used", {}).get("development")
+    if type(paid_steps) is not int or paid_steps < LOOK_SIZE:
+        raise H5Error("evaluation settlement lacks paid development interactions")
 
-    episodes = [validate_episode_row(e) for e in resolution.evaluation_receipt["episodes"]]
+    episodes = evaluation["episodes"]
     return build_feedback_evidence(
         run_id=run_id,
         candidate_id=candidate_id,
@@ -378,16 +397,10 @@ def publish_matched_look_pair(
 ) -> dict[str, Any]:
     """Test/helper: publish authentic paired look artifacts into a trusted store."""
     eps_a = [validate_episode_row(e) for e in episodes_a]
-    matched_b = []
-    for a, b in zip(eps_a, episodes_b):
-        row = dict(b)
-        row["scenario_case"] = a["scenario_case"]
-        row["effective_seed"] = a["effective_seed"]
-        row["initial_state_sha256"] = a["initial_state_sha256"]
-        matched_b.append(validate_episode_row(row))
+    matched_b = [validate_episode_row(e) for e in episodes_b]
     registry_sha = store.publish_scenario_registry(eps_a)
 
-    def _pub(look_index: int, age: int, episodes: list, label: str) -> dict[str, str]:
+    def _pub(look_index: int, age: int, cutoff: str, episodes: list, label: str) -> dict[str, str]:
         ckpt_body = {
             "run_id": run_id,
             "candidate_id": candidate_id,
@@ -402,8 +415,12 @@ def publish_matched_look_pair(
             "candidate_id": candidate_id,
             "train_age": age,
             "reward_spec_sha256": reward_spec_sha256,
+            "executable_sha256": executable_sha256,
             "checkpoint_digest": ckpt,
             "population": "development",
+            "progress_units": "unitless_normalized_goal_progress",
+            "look_index": look_index,
+            "review_boundary_id": review_boundary_id,
             "episodes": episodes,
             "scenario_registry_sha256": registry_sha,
         }
@@ -413,6 +430,7 @@ def publish_matched_look_pair(
             "used": {"train_probe": 0, "development": LOOK_SIZE, "reconstruction": 0},
             "updates_completed": 0,
             "status": "complete",
+            "completed_at": cutoff,
             "evaluation_receipt_sha256": ev,
             "checkpoint_digest": ckpt,
         }
@@ -426,11 +444,15 @@ def publish_matched_look_pair(
             "authorized": True,
             "run_id": run_id,
             "candidate_id": candidate_id,
-            "paired_look_indices": [0, 1],
+            "scenario_registry_sha256": registry_sha,
+            "looks": {
+                "0": {"train_age": age_a, "cutoff": cutoff_a},
+                "1": {"train_age": age_b, "cutoff": cutoff_b},
+            },
         }
     )
-    a_ids = _pub(0, age_a, eps_a, "look_a")
-    b_ids = _pub(1, age_b, matched_b, "look_b")
+    a_ids = _pub(0, age_a, cutoff_a, eps_a, "look_a")
+    b_ids = _pub(1, age_b, cutoff_b, matched_b, "look_b")
     return {
         "registry_sha256": registry_sha,
         "look_a": {**a_ids, "age": age_a, "cutoff": cutoff_a, "look_index": 0},

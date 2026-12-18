@@ -90,6 +90,57 @@ def test_bind_two_looks_cannot_mint_operational():
         bind_two_looks(_narrow_eps(), _narrow_eps(), evidence_class=EVIDENCE_OPERATIONAL)
 
 
+@pytest.mark.parametrize(
+    "defect, message",
+    [
+        ("future_settlement", "after the authorized cutoff"),
+        ("wrong_units", "normalized progress units"),
+        ("wrong_cutoff", "predeclared review schedule"),
+        ("unpaid", "lacks paid development interactions"),
+        ("wrong_look", "different review or look"),
+    ],
+)
+def test_store_rejects_misbound_look(tmp_path, defect, message):
+    a, _, store, _ = _operational_pair(tmp_path, _parent())
+    evaluation = store.resolve(
+        checkpoint_digest=a.checkpoint_digest,
+        evaluation_receipt_sha256=a.evaluation_receipt_sha256,
+        paid_receipt_sha256=a.paid_receipt_sha256,
+        review_boundary_id=a.review_boundary_id,
+        expected_reward_spec_sha256=a.reward_spec_sha256,
+        expected_executable_sha256=a.executable_sha256,
+    )
+    paid = dict(evaluation.settlement_receipt)
+    receipt = dict(evaluation.evaluation_receipt)
+    cutoff = a.chronological_cutoff
+    if defect == "future_settlement":
+        paid["completed_at"] = "2026-01-03T00:00:00Z"
+    elif defect == "wrong_units":
+        receipt["progress_units"] = "meters"
+    elif defect == "wrong_cutoff":
+        cutoff = "2026-01-03T00:00:00Z"
+    elif defect == "unpaid":
+        paid["used"] = {"development": 0}
+    elif defect == "wrong_look":
+        receipt["look_index"] = 1
+    paid["evaluation_receipt_sha256"] = store.publish_evaluation(receipt)
+    with pytest.raises(H5Error, match=message):
+        load_operational_feedback_evidence(
+            store,
+            run_id=a.run_id,
+            candidate_id=a.candidate_id,
+            train_age=a.train_age,
+            chronological_cutoff=cutoff,
+            look_index=a.look_index,
+            review_boundary_id=a.review_boundary_id,
+            checkpoint_digest=a.checkpoint_digest,
+            evaluation_receipt_sha256=paid["evaluation_receipt_sha256"],
+            paid_receipt_sha256=store.publish_settlement(paid),
+            expected_reward_spec_sha256=a.reward_spec_sha256,
+            expected_executable_sha256=a.executable_sha256,
+        )
+
+
 def test_caller_hashes_alone_insufficient_for_operational():
     parent = _parent()
     with pytest.raises(H5Error, match="trusted evidence resolution"):

@@ -7,8 +7,10 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any, Mapping
 
+from cardx.files import atomic_write_text
 from cardx.h5.contracts import H5Error, LINEAGE_SCHEMA_VERSION
 from cardx.h5.patch import PatchResult
+from cardx.transitions import writer_lock
 
 
 def _canonical_json(obj: Any) -> str:
@@ -113,15 +115,15 @@ def publish_lineage_atomic(receipt: LineageReceipt, directory: Path) -> Path:
     path = directory / "LINEAGE.json"
     complete = directory / "LINEAGE.json.complete"
     payload = _canonical_json(receipt.to_dict()) + "\n"
-    if path.is_file() and complete.is_file():
-        existing = json.loads(path.read_text(encoding="utf-8"))
-        if existing.get("lineage_digest") != receipt.lineage_digest:
-            raise H5Error("lineage publish conflict: different digest already sealed")
-        return path
-    tmp = directory / "LINEAGE.json.tmp"
-    tmp.write_text(payload, encoding="utf-8")
-    tmp.replace(path)
-    complete.write_text(receipt.lineage_digest + "\n", encoding="utf-8")
+    with writer_lock(directory):
+        if complete.is_file():
+            verify_lineage_sealed(directory, expected_digest=receipt.lineage_digest)
+            return path
+        if path.is_file() and json.loads(path.read_text(encoding="utf-8")) != receipt.to_dict():
+            raise H5Error("lineage publish conflict: different staged receipt")
+        if not path.is_file():
+            atomic_write_text(path, payload)
+        atomic_write_text(complete, receipt.lineage_digest + "\n")
     return path
 
 
@@ -132,13 +134,8 @@ def verify_lineage_sealed(directory: Path, *, expected_digest: str | None = None
         raise H5Error("lineage incomplete: missing file or .complete marker")
     data = json.loads(path.read_text(encoding="utf-8"))
     marker = complete.read_text(encoding="utf-8").strip()
-    if data.get("lineage_digest") != marker:
+    if data.get("lineage_digest") != marker or data.get("complete") is not True:
         raise H5Error("tampered lineage: digest != complete marker")
-    recomputed = sha256(
-        _canonical_json({k: v for k, v in data.items() if k != "lineage_digest" and k != "scientific_notes" and k != "complete"}).encode(
-            "utf-8"
-        )
-    )
     # Recompute from seal_lineage body fields only
     body = {
         "schema_version": data["schema_version"],

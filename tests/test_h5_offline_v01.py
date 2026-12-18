@@ -81,6 +81,12 @@ def test_lineage_and_three_slot(tmp_path: Path):
     receipt = seal_lineage(review_id="r1", patch_result=result, evidence_digest="e" * 64)
     publish_lineage_atomic(receipt, tmp_path / "lin")
     verify_lineage_sealed(tmp_path / "lin", expected_digest=receipt.lineage_digest)
+    marker = tmp_path / "lin" / "LINEAGE.json.complete"
+    marker.unlink()
+    publish_lineage_atomic(receipt, tmp_path / "lin")
+    marker.write_text("changed", encoding="utf-8")
+    with pytest.raises(H5Error, match="tampered lineage"):
+        publish_lineage_atomic(receipt, tmp_path / "lin")
     maps = archived_modular_specs()
     env = build_next_generation_envelope(
         independent_mock_a=maps["A"],

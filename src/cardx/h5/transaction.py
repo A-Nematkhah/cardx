@@ -17,7 +17,7 @@ from cardx.h5.decision import DecisionReceipt, decide_refinement
 from cardx.h5.durable_ledger import DurableRefinementLedger
 from cardx.h5.feedback import EVIDENCE_OPERATIONAL, FeedbackEvidence
 from cardx.h5.generation_adapter import admit_with_optional_h5_child, build_next_generation_envelope
-from cardx.h5.lineage import LineageReceipt, seal_lineage
+from cardx.h5.lineage import publish_lineage_atomic, seal_lineage
 from cardx.h5.patch import PatchResult, apply_typed_patch, make_selective_goal_add_patch
 
 # Process-local fallback only when no durable root is provided (unit tests of decision wiring).
@@ -243,6 +243,7 @@ def execute_operational_refinement_transaction(
             review_id=review_id,
             patch_result=patch_result,
             evidence_digest=look_b.evidence_digest,
+            authorization_reference=auth_digest,
             status="PROPOSED_OFFLINE_OPERATIONAL_BOUND",
         )
         if lineage.child_executable_sha256 != canon["composer_sha256"]:
@@ -315,6 +316,8 @@ def execute_operational_refinement_transaction(
             "parent_unchanged_digest": parent_digest,
         }
         if active_ledger is not None:
+            lineage_path = publish_lineage_atomic(lineage, active_ledger.root / "lineage" / lineage.lineage_digest)
+            result["lineage_path"] = str(lineage_path)
             active_ledger.complete(review_id=review_id, transaction_digest=digest, payload=result["transaction"])
         else:
             _COMPLETED_REVIEWS.add(review_id)
