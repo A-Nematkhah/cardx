@@ -13,7 +13,9 @@ from cardx.h5.feedback import (
     EVIDENCE_OPERATIONAL,
     FeedbackEvidence,
     _parse_cutoff,
+    _require_sha256_hex,
     build_feedback_evidence,
+    episode_case_identity,
     validate_episode_row,
 )
 from cardx.transitions import read_json, write_json
@@ -60,7 +62,13 @@ class TrustedEvidenceStore:
         (self.root / "review_boundaries").mkdir(exist_ok=True)
 
     def _path(self, kind: str, digest: str) -> Path:
+        _require_sha256_hex(digest, label=f"{kind} digest")
         return self.root / kind / f"{digest}.json"
+
+    def _boundary_path(self, review_id: str) -> Path:
+        if not review_id or any(not (c.isascii() and (c.isalnum() or c in "-_")) for c in review_id):
+            raise H5Error("invalid review boundary id")
+        return self.root / "review_boundaries" / f"{review_id}.json"
 
     def publish_checkpoint(self, receipt: Mapping[str, Any]) -> str:
         body = dict(receipt)
@@ -112,7 +120,7 @@ class TrustedEvidenceStore:
         if not body.get("authorized"):
             raise H5Error("review boundary must be marked authorized")
         bid = str(body["review_boundary_id"])
-        path = self.root / "review_boundaries" / f"{bid}.json"
+        path = self._boundary_path(bid)
         if path.exists():
             existing = read_json(path)
             if existing != body:
@@ -127,25 +135,26 @@ class TrustedEvidenceStore:
         normalized = []
         seen = set()
         for row in cases:
-            key = (
-                str(row["scenario_case"]),
-                str(row["effective_seed"]),
-                str(row["initial_state_sha256"]),
-            )
-            if key in seen:
+            case, seed, state, observation = episode_case_identity(row)
+            if (case, seed) in seen:
                 raise H5Error("duplicate scenario in registry")
-            seen.add(key)
+            seen.add((case, seed))
             normalized.append(
                 {
-                    "scenario_case": key[0],
-                    "effective_seed": key[1],
-                    "initial_state_sha256": key[2],
+                    "scenario_case": case,
+                    "effective_seed": seed,
+                    "initial_state_sha256": state,
+                    **({"initial_observation_sha256": observation} if observation is not None else {}),
                 }
             )
         body = {"cases": normalized, "n": LOOK_SIZE}
         digest = _digest_obj(body)
-        write_json(self.root / "scenario_registry.json", body)
-        write_json(self.root / f"scenario_registry.{digest}.json", body)
+        path = self.root / f"scenario_registry.{digest}.json"
+        if path.exists():
+            if read_json(path) != body:
+                raise H5Error("scenario registry content disagrees with its digest")
+        else:
+            write_json(path, body)
         return digest
 
     def resolve(
@@ -163,14 +172,12 @@ class TrustedEvidenceStore:
         ckpt_path = self._path("checkpoints", checkpoint_digest)
         eval_path = self._path("evaluations", evaluation_receipt_sha256)
         paid_path = self._path("settlements", paid_receipt_sha256)
-        boundary_path = self.root / "review_boundaries" / f"{review_boundary_id}.json"
-        registry_path = self.root / "scenario_registry.json"
+        boundary_path = self._boundary_path(review_boundary_id)
         for label, path in (
             ("checkpoint", ckpt_path),
             ("evaluation", eval_path),
             ("settlement", paid_path),
             ("review_boundary", boundary_path),
-            ("scenario_registry", registry_path),
         ):
             if not path.is_file():
                 raise H5Error(f"missing authoritative {label} artifact: {path.name}")
@@ -179,6 +186,10 @@ class TrustedEvidenceStore:
         evaluation = read_json(eval_path)
         settlement = read_json(paid_path)
         boundary = read_json(boundary_path)
+        registry_sha = _require_sha256_hex(evaluation.get("scenario_registry_sha256"), label="scenario registry digest")
+        registry_path = self.root / f"scenario_registry.{registry_sha}.json"
+        if not registry_path.is_file():
+            raise H5Error("missing authoritative scenario registry")
         registry = read_json(registry_path)
 
         if _digest_obj(ckpt) != checkpoint_digest:
@@ -211,25 +222,10 @@ class TrustedEvidenceStore:
         if settlement.get("status") != "complete":
             raise H5Error("evaluation settlement is not complete")
 
-        registry_sha = _digest_obj(registry)
-        if evaluation.get("scenario_registry_sha256") != registry_sha:
+        if _digest_obj(registry) != registry_sha:
             raise H5Error("evaluation does not bind the scenario registry")
-        eval_cases = {
-            (
-                str(e["scenario_case"]),
-                str(e["effective_seed"]),
-                str(e["initial_state_sha256"]),
-            )
-            for e in evaluation["episodes"]
-        }
-        reg_cases = {
-            (
-                str(e["scenario_case"]),
-                str(e["effective_seed"]),
-                str(e["initial_state_sha256"]),
-            )
-            for e in registry["cases"]
-        }
+        eval_cases = [episode_case_identity(e) for e in evaluation["episodes"]]
+        reg_cases = [episode_case_identity(e) for e in registry["cases"]]
         if eval_cases != reg_cases:
             raise H5Error("episode provenance disagrees with scenario registry")
 

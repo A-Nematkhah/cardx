@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from math import isfinite
 from pathlib import Path
 from typing import Any, Mapping
@@ -284,6 +285,41 @@ def conservative_reconstruction_budget(
     # episode prefix replay + fixed reset/fingerprint overhead
     need = int(episode_max_steps) + 64
     return max(0, min(need, int(remaining_reconstruction)))
+
+
+def read_settled_worker_receipt(
+    path: Path, attempt_id: str, expected: Mapping[str, Any], snapshot: Mapping[str, Any],
+) -> dict[str, Any]:
+    from cardx.integrated.external_llm_interface import parse_json_strict
+
+    if not path.is_file():
+        raise H5Error(f"missing settled worker receipt: {attempt_id}")
+    raw = path.read_bytes()
+    settlement = snapshot["settlements"].get(attempt_id)
+    if (
+        not settlement or settlement.get("status") != "complete"
+        or settlement.get("receipt_sha256") != sha256(raw).hexdigest()
+    ):
+        raise H5Error(f"unbound receipt or incomplete journal settlement: {attempt_id}")
+    payload = parse_json_strict(raw.decode("utf-8"))
+    if (not isinstance(payload, dict) or payload.get("attempt_id") != attempt_id
+            or any(payload.get(key) != value for key, value in expected.items())):
+        raise H5Error(f"worker receipt differs from dispatched identity: {attempt_id}")
+    used = settlement["used"]
+    if "step" in expected:
+        if (payload.get("train_charged") != used["train_probe"]
+                or payload.get("train_committed") != settlement["committed"]["train_probe"]
+                or payload.get("recon_charged") != used["reconstruction"]):
+            raise H5Error(f"training receipt disagrees with journal cost: {attempt_id}")
+    elif (
+        payload.get("charged_evaluation_interactions") != used["development"]
+        or payload.get("physical_evaluation_steps") != settlement.get("physical", {}).get("development")
+    ):
+        raise H5Error(f"evaluation receipt disagrees with journal cost: {attempt_id}")
+    return {
+        **payload, "settlement_status": "complete", "journal_settlement": settlement,
+        **{key: settlement[key] for key in ("wall_seconds", "cpu_seconds", "updates_started", "updates_completed")},
+    }
 
 
 def summarize_worker_journal(root: Path, auth: Mapping[str, Any]) -> dict[str, Any]:

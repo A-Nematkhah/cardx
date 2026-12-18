@@ -51,7 +51,10 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def load_json_strict(path: Path) -> Any:
     """Parse JSON rejecting duplicate object keys before dict conversion."""
-    text = Path(path).read_text(encoding="utf-8")
+    return parse_json_strict(Path(path).read_text(encoding="utf-8"))
+
+
+def parse_json_strict(text: str) -> Any:
     return json.loads(text, object_pairs_hook=_reject_duplicate_keys)
 
 

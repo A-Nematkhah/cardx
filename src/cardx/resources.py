@@ -327,7 +327,8 @@ class BudgetJournal:
                     "kind": "settle", "attempt_id": attempt_id, "status": status,
                     "used": charged, "committed": attempt.committed,
                     **({"physical": attempt.used} if charge_full else {}),
-                    **({"receipt_sha256": attempt.receipt_sha256} if attempt.receipt_sha256 and status == "complete" else {}),
+                    **({"receipt_sha256": attempt.receipt_sha256, "completed_epoch_seconds": time()}
+                       if attempt.receipt_sha256 and status == "complete" else {}),
                     "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
                     "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
                     "wall_seconds": startup_wall + perf_counter() - wall,

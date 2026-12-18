@@ -280,37 +280,23 @@ class SubprocessLiveBackend:
             raise RuntimeError(f"worker failed rc={code}; see {log_path}")
 
     def _settled_receipt(self, receipt: Path, attempt_id: str, expected: Mapping[str, Any]) -> dict[str, Any]:
+        from cardx.integrated.campaign_ledger import read_settled_worker_receipt
         from cardx.integrated.external_llm_interface import load_json_strict
 
-        payload = load_json_strict(receipt)
         auth = load_json_strict(self.authorization_path)
         journal = BudgetJournal(
             self.run_root / "budget", auth["interaction_limits"], create=False,
             sealed_authorization=auth,
         )
-        settlement = journal.snapshot()["settlements"].get(attempt_id)
-        if (
-            payload.get("attempt_id") != attempt_id
-            or any(payload.get(key) != value for key, value in expected.items())
-            or not settlement or settlement.get("status") != "complete"
-            or settlement.get("receipt_sha256") != file_sha256(receipt)
-        ):
-            raise H5Error(f"unbound receipt or incomplete journal settlement: {attempt_id}")
-        used = settlement["used"]
-        if "step" in expected:
-            if (payload.get("train_charged") != used["train_probe"]
-                    or payload.get("train_committed") != settlement["committed"]["train_probe"]
-                    or payload.get("recon_charged") != used["reconstruction"]):
-                raise H5Error(f"training receipt disagrees with journal cost: {attempt_id}")
-        elif (
-            payload.get("charged_evaluation_interactions") != used["development"]
-            or payload.get("physical_evaluation_steps") != settlement["physical"]["development"]
-        ):
-            raise H5Error(f"evaluation receipt disagrees with journal cost: {attempt_id}")
-        return {
-            **payload, "settlement_status": "complete", "journal_settlement": settlement,
-            **{key: settlement[key] for key in ("wall_seconds", "cpu_seconds", "updates_started", "updates_completed")},
-        }
+        return read_settled_worker_receipt(receipt, attempt_id, expected, journal.snapshot())
+
+    def _ingest_development(self, payload: dict[str, Any]) -> None:
+        from cardx.integrated.external_llm_interface import load_json_strict
+        from cardx.integrated.h5_evaluation import ingest_development_evaluation
+
+        auth = load_json_strict(self.authorization_path)
+        if payload.get("kind") == "development" and auth.get("h5_ingest_development") is True:
+            ingest_development_evaluation(self.run_root, auth, payload["attempt_id"])
 
     def recovery_receipt(self, attempt_id: str, expected: Mapping[str, Any]) -> dict[str, Any] | None:
         if self.pending_replay and self.pending_replay[0] != attempt_id:
@@ -321,6 +307,7 @@ class SubprocessLiveBackend:
                 raise H5Error(f"missing settled receipt during replay: {attempt_id}")
             return None
         payload = self._settled_receipt(receipt, attempt_id, expected)
+        self._ingest_development(payload)
         if self.pending_replay:
             self.pending_replay.pop(0)
         return {**payload, "recovered_receipt": True}
@@ -425,7 +412,9 @@ class SubprocessLiveBackend:
             "train_probe": 0, "development": int(kwargs["development_budget"]), "reconstruction": 0,
         })
         self._run(cmd)
-        return self._settled_receipt(receipt, attempt_id, expected)
+        payload = self._settled_receipt(receipt, attempt_id, expected)
+        self._ingest_development(payload)
+        return payload
 
 
 def publish_heartbeat(root: Path, phase: str, **fields: Any) -> None:
@@ -732,6 +721,10 @@ def main(argv: list[str] | None = None) -> int:
         auth_path = args.authorization.resolve()
         auth = load_json_strict(auth_path)
         verify_external_authorization(auth)
+        if "h5_ingest_development" in auth or "h5_development_reviews" in auth:
+            from cardx.integrated.h5_evaluation import validate_review_schedule
+
+            validate_review_schedule(auth)
         expected_policy = {
             "LIVE_SMOKE": "SHARED_THIN_3_SMOKE_V1",
             "LIVE_SCIENTIFIC_PILOT": "SHARED_THIN_3_V1",

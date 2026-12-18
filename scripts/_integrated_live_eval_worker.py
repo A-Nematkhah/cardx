@@ -5,13 +5,13 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from time import perf_counter, process_time
+from time import perf_counter, process_time, time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from cardx.checkpoint import load_frozen_model  # noqa: E402
-from cardx.evaluation import evaluate  # noqa: E402
+from cardx.evaluation import NORMALIZED_GOAL_PROGRESS_UNITS, evaluate  # noqa: E402
 from cardx.files import file_sha256  # noqa: E402
 from cardx.h4.integration import make_modular_event_aware_from_artifact  # noqa: E402
 from cardx.resources import BudgetJournal  # noqa: E402
@@ -298,6 +298,9 @@ def main(argv=None):
                 "peak_rss_bytes": guard.peak_rss,
                 "disk_bytes": guard.peak_disk,
                 "rows": rows,
+                "progress_units": NORMALIZED_GOAL_PROGRESS_UNITS,
+                "authorization_sha256": auth["authorization_sha256"],
+                "evaluated_epoch_seconds": time(),
                 "reward_id": reward.reward_id,
                 "executable_sha256": expected_identity.get("composer_sha256") if expected_identity else None,
                 "reward_spec_sha256": by.get("spec_sha256") or expected_identity.get("spec_sha256"),

@@ -5,6 +5,8 @@ from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng,
 from cardx.scenarios import scene_identity
 from cardx.safety import EVENT_CONTRACT
 
+NORMALIZED_GOAL_PROGRESS_UNITS = "unitless_normalized_goal_progress"
+
 def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False,
              panels=None, event_sink=None, capture_events=False):
     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""

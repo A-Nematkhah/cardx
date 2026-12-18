@@ -101,7 +101,7 @@ class LookSummary:
     negative_safe_timeout: int
     median_progress: float
     mean_progress: float
-    case_ids: frozenset[tuple[str, str, str]]
+    case_ids: frozenset[tuple[str, str, str, str | None]]
     evidence_digest: str
 
 
@@ -151,11 +151,12 @@ class FeedbackEvidence:
         }
 
 
-def _episode_case_id(ep: Mapping[str, Any]) -> tuple[str, str, str]:
+def episode_case_identity(ep: Mapping[str, Any]) -> tuple[str, str, str, str | None]:
     return (
         str(ep["scenario_case"]),
         str(ep["effective_seed"]),
         str(ep["initial_state_sha256"]),
+        ep.get("initial_observation_sha256"),
     )
 
 
@@ -192,6 +193,9 @@ def validate_episode_row(row: Mapping[str, Any]) -> dict[str, Any]:
         "scenario_case": str(row["scenario_case"]),
         "effective_seed": str(row["effective_seed"]),
         "initial_state_sha256": str(row["initial_state_sha256"]),
+        **({"initial_observation_sha256": _require_sha256_hex(
+            row["initial_observation_sha256"], label="initial_observation_sha256",
+        )} if "initial_observation_sha256" in row else {}),
         "success": success,
         "collision": collision,
         "timeout": timeout,
@@ -354,7 +358,7 @@ def build_feedback_evidence(
         validate_episode_row(e) for e in trusted_resolution.evaluation_receipt["episodes"]
     ]:
         raise H5Error("episode outcomes differ from the resolved evaluation receipt")
-    cases = [_episode_case_id(e) for e in normalized]
+    cases = [episode_case_identity(e)[:2] for e in normalized]
     if len(set(cases)) != LOOK_SIZE:
         raise H5Error("duplicate scenario identity in look")
 
@@ -439,7 +443,7 @@ def build_look_summary(evidence: FeedbackEvidence) -> LookSummary:
         if e["timeout"] and (not e["unsafe_episode"]) and (not e["clean_success"])
     ]
     negative_safe = sum(1 for e in safe_timeout if float(e["normalized_goal_progress"]) < 0.0)
-    cases = frozenset(_episode_case_id(e) for e in eps)
+    cases = frozenset(episode_case_identity(e) for e in eps)
     return LookSummary(
         n=len(eps),
         clean=sum(1 for e in eps if e["clean_success"]),
