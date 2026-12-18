@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "preflight_admission_only": true,
+  "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+  "candidate_id": "gen1_slot_0",
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "reward_id": "h4_modular_v1__7c812075724b1177",
+  "reward_sha256": "91a2274dddc684350706e0994c94aebdc35ab6a19fbf7c77853cfd1531662864",
+  "modular_spec_sha256": "7c812075724b11772d9ca6abe4597963108d73e81b6b8430ad6edb365b591e11",
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "simulator_interactions": 0
+}
