@@ -1,0 +1,316 @@
+{
+  "schema": "cardx-engineering-baseline/v1",
+  "version": "CARD-X v1.0.0-rc.1",
+  "verdict": "CARDX_V1_ENGINEERING_BASELINE_FROZEN",
+  "review_boundary": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
+  "git": {
+    "branch": "refactor/cardx-v1-stabilization",
+    "local_tag": "cardx-v1.0.0-rc.1",
+    "qualified_source_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+    "qualified_source_tree": "ba71ed805d81672605076c20ccd6d12de9ad2008",
+    "qualification_handover_commit": "ad012550c29072274ebad5e9bba59788a308293c",
+    "final_documentation_commit": "fc657568d2dcb7e4a31c4bd4c16970b1aec3bdef",
+    "tag_target_rule": "The local annotated tag resolves to the manifest-only commit whose parent is final_documentation_commit.",
+    "frozen_objects_from_qualified_source": {
+      "src": "654b5cb616da64d515b2552ec445b054936eac7b",
+      "scripts": "13a2953209899a66f7887ed4f1f6b27bf201c581",
+      "tests": "bfa8240b704b7ad78226b8bc128cbded3ebe1849",
+      "vendor": "e56c91214b63a38f856d0689c2e14b83a35d699e",
+      "configs": "caff888737c69b12c5e01e3f2db4fe09c2aea1ce",
+      "pyproject.toml": "a361f9bcffd657fea9376e1fe98bdf43d78e97d5",
+      "requirements-win-py310.txt": "bce66a33cddfd7d153d35979f50f2aa34bfba3f7",
+      "PROVENANCE.json": "94bc09533f756ef0ae8dd0d51262102222425b50"
+    },
+    "frozen_file_count": 275,
+    "source_comparison": "Git blob bytes matched. Existing checkout CRLF differences were verified to be line endings only.",
+    "qualification_receipt_tree": "40a9d6dd980151d2a5619cf0681cf7584d1a1c42"
+  },
+  "documentation": {
+    "master_handover": "handover/CARDX_V1_STABILIZATION_FINAL/README.md",
+    "runbook": "handover/CARDX_V1_STABILIZATION_FINAL/RUNBOOK.md",
+    "documentation_commit_blob_sha256": {
+      "README.md": "78e6524df350863600101008f3ba7882851f238c1ef1cf5a1e367633c92dcbe5",
+      "handover/CARDX_V1_STABILIZATION_FINAL/README.md": "d81599a1576cbec859b80569829625f5ad891be4948448a759231af9c0e9ca0c",
+      "handover/CARDX_V1_STABILIZATION_FINAL/RUNBOOK.md": "e95e0f30fb28ed005d419701e273aba9c1a6a725831435e857e7d3fa944ddb3b",
+      "research/agent_context/ARCHITECTURE_MAP.md": "82a5dfffafe5e6c7eeca0a54a3f113883f74fcadd79ddc71a4cb3703ce6c1e31",
+      "research/agent_context/CURRENT_STATE.md": "f84b764d3a443d7f92211d5d8116a8803a21632f5c4b85fbceec419fbf2b6ccc",
+      "research/agent_context/EXECUTION_GUIDE.md": "ff670429cbc650767f9b5a3da39d863dc806773a21e5f53ce06dbbfaf5b5f32d",
+      "research/agent_context/KNOWN_LIMITATIONS.md": "1c930fa22510c4c8849539b538e2270c838a542eb87a214615be8a80d6ef2c14",
+      "research/agent_context/START_HERE.md": "7ecc9ababfd2ba2ed79be430526854b02a793e885c750010b176610ee89c16a6",
+      "research/master_plan/DECISION_REGISTER.md": "cd82e8d3e0680357a19494c127ddbcde11e6643ef9fe2d5d628d77849088b0cc",
+      "research/master_plan/MASTER_IMPLEMENTATION_PLAN.md": "33e9fda19d617d6ff83a7c7e960c31dab78459ed4ce65449b3bcadb0f190cd15",
+      "research/master_plan/NEXT_ACTION.md": "b9121927f790d01456aa5f68708607786925cc1e6ac31232ed7f6a04b6e63fb7",
+      "research/master_plan/PROJECT_STATE.json": "7c58d4a06a732943ced46655fc75915c17c479f373b8b4d755b3d0b8a357347d",
+      "research/master_plan/RESOURCE_LEDGER.jsonl": "b22d093d92267be8b1889a6300cf8bcf73a23e6bd7a8aac238218b0ae0b795f1"
+    }
+  },
+  "pipeline": {
+    "canonical_entry_point": "python -B -m cardx.integrated.live_smoke",
+    "windows_controller": "python -B scripts/detached_launch.py integrated",
+    "packaging_version": "0.2.0",
+    "modes": [
+      "offline mock gates",
+      "local recorded-completion validation",
+      "separately granted bounded live H10 smoke"
+    ],
+    "supported": {
+      "H1": "Existing frozen donor bank, shared ratio 0.5, candidate-specific reward labels.",
+      "H2": "Thin-3 scheduler, eligibility and abstention, independent count gate in fixtures and archived Gen1.",
+      "H4": "Three sealed typed reward slots, fixed task events, protected modular execution.",
+      "H5": "Offline typed evidence, selective refinement and lineage. Mock second-generation continuation."
+    },
+    "disabled_or_deferred": [
+      "H3",
+      "H4 component cache",
+      "TAP",
+      "WRA",
+      "adaptive generation stopping",
+      "live generation 2 and H5 child learning",
+      "real-provider connectivity pilot",
+      "final held-out access",
+      "policy release"
+    ]
+  },
+  "configuration": {
+    "qualified_source_config_blob_sha256": {
+      "pyproject.toml": "8a0bf9a320c00c86d946605d9d389357c1b9c1764fcae67ecc2962f0d2fb4d17",
+      "requirements-win-py310.txt": "31b255034ccdb40205174e4d1b58dc872e94db59ef592e6eb253d7b7eb81f339",
+      "research/master_plan/PROTOCOL_FREEZE.json": "bd98bb421490f1d93dbdbc41ddf3ff309b2f7b0269f4b54dfb62fbfb93b6c2f8",
+      "src/cardx/h2/contracts.py": "15122480bfba79322ebb3b8e824c90807f7aafd8dff1e394ff45d76f5649a249",
+      "src/cardx/h4/configs/archived_reward_mapping.json": "23bab12217d8576e72cb2442d9b2ed79c9084679b4ee4708e3c47e432788586a",
+      "src/cardx/h4/configs/h4_offline_v01.json": "5625dc1e52cbededfbde71a5ce8a2f0ffa7f380e31296b072f2df5771b3c2c17"
+    },
+    "task": "CrowdNav H10 Task A",
+    "scientific_reference_policy": {
+      "name": "SHARED_THIN_3_V1",
+      "screen": 50000,
+      "promote": 100000,
+      "finalist": 300000,
+      "max_nominal_fresh_train": 450000
+    },
+    "smoke_policy": {
+      "name": "SHARED_THIN_3_SMOKE_V1",
+      "screen": 500,
+      "promote": 1000,
+      "finalist": 2000
+    },
+    "task_a_development": {
+      "episodes": 20,
+      "min_clean": 9,
+      "max_unsafe": 2,
+      "episode_max_steps": 200
+    },
+    "independent_count_gate": {
+      "episodes": 100,
+      "minimum_clean": 56,
+      "maximum_unsafe": 4
+    },
+    "smoke_authorization_identity": {
+      "path": ".t/b219/authorized.json",
+      "canonical_sha256": "982e599144b5c215f55963e3d22018bfbb7751fc897fee93e037e8cd9a91b2f8",
+      "historical_grant_only": true,
+      "generations": 1,
+      "independent_verification_authorized": false,
+      "historical_interaction_limits": {
+        "train_probe": 3500,
+        "development": 24000,
+        "reconstruction": 800
+      }
+    },
+    "smoke_donor": {
+      "mode": "EXISTING_FROZEN",
+      "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+      "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+      "shared_ratio": 0.5,
+      "recharge_historical_acquisition": false
+    },
+    "smoke_candidate_identities": {
+      "gen1_slot_0": {
+        "learner_config_canonical_sha256": "71a46496faeadc0997696edda6868c032f80ef55b20ca0214f29ed88f214619f",
+        "scenario_config_canonical_sha256": "d1d73991c99556b2bbf898fcedfc4ebba350e74caea9a6c41ba244f5532a0a1d",
+        "reward_executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+        "reward_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4"
+      },
+      "gen1_slot_1": {
+        "learner_config_canonical_sha256": "71a46496faeadc0997696edda6868c032f80ef55b20ca0214f29ed88f214619f",
+        "scenario_config_canonical_sha256": "e3f6acee75e591af7566d0a39f72abfadda5b868273cedb43ccb75a53c02e38a",
+        "reward_executable_sha256": "45fa86115e9124e07657d2e3d52a1687fff4a016e41a1d0a87d729e413aa92e5",
+        "reward_spec_sha256": "18833545b3abcddd1fe588868c1ca90fa1399df796b6a1aed78c4861f35e1c91"
+      },
+      "gen1_slot_2": {
+        "learner_config_canonical_sha256": "71a46496faeadc0997696edda6868c032f80ef55b20ca0214f29ed88f214619f",
+        "scenario_config_canonical_sha256": "0cd0ba9b9b4150808ac884138b9345c818811efa7085ca54dc1573303dc657fa",
+        "reward_executable_sha256": "1957dc7a3e4e873b549cac6c5a9b5352339709d945fe06d3a2bf1ef62fdfac7a",
+        "reward_spec_sha256": "96d1f0786e9d75db0f617509cf5b755cbbce81be9914463d7c209aba82b6ec8d"
+      }
+    },
+    "modular_reward_contract": {
+      "representation": "h4_modular_v1",
+      "registry_version": "h4_catalog_design_v0.1",
+      "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+      "reward_abi": "event_aware_v1",
+      "fixed_task_version": "fixed_task_v0",
+      "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374"
+    }
+  },
+  "runtime": {
+    "supported_platform": "Windows x64, CPython 3.10.11, isolated venv, deterministic one-thread CPU",
+    "qualified_venv": ".t/final-env",
+    "wheelhouse": ".t/final-wheels",
+    "wheel_sha256_count": 32,
+    "wheel_sha256_catalog": "handover/CARDX_V1_STABILIZATION_FINAL/qualification/RUNTIME_RECEIPT.json",
+    "package_versions": {
+      "torch": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "stable-baselines3": "2.9.0",
+      "pyrvo2": "0.0.0",
+      "cloudpickle": "1.2.2",
+      "pytest": "9.1.1",
+      "setuptools": "78.1.0"
+    },
+    "dependency_check": "PASS",
+    "native_rvo2_file": "rvo2.cp310-win_amd64.pyd",
+    "qualified_live_smoke_binding": {
+      "runtime_source_sha256": "955a562b5646eb18a8a1c7f2b3551f02d8ef13410d947d6cb5974a34c61829b2",
+      "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+      "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+      "runtime": {
+        "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "torch_backend": "2.11.0+cu128",
+        "numpy": "1.26.4",
+        "torch": "2.11.0+cu128",
+        "stable-baselines3": "2.9.0",
+        "gym": "0.15.7",
+        "gymnasium": "1.3.0",
+        "pyrvo2": "0.0.0",
+        "threads": 1,
+        "deterministic_algorithms": true
+      },
+      "interpreter_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+      "cloudpickle_version": "1.2.2",
+      "workers": {
+        "_integrated_live_segment_worker.py": "46b4622afc3d2f01214c299576037713a924793d80c5b05c558ba8e770fd50e4",
+        "_integrated_live_eval_worker.py": "8edca3d48f76ed177c8431ba6c69ed1b1e9c9dcd3bc3ac67933db58d6381d4db"
+      }
+    },
+    "historical_binding": {
+      "source_commit": "40ad83d",
+      "python_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+      "rvo2_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+      "source_tree_sha256": "77a2f67a9edb6d593d5623e9ad574bf1a6094dc3ba1cd31cfde7d19f773513dc",
+      "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493"
+    }
+  },
+  "qualification": {
+    "full_suite": {
+      "tested_commit": "adfb88d86f830b68bdaa9506edfdf10160c71eeb",
+      "passed": 547,
+      "failed": 0,
+      "skipped": 0,
+      "uncollected": 0,
+      "collection_errors": 0,
+      "warnings": 8
+    },
+    "historical_sha256_checks": {
+      "checked": 82,
+      "matched": 82,
+      "mismatches": 0,
+      "catalog": "handover/CARDX_V1_STABILIZATION_FINAL/EVIDENCE_INTEGRITY.json"
+    },
+    "live_smoke": {
+      "status": "ABSTAINED",
+      "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+      "fresh_train_steps": 2500,
+      "development_panels": 5,
+      "episodes_per_panel": 20,
+      "clean_range": [
+        0,
+        0
+      ],
+      "unsafe_range": [
+        17,
+        18
+      ],
+      "independent_verification_run": false
+    },
+    "physical_recovery": {
+      "exact_shared_sac_continuation": true,
+      "committed_frontier": 12,
+      "final_frontier": 20,
+      "integrated_settled_prefix_restart_after_train_step": 500
+    },
+    "windows_independent_process": {
+      "status": "PASS_FIXTURE",
+      "tested_commit": "d8681790188d60787b6f97a4b66194886c5c17cf",
+      "duplicate_launch_exit_code": 2
+    },
+    "historical_gen1": {
+      "candidate": "gen1_slot_1",
+      "train_age": 300000,
+      "checkpoint_digest": "80c3c1d564c3e2ab0fa89c58ff028523099e9ee5dba3edb97b7e5be6f353ee21",
+      "episodes": 100,
+      "clean": 95,
+      "unsafe": 2,
+      "timeout": 3,
+      "independent_validation": "PASS",
+      "protocol_compliance": "FAIL",
+      "scientific_outcome": "PASS_WITH_LIMITATIONS"
+    },
+    "provider_connectivity_pilot": "DEFERRED_BY_RESEARCHER",
+    "baseline_freeze_usage": {
+      "provider_calls": 0,
+      "api_cost_usd": 0,
+      "physical": {
+        "train_probe": 0,
+        "development": 0,
+        "reconstruction": 0
+      }
+    },
+    "tracked_evidence_git_blob_sha256": {
+      "handover/CARDX_V1_STABILIZATION_FINAL/EVIDENCE_INTEGRITY.json": "585f15c6ffdcbf360cf9edf0be5c74261d0a7ab875a79da58ff8349ba761402d",
+      "handover/CARDX_V1_STABILIZATION_FINAL/DEFECT_REGISTER.csv": "ae00c9e114fb96ea3948ab252b5b5a5698a39f4180ca27fa0b0ad6c777859f40",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/THREE_BLOCKER_FULL_TEST_SUITE.txt": "83c614303fbb0753c713b5c5168d1872d80bc57aee4ae15a0e1e4fdb2bcf294c",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/THREE_BLOCKER_SCOPE.json": "4215c107185eacfcacdcac663d88722c31568e0463731b0c6cbeb2001fe28b28",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/THREE_BLOCKER_ACCOUNTING.json": "354fc4b4e06a8730ff823ec4980983fe8f872a2e8c4a4e8dfbd7000dd2c8a325",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/INTEGRATED_LIVE_SMOKE_RECEIPT.json": "0167396fde10aeb38e9b1e071624616b775cdaa972793ca13430a2bc9a57a46a",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/FAILED_LIVE_SMOKE_RECEIPT.json": "593008c929915c5f7855c5c6ae577e115af856728bcbc05909f377bc8b4d1925",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/PHYSICAL_RECOVERY_RECEIPT.json": "7cf7f6958014b31f6ef47cd53a92f6f01e14388c6afdbebfeef7b5ac2923a061",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/WINDOWS_RECEIPT.json": "e9572679babbdcedb80fe67f34b469f9ab27e24c383f8ec98af92448056de797",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/MOCK_PIPELINE_RECEIPT.json": "7081d3b3225252fc17ae30f3f056bf475a31a9d209c6a18a9638a3ff6810b371",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/LOCAL_PROVIDER_RECEIPT.json": "6a783fddbd9b03abcaaa742e8d831965f2a881353bf48b76ce45cd0010341ca0",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/PROPOSED_CONNECTIVITY_AUTHORIZATION.json": "c71bd5281c7a55295db55e3e341ebe6445c7192a29dd868667e8a3c081090ddd",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/RUNTIME_RECEIPT.json": "254919a3e52a7a0d72a26bd180c814a35a3e075e9d49916894d7b6d7993e6ed3",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/HISTORICAL_RUNTIME_RECEIPT.json": "2db61247926b61b2c61ed840bbde2e41fb5569a429cf6de5d441568d7b19c583",
+      "handover/CARDX_V1_STABILIZATION_FINAL/qualification/HISTORICAL_INTEGRITY.json": "a0e7937f7a98a267c7e95c8be0df42a556997034b682d52d2f0bfb97b2fed274"
+    },
+    "local_evidence_file_sha256": {
+      ".t/b219/authorized.json": "3ea6fcbcc408f4b1586ae3999e3fb770354372d1fb8941481609cf7a88c9f934",
+      "handover/CARDX_GEN1_VERIFICATION_ADDENDUM/INDEPENDENT_METRICS.json": "b24720970d9cfce88140bcd6709bd1f7f8ca64dfaa4c429d661558ad724170b9",
+      "handover/CARDX_GEN1_VERIFICATION_ADDENDUM/FINAL_ACCEPTANCE_VERDICTS.json": "db299b30d71230e12b32617fb9c0ae40eb15c157b12dbe11e6762e148a3343c1",
+      "handover/CARDX_GEN1_VERIFICATION_ADDENDUM/INDEPENDENT_VALIDATION_EPISODES.csv": "f275afabbfc3c319412afe861ae6694b57bc3a22674626d18287fefb3e1a95ba",
+      "handover/CARDX_GEN1_VERIFICATION_ADDENDUM/VERIFICATION_COMPLETION_RECEIPT.json": "991b31c87e8f2679b35c237245c4c9e068206739c4b7a4902bf997aa9e766916",
+      "handover/CARDX_GEN1_FINAL_CLOSURE/CHECKPOINT_MANIFEST.json": "826599511e1aad02703b6d9f1603ccc665803429fda23bdb191fbf622f8ca7b2",
+      "handover/CARDX_GEN1_FINAL_CLOSURE_VERIFIED_v2.zip": "5d3a1afd5046f0e63fab7ff5700e250b2e70940d79b56ddf9a5d115cd2e4a0e6"
+    }
+  },
+  "readiness_verdicts": {
+    "ENGINEERING_BASELINE_QUALIFICATION": "PASS",
+    "SOURCE_FREEZE_INTEGRITY": "PASS",
+    "HISTORICAL_EVIDENCE_INTEGRITY": "PASS_WITH_LIMITATIONS",
+    "LIVE_SIMULATOR_INTEGRATION": "PASS_WITH_LIMITATIONS",
+    "PHYSICAL_RECOVERY_QUALIFICATION": "PASS_WITH_LIMITATIONS",
+    "LOCAL_LLM_INTERFACE_VALIDATION": "PASS",
+    "REAL_PROVIDER_PROVENANCE": "NOT_VERIFIED",
+    "AUTONOMOUS_REAL_LLM_TRAINING_QUALIFICATION": "NO_GO",
+    "SCIENTIFIC_HYPOTHESIS_CONFIRMATION": "NOT_VERIFIED"
+  },
+  "limitations": [
+    "The live smoke qualified the abstention path. A live eligible finalist gate was outside its authorized scope.",
+    "Exact interrupted continuation is qualified for the bounded Shared-SAC fixture and settled integrated prefixes. Arbitrary interrupted operations, detached live training and OS reboot remain unqualified.",
+    "The Gen1 checkpoint requires the historical native and source binding. Cross-build restore is unqualified.",
+    "Full aggregate resource measurement, matched scientific comparisons, generalization and donor-inclusive savings remain unverified.",
+    "Original runtime wheels, run evidence and large historical artifacts live outside the Git tag. Their identities refer to retained local files."
+  ]
+}
