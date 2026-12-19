@@ -175,6 +175,8 @@ def campaign_totals(root, generations):
 
 def active_foreign_workers(current_pid=None):
     current_pid = os.getpid() if current_pid is None else current_pid
+    # Windows venv python.exe is a launcher; the interpreter child is the live PID.
+    owned = {current_pid, os.getppid()}
     if os.name != "nt":
         return []
     command = (
@@ -196,7 +198,7 @@ def active_foreign_workers(current_pid=None):
     for row in rows:
         pid = int(row.get("ProcessId") or 0)
         line = row.get("CommandLine") or ""
-        if pid in (0, current_pid) or not line:
+        if pid in owned or pid == 0 or not line:
             continue
         lowered = line.lower()
         if any(marker.lower() in lowered for marker in WORKER_MARKERS):

@@ -269,6 +269,13 @@ def test_live_grant_cannot_enable_h5_or_vanilla(tmp_path):
         verify_grant(authorization(tmp_path / "run", vanilla_fallback=True), tmp_path / "run")
 
 
+def test_worker_guard_ignores_windows_venv_launcher_pair():
+    from cardx.integrated.xai_campaign import active_foreign_workers
+    found = active_foreign_workers()
+    assert all("xai_campaign" not in (row.get("command") or "") or row["pid"] not in
+               {__import__("os").getpid(), __import__("os").getppid()} for row in found)
+
+
 def test_feedback_builder_omits_verification_and_requires_development_rows():
     admission = {"admission": {"slots": [
         {"slot": "slot_0", "status": "admitted", "reason": "ok"},
