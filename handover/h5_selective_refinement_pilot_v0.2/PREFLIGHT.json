@@ -1,0 +1,261 @@
+{
+  "admission": {
+    "status": "complete",
+    "provider_calls": 0,
+    "slots": [
+      {
+        "slot": "slot_0",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__812046cdd1624623",
+          "spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e"
+        },
+        "repair_used": false
+      },
+      {
+        "slot": "slot_1",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "9314638bf7dee2af2bf9484d3153af6c45951252a8c2e5b794358a80138c73dc",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__9314638bf7dee2af",
+          "spec_sha256": "9314638bf7dee2af2bf9484d3153af6c45951252a8c2e5b794358a80138c73dc",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "62330b2b6295d4ee975558d7718502f816f9453c23052c2aacb5dbd0b704a0ee"
+        },
+        "repair_used": false
+      },
+      {
+        "slot": "slot_2",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "316683cffa920e292494b55976e974094fdf5bfa5600bc84dff1e51ddedb82f2",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__316683cffa920e29",
+          "spec_sha256": "316683cffa920e292494b55976e974094fdf5bfa5600bc84dff1e51ddedb82f2",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "e33ebf798f26e1c1f51713ea0149b9897a260707f45bd550f0865cf2a235b200"
+        },
+        "repair_used": false
+      }
+    ],
+    "digests": [
+      "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+      "9314638bf7dee2af2bf9484d3153af6c45951252a8c2e5b794358a80138c73dc",
+      "316683cffa920e292494b55976e974094fdf5bfa5600bc84dff1e51ddedb82f2"
+    ],
+    "receipt_sha256": "55a2f63396338fbcb0c2dcbde9fee4003bb4fe6ea8dc455e75998ab4b046a259"
+  },
+  "existing_unique_specs_checked": 16,
+  "numerical_relabeling": {
+    "slot_0": {
+      "sampled_donor_transitions": 96,
+      "protected_events": 0,
+      "explicit_protected_event_cases": 2,
+      "parity": true
+    },
+    "slot_1": {
+      "sampled_donor_transitions": 96,
+      "protected_events": 0,
+      "explicit_protected_event_cases": 2,
+      "parity": true
+    },
+    "slot_2": {
+      "sampled_donor_transitions": 96,
+      "protected_events": 0,
+      "explicit_protected_event_cases": 2,
+      "parity": true
+    }
+  },
+  "effective_seeds": {
+    "gen1_slot_0": {
+      "network": 11000001,
+      "learner": 11000002,
+      "sampler": 11000002,
+      "train": 11100001,
+      "development": 15100001,
+      "endpoint": 15100101,
+      "future_child_train": 11600001
+    },
+    "gen1_slot_1": {
+      "network": 12000001,
+      "learner": 12000002,
+      "sampler": 12000002,
+      "train": 12100001,
+      "development": 15200001,
+      "endpoint": 15200101,
+      "future_child_train": 12600001
+    },
+    "gen1_slot_2": {
+      "network": 13000001,
+      "learner": 13000002,
+      "sampler": 13000002,
+      "train": 13100001,
+      "development": 15300001,
+      "endpoint": 15300101,
+      "future_child_train": 13600001
+    }
+  },
+  "intervals": {
+    "train": [
+      [
+        11102001,
+        11102001
+      ],
+      [
+        11102002,
+        11402001
+      ],
+      [
+        11602001,
+        11602001
+      ],
+      [
+        11602002,
+        11802001
+      ],
+      [
+        12102001,
+        12102001
+      ],
+      [
+        12102002,
+        12402001
+      ],
+      [
+        12602001,
+        12602001
+      ],
+      [
+        12602002,
+        12802001
+      ],
+      [
+        13102001,
+        13102001
+      ],
+      [
+        13102002,
+        13402001
+      ],
+      [
+        13602001,
+        13602001
+      ],
+      [
+        13602002,
+        13802001
+      ]
+    ],
+    "development": [
+      [
+        15100001,
+        15100001
+      ],
+      [
+        15100002,
+        15100020
+      ],
+      [
+        15200001,
+        15200001
+      ],
+      [
+        15200002,
+        15200020
+      ],
+      [
+        15300001,
+        15300001
+      ],
+      [
+        15300002,
+        15300020
+      ]
+    ],
+    "validation": [
+      [
+        15100101,
+        15100101
+      ],
+      [
+        15100102,
+        15100200
+      ],
+      [
+        15200101,
+        15200101
+      ],
+      [
+        15200102,
+        15200200
+      ],
+      [
+        15300101,
+        15300101
+      ],
+      [
+        15300102,
+        15300200
+      ]
+    ]
+  },
+  "donor_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+  "historical_attempt_charged": 0,
+  "runtime": {
+    "runtime_source_sha256": "e498911020d4ca1a3c425422e165a19d35def32549c91ff8c2cc003a894e1fd7",
+    "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    },
+    "interpreter_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+    "cloudpickle_version": "1.2.2",
+    "workers": {
+      "_integrated_live_segment_worker.py": "46b4622afc3d2f01214c299576037713a924793d80c5b05c558ba8e770fd50e4",
+      "_integrated_live_eval_worker.py": "25d94edb149b94ad8e6fdf58c58f312efe6450b7215fd7fca3bcd39aae6ecbac"
+    }
+  },
+  "available_ram": 6282571776,
+  "free_disk": 89640751104,
+  "earliest_grant_issue_epoch": 1797660240.7317207,
+  "study_expires_epoch": 1797689040.7317207,
+  "simulator_interactions": 0
+}

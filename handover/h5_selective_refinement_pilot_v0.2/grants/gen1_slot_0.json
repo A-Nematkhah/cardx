@@ -1,0 +1,182 @@
+{
+  "authorized": true,
+  "status": "AUTHORIZED_H5_V02_PHASE_A",
+  "scope": "H2_LIVE_OR_SMOKE",
+  "h4_qualification": "H4_LIVE_ENGINEERING_QUALIFICATION",
+  "execution_mode": "LIVE_SCIENTIFIC_PILOT",
+  "live_execution_enabled": true,
+  "require_immutable_digest": true,
+  "authorization_id": "h5_selective_refinement_pilot_v0.2-gen1_slot_0",
+  "experiment_id": "h5_selective_refinement_pilot_v0.2",
+  "policy": "H5_PHASE_A_FIXED_PARENTS",
+  "generations_authorized": 1,
+  "slots_per_generation": 1,
+  "h3_enabled": false,
+  "component_cache": "OFF",
+  "authorizes_policy_release": false,
+  "scientific_qualification_claimed": false,
+  "modular_live_enabled": true,
+  "modular_candidate_ids": [
+    "gen1_slot_0"
+  ],
+  "modular_by_candidate": {
+    "gen1_slot_0": {
+      "artifact": "D:\\Thesis\\Implementation\\cardx\\handover\\h5_selective_refinement_pilot_v0.2\\parents\\slot_0.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__812046cdd1624623",
+        "spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e"
+      },
+      "spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482"
+    }
+  },
+  "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\handover\\h5_selective_refinement_pilot_v0.2\\parents\\slot_0.reward.json",
+  "modular_reward_identity": {
+    "identity_version": "h4_modular_identity_v2",
+    "reward_abi": "event_aware_v1",
+    "fixed_task_version": "fixed_task_v0",
+    "representation": "h4_modular_v1",
+    "registry_version": "h4_catalog_design_v0.1",
+    "reward_id": "h4_modular_v1__812046cdd1624623",
+    "spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+    "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+    "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+    "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+    "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+    "composer_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e"
+  },
+  "modular_spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+  "donor": {
+    "mode": "EXISTING_FROZEN",
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "expected_digest": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "shared_ratio": 0.5,
+    "recharge_historical_acquisition": false
+  },
+  "interaction_limits": {
+    "train_probe": 100000,
+    "development": 8000,
+    "reconstruction": 200
+  },
+  "development_episode_ceiling": 40,
+  "verification_episode_ceiling": 1,
+  "committed_training_ceiling": 100000,
+  "attempted_gradient_update_ceiling": 100000,
+  "wall_ceiling_seconds": 28800,
+  "elapsed_ceiling_seconds": 28800,
+  "cpu_ceiling_seconds": 28800,
+  "peak_process_tree_ram_bytes": 8589934592,
+  "min_available_ram_bytes": 3221225472,
+  "min_free_disk_bytes": 53687091200,
+  "max_additional_disk_bytes": 6442450944,
+  "provider_calls": 0,
+  "allow_physical_operation_retries": false,
+  "episode_max_steps": 200,
+  "verification_scenario_registry": {
+    "panel_id": "integrated-smoke-verification",
+    "seed": 9300001,
+    "start_case": 0
+  },
+  "candidate_configs": {
+    "gen1_slot_0": {
+      "config": {
+        "seed": 11000001,
+        "steps": 300000,
+        "checkpoint_every": 50000,
+        "shard_size": 500,
+        "threads": 1,
+        "validation_seed": 15100001,
+        "validation_episodes": 20,
+        "validation_start_case": 0,
+        "sac_profile": "legacy"
+      },
+      "scenario": {
+        "member_id": "gen1_slot_0",
+        "network_seed": 11000001,
+        "learner_seed": 11000002,
+        "train_env_seed": 11100001,
+        "train_start_case": 0,
+        "validation_seed": 15100001,
+        "development_panel_id": "gen1_slot_0-v02-development",
+        "evaluation_authorized": true,
+        "verification_seed": 15100101,
+        "verification_panel_id": "gen1_slot_0-v02-endpoint-reserved"
+      },
+      "horizon": 300000,
+      "reward_id": "h4_modular_v1__812046cdd1624623",
+      "reward_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e",
+      "modular_artifact": "D:\\Thesis\\Implementation\\cardx\\handover\\h5_selective_refinement_pilot_v0.2\\parents\\slot_0.reward.json",
+      "fingerprint_steps": [
+        50000,
+        100000
+      ],
+      "recovery_every": 50000,
+      "execution_id": "gen1_slot_0"
+    }
+  },
+  "run_root": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0",
+  "researcher_approved": true,
+  "authority": "Researcher Phase A authorization in the parent-pool completion request",
+  "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1",
+  "independent_verification_authorized": false,
+  "h5_ingest_development": true,
+  "protocol_sha256": {
+    "handover/h5_selective_refinement_pilot_v0.2/FROZEN_PHASE_A.md": "031d421c3f61d3e1c4609a50edc4f51b883757c54a26fe57e1fe3a8c93024b63",
+    "handover/h5_selective_refinement_pilot_v0.2/MANUAL_REWARD_INPUT.json": "0dbf32f6f49402f952dd60374dc61854642776a370feb1b8eec9fa79a024ab70",
+    "handover/h5_selective_refinement_pilot_v0.2/run_phase_a.py": "ee8eb72e87fe8aa2e97d4ecef4b489d023554f96cc27372946d55ec49866e138",
+    "src/cardx/h5/contracts.py": "9c3d5e80b793f1e3cf6afe73503d6d7716419d05e967179603c7a1e5a7b61af7",
+    "handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/H5_SCIENTIFIC_PILOT_PROTOCOL.md": "dbfc7ffddfd7f2011dfbdcea505c8d4a86fbb8f7991d1dbca11eec3c097ed2a0",
+    "src/cardx/h5/cross_grant.py": "8c3491bbe5b83086818e19fd3c4172f95eb5368ab65fc76c0468da2a935c28bf"
+  },
+  "controller_sha256": "fdfd294557a2534b537970970a1276136627ce6cbb2cf946987d677b53a3eb7a",
+  "runtime_binding": {
+    "runtime_source_sha256": "e498911020d4ca1a3c425422e165a19d35def32549c91ff8c2cc003a894e1fd7",
+    "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+    "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+    "runtime": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch_backend": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "torch": "2.11.0+cu128",
+      "stable-baselines3": "2.9.0",
+      "gym": "0.15.7",
+      "gymnasium": "1.3.0",
+      "pyrvo2": "0.0.0",
+      "threads": 1,
+      "deterministic_algorithms": true
+    },
+    "interpreter_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+    "cloudpickle_version": "1.2.2",
+    "workers": {
+      "_integrated_live_segment_worker.py": "46b4622afc3d2f01214c299576037713a924793d80c5b05c558ba8e770fd50e4",
+      "_integrated_live_eval_worker.py": "25d94edb149b94ad8e6fdf58c58f312efe6450b7215fd7fca3bcd39aae6ecbac"
+    }
+  },
+  "issued_epoch_seconds": 1797660240.7317207,
+  "expires_epoch_seconds": 1797689040.7317207,
+  "h5_development_reviews": {
+    "gen1_slot_0": {
+      "review_boundary_id": "phase_a_gen1_slot_0",
+      "looks": [
+        {
+          "train_age": 50000,
+          "cutoff_epoch_seconds": 1797689039.7317207
+        },
+        {
+          "train_age": 100000,
+          "cutoff_epoch_seconds": 1797689040.7317207
+        }
+      ]
+    }
+  },
+  "authorization_sha256": "06a8017250bf9664328fa66dd3e10babdf200fcc2bec87d96a7e1906596384f5"
+}

@@ -1,0 +1,16 @@
+{
+  "provenance": "Researcher supplied manually in the Phase A authorization. No automated provider requests.",
+  "parent_A": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {"component": "clearance_normalized@1", "params": {"margin_m": 0.35}, "weight": 0.35},
+      {"component": "stall@1", "params": {"goal_distance_m": 1.0, "speed_m_s": 0.05}, "weight": 0.04}
+    ]
+  },
+  "parent_B": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {"component": "clearance_quadratic@1", "params": {"margin_m": 0.55}, "weight": 2.2}
+    ]
+  }
+}
