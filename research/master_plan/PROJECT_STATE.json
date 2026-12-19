@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-18T14:03:44+03:30",
+  "updated_at": "2026-12-19T11:38:51+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_H5_SCIENTIFIC_PILOT_AUTHORIZATION",
+  "phase_status": "WAIT_AT_TAP_RESEARCH_AUTHORIZATION",
   "branch": "feature/h5-final-qualification",
   "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
@@ -162,7 +162,7 @@
     "H4_RESOURCE_COMPLIANCE": "PASS",
     "H4_ENGINEERING_READINESS": "GO_LIVE_ENGINEERING_QUALIFICATION_COMPLETE",
     "H4_SCIENTIFIC_STATUS": "NOT_VERIFIED",
-    "H5_STATUS": "GO_FOR_H5_SCIENTIFIC_PILOT",
+    "H5_STATUS": "CLOSED_ENGINEERING_QUALIFIED",
     "H5_MECHANISM": "EVIDENCE_GATE_PLUS_ONE_TYPED_PATCH",
     "H5_LIVE_AUTHORITY": "NONE",
     "H5_CHILD_LEARNING": "ENGINEERING_FORCED_FIXTURE_ONLY_1000_STEPS",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW",
+  "next_action": "WAIT_AT_TAP_RESEARCH_AUTHORIZATION",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -640,7 +640,7 @@
     ]
   },
   "baseline_development_revision": "v0.3-pre",
-  "recommended_next": "Review the H5 matched-budget pilot proposal and separately authorize its execution after endpoint and seed preflight.",
+  "recommended_next": "Review the indexed TAP design and historical donor-matching limitations under separate research authorization.",
   "rq1_correction": "handover/phase_rq1/RQ1_ACCEPTANCE_CORRECTION.json",
   "authorization_request": "handover/phase_rq3_execution/AUTHORIZATION.json",
   "active_rq2_execution": {
@@ -1164,7 +1164,7 @@
     "completed_at": "2026-12-13T10:22:05.664238+03:30"
   },
   "notes": [
-    "Independent validation launch preflight PASS (40 offline tests); free disk now 11.8 GiB — seal EXACT_PROPOSED ceilings before train"
+    "Independent validation launch preflight PASS (40 offline tests); free disk now 11.8 GiB \u2014 seal EXACT_PROPOSED ceilings before train"
   ],
   "v1_stabilization": {
     "status": "REVIEW_REQUIRED",
@@ -1236,8 +1236,16 @@
     "live_grant_available": false,
     "scientific_pilot_authorized": false,
     "final_held_out_authorized": false,
-    "physical": {"train_probe": 1211, "development": 1851, "reconstruction": 396},
-    "charged": {"train_probe": 1287, "development": 4336, "reconstruction": 414},
+    "physical": {
+      "train_probe": 1211,
+      "development": 1851,
+      "reconstruction": 396
+    },
+    "charged": {
+      "train_probe": 1287,
+      "development": 4336,
+      "reconstruction": 414
+    },
     "provider_requests": 0,
     "api_cost_usd": 0,
     "new_donor_training": 0
@@ -1254,9 +1262,21 @@
     "previous_grant": "TERMINAL_EXPIRED_AND_EXHAUSTED",
     "new_live_dispatch_authorized": false,
     "scientific_pilot_authorized": false,
-    "corrected_prior_physical": {"train_probe": 1259, "development": 1851, "reconstruction": 399},
-    "corrected_prior_charged": {"train_probe": 1335, "development": 4336, "reconstruction": 417},
-    "new_physical": {"train_probe": 0, "development": 0, "reconstruction": 0},
+    "corrected_prior_physical": {
+      "train_probe": 1259,
+      "development": 1851,
+      "reconstruction": 399
+    },
+    "corrected_prior_charged": {
+      "train_probe": 1335,
+      "development": 4336,
+      "reconstruction": 417
+    },
+    "new_physical": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 0
+    },
     "provider_requests": 0,
     "api_cost_usd": 0,
     "new_donor_training": 0
@@ -1272,8 +1292,16 @@
     "engineering_grants_closed": true,
     "scientific_pilot_authorized": false,
     "final_held_out_authorized": false,
-    "new_physical": {"train_probe": 3259, "development": 7842, "reconstruction": 573},
-    "new_charged": {"train_probe": 3335, "development": 20336, "reconstruction": 591},
+    "new_physical": {
+      "train_probe": 3259,
+      "development": 7842,
+      "reconstruction": 573
+    },
+    "new_charged": {
+      "train_probe": 3335,
+      "development": 20336,
+      "reconstruction": 591
+    },
     "provider_requests": 0,
     "api_cost_usd": 0,
     "new_donor_training": 0
@@ -1304,5 +1332,63 @@
         "reconstruction": 0
       }
     }
+  },
+  "h5_scientific_pilot_phase_a": {
+    "boundary": "WAIT_AT_H5_SLOT1_CROSS_GRANT_PAIR_REVIEW",
+    "handover": "handover/CARDX_H5_SCIENTIFIC_PILOT_PHASE_A/PHASE_A_CLOSEOUT.md",
+    "branch": "feature/h5-final-qualification",
+    "head": "3f3b3c8fd7a6707e4124fab78326b8b31e7154b4",
+    "qualified_source": "c66b03f851cc326b651f011cf5e842838e1013d1",
+    "parent_grant_sha256": "630af351f734d32a40afabdad1ddfc5c2bc64bd41d37d0ffb9280d75e473f58c",
+    "slot0_h5_decision": "CONTINUE_OR_DEFER_IMPROVING",
+    "slot1_h5_decision": "HOLD_INCOMPARABLE_EVIDENCE",
+    "slot1_operational_pair": false,
+    "committed_training_prefix": 200000,
+    "physical_train_lower_bound": 216783,
+    "phase_b_authorized": false,
+    "final_held_out_authorized": false,
+    "scientific_qualification_claimed": false
+  },
+  "h5_final_scientific_closure": {
+    "boundary": "WAIT_AT_TAP_RESEARCH_AUTHORIZATION",
+    "handover": "handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md",
+    "qualified_source": "c66b03f851cc326b651f011cf5e842838e1013d1",
+    "v02_execution_commit": "7590f3b4aac89e6af7a0d323797ff7d88330d242",
+    "H5_ENGINEERING": "QUALIFIED",
+    "H5_POSITIVE_REFINEMENT": "NOT_EXERCISED",
+    "H5_SCIENTIFIC_EFFECTIVENESS": "NOT_VERIFIED",
+    "H5_FURTHER_EXPERIMENTS": "DEFERRED",
+    "v02_blocks_at_100k": 3,
+    "v02_positive_triggers": 0,
+    "phase_b_authorized": false,
+    "tap_authorized": false,
+    "closure_new_interactions": 0,
+    "closure_provider_calls": 0,
+    "closure_api_cost_usd": 0
+  },
+  "h5_cross_grant_reconciliation": {
+    "boundary": "WAIT_AT_H5_SCIENTIFIC_DESIGN_REVIEW",
+    "handover": "handover/CARDX_H5_CROSS_GRANT_RECONCILIATION/CROSS_GRANT_REVIEW.md",
+    "branch": "feature/h5-final-qualification",
+    "head": "3f3b3c8fd7a6707e4124fab78326b8b31e7154b4",
+    "lineage_verdict": "CONTINUITY_DEMONSTRATED",
+    "slot1_original_operational_decision": "HOLD_INCOMPARABLE_EVIDENCE",
+    "slot1_original_decision_digest": "4f0882d23e62e6be4ea28112ef6ede6bb5fa00fdcd505f03e340d8549cb3879f",
+    "slot1_reconciled_decision": "NO_EDIT_EMPIRICALLY_ELIGIBLE",
+    "slot1_reconciliation_class": "POST_RECOVERY_RECONCILIATION",
+    "slot1_reconciliation_digest": "f8c0b3861d832f4fabb002a6552fa92eea0aef65f456a399a0170d19cf4a0117",
+    "lineage_digest": "f437c27005d4c35faf7b2603abcff0431a778802ec24599c403a8de27edb1e2d",
+    "slot0_h5_decision": "CONTINUE_OR_DEFER_IMPROVING",
+    "selective_refinement_exercised": false,
+    "selective_may_equal_never": true,
+    "phase_b_authorized": false,
+    "phase_b_justified_by_current_evidence": false,
+    "prospective_protocol": "h5_selective_refinement_pilot_v0.2",
+    "new_training": 0,
+    "new_evaluation_interactions": 0,
+    "new_reconstruction_interactions": 0,
+    "new_llm_requests": 0,
+    "api_cost_usd": 0,
+    "scientific_qualification_claimed": false
   }
 }

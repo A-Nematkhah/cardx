@@ -1,0 +1,636 @@
+{
+  "boundary": "WAIT_AT_H5_V02_PROSPECTIVE_PILOT_REVIEW",
+  "study": "h5_selective_refinement_pilot_v0.2",
+  "blocks": {
+    "gen1_slot_0": {
+      "result": {
+        "looks": [
+          {
+            "train_receipt": "phase-a-train-gen1_slot_0-50000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_0-50000",
+            "age": 50000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "f88190ad28dc8259aa06bc957743592fc3b6b645580a0894ba7ae5ae743d196e"
+          },
+          {
+            "train_receipt": "phase-a-train-gen1_slot_0-100000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_0-100000",
+            "age": 100000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "c547c81279befa3e3454c27d0cc3915823ea8b311c58977cd674724105164487"
+          }
+        ],
+        "status": "PREFIX_COMPLETE",
+        "h5_decision": {
+          "code": "CONTINUE_OR_DEFER_IMPROVING",
+          "version": "h5_decision_v0.1_uncalibrated",
+          "h5_version": "h5_selective_refinement_v0.1",
+          "threshold_units": {
+            "clean_count": "episodes_out_of_20",
+            "unsafe_count": "episodes_out_of_20",
+            "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+            "safe_timeout_count": "episodes_out_of_20",
+            "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+          },
+          "look_a": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 20,
+            "median_progress": -4.236495862781069,
+            "mean_progress": -4.460198958592049,
+            "evidence_digest": "9474dde5e51c61372aee93e9b47013d10a7cd3e44cc83a220d67d9e5392f900c"
+          },
+          "look_b": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 18,
+            "median_progress": -2.5801414767047306,
+            "mean_progress": -2.295183105173306,
+            "evidence_digest": "1a64ea4d8fbe1497a29ee6e8e20fecdeea08abb0c937a165f4a4925e843c2bd8"
+          },
+          "components_present": [
+            "clearance_linear@1"
+          ],
+          "goal_term_present": false,
+          "selective_add_permitted": false,
+          "is_authorization": false,
+          "heuristic_not_causal": true,
+          "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+          "parent_spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+          "parent_executable_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e",
+          "evidence_digest_a": "9474dde5e51c61372aee93e9b47013d10a7cd3e44cc83a220d67d9e5392f900c",
+          "evidence_digest_b": "1a64ea4d8fbe1497a29ee6e8e20fecdeea08abb0c937a165f4a4925e843c2bd8",
+          "operational": true,
+          "decision_digest": "79339e256ac9e68fbcb1440060e9b7e0190cbcf0aefbd4367696ae54282506e3"
+        }
+      },
+      "error": null,
+      "accounting": {
+        "reserved": {
+          "phase-a-train-gen1_slot_0-50000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "phase-a-eval-gen1_slot_0-50000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          },
+          "phase-a-train-gen1_slot_0-100000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 200
+          },
+          "phase-a-eval-gen1_slot_0-100000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 100000,
+          "development": 8000,
+          "reconstruction": 193
+        },
+        "committed": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 193
+        },
+        "physical_lower": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 193
+        },
+        "physical_upper": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 193
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 7
+        },
+        "updates_started_upper": 99900,
+        "updates_completed_lower": 99900,
+        "settled_wall_seconds": 1976.5296666000504,
+        "measured_cpu_seconds": 1928.0,
+        "elapsed_since_grant_issue_seconds": 2042.4877965450287,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "phase-a-train-gen1_slot_0-50000",
+          "phase-a-eval-gen1_slot_0-50000",
+          "phase-a-train-gen1_slot_0-100000",
+          "phase-a-eval-gen1_slot_0-100000"
+        ]
+      },
+      "artifacts": [
+        {
+          "checkpoint_digest": "f88190ad28dc8259aa06bc957743592fc3b6b645580a0894ba7ae5ae743d196e",
+          "worker_evaluation_sha256": "1b607edd93e3b8cdc9d1cc591d2e675da860536977f1d322b9ae3035b37001cc",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\receipts\\phase-a-eval-gen1_slot_0-50000.json"
+        },
+        {
+          "checkpoint_digest": "c547c81279befa3e3454c27d0cc3915823ea8b311c58977cd674724105164487",
+          "worker_evaluation_sha256": "b61adfcd7367161a39041b79ff7fa670e69eaf90fe5c69c88b08c252da037fcc",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\receipts\\phase-a-eval-gen1_slot_0-100000.json"
+        }
+      ],
+      "decision": {
+        "code": "CONTINUE_OR_DEFER_IMPROVING",
+        "version": "h5_decision_v0.1_uncalibrated",
+        "h5_version": "h5_selective_refinement_v0.1",
+        "threshold_units": {
+          "clean_count": "episodes_out_of_20",
+          "unsafe_count": "episodes_out_of_20",
+          "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+          "safe_timeout_count": "episodes_out_of_20",
+          "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+        },
+        "look_a": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 20,
+          "median_progress": -4.236495862781069,
+          "mean_progress": -4.460198958592049,
+          "evidence_digest": "9474dde5e51c61372aee93e9b47013d10a7cd3e44cc83a220d67d9e5392f900c"
+        },
+        "look_b": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 18,
+          "median_progress": -2.5801414767047306,
+          "mean_progress": -2.295183105173306,
+          "evidence_digest": "1a64ea4d8fbe1497a29ee6e8e20fecdeea08abb0c937a165f4a4925e843c2bd8"
+        },
+        "components_present": [
+          "clearance_linear@1"
+        ],
+        "goal_term_present": false,
+        "selective_add_permitted": false,
+        "is_authorization": false,
+        "heuristic_not_causal": true,
+        "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+        "parent_spec_sha256": "812046cdd162462336cfbe6ffe037959bea36a3627b5cdd658f03b867d500482",
+        "parent_executable_sha256": "49066b69ab1ac7d8986d8f08d8b550d8ded455593571ec3c49bd03eab443dd7e",
+        "evidence_digest_a": "9474dde5e51c61372aee93e9b47013d10a7cd3e44cc83a220d67d9e5392f900c",
+        "evidence_digest_b": "1a64ea4d8fbe1497a29ee6e8e20fecdeea08abb0c937a165f4a4925e843c2bd8",
+        "operational": true,
+        "decision_digest": "79339e256ac9e68fbcb1440060e9b7e0190cbcf0aefbd4367696ae54282506e3"
+      },
+      "scientific_experiment": "h5_selective_refinement_pilot_v0.2",
+      "lineage": "gen1_slot_0",
+      "grant_sha256": "06a8017250bf9664328fa66dd3e10babdf200fcc2bec87d96a7e1906596384f5",
+      "physical_attempts": [
+        "phase-a-train-gen1_slot_0-50000",
+        "phase-a-eval-gen1_slot_0-50000",
+        "phase-a-train-gen1_slot_0-100000",
+        "phase-a-eval-gen1_slot_0-100000"
+      ]
+    },
+    "gen1_slot_1": {
+      "result": {
+        "looks": [
+          {
+            "train_receipt": "phase-a-train-gen1_slot_1-50000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_1-50000",
+            "age": 50000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "de28e0c6f5361c55781c101cbacc604c8076e39df99aedeace4c16e1735f0c13"
+          },
+          {
+            "train_receipt": "phase-a-train-gen1_slot_1-100000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_1-100000",
+            "age": 100000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "3a9409a9480c7c4650b9853f27631a42ebdb375572df73ad20d1da35164337a7"
+          }
+        ],
+        "status": "PREFIX_COMPLETE",
+        "h5_decision": {
+          "code": "CONTINUE_OR_DEFER_IMPROVING",
+          "version": "h5_decision_v0.1_uncalibrated",
+          "h5_version": "h5_selective_refinement_v0.1",
+          "threshold_units": {
+            "clean_count": "episodes_out_of_20",
+            "unsafe_count": "episodes_out_of_20",
+            "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+            "safe_timeout_count": "episodes_out_of_20",
+            "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+          },
+          "look_a": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 20,
+            "median_progress": -4.269625360072175,
+            "mean_progress": -4.297356926004511,
+            "evidence_digest": "1d97742f673e86b993a1733808d73e5d9a83b2199ed983f8ef1031d42680fe1c"
+          },
+          "look_b": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 20,
+            "median_progress": -1.3254189060426125,
+            "mean_progress": -2.290709729023959,
+            "evidence_digest": "0af2386da67470410aae7772199b204f36802eaf09ca9e1ebf9a3df17628f2d9"
+          },
+          "components_present": [
+            "clearance_normalized@1",
+            "stall@1"
+          ],
+          "goal_term_present": false,
+          "selective_add_permitted": false,
+          "is_authorization": false,
+          "heuristic_not_causal": true,
+          "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+          "parent_spec_sha256": "9314638bf7dee2af2bf9484d3153af6c45951252a8c2e5b794358a80138c73dc",
+          "parent_executable_sha256": "62330b2b6295d4ee975558d7718502f816f9453c23052c2aacb5dbd0b704a0ee",
+          "evidence_digest_a": "1d97742f673e86b993a1733808d73e5d9a83b2199ed983f8ef1031d42680fe1c",
+          "evidence_digest_b": "0af2386da67470410aae7772199b204f36802eaf09ca9e1ebf9a3df17628f2d9",
+          "operational": true,
+          "decision_digest": "8bb6b72891bc42aef1e006cdf67d6b78fb8a52b0d1ad194bd26df3e749d67ed1"
+        }
+      },
+      "error": null,
+      "accounting": {
+        "reserved": {
+          "phase-a-train-gen1_slot_1-50000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "phase-a-eval-gen1_slot_1-50000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          },
+          "phase-a-train-gen1_slot_1-100000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 200
+          },
+          "phase-a-eval-gen1_slot_1-100000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 100000,
+          "development": 8000,
+          "reconstruction": 36
+        },
+        "committed": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 36
+        },
+        "physical_lower": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 36
+        },
+        "physical_upper": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 36
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 164
+        },
+        "updates_started_upper": 99900,
+        "updates_completed_lower": 99900,
+        "settled_wall_seconds": 1968.0029721001047,
+        "measured_cpu_seconds": 1919.734375,
+        "elapsed_since_grant_issue_seconds": 4023.9795310497284,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "phase-a-train-gen1_slot_1-50000",
+          "phase-a-eval-gen1_slot_1-50000",
+          "phase-a-train-gen1_slot_1-100000",
+          "phase-a-eval-gen1_slot_1-100000"
+        ]
+      },
+      "artifacts": [
+        {
+          "checkpoint_digest": "de28e0c6f5361c55781c101cbacc604c8076e39df99aedeace4c16e1735f0c13",
+          "worker_evaluation_sha256": "e1ba978ef8342ebe52f73c376971f1787988998058a3a35eefc2f08d44e2d42c",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\receipts\\phase-a-eval-gen1_slot_1-50000.json"
+        },
+        {
+          "checkpoint_digest": "3a9409a9480c7c4650b9853f27631a42ebdb375572df73ad20d1da35164337a7",
+          "worker_evaluation_sha256": "4d50b34364672786f46746a24af24011b66286e5a270896583b33a8d19b86b64",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\receipts\\phase-a-eval-gen1_slot_1-100000.json"
+        }
+      ],
+      "decision": {
+        "code": "CONTINUE_OR_DEFER_IMPROVING",
+        "version": "h5_decision_v0.1_uncalibrated",
+        "h5_version": "h5_selective_refinement_v0.1",
+        "threshold_units": {
+          "clean_count": "episodes_out_of_20",
+          "unsafe_count": "episodes_out_of_20",
+          "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+          "safe_timeout_count": "episodes_out_of_20",
+          "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+        },
+        "look_a": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 20,
+          "median_progress": -4.269625360072175,
+          "mean_progress": -4.297356926004511,
+          "evidence_digest": "1d97742f673e86b993a1733808d73e5d9a83b2199ed983f8ef1031d42680fe1c"
+        },
+        "look_b": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 20,
+          "median_progress": -1.3254189060426125,
+          "mean_progress": -2.290709729023959,
+          "evidence_digest": "0af2386da67470410aae7772199b204f36802eaf09ca9e1ebf9a3df17628f2d9"
+        },
+        "components_present": [
+          "clearance_normalized@1",
+          "stall@1"
+        ],
+        "goal_term_present": false,
+        "selective_add_permitted": false,
+        "is_authorization": false,
+        "heuristic_not_causal": true,
+        "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+        "parent_spec_sha256": "9314638bf7dee2af2bf9484d3153af6c45951252a8c2e5b794358a80138c73dc",
+        "parent_executable_sha256": "62330b2b6295d4ee975558d7718502f816f9453c23052c2aacb5dbd0b704a0ee",
+        "evidence_digest_a": "1d97742f673e86b993a1733808d73e5d9a83b2199ed983f8ef1031d42680fe1c",
+        "evidence_digest_b": "0af2386da67470410aae7772199b204f36802eaf09ca9e1ebf9a3df17628f2d9",
+        "operational": true,
+        "decision_digest": "8bb6b72891bc42aef1e006cdf67d6b78fb8a52b0d1ad194bd26df3e749d67ed1"
+      },
+      "scientific_experiment": "h5_selective_refinement_pilot_v0.2",
+      "lineage": "gen1_slot_1",
+      "grant_sha256": "e291e6f5aa1ee10482d1a35e6da95dfa103eab0f6bf315b13d967431fcd20e67",
+      "physical_attempts": [
+        "phase-a-train-gen1_slot_1-50000",
+        "phase-a-eval-gen1_slot_1-50000",
+        "phase-a-train-gen1_slot_1-100000",
+        "phase-a-eval-gen1_slot_1-100000"
+      ]
+    },
+    "gen1_slot_2": {
+      "result": {
+        "looks": [
+          {
+            "train_receipt": "phase-a-train-gen1_slot_2-50000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_2-50000",
+            "age": 50000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "cb28e102a96550b4ab37a158712ad7474c32621330154d8f796a13f95f11fbff"
+          },
+          {
+            "train_receipt": "phase-a-train-gen1_slot_2-100000",
+            "evaluation_receipt": "phase-a-eval-gen1_slot_2-100000",
+            "age": 100000,
+            "clean": 0,
+            "unsafe": 0,
+            "checkpoint_digest": "b6f78b3736397a9d0170a4dd8d11f5dbecf8a0cb155de3143c86ffb7669e9f20"
+          }
+        ],
+        "status": "PREFIX_COMPLETE",
+        "h5_decision": {
+          "code": "CONTINUE_OR_DEFER_IMPROVING",
+          "version": "h5_decision_v0.1_uncalibrated",
+          "h5_version": "h5_selective_refinement_v0.1",
+          "threshold_units": {
+            "clean_count": "episodes_out_of_20",
+            "unsafe_count": "episodes_out_of_20",
+            "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+            "safe_timeout_count": "episodes_out_of_20",
+            "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+          },
+          "look_a": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 20,
+            "median_progress": -4.707586952073591,
+            "mean_progress": -4.732763862329345,
+            "evidence_digest": "c80f08287a930a04242915988975e39139ddccc551d61351cfbf32456b018d51"
+          },
+          "look_b": {
+            "n": 20,
+            "clean": 0,
+            "unsafe": 0,
+            "safe_timeout": 20,
+            "negative_safe_timeout": 20,
+            "median_progress": -3.459170298688461,
+            "mean_progress": -3.1977999003437585,
+            "evidence_digest": "20f08ab558d5b4ef23effa9b22377873e1eaeafb22350e9cf13883113e37aca0"
+          },
+          "components_present": [
+            "clearance_quadratic@1"
+          ],
+          "goal_term_present": false,
+          "selective_add_permitted": false,
+          "is_authorization": false,
+          "heuristic_not_causal": true,
+          "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+          "parent_spec_sha256": "316683cffa920e292494b55976e974094fdf5bfa5600bc84dff1e51ddedb82f2",
+          "parent_executable_sha256": "e33ebf798f26e1c1f51713ea0149b9897a260707f45bd550f0865cf2a235b200",
+          "evidence_digest_a": "c80f08287a930a04242915988975e39139ddccc551d61351cfbf32456b018d51",
+          "evidence_digest_b": "20f08ab558d5b4ef23effa9b22377873e1eaeafb22350e9cf13883113e37aca0",
+          "operational": true,
+          "decision_digest": "e42e2733fbd0b9e34725792640ee96859dfed21a2d99fd80462f4d29790d1861"
+        }
+      },
+      "error": null,
+      "accounting": {
+        "reserved": {
+          "phase-a-train-gen1_slot_2-50000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "phase-a-eval-gen1_slot_2-50000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          },
+          "phase-a-train-gen1_slot_2-100000": {
+            "train_probe": 50000,
+            "development": 0,
+            "reconstruction": 200
+          },
+          "phase-a-eval-gen1_slot_2-100000": {
+            "train_probe": 0,
+            "development": 4000,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 100000,
+          "development": 8000,
+          "reconstruction": 4
+        },
+        "committed": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 4
+        },
+        "physical_lower": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 4
+        },
+        "physical_upper": {
+          "train_probe": 100000,
+          "development": 7880,
+          "reconstruction": 4
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 196
+        },
+        "updates_started_upper": 99900,
+        "updates_completed_lower": 99900,
+        "settled_wall_seconds": 1967.2756176001276,
+        "measured_cpu_seconds": 1920.015625,
+        "elapsed_since_grant_issue_seconds": 6004.789831638336,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "phase-a-train-gen1_slot_2-50000",
+          "phase-a-eval-gen1_slot_2-50000",
+          "phase-a-train-gen1_slot_2-100000",
+          "phase-a-eval-gen1_slot_2-100000"
+        ]
+      },
+      "artifacts": [
+        {
+          "checkpoint_digest": "cb28e102a96550b4ab37a158712ad7474c32621330154d8f796a13f95f11fbff",
+          "worker_evaluation_sha256": "7d52a9ad3c468590de43ac698ed992c1a1409ecd0e55de942e0820bc1cb0a678",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\receipts\\phase-a-eval-gen1_slot_2-50000.json"
+        },
+        {
+          "checkpoint_digest": "b6f78b3736397a9d0170a4dd8d11f5dbecf8a0cb155de3143c86ffb7669e9f20",
+          "worker_evaluation_sha256": "8abe3ffaea93918ea342e7d9e1ddd66316a885819214843930003d0dcc5cd781",
+          "receipt_path": "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\receipts\\phase-a-eval-gen1_slot_2-100000.json"
+        }
+      ],
+      "decision": {
+        "code": "CONTINUE_OR_DEFER_IMPROVING",
+        "version": "h5_decision_v0.1_uncalibrated",
+        "h5_version": "h5_selective_refinement_v0.1",
+        "threshold_units": {
+          "clean_count": "episodes_out_of_20",
+          "unsafe_count": "episodes_out_of_20",
+          "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+          "safe_timeout_count": "episodes_out_of_20",
+          "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+        },
+        "look_a": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 20,
+          "median_progress": -4.707586952073591,
+          "mean_progress": -4.732763862329345,
+          "evidence_digest": "c80f08287a930a04242915988975e39139ddccc551d61351cfbf32456b018d51"
+        },
+        "look_b": {
+          "n": 20,
+          "clean": 0,
+          "unsafe": 0,
+          "safe_timeout": 20,
+          "negative_safe_timeout": 20,
+          "median_progress": -3.459170298688461,
+          "mean_progress": -3.1977999003437585,
+          "evidence_digest": "20f08ab558d5b4ef23effa9b22377873e1eaeafb22350e9cf13883113e37aca0"
+        },
+        "components_present": [
+          "clearance_quadratic@1"
+        ],
+        "goal_term_present": false,
+        "selective_add_permitted": false,
+        "is_authorization": false,
+        "heuristic_not_causal": true,
+        "notes": "descriptive improvement observed; continue or defer \u2014 not causal confidence",
+        "parent_spec_sha256": "316683cffa920e292494b55976e974094fdf5bfa5600bc84dff1e51ddedb82f2",
+        "parent_executable_sha256": "e33ebf798f26e1c1f51713ea0149b9897a260707f45bd550f0865cf2a235b200",
+        "evidence_digest_a": "c80f08287a930a04242915988975e39139ddccc551d61351cfbf32456b018d51",
+        "evidence_digest_b": "20f08ab558d5b4ef23effa9b22377873e1eaeafb22350e9cf13883113e37aca0",
+        "operational": true,
+        "decision_digest": "e42e2733fbd0b9e34725792640ee96859dfed21a2d99fd80462f4d29790d1861"
+      },
+      "scientific_experiment": "h5_selective_refinement_pilot_v0.2",
+      "lineage": "gen1_slot_2",
+      "grant_sha256": "1d98aaf7cb389d42f4bb595fd9031c6f6efaefebf470a644cbbb37f0867b0d40",
+      "physical_attempts": [
+        "phase-a-train-gen1_slot_2-50000",
+        "phase-a-eval-gen1_slot_2-50000",
+        "phase-a-train-gen1_slot_2-100000",
+        "phase-a-eval-gen1_slot_2-100000"
+      ]
+    }
+  },
+  "positive_trigger_blocks": [],
+  "no_edits": 0,
+  "deferrals": 3,
+  "paired_holds": 0,
+  "single_look_safety_holds": 0,
+  "failed_blocks": [],
+  "mechanism": "POSITIVE_REFINEMENT_NOT_EXERCISED",
+  "scientific_effectiveness": "NOT_VERIFIED",
+  "phase_b_authorized": false,
+  "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1"
+}

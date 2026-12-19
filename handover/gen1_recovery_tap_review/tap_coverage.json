@@ -1,0 +1,688 @@
+{
+  "A_isolated": {
+    "path": "runs/rq2/scout/attempt-fresh-postfrq/transitions",
+    "bank_identity": {
+      "bank_id": "A_isolated",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "a74d0b5a938469d0b53c7d4f2b1b47700ebbfe927dba871b2c58d964635d8d36",
+      "provenance": {
+        "experiment_id": "A_isolated",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/rq2/scout/attempt-fresh-postfrq/transitions",
+        "archive_manifest_sha256": "c1d3ed4abbf16e72a1961a628822fe3c389b986587cbe2c807df14271d7284db",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+          "configuration_sha256": "6d55d5a9ecc4fb021e14eaa01713f611343b10d883bc0314c4756b1dac1a6ae4",
+          "scenario_manifest_sha256": "88a0aa42ded1c9d5d2b8baf355cea0fc72ddfba38d80cfad0b36c3968faea229",
+          "runtime_source_sha256": "bd304bee3155d073c46c691ef05af08fa7ca3c5c283d4325bf5d31d56f09d905",
+          "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/rq2/scout/attempt-fresh-postfrq/transitions",
+      "donor_archive_sha256": "c1d3ed4abbf16e72a1961a628822fe3c389b986587cbe2c807df14271d7284db",
+      "source_identity": {
+        "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+        "configuration_sha256": "6d55d5a9ecc4fb021e14eaa01713f611343b10d883bc0314c4756b1dac1a6ae4",
+        "scenario_manifest_sha256": "88a0aa42ded1c9d5d2b8baf355cea0fc72ddfba38d80cfad0b36c3968faea229",
+        "runtime_source_sha256": "bd304bee3155d073c46c691ef05af08fa7ca3c5c283d4325bf5d31d56f09d905",
+        "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1694,
+    "success_steps": 4,
+    "unsafe_steps": 11,
+    "clearance_below_0_3": 0.01513671875,
+    "action_quantiles": [
+      [
+        -0.9854467034339904,
+        -0.9812812387943268
+      ],
+      [
+        -0.003649801015853882,
+        -0.028709858655929565
+      ],
+      [
+        0.9773329436779021,
+        0.9828693270683289
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.994140625,
+      0.9892578125,
+      0.9892578125
+    ]
+  },
+  "B_isolated": {
+    "path": "runs/rq3/scout/attempt-reward-b-unpaired/transitions",
+    "bank_identity": {
+      "bank_id": "B_isolated",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "71d06b4ce628964d8c5c96526ec97bb10146dac22a63b9f82824817d36ed34f7",
+      "provenance": {
+        "experiment_id": "B_isolated",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/rq3/scout/attempt-reward-b-unpaired/transitions",
+        "archive_manifest_sha256": "5cb372e094a8ad65fd78524e0bf7d537e808b70ea0ebf7f77458751455594aeb",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+          "configuration_sha256": "896fe76125687395bf2abd6c36d248576c16d3a9fc0faa1cdeb1491407773d7d",
+          "scenario_manifest_sha256": "740ac175bbb018769e6b08a518f818b1985a29eb8a3f1d9793eb08fcc18ddca1",
+          "runtime_source_sha256": "f67e02945e275e5f00a6e14bf9018b41471486455c6eedccd6fcff9fdf05334b",
+          "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/rq3/scout/attempt-reward-b-unpaired/transitions",
+      "donor_archive_sha256": "5cb372e094a8ad65fd78524e0bf7d537e808b70ea0ebf7f77458751455594aeb",
+      "source_identity": {
+        "reward_sha256": "24658172fe38c4a9d99285b5771994b97ce273e72b3035fa54128078ee3a56d3",
+        "configuration_sha256": "896fe76125687395bf2abd6c36d248576c16d3a9fc0faa1cdeb1491407773d7d",
+        "scenario_manifest_sha256": "740ac175bbb018769e6b08a518f818b1985a29eb8a3f1d9793eb08fcc18ddca1",
+        "runtime_source_sha256": "f67e02945e275e5f00a6e14bf9018b41471486455c6eedccd6fcff9fdf05334b",
+        "checkpoint_implementation_sha256": "f7fe0e657b96b9370313b2ca6edf095aa3e85e4f39da5966ad6611e1601f3c0d",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1657,
+    "success_steps": 6,
+    "unsafe_steps": 10,
+    "clearance_below_0_3": 0.01318359375,
+    "action_quantiles": [
+      [
+        -0.9825856208801269,
+        -0.981508418917656
+      ],
+      [
+        0.0003770887851715088,
+        -0.061192095279693604
+      ],
+      [
+        0.973183923959732,
+        0.9671522915363312
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.9921875,
+      0.9912109375,
+      0.9912109375
+    ]
+  },
+  "C_isolated": {
+    "path": "runs/h1/reward-c-v0/attempt-control/transitions",
+    "bank_identity": {
+      "bank_id": "C_isolated",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "13a185d36010b562e87e191973c362b04a0ff440953410e76258b0976a42023e",
+      "provenance": {
+        "experiment_id": "C_isolated",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/h1/reward-c-v0/attempt-control/transitions",
+        "archive_manifest_sha256": "e6df84e1e10e061d93a8a379499a30baf95cbb40f2d5cca91c18c3e3f05c3abf",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+          "configuration_sha256": "31e5504bf14c6523fc9396070a450c85a831d79cc1fb99fb18c2ff7fe2002fe8",
+          "scenario_manifest_sha256": "2215f79a8a046474a49aec680ac5f083e56138d1d31daab48f8b0b5b642d395e",
+          "runtime_source_sha256": "3e42036809e03d8a6e9e69ba997fef100cb9a2d96518226fea1696b31fcea21f",
+          "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/h1/reward-c-v0/attempt-control/transitions",
+      "donor_archive_sha256": "e6df84e1e10e061d93a8a379499a30baf95cbb40f2d5cca91c18c3e3f05c3abf",
+      "source_identity": {
+        "reward_sha256": "1ec50b092e5a8067bf8fab1d9b44a26776bf32c4a95d02c2d8fe43b5b3e566d2",
+        "configuration_sha256": "31e5504bf14c6523fc9396070a450c85a831d79cc1fb99fb18c2ff7fe2002fe8",
+        "scenario_manifest_sha256": "2215f79a8a046474a49aec680ac5f083e56138d1d31daab48f8b0b5b642d395e",
+        "runtime_source_sha256": "3e42036809e03d8a6e9e69ba997fef100cb9a2d96518226fea1696b31fcea21f",
+        "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1686,
+    "success_steps": 3,
+    "unsafe_steps": 6,
+    "clearance_below_0_3": 0.0126953125,
+    "action_quantiles": [
+      [
+        -0.9838017672300339,
+        -0.9858233571052551
+      ],
+      [
+        -0.038680583238601685,
+        -0.00040963292121887207
+      ],
+      [
+        0.9796219587326049,
+        0.9817361295223236
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.99169921875,
+      0.98974609375,
+      0.98974609375
+    ]
+  },
+  "IV_A": {
+    "path": "runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_A/transitions",
+    "bank_identity": {
+      "bank_id": "IV_A",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "1075b45fef944c8031fd0738e6f3b58305ee9035bf477aec8e763c7c46c6e9f9",
+      "provenance": {
+        "experiment_id": "IV_A",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_A/transitions",
+        "archive_manifest_sha256": "1eb4bbcfd2b98b61315d6048b4f999ba6b5af7165cfc9e654d5602df24156c18",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+          "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+          "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+          "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+          "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_A/transitions",
+      "donor_archive_sha256": "1eb4bbcfd2b98b61315d6048b4f999ba6b5af7165cfc9e654d5602df24156c18",
+      "source_identity": {
+        "reward_sha256": "43b88a4c05dc88aca7c3974e5a88864638ea01b926aae4ae836d95e8e14521fa",
+        "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+        "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+        "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+        "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1796,
+    "success_steps": 16,
+    "unsafe_steps": 1,
+    "clearance_below_0_3": 0.00732421875,
+    "action_quantiles": [
+      [
+        -0.9827583461999894,
+        -0.9790245920419693
+      ],
+      [
+        -0.0327000617980957,
+        -0.01692211627960205
+      ],
+      [
+        0.9828628778457641,
+        0.9788095414638518
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.99658203125,
+      0.99267578125,
+      0.99267578125
+    ]
+  },
+  "IV_B": {
+    "path": "runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_B/transitions",
+    "bank_identity": {
+      "bank_id": "IV_B",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "34c8a8f278629a3acd1623bc8834ed00a22429675c19597379190c5075addfbb",
+      "provenance": {
+        "experiment_id": "IV_B",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_B/transitions",
+        "archive_manifest_sha256": "841ec3605cdeca6d2b5f08f0107092412d24b657bc53be46d20706193f7e91ba",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+          "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+          "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+          "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+          "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_B/transitions",
+      "donor_archive_sha256": "841ec3605cdeca6d2b5f08f0107092412d24b657bc53be46d20706193f7e91ba",
+      "source_identity": {
+        "reward_sha256": "3be2bc1aeccce1a694d77ce3f6a90ab3b79e9d86f9efefab513b8ccdf09c01a2",
+        "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+        "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+        "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+        "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 2031,
+    "success_steps": 27,
+    "unsafe_steps": 13,
+    "clearance_below_0_3": 0.04052734375,
+    "action_quantiles": [
+      [
+        -0.9855828732252121,
+        -0.9857739001512528
+      ],
+      [
+        0.08763861656188965,
+        0.018713772296905518
+      ],
+      [
+        0.9864540338516236,
+        0.9882493913173676
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.9765625,
+      0.966796875,
+      0.966796875
+    ]
+  },
+  "IV_C": {
+    "path": "runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_C/transitions",
+    "bank_identity": {
+      "bank_id": "IV_C",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "f0cc49e118e75ce76507cc6fe4f2552fc819893384ee25986dfcaebcfda8b692",
+      "provenance": {
+        "experiment_id": "IV_C",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_C/transitions",
+        "archive_manifest_sha256": "746426c23a26cc95effa7af986853de9d9d5a8fc3b9b4489014c80aefbe7705b",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+          "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+          "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+          "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+          "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_C/transitions",
+      "donor_archive_sha256": "746426c23a26cc95effa7af986853de9d9d5a8fc3b9b4489014c80aefbe7705b",
+      "source_identity": {
+        "reward_sha256": "79e05c13b54a1077a56519d5b673ebb2496c90e5d557ba4e4f667a46c69af3e5",
+        "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+        "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+        "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+        "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1534,
+    "success_steps": 0,
+    "unsafe_steps": 1,
+    "clearance_below_0_3": 0.0029296875,
+    "action_quantiles": [
+      [
+        -0.9724400609731674,
+        -0.9646528333425521
+      ],
+      [
+        -0.040564537048339844,
+        -0.07547977566719055
+      ],
+      [
+        0.971076899766922,
+        0.9613345980644226
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.998046875,
+      0.99755859375,
+      0.99755859375
+    ]
+  },
+  "IV_D": {
+    "path": "runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_D/transitions",
+    "bank_identity": {
+      "bank_id": "IV_D",
+      "replicate_id": "tap-probe",
+      "partition": "training",
+      "env_contract": "crowdnav-h10-obs116-act2",
+      "obs_dim": 116,
+      "action_dim": 2,
+      "capacity": 2048,
+      "count": 2048,
+      "schema_version": 1,
+      "collision_semantics": "crowdnav-pre-integration-v1",
+      "content_digest": "cac7bd4c7eb2b28a6e07cd6d7b7bb4c8217d012ce1196d41316fe8ecb6bf8dd7",
+      "provenance": {
+        "experiment_id": "IV_D",
+        "archive_root": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_D/transitions",
+        "archive_manifest_sha256": "ea7e94a521a12a58e673e0962f50106971d8414e05c0a605565f0cdf759182c3",
+        "partition": "training",
+        "env_contract": "crowdnav-h10-obs116-act2",
+        "collision_semantics": "crowdnav-pre-integration-v1",
+        "schema_version": 1,
+        "source_identity": {
+          "reward_sha256": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+          "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+          "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+          "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+          "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+          "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "torch_backend": "2.11.0+cu128",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "pyrvo2": "0.0.0",
+            "threads": 1,
+            "deterministic_algorithms": true,
+            "device": "cpu"
+          }
+        },
+        "scenario_reservation": {},
+        "ingestion_policy": "stride",
+        "ingestion_seed": null,
+        "capacity": 2048,
+        "exclude_incomplete_episodes": false
+      },
+      "donor_archive": "D:/Thesis/Implementation/cardx/runs/h2/independent_validation/h2-independent-validation-v1/candidates/IV_D/transitions",
+      "donor_archive_sha256": "ea7e94a521a12a58e673e0962f50106971d8414e05c0a605565f0cdf759182c3",
+      "source_identity": {
+        "reward_sha256": "2a1e9ce96c07719a17ad8aa2b1800ae8ee0ab4a766c8e02833c9396aabdd19e7",
+        "configuration_sha256": "4ebfb7994caf8800524989f08f8a5c0b28c06ede64b3f586d384cf4f677b6b14",
+        "scenario_manifest_sha256": "b79ed71bcc996baa0089f97a05b5433c0516079bb78a9844335f87d6ece81ebb",
+        "runtime_source_sha256": "08f1db4fe8e30caa5c5a1a8bbe10093a5a8b162f30fb21cde0ba78da8de72100",
+        "checkpoint_implementation_sha256": "1d389b86575632e7c8624e809211f645dfec49efc16968c0426b8a48b75a1493",
+        "rvo2_binary_sha256": "5bc46d702bab1295a5178fcfc7b6e27e17a64c36af60ea70c169b374e09bbd5a",
+        "runtime": {
+          "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+          "torch_backend": "2.11.0+cu128",
+          "numpy": "1.26.4",
+          "torch": "2.11.0+cu128",
+          "stable-baselines3": "2.9.0",
+          "gym": "0.15.7",
+          "gymnasium": "1.3.0",
+          "pyrvo2": "0.0.0",
+          "threads": 1,
+          "deterministic_algorithms": true,
+          "device": "cpu"
+        }
+      }
+    },
+    "n": 2048,
+    "sample_episode_ids": 1883,
+    "success_steps": 12,
+    "unsafe_steps": 2,
+    "clearance_below_0_3": 0.0087890625,
+    "action_quantiles": [
+      [
+        -0.9843185156583786,
+        -0.9832356870174408
+      ],
+      [
+        -0.00911569595336914,
+        0.07000231742858887
+      ],
+      [
+        0.9855651438236237,
+        0.9832585573196411
+      ]
+    ],
+    "near_equal_A_B_C": [
+      0.9951171875,
+      0.99267578125,
+      0.99267578125
+    ]
+  }
+}

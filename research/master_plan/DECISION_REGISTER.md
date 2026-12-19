@@ -179,3 +179,8 @@ LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
 - Freeze qualified source `adfb88d86f830b68bdaa9506edfdf10160c71eeb` on `refactor/cardx-v1-stabilization` with local tag `cardx-v1.0.0-rc.1`. Source, configuration and qualification evidence identities are in the [release manifest](../../handover/CARDX_V1_STABILIZATION_FINAL/BASELINE_RELEASE_MANIFEST.json).
 - Researcher deferred the connectivity pilot. Real-provider provenance remains `NOT_VERIFIED`. Autonomous real-LLM training remains `NO_GO`. Gen1 historical protocol compliance remains `FAIL`.
 - This documentation and evidence review spent zero provider calls, API cost, training, development and reconstruction interactions. Verdict `CARDX_V1_ENGINEERING_BASELINE_FROZEN`. Boundary `WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW`.
+
+## 2026-12-19 — Final H5 scientific closure
+
+- H5 engineering is qualified. Both prospective investigations ended without a selective edit and effectiveness remains unverified. Phase B, additional parents and threshold tuning are deferred. Preserve the v0.1 original hold and separate non-authorizing reconciliation.
+- Qualified H5 source and configuration retained. This closure spent zero simulator interactions, provider requests and API cost. TAP requires separate authorization. Boundary `WAIT_AT_TAP_RESEARCH_AUTHORIZATION`. [Authoritative H5 closure](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)

@@ -1,0 +1,19 @@
+{
+  "scope": "H5_CROSS_GRANT_EVIDENCE_RECONCILIATION",
+  "new_training": 0,
+  "new_evaluation_interactions": 0,
+  "new_reconstruction_interactions": 0,
+  "new_llm_requests": 0,
+  "api_cost_usd": 0,
+  "previous_authorization_renewed": false,
+  "historical_charges_preserved": {
+    "committed_training_prefix": 200000,
+    "physical_train_lower_bound": 216783,
+    "charged_development_parent_plus_recovery_02": 16000,
+    "parent_failed_train_waste": 14382,
+    "recovery_01_unresolved_used_train_probe": 2401,
+    "recovery_01_unresolved_upper_train_probe": 2432
+  },
+  "phase_b_started": false,
+  "held_out_accessed": false
+}

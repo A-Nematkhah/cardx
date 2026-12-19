@@ -1,3 +1,3 @@
-# WAIT_AT_H5_SCIENTIFIC_PILOT_AUTHORIZATION
+# WAIT_AT_TAP_RESEARCH_AUTHORIZATION
 
-Both H5 engineering scopes passed and are closed. Review the matched-budget scientific proposal, verify the endpoint and seed bindings, and obtain separate pilot authorization. [H5 qualification](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/FINAL_AUTHORIZED_QUALIFICATION.md) · [Scientific pilot proposal](../../handover/CARDX_H5_FINAL_ENGINEERING_QUALIFICATION/execution/PILOT_EXECUTION_PROPOSAL.md)
+H5 is engineering-qualified, its positive selective-refinement mechanism was not exercised, and scientific effectiveness remains unverified. Further H5 experiments are deferred. The next TAP research review requires separate authorization. [H5 closure and TAP references](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)

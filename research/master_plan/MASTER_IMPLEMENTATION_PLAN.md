@@ -364,6 +364,8 @@ Two protocols: (A) equal total search budget -> compare feasible success, unsafe
 
 **Acceptance:** verified evidence pipeline and parent rollback; measured improvement versus continuation, not just versus an undertrained parent. Outputs `FAILURE_TAXONOMY.md`, `FEEDBACK_SCHEMA.json`, `REFINEMENT_COMPARISON.csv`, `REWARD_LINEAGE.json`.
 
+**Final H5 disposition.** The qualified H5-v0.1 implementation remains available as an opt-in research component. Neither prospective pilot exercised a selective edit and the effectiveness hypothesis remains unverified. Phase B, additional parents and threshold tuning are deferred. The next boundary is `WAIT_AT_TAP_RESEARCH_AUTHORIZATION`. [Authoritative H5 closure and TAP references](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)
+
 ## 13. Phase 8 — Integrated CARD-X (v0.9)
 
 **Engineering baseline freeze.** `CARD-X v1.0.0-rc.1` preserves qualified source `adfb88d86f830b68bdaa9506edfdf10160c71eeb`. Review proceeds at `WAIT_AT_CARDX_V1_BASELINE_FREEZE_REVIEW`. The actual H10 smoke reached abstention and the real-provider pilot is deferred. For the next research phase, use the [master handover](../../handover/CARDX_V1_STABILIZATION_FINAL/README.md) to scope the question, protocol, comparator and all-in cost accounting before seeking fresh authority.

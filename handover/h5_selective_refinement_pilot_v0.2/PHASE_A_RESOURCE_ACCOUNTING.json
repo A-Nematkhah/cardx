@@ -1,0 +1,31 @@
+{
+  "physical_lower": {
+    "train_probe": 300000,
+    "development": 23640,
+    "reconstruction": 233
+  },
+  "physical_upper": {
+    "train_probe": 300000,
+    "development": 23640,
+    "reconstruction": 233
+  },
+  "charged": {
+    "train_probe": 300000,
+    "development": 24000,
+    "reconstruction": 233
+  },
+  "committed": {
+    "train_probe": 300000,
+    "development": 23640,
+    "reconstruction": 233
+  },
+  "charged_including_unresolved": {
+    "train_probe": 300000,
+    "development": 24000,
+    "reconstruction": 233
+  },
+  "provider_calls": 0,
+  "api_cost": 0,
+  "new_donor_training": 0,
+  "retries": 0
+}

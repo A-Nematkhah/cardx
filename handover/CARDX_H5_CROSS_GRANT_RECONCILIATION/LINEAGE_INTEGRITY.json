@@ -1,0 +1,88 @@
+{
+  "verdict": "CONTINUITY_DEMONSTRATED",
+  "checks": {
+    "reward_spec_identity": true,
+    "executable_identity": true,
+    "learner_configuration": true,
+    "training_and_init_seeds": true,
+    "environment_contract": true,
+    "donor_identity": true,
+    "checkpoint_ancestry": true,
+    "replay_prefix_continuity": true,
+    "optimizer_continuity": true,
+    "committed_training_age": true,
+    "authorization_lineage": true,
+    "receipt_integrity": true,
+    "development_scenario_equivalence": true,
+    "chronological_evidence_ordering": true,
+    "resume_source_checkpoint_preserved": true,
+    "failed_attempt_shards_excluded_from_committed_prefix": true
+  },
+  "optimizer_50k": {
+    "num_timesteps": 50000,
+    "n_updates": 49900,
+    "actor_opt_steps": [
+      49900
+    ],
+    "critic_opt_steps": [
+      49900
+    ]
+  },
+  "optimizer_100k": {
+    "num_timesteps": 100000,
+    "n_updates": 99900,
+    "actor_opt_steps": [
+      99900
+    ],
+    "critic_opt_steps": [
+      99900
+    ]
+  },
+  "replay_50k_pos": 50000,
+  "replay_100k_pos": 100000,
+  "state_50k": {
+    "this_seed": 5200001,
+    "start_case": 424,
+    "case_counter": {
+      "train": 425,
+      "test": 0,
+      "val": 0
+    },
+    "prefix_len": 146
+  },
+  "state_100k": {
+    "this_seed": 5200001,
+    "start_case": 968,
+    "case_counter": {
+      "train": 969,
+      "test": 0,
+      "val": 0
+    },
+    "prefix_len": 5
+  },
+  "parent_waste_shards": {
+    "first": 50001,
+    "last": 64382,
+    "count": 29,
+    "committed": false
+  },
+  "recovery_inactive_copied_waste_shards": 29,
+  "active_continuation_shards": 100,
+  "identity_layers": {
+    "scientific_experiment_id": "h5-scientific-phase-a",
+    "logical_candidate_training_lineage": "gen1_slot_1",
+    "physical_execution_attempts": [
+      "phase-a-train-gen1_slot_1-50000",
+      "phase-a-eval-gen1_slot_1-50000",
+      "phase-a-train-gen1_slot_1-100000",
+      "phase-a-recovery-train-gen1_slot_1-100000",
+      "phase-a-recovery02-train-gen1_slot_1-100000",
+      "phase-a-recovery02-eval-gen1_slot_1-100000"
+    ],
+    "authorization_grants": {
+      "parent": "630af351f734d32a40afabdad1ddfc5c2bc64bd41d37d0ffb9280d75e473f58c",
+      "recovery_01": "b502649a52d1c919c2f2005d394329dfa96460c958ccc6758b6cf0fcc05c5035",
+      "recovery_02": "08972a6e64c7fbe1beb20fa50056116b4e09fdc2b47176fd2206915b5c28c8fb"
+    }
+  }
+}

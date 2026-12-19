@@ -1,0 +1,82 @@
+{
+  "scientific_ceiling": {
+    "train_probe": 200000,
+    "development": 16000,
+    "reconstruction": 1000
+  },
+  "committed_training_prefix": 200000,
+  "parent": {
+    "charged": {
+      "train_probe": 164382,
+      "development": 12000,
+      "reconstruction": 159
+    },
+    "committed": {
+      "train_probe": 150000,
+      "development": 9850,
+      "reconstruction": 159
+    },
+    "physical_lower": {
+      "train_probe": 164382,
+      "development": 9850,
+      "reconstruction": 159
+    },
+    "failed_attempts": {
+      "phase-a-train-gen1_slot_1-100000": "BudgetExceeded"
+    },
+    "settled_wall_seconds": 2979.19320769998,
+    "cpu_seconds": 2905.125
+  },
+  "recovery_01_unresolved": {
+    "unknown_reserved": {
+      "phase-a-recovery-train-gen1_slot_1-100000": {
+        "train_probe": 50000,
+        "development": 0,
+        "reconstruction": 200
+      }
+    },
+    "durable_used": {
+      "train_probe": 2401,
+      "development": 0,
+      "reconstruction": 146
+    },
+    "durable_upper": {
+      "train_probe": 2432,
+      "development": 0,
+      "reconstruction": 160,
+      "updates": 2432
+    },
+    "durable_committed": {
+      "train_probe": 0,
+      "development": 0,
+      "reconstruction": 146
+    }
+  },
+  "recovery_02": {
+    "charged": {
+      "train_probe": 50000,
+      "development": 4000,
+      "reconstruction": 146
+    },
+    "committed": {
+      "train_probe": 50000,
+      "development": 1652,
+      "reconstruction": 146
+    },
+    "physical_lower": {
+      "train_probe": 50000,
+      "development": 1652,
+      "reconstruction": 146
+    },
+    "settled_wall_seconds": 950.6557424999774,
+    "cpu_seconds": 908.25
+  },
+  "reported_physical_train_lower_bound": 216783,
+  "physical_train_exceeds_original_ceiling": true,
+  "charged_development_parent_plus_recovery_02": 16000,
+  "new_donor_training": 0,
+  "real_llm_requests": 0,
+  "api_cost_usd": 0,
+  "parent_complete_json_written": false,
+  "reason_parent_complete_withheld": "parent journal retains the failed RAM-floor settlement"
+}

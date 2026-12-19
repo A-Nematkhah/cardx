@@ -2,7 +2,7 @@
 
 Facts = published methods or local recorded outcomes. Proposals = open hypotheses. See `NOVELTY_REGISTER.md` and the literature matrix for detail.
 
-## Hypotheses (all open)
+## Hypotheses
 
 | ID | Idea | Nearest literature | Falsifier (summary) |
 | --- | --- | --- | --- |
@@ -11,6 +11,8 @@ Facts = published methods or local recorded outcomes. Proposals = open hypothese
 | H3 | Risk-aware joint `TRAIN/EVALUATE/ADD_SEED` | LaRes/ORSO + MF/Safe BAI / rising bandits | Simple baseline matches frontier or risk bounds fail |
 | H4 | Modular reward representation | MLREF, SD-KRE, URDP, R*, PBRS | Expressiveness loss or overhead dominates |
 | H5 | Selective refinement vs continue parent | Eureka, Text2Reward, CARD | Benefit only from extra training, not decision |
+
+H5's current investigation is closed. Engineering is qualified, positive selective refinement was not exercised in either prospective pilot, scientific effectiveness remains unverified and further experiments are deferred. [Closure](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)
 
 **Candidate main novelty:** H3. Enabling modules are not assumed novel by themselves.
 

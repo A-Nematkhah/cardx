@@ -1,0 +1,46 @@
+{
+  "code": "HOLD_INCOMPARABLE_EVIDENCE",
+  "version": "h5_decision_v0.1_uncalibrated",
+  "h5_version": "h5_selective_refinement_v0.1",
+  "threshold_units": {
+    "clean_count": "episodes_out_of_20",
+    "unsafe_count": "episodes_out_of_20",
+    "median_normalized_goal_progress": "unitless_normalized_goal_progress",
+    "safe_timeout_count": "episodes_out_of_20",
+    "negative_safe_timeout_fraction": "fraction_of_safe_timeout_episodes"
+  },
+  "look_a": {
+    "n": 20,
+    "clean": 16,
+    "unsafe": 0,
+    "safe_timeout": 4,
+    "negative_safe_timeout": 0,
+    "median_progress": 0.9683165272403954,
+    "mean_progress": 0.9496183511940419,
+    "evidence_digest": "cc5069cc71ca11420bce1bbd8cad060a2b7401f42bb5793ac301ee83a75547d8"
+  },
+  "look_b": {
+    "n": 20,
+    "clean": 20,
+    "unsafe": 0,
+    "safe_timeout": 0,
+    "negative_safe_timeout": 0,
+    "median_progress": 0.9832818648648268,
+    "mean_progress": 0.9787274963274935,
+    "evidence_digest": "a93a05a7a4215b3bf0c192b588ed1fc691839c97d4dae014d042e286e400d3d5"
+  },
+  "components_present": [
+    "progress_clip@1"
+  ],
+  "goal_term_present": true,
+  "selective_add_permitted": false,
+  "is_authorization": false,
+  "heuristic_not_causal": true,
+  "notes": "run_id mismatch across looks",
+  "parent_spec_sha256": "d5863d24066cf3c804e29b906e46bf1dbe21dcbfc16caba82a4299ef1dd6ade4",
+  "parent_executable_sha256": "6ce1f890667be193b0b81ce951d400fc28b793ddd873e2d360f4b7c8f74158b9",
+  "evidence_digest_a": "cc5069cc71ca11420bce1bbd8cad060a2b7401f42bb5793ac301ee83a75547d8",
+  "evidence_digest_b": "a93a05a7a4215b3bf0c192b588ed1fc691839c97d4dae014d042e286e400d3d5",
+  "operational": true,
+  "decision_digest": "4f0882d23e62e6be4ea28112ef6ede6bb5fa00fdcd505f03e340d8549cb3879f"
+}

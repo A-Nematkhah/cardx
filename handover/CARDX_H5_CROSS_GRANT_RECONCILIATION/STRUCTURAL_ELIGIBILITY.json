@@ -1,0 +1,63 @@
+{
+  "gen1_slot_0": {
+    "components": [
+      "clearance_normalized@1",
+      "stall@1"
+    ],
+    "goal_components_present": {
+      "goal_distance_penalty@1": false,
+      "progress_clip@1": false,
+      "progress_delta@1": false
+    },
+    "structural_trigger_eligible": true,
+    "empirical_narrow_trigger_both_looks": true,
+    "look_summaries": [
+      {
+        "clean": 0,
+        "unsafe": 0,
+        "safe_timeout": 20,
+        "negative_safe_timeout": 20,
+        "median_progress": -4.929821006135917,
+        "narrow_trigger": true
+      },
+      {
+        "clean": 1,
+        "unsafe": 1,
+        "safe_timeout": 18,
+        "negative_safe_timeout": 11,
+        "median_progress": -0.23054914997449705,
+        "narrow_trigger": true
+      }
+    ]
+  },
+  "gen1_slot_1": {
+    "components": [
+      "progress_clip@1"
+    ],
+    "goal_components_present": {
+      "goal_distance_penalty@1": false,
+      "progress_clip@1": true,
+      "progress_delta@1": false
+    },
+    "structural_trigger_eligible": false,
+    "empirical_narrow_trigger_both_looks": false,
+    "look_summaries": [
+      {
+        "clean": 16,
+        "unsafe": 0,
+        "safe_timeout": 4,
+        "negative_safe_timeout": 0,
+        "median_progress": 0.9683165272403954,
+        "narrow_trigger": false
+      },
+      {
+        "clean": 20,
+        "unsafe": 0,
+        "safe_timeout": 0,
+        "negative_safe_timeout": 0,
+        "median_progress": 0.9832818648648268,
+        "narrow_trigger": false
+      }
+    ]
+  }
+}
