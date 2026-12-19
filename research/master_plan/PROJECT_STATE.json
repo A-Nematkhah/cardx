@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-19T11:38:51+03:30",
+  "updated_at": "2026-12-19T11:56:32+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_TAP_RESEARCH_AUTHORIZATION",
+  "phase_status": "WAIT_AT_TAP_OFFLINE_FEASIBILITY_REVIEW",
   "branch": "feature/h5-final-qualification",
   "source_commit": "c66b03f851cc326b651f011cf5e842838e1013d1",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
@@ -1390,5 +1390,22 @@
     "new_llm_requests": 0,
     "api_cost_usd": 0,
     "scientific_qualification_claimed": false
+  },
+  "tap_offline_feasibility": {
+    "boundary": "WAIT_AT_TAP_OFFLINE_FEASIBILITY_REVIEW",
+    "verdict": "NO_GO_INSUFFICIENT_MATCHED_BANKS",
+    "admissible_matched_triplets": 0,
+    "handover": "handover/CARDX_TAP_OFFLINE_FEASIBILITY/EXECUTIVE_SUMMARY.md",
+    "source_commit": "d5f109ccda588e0210a38739787985ddb9a2c631",
+    "archive_manifest_paths_audited": 72,
+    "unavailable_or_incompatible_archives": 5,
+    "offline_feasibility_complete": true,
+    "donor_acquisition_authorized": false,
+    "recipient_execution_authorized": false,
+    "new_training_steps": 0,
+    "new_evaluation_interactions": 0,
+    "new_reconstruction_interactions": 0,
+    "new_llm_requests": 0,
+    "api_cost_usd": 0
   }
 }

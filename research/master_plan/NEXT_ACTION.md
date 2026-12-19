@@ -1,3 +1,3 @@
-# WAIT_AT_TAP_RESEARCH_AUTHORIZATION
+# WAIT_AT_TAP_OFFLINE_FEASIBILITY_REVIEW
 
-H5 is engineering-qualified, its positive selective-refinement mechanism was not exercised, and scientific effectiveness remains unverified. Further H5 experiments are deferred. The next TAP research review requires separate authorization. [H5 closure and TAP references](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)
+TAP Phase A found zero admissible matched donor triplets. Review the offline evidence, prospective four-arm protocol and separate minimal donor-acquisition gate. Donor acquisition and the recipient pilot are unauthorized. [TAP feasibility handover](../../handover/CARDX_TAP_OFFLINE_FEASIBILITY/EXECUTIVE_SUMMARY.md)

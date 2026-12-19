@@ -184,3 +184,7 @@ LaRes/PEBBLE/RLPD ممیزی شد؛ پیاده‌سازی SEE انجام نشد.
 
 - H5 engineering is qualified. Both prospective investigations ended without a selective edit and effectiveness remains unverified. Phase B, additional parents and threshold tuning are deferred. Preserve the v0.1 original hold and separate non-authorizing reconciliation.
 - Qualified H5 source and configuration retained. This closure spent zero simulator interactions, provider requests and API cost. TAP requires separate authorization. Boundary `WAIT_AT_TAP_RESEARCH_AUTHORIZATION`. [Authoritative H5 closure](../../handover/CARDX_H5_FINAL_SCIENTIFIC_CLOSURE.md)
+
+## 2026-12-19 — TAP offline feasibility
+
+- No admissible same/similar/different donor triplet. Keep H1 exploratory, Gen1 historical protocol compliance, and H5 closure as recorded. Separate authorization is required for the proposed donor acquisition and for any recipient work. Boundary `WAIT_AT_TAP_OFFLINE_FEASIBILITY_REVIEW`. [TAP verdict](../../handover/CARDX_TAP_OFFLINE_FEASIBILITY/FINAL_VERDICTS.json)

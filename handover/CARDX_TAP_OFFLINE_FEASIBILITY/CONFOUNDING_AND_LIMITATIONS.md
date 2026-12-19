@@ -1,0 +1,13 @@
+# Confounding and limits
+
+| Threat | Consequence and handling |
+| --- | --- |
+| Donor competence and coverage | Stable or safe archived behavior may explain shared replay improvements. Version the common development panel, archive all late and early experience, apply outcome and occupancy calipers, and show signed differences before and after each matching step. Quality conditioning targets banks of comparable measured quality. It can remove some of the total causal effect of changing donor reward. |
+| Reward affects trajectories | The donor reward affects where policies go. Residual state/action support and competence cannot be fully controlled by a few summaries. Interpret the matched contrast as the effect of using the constructed donor banks and prescribed collection policy, with remaining lineage uncertainty. |
+| Source dependence | IV, Gen1 and the H5-v0.2 pilot inherit RQ2 A replay. Separate recipient seeds do not make those donor histories independent. Recovery and alias archives cannot add independent replicates. |
+| Training trajectory versus terminal policy | Archive event fractions mix policy ages and exploration; sampled transition terminal events also depend on episode length. Development endpoint receipts have distinct panels and scenarios. Never infer equivalent donor strength solely by either statistic. |
+| Selection and leakage | Selecting donors on recipient performance or evaluating on donor collection cases biases the result. Freeze archive selection and recipient evaluation scenarios before launch. Never ingest development or final-panel rows. |
+| Reward scale and termination | A large numeric signal can be pure scale or an ABI change. Require protected-label parity, exact continuation masks and recipient-specific relabeling. Report near-zero and activation strata separately. |
+| One recipient and few blocks | Three paired blocks can screen for consistency, likely magnitude and harm. Evidence is local to the fixed recipient and donor collection policy. Three positive signs alone yield one-sided sign-test p=0.125. Episodes are measurements within policies. |
+| Budget and failure | A learning-speed gain can coexist with more wall time or acquisition cost. Keep charged, physical and committed costs separate. Preserve harms, unavailable results and interrupted attempts in intention-to-run reporting. A small or imprecise pilot null weakens the corresponding practical claim without establishing absence of transfer. |
+| Prior observations | Historical H1 and Gen1 evidence informed design and horizon choice. Exclude these from independent confirmation and preserve their historical protocol limitations. |

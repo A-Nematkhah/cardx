@@ -1,0 +1,30 @@
+{
+  "phase": "TAP_PHASE_A_OFFLINE_FEASIBILITY",
+  "source_commit": "d5f109ccda588e0210a38739787985ddb9a2c631",
+  "entry_boundary": "WAIT_AT_TAP_RESEARCH_AUTHORIZATION",
+  "boundary": "WAIT_AT_TAP_OFFLINE_FEASIBILITY_REVIEW",
+  "verdict": "NO_GO_INSUFFICIENT_MATCHED_BANKS",
+  "admissible_matched_triplets": 0,
+  "historical_seven_legacy_common_support_relabeling": "REPRODUCED",
+  "different_reward_candidates": "NUMERICAL_AND_STRUCTURAL_CANDIDATES_AVAILABLE_WITH_UNMATCHED_ANCESTRY_OR_COVERAGE",
+  "scientific_transfer_attribution": "NOT_TESTED",
+  "donor_inclusive_savings": "NOT_VERIFIED",
+  "recipient_execution_authorized": false,
+  "donor_acquisition_authorized": false,
+  "final_held_out_accessed": false,
+  "new_training_steps": 0,
+  "new_simulator_interactions": 0,
+  "new_evaluation_interactions": 0,
+  "new_reconstruction_interactions": 0,
+  "new_provider_requests": 0,
+  "new_local_llm_requests": 0,
+  "api_cost_usd": 0,
+  "archive_manifest_paths_audited": 72,
+  "archive_active_integrity_counts": {
+    "FAIL_OR_UNAVAILABLE_ACTIVE": 5,
+    "PASS_ACTIVE_SCHEMA_CHAIN_BYTES": 67
+  },
+  "reward_support_lineages": 13,
+  "pair_support_comparisons": 1014,
+  "identity_control_rows": 13
+}

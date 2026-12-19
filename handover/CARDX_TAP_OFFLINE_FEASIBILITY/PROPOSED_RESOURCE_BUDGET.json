@@ -1,0 +1,57 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "current_phase_a_consumption": {
+    "training": 0, "simulator": 0, "evaluation": 0, "reconstruction": 0,
+    "provider_requests": 0, "local_llm_requests": 0, "api_cost_usd": 0
+  },
+  "budget_basis": {
+    "recipient_blocks": 3, "arms_per_block": 4, "donor_triplets": 3, "donors_per_triplet": 3,
+    "steps_per_donor_or_recipient": 300000, "equal_shared_bank_rows": 100000, "shared_ratio": 0.5,
+    "episodes_per_look": 20, "episode_step_cap": 200,
+    "recipient_looks": [50000, 100000, 150000, 200000, 250000, 300000],
+    "donor_looks": [300000], "gradient_steps_per_fresh_step_after_warmup": 1,
+    "attempt_rule": "No automatic replacement. Reserve before dispatch. Stop within each hard cap."
+  },
+  "stages": {
+    "one_donor_triplet_first_gate": {
+      "nominal_committed_train": 900000, "hard_charged_train": 900000,
+      "hard_charged_evaluation": 12000, "hard_charged_reconstruction": 3600,
+      "hard_gradient_updates": 900000
+    },
+    "all_donor_triplets_including_first": {
+      "nominal_committed_train": 2700000, "hard_charged_train": 2700000,
+      "hard_charged_evaluation": 36000, "hard_charged_reconstruction": 10800,
+      "hard_gradient_updates": 2700000
+    },
+    "recipient_comparison": {
+      "nominal_committed_train": 3600000, "hard_charged_train": 3600000,
+      "hard_charged_evaluation": 288000, "hard_charged_reconstruction": 14400,
+      "hard_gradient_updates": 3600000
+    },
+    "combined_including_donor_acquisition": {
+      "nominal_committed_train": 6300000, "hard_charged_train": 6300000,
+      "hard_charged_evaluation": 324000, "hard_charged_reconstruction": 25200,
+      "hard_total_environment_interactions": 6649200, "hard_gradient_updates": 6300000,
+      "maximum_new_provider_requests": 0, "maximum_api_cost_usd": 0
+    }
+  },
+  "resource_planning": {
+    "reconstruction_basis": "At most one 200-step verified reconstruction per 50k segment per worker; no scientific retry allowance.",
+    "recipient_evaluation_basis": "12 policies x 6 looks x 20 episodes x 200",
+    "donor_evaluation_basis": "9 policies x 1 look x 20 episodes x 200",
+    "evaluation_nominal_actual_interactions": "Unknown; depends on termination times.",
+    "historical_active_train_steps_per_second": {
+      "rq2_300k": 51.94, "gen1_partial": 48.33, "h2_iv_campaign_work_boundary": 21.85
+    },
+    "estimated_serial_base_wall_hours_all": [36.2, 80.1],
+    "estimated_serial_base_wall_hours_first_triplet": [5.2, 11.4],
+    "planning_elapsed_hours_all_with_up_to_50_percent_overhead": 121,
+    "planning_elapsed_hours_first_triplet_with_up_to_50_percent_overhead": 18,
+    "planning_additional_disk_gib": 25, "planning_free_disk_floor_gib": 50,
+    "observed_active_300k_transition_archive_bytes_approx": 131000000,
+    "bank_raw_pre_next_obs_action_mib_per_100k_minimum": 89.3,
+    "observed_h2_iv_peak_ram_bytes": 6953361408, "planning_worker_peak_ram_gib": 8,
+    "planning_host_available_ram_floor_gib": 12, "planned_concurrency": 1,
+    "runtime_admission": "Recheck working set and checkpoint retention in future offline preflight. The disk estimate includes checkpoints, active history, staging and scratch; no hard runner qualification from these planning values."
+  }
+}
