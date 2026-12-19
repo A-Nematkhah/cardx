@@ -190,6 +190,15 @@ def verify_external_authorization(
     ceilings_from_authorization(auth)
     if int(auth.get("provider_calls") if auth.get("provider_calls") is not None else (auth.get("ceilings") or {}).get("provider_calls", 0)) != 0:
         raise H5Error("provider_calls must be zero")
+    if "xai_generation_child" in auth and (
+        type(auth["xai_generation_child"]) is not int or auth["xai_generation_child"] not in (1, 2, 3)
+        or auth.get("generations_authorized") != 1
+        or auth.get("slots_per_generation") != 3
+        or auth.get("h5_ingest_development") is not False
+        or not isinstance(auth.get("parent_campaign_sha256"), str)
+        or len(auth["parent_campaign_sha256"]) != 64
+    ):
+        raise H5Error("invalid isolated xAI learner-stage binding")
     return digest
 
 
@@ -269,23 +278,32 @@ def admit_and_seal_accepted_only(
     *,
     root: Path,
     generation_id: str,
-    proposals: Mapping[str, ModularRewardSpec],
+    proposals: Mapping[str, Any],
+    resume: bool = False,
 ) -> dict[str, Any]:
     """Admit three-slot generation; seal only accepted slots; never overwrite."""
     if set(proposals.keys()) != set(REQUIRED_SLOTS):
         raise H5Error("exactly three proposal slots required")
-    envelope = {slot: proposals[slot].to_dict() for slot in REQUIRED_SLOTS}
+    envelope = {
+        slot: proposals[slot].to_dict() if isinstance(proposals[slot], ModularRewardSpec) else proposals[slot]
+        for slot in REQUIRED_SLOTS
+    }
     receipt = admit_three_slot_generation(envelope)
     sealed: dict[str, Any] = {}
     for slot_result in receipt.slots:
         if slot_result.status not in ("admitted", "repaired_admitted"):
             continue
-        spec = proposals[slot_result.slot]
         path = root / "artifacts" / generation_id / f"{slot_result.slot}.reward.json"
         if path.exists() or Path(str(path) + ".complete").exists():
-            raise H5Error(f"sealed reward artifact already exists: {path.name}")
-        identity = seal_modular_artifact(spec, path, overwrite=False, allow_archive_only=True)
-        verified, meta = verify_sealed_modular_artifact(path, allow_archive_only=True)
+            if not resume:
+                raise H5Error(f"sealed reward artifact already exists: {path.name}")
+            identity = slot_result.identity
+        else:
+            identity = seal_modular_artifact(envelope[slot_result.slot], path, overwrite=False, allow_archive_only=True)
+        verified, meta = verify_sealed_modular_artifact(
+            path, allow_archive_only=True, expected_identity=identity,
+            expected_spec_sha256=slot_result.spec_digest,
+        )
         if meta["identity"]["composer_sha256"] != identity["composer_sha256"]:
             raise H5Error("sealed identity mismatch after admit")
         sealed[slot_result.slot] = {
@@ -388,7 +406,9 @@ class LiveThinDriver:
             bind_path = self.root / "candidates" / cid / "h2_binding.json"
             if bind_path.exists() and not self._recovering:
                 raise H5Error(f"existing binding for {cid} requires qualified campaign recovery")
-        scheduler = OfflineScheduler(self.policy)
+        scheduler = OfflineScheduler(
+            self.policy, allow_partial_thin=self.authorization.get("xai_generation_child") in (1, 2, 3),
+        )
         attempt_n = 0
         restore_done = False
 
@@ -560,6 +580,14 @@ class LiveThinDriver:
                     resume=resume,
                     physical_evaluation_steps=physical_steps,
                     charged_evaluation_interactions=charged_eval,
+                    development_attempt_id=eval_attempt,
+                    **({"development_rows": eval_receipt.get("rows"),
+                        "training_charged": charged,
+                        "training_committed": train_receipt.get("train_committed", charged),
+                        "training_wall_seconds": train_receipt.get("wall_seconds"),
+                        "reconstruction_charged": recon,
+                        "reward_component_diagnostics": train_receipt.get("reward_component_diagnostics"),
+                        } if self.authorization.get("xai_generation_child") else {}),
                 )
                 continue
             if intent.action in ("LOCK", "ABSTAIN"):

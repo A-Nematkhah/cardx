@@ -181,7 +181,9 @@ def build_sealed_authorization(
     return seal_authorization(body)
 
 
-def arms_from_sealed(gen_prefix: str, sealed: Mapping[str, Any]) -> list[ArmSpec]:
+def arms_from_sealed(
+    gen_prefix: str, sealed: Mapping[str, Any], *, allow_partial: bool = False,
+) -> list[ArmSpec]:
     donor = bind_existing_frozen_donor(verify_filesystem=False)
     arms = []
     for i, slot in enumerate(("slot_0", "slot_1", "slot_2")):
@@ -204,7 +206,7 @@ def arms_from_sealed(gen_prefix: str, sealed: Mapping[str, Any]) -> list[ArmSpec
                 donor_digest=donor.donor_digest,
             )
         )
-    if len(arms) != 3:
+    if len(arms) != 3 and not (allow_partial and 1 <= len(arms) < 3):
         raise H5Error("live smoke requires exactly three admitted candidates")
     return arms
 

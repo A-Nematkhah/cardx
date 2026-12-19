@@ -1,0 +1,275 @@
+"""Run typed xAI generations through the existing canonical live Thin-3 driver."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict, replace
+import json
+from pathlib import Path
+import shutil
+from statistics import median
+import sys
+from time import time
+
+from cardx.auth_seal import seal_authorization
+from cardx.files import file_sha256
+from cardx.h2.contracts import EXPECTED_DONOR_PATH
+from cardx.h2.source import bind_existing_frozen_donor
+from cardx.h5.contracts import H5Error
+from cardx.integrated.campaign_ledger import summarize_worker_journal
+from cardx.integrated.external_llm_interface import load_json_strict
+from cardx.integrated.live_driver import (
+    LiveThinDriver, admit_and_seal_accepted_only, campaign_runtime_binding, gen1_launch_ledger,
+    verify_campaign_grant,
+)
+from cardx.integrated.live_smoke import (
+    SubprocessLiveBackend, arms_from_sealed, build_sealed_authorization, publish_heartbeat,
+)
+from cardx.integrated.xai_generation import (
+    GenerationProvider, XaiTransport, immutable_json, request_body, verify_grant,
+)
+from cardx.resources import AuthorizationLedger, memory_bytes
+from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
+from cardx.transitions import write_json, writer_lock
+
+GIB = 1 << 30
+TRAIN_PER_GENERATION = 450_000
+CHARGED_TRAIN_PER_GENERATION = 510_000
+EVALUATION_PER_GENERATION = 44_000
+RECONSTRUCTION_PER_GENERATION = 1_800
+POLICY = "SHARED_THIN_3_V1"
+
+
+def seed_registry():
+    """Distinct prospective train, development and verification blocks."""
+    registry = {}
+    ranges = {"train": [], "development": [], "validation": []}
+    for generation in range(1, 4):
+        base = 1_100_000_000 + generation * 10_000_000
+        row = {"network_seed": base + 1, "learner_seed": base + 2, "train_env_seed": base + 3,
+               "validation_seed": base + 1_000_000, "verification_seed": base + 2_000_000}
+        ranges["train"].append(Reservation("train", row["train_env_seed"], 0, 300_001, CASE_SIZES["train"]))
+        ranges["development"].append(Reservation("val", row["validation_seed"], 0, 20, CASE_SIZES["val"]))
+        ranges["validation"].append(Reservation("val", row["verification_seed"], 0, 100, CASE_SIZES["val"]))
+        registry[str(generation)] = row
+    roles = check_isolation(ranges)
+    for intervals in roles.values():
+        for left, right in zip(intervals, intervals[1:]):
+            if left[1] >= right[0]:
+                raise H5Error("xAI generation seed allocations overlap")
+    return registry
+
+
+def child_authorization(root, generation, sealed, grant):
+    prefix = f"gen{generation}"
+    body = build_sealed_authorization(run_root=root, sealed=sealed, generation_slots={prefix: sealed})
+    planned = grant["seed_registry"][str(generation)]
+    dev = {"panel_id": f"xai-{prefix}-dev", "seed": planned["validation_seed"],
+           "start_case": 0, "scenario_ids": [f"xai-{prefix}-dev-{i}" for i in range(20)]}
+    verify = {"panel_id": f"xai-{prefix}-independent", "seed": planned["verification_seed"],
+              "start_case": 0, "scenario_ids": [f"xai-{prefix}-independent-{i}" for i in range(100)]}
+    for cfg in body["candidate_configs"].values():
+        cfg["config"].update(seed=planned["network_seed"], validation_seed=planned["validation_seed"],
+                             steps=300_000, checkpoint_every=50_000, shard_size=500)
+        cfg["scenario"].update(planned, development_panel_id=dev["panel_id"],
+                               verification_panel_id=verify["panel_id"])
+        cfg.update(horizon=300_000, recovery_every=50_000, fingerprint_steps=[50_000, 100_000, 300_000])
+    body["donor"].update(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH),
+                         evidence_repo_root=grant["evidence_root"])
+    duration = grant["expires_epoch_seconds"] - grant["issued_epoch_seconds"]
+    body.update(
+        status="AUTHORIZED_XAI_H4_TRAINING_CHILD", execution_mode="LIVE_SCIENTIFIC_PILOT", policy=POLICY,
+        authorized=True, researcher_approved=True, generations_authorized=1, slots_per_generation=3,
+        authorization_id=f"{grant['authorization_sha256']}:generation-{generation}",
+        parent_campaign_sha256=grant["authorization_sha256"], xai_generation_child=generation,
+        h5_ingest_development=False, h5_child_generation=False, provider_calls=0,
+        independent_verification_authorized=True, development_scenario_registry=dev,
+        verification_scenario_registry=verify, runtime_binding=grant.get("runtime_binding"),
+        interaction_limits={"train_probe": CHARGED_TRAIN_PER_GENERATION, "development": EVALUATION_PER_GENERATION,
+                            "reconstruction": RECONSTRUCTION_PER_GENERATION},
+        committed_training_ceiling=TRAIN_PER_GENERATION, attempted_gradient_update_ceiling=CHARGED_TRAIN_PER_GENERATION,
+        development_episode_ceiling=120, verification_episode_ceiling=100, wall_ceiling_seconds=duration,
+        cpu_ceiling_seconds=duration, elapsed_ceiling_seconds=duration, max_additional_disk_bytes=20 * GIB,
+        issued_epoch_seconds=grant["issued_epoch_seconds"], expires_epoch_seconds=grant["expires_epoch_seconds"],
+    )
+    arms = [replace(arm, network_seed=planned["network_seed"], learner_seed=planned["learner_seed"],
+                    train_env_seed=planned["train_env_seed"])
+            for arm in arms_from_sealed(prefix, sealed, allow_partial=True)]
+    return seal_authorization(body), arms
+
+
+def development_feedback(generation, admission, envelope, result, traces, provenance):
+    """Provide only development aggregates and development decisions to the provider."""
+    slots = []
+    for row in admission["admission"]["slots"]:
+        slot = row["slot"]
+        cid = f"gen{generation}_{slot}"
+        looks = []
+        for event in traces:
+            if event["event"] != "train_eval" or event["candidate_id"] != cid:
+                continue
+            rows = event.get("development_rows")
+            if not isinstance(rows, list) or len(rows) != 20:
+                raise H5Error("Settled development evidence is missing its 20 episode rows")
+            looks.append({
+                "age": event["target"], "episode_count": len(rows),
+                "clean_success": event["clean"], "unsafe_episodes": event["unsafe"],
+                "timeout_episodes": sum(bool(r["timeout"]) for r in rows),
+                "discomfort_steps": sum(r["discomfort_steps"] for r in rows),
+                "median_normalized_progress": median(r["normalized_goal_progress"] for r in rows),
+                "training_charged": event["training_charged"], "training_committed": event["training_committed"],
+                "training_wall_seconds": event["training_wall_seconds"],
+                "development_steps_physical": event["physical_evaluation_steps"],
+                "development_steps_charged": event["charged_evaluation_interactions"],
+                "reconstruction_charged": event["reconstruction_charged"],
+                "reward_component_diagnostics": event["reward_component_diagnostics"],
+            })
+        candidate = {"slot": slot, "candidate_id": cid, "admission": row["status"],
+                     "lineage": f"L_{cid}", "development_looks": looks}
+        if slot in admission["sealed"]:
+            candidate.update(reward_spec=envelope[slot], spec_digest=admission["sealed"][slot]["spec_digest"])
+        slots.append(candidate)
+    if not any(slot["development_looks"] for slot in slots):
+        raise H5Error("No admissible development evidence for another generation")
+    # Verification can modify top-level status/reason. Use the actual H2 intents only.
+    terminal = [row for row in result["decisions"] if row["action"] in ("LOCK", "ABSTAIN")][-1]
+    return {
+        "generation": generation, "candidate_slots": slots,
+        "h2_decision": {"action": terminal["action"], "candidate_id": terminal["candidate_id"],
+                        "reason": terminal["reason"]},
+        "provider_usage": {key: provenance[key] for key in ("input_tokens", "output_tokens", "cost_in_usd_ticks")},
+    }
+
+
+def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
+    """Use one parent provider grant and distinct serial learner-only child stages."""
+    root = Path(root).resolve()
+    digest = verify_grant(grant, root)
+    fixture = grant.get("fixture_only") is True
+    if fixture != (backend_factory is not None):
+        raise H5Error("Only offline fixtures can inject a learner backend")
+    if grant.get("seed_registry") != seed_registry():
+        raise H5Error("Campaign seed allocation failed its sealed identity")
+    if not fixture:
+        live_preflight(grant, root, transport)
+    root.mkdir(exist_ok=True, parents=True)
+    owner = root / ".owner"
+    owner.mkdir(exist_ok=True)
+    registry = AuthorizationLedger(root.parent / ".xai-campaign-launches" / "seals.jsonl")
+    provider = GenerationProvider(root, grant, transport)
+    with writer_lock(owner):
+        existing = registry.find(attempt_key=str(root))
+        if existing:
+            if not resume or len(existing) != 1 or existing[0]["authorization_sha256"] != digest:
+                raise H5Error("Campaign was already sealed; only original-grant recovery is allowed")
+        else:
+            if resume:
+                raise H5Error("Missing original campaign launch seal")
+            registry.seal_open(authorization_sha256=digest, attempt_key=str(root), interactions={})
+        feedback = None
+        summaries = []
+        for generation in range(1, grant["generations"] + 1):
+            verify_grant(grant, root)
+            if (root / "STOP").is_file():
+                raise H5Error("Campaign has been paused at an operator boundary")
+            stage = root / f"g{generation}"
+            stage.mkdir(exist_ok=True)
+            publish_heartbeat(root, "GENERATION", generation=generation, worker_status=str(stage / "HEARTBEAT.json"))
+            proposals, provenance = provider.get(stage, generation, feedback)
+            admitted = admit_and_seal_accepted_only(
+                root=stage, generation_id=f"gen{generation}", proposals=proposals, resume=resume,
+            )
+            immutable_json(stage / "ADMISSION.json", admitted)
+            if not admitted["sealed"]:
+                outcome = {"status": "ABSTAINED_NO_ADMITTED_SLOTS", "decisions": [], "ages": {}}
+                immutable_json(stage / "RESULT.json", outcome)
+                summaries.append(outcome["status"])
+                break
+            child, arms = child_authorization(stage, generation, admitted["sealed"], grant)
+            auth_path = stage / "LEARNER_AUTH.json"
+            requires_recovery = auth_path.is_file()
+            if fixture:
+                # The durable fixture can never authorize a subprocess.
+                child = seal_authorization({**child, "researcher_approved": False})
+                immutable_json(auth_path, seal_authorization({**child, "fixture_only": True}))
+            else:
+                immutable_json(auth_path, child)
+            backend = backend_factory(generation, stage, child, arms) if fixture else SubprocessLiveBackend(
+                authorization_path=auth_path, run_root=stage, search_id=f"xai-gen{generation}",
+            )
+            if not fixture:
+                child_digest = verify_campaign_grant(child, stage)
+                child_ledger = gen1_launch_ledger(stage)
+                if not child_ledger.find(attempt_key=str(stage)):
+                    child_ledger.seal_open(authorization_sha256=child_digest, attempt_key=str(stage),
+                                           interactions=child["interaction_limits"])
+            driver = LiveThinDriver(authorization=child, backend=backend, root=stage, policy=POLICY)
+            if requires_recovery:
+                driver.prepare_recovery()
+            outcome = driver.run_generation(search_id=f"xai-gen{generation}", arms=arms, generation_index=1)
+            if not fixture and backend.pending_replay:
+                raise H5Error("Paid worker receipts remain unmatched during scheduler replay")
+            immutable_json(stage / "RESULT.json", outcome)
+            if not fixture:
+                write_json(stage / "ACTUAL_RESOURCES.json", summarize_worker_journal(stage, child))
+            feedback = development_feedback(generation, admitted, proposals, outcome, driver.traces, provenance)
+            immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
+            summaries.append(outcome["status"])
+        result = {"status": "COMPLETE" if len(summaries) == grant["generations"] else "TERMINAL",
+                  "generations": summaries, "fixture_only": fixture,
+                  "reserved_provider_ticks": sum(r["metadata"]["reserved_ticks"] for r in provider.reservations()),
+                  "provider_request_reservations": len(provider.reservations()),
+                  "authorization_sha256": digest}
+        immutable_json(root / "COMPLETE.json", result)
+        publish_heartbeat(root, result["status"])
+        return result
+
+
+def live_preflight(grant, root, transport):
+    if type(transport) is not XaiTransport:
+        raise H5Error("Real campaign requires the fixed xAI transport")
+    # Reject before any launch or disk reservation if the provider full-input limit
+    # cannot be enforced. Recheck each next-generation request at dispatch.
+    transport.input_upper_bound(request_body(1, None))
+    if campaign_runtime_binding() != grant["runtime_binding"]:
+        raise H5Error("Live runtime/source/worker identity changed")
+    bind_existing_frozen_donor(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH), verify_filesystem=True)
+    available = memory_bytes()[0]
+    target = next(path for path in (root, *root.parents) if path.exists())
+    if available is None or available < 4 * GIB or shutil.disk_usage(target).free < 70 * GIB:
+        raise H5Error("Live host resource floor failed")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--grant", type=Path, required=True)
+    parser.add_argument("--detach", action="store_true")
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    grant_path = args.grant.resolve()
+    grant = load_json_strict(grant_path)
+    root = Path(grant["run_root"])
+    if grant.get("fixture_only") is True:
+        raise H5Error("Offline fixture cannot launch live workers")
+    verify_grant(grant, root)
+    transport = XaiTransport(Path(grant["evidence_root"]))
+    live_preflight(grant, root, transport)
+    if args.detach:
+        from scripts.detached_launch import launch_breakaway
+
+        command = [sys.executable, "-B", "-m", "cardx.integrated.xai_campaign", "--grant", str(grant_path)]
+        if args.resume:
+            command.append("--resume")
+        result = launch_breakaway(command, cwd=Path(__file__).resolve().parents[3], log_path=root / "controller.log")
+        if not result["ok"]:
+            raise H5Error("Qualified Windows breakaway launcher failed")
+        write_json(root / "launcher.json", {**result, "command": command, "grant_sha256": file_sha256(grant_path)})
+    else:
+        try:
+            print(json.dumps(run_campaign(root, grant, transport, resume=args.resume)))
+        except Exception as exc:
+            publish_heartbeat(root, "HALTED", failure_type=type(exc).__name__)
+            raise
+
+
+if __name__ == "__main__":
+    main()

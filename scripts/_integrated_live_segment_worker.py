@@ -39,6 +39,7 @@ class WallGuard:
         self.min_disk = int(authorization["min_free_disk_bytes"])
         self.expiry = float(authorization["expires_epoch_seconds"])
         self.run_root = run_root
+        self.campaign_disk_root = run_root.parent if authorization.get("xai_generation_child") else run_root
         self.peak_rss = 0
         self.disk_ceiling = int(authorization["max_additional_disk_bytes"])
         self.last_disk_check = 0.0
@@ -77,7 +78,7 @@ class WallGuard:
             self.check_disk()
 
     def check_disk(self):
-        used = _disk_bytes(self.run_root)
+        used = _disk_bytes(self.campaign_disk_root)
         self.last_disk_check = perf_counter()
         self.peak_disk = max(self.peak_disk, used)
         if used > self.disk_ceiling:
@@ -180,10 +181,11 @@ def main(argv=None):
     if cand not in state.arms:
         raise SystemExit(f"unknown candidate {cand}")
 
+    repo_root = Path(auth["donor"]["evidence_repo_root"]) if auth.get("xai_generation_child") else ROOT
     adapter = LiveExecutionAdapter(
         state,
         args.run_root,
-        LiveAdapterConfig(authorization_path=args.authorization, require_live_flag=True, repo_root=ROOT),
+        LiveAdapterConfig(authorization_path=args.authorization, require_live_flag=True, repo_root=repo_root),
     )
     # Fail-closed admission through the same adapter contract used for live dispatch.
     adapter._require_authorization(preflight_only=args.preflight_admission_only)

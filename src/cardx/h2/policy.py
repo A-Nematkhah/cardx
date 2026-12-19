@@ -75,8 +75,9 @@ def finalize_search(state: SearchState) -> Intent:
 class OfflineScheduler:
     """Deterministic block planner producing TRAIN intents only (offline replay)."""
 
-    def __init__(self, policy: str):
+    def __init__(self, policy: str, *, allow_partial_thin: bool = False):
         self.policy = policy
+        self.allow_partial_thin = allow_partial_thin
         self._plan: list[tuple[str, int, str]] = []
         self._idx = 0
         self._initialized = False
@@ -424,7 +425,7 @@ class OfflineScheduler:
         full = int(miles["full"])
         if not hasattr(self, "_thin3"):
             recipients = [c for c in state.ordered() if not state.arms[c].spec.is_donor]
-            if len(recipients) != 3:
+            if len(recipients) != 3 and not (self.allow_partial_thin and 1 <= len(recipients) < 3):
                 raise ValueError(f"{self.policy} requires exactly 3 non-donor candidates, got {len(recipients)}")
             self._thin3 = {
                 "phase": "screen",

@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import json
 import math
 import os
+from pathlib import Path
 import re
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -12,6 +13,7 @@ ENDPOINTS = {
     "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY"),
     "xai": ("https://api.x.ai/v1/chat/completions", "XAI_API_KEY"),
 }
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MOCK_REWARDS = (
     "def compute_dense_reward(self, action, obs):\n"
     "    return np.linalg.norm(self.pre_obs[0:2] - self.pre_obs[4:6]) - np.linalg.norm(obs[0:2] - obs[4:6])\n",
@@ -56,6 +58,32 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def api_key_for(provider, *, root=None):
+    """Resolve the environment override or the first key in the local provider file."""
+    variable = ENDPOINTS[provider][1]
+    key = os.environ.get(variable)
+    if key:
+        return key
+
+    path = (PROJECT_ROOT if root is None else root) / f"{provider}_keys.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, RecursionError):
+        raise ValueError(f"Unable to read valid credentials from {path.name}") from None
+    keys = data.get("keys") if isinstance(data, dict) else None
+    if not isinstance(keys, list) or not all(isinstance(item, str) for item in keys):
+        raise ValueError(f'{path.name} must contain a "keys" array of strings')
+    for item in keys:
+        key = item.strip()
+        if key:
+            if not key.isascii() or not all(33 <= ord(char) <= 126 for char in key):
+                raise ValueError(f"{path.name} contains an invalid API key")
+            return key
+    return None
+
+
 class Client:
     def __init__(self, config, authorized=False):
         self.config = config
@@ -63,9 +91,10 @@ class Client:
         if config.provider != "mock":
             if not authorized:
                 raise ValueError("Real provider execution requires --authorize-paid-api")
-            self.key = os.environ.get(ENDPOINTS[config.provider][1])
+            self.key = api_key_for(config.provider)
             if not self.key:
-                raise ValueError("Provider API key environment variable is missing")
+                variable = ENDPOINTS[config.provider][1]
+                raise ValueError(f"Set {variable} or add a key to {config.provider}_keys.json")
 
     def redact(self, text):
         if self.key:

@@ -28,6 +28,8 @@ vendor/python-rvo2/src/rvo2.cpp
 *.pfx
 *.key
 credentials.json
+xai_keys.json
+openai_keys.json
 *.local
 *.user
 *.suo
