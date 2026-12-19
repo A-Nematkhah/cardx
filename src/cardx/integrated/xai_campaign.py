@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict, replace
 import json
+import os
 from pathlib import Path
 import shutil
 from statistics import median
+import subprocess
 import sys
 from time import time
 
@@ -15,7 +17,7 @@ from cardx.files import file_sha256
 from cardx.h2.contracts import EXPECTED_DONOR_PATH
 from cardx.h2.source import bind_existing_frozen_donor
 from cardx.h5.contracts import H5Error
-from cardx.integrated.campaign_ledger import summarize_worker_journal
+from cardx.integrated.campaign_ledger import load_campaign_ledger, summarize_worker_journal
 from cardx.integrated.external_llm_interface import load_json_strict
 from cardx.integrated.live_driver import (
     LiveThinDriver, admit_and_seal_accepted_only, campaign_runtime_binding, gen1_launch_ledger,
@@ -25,7 +27,7 @@ from cardx.integrated.live_smoke import (
     SubprocessLiveBackend, arms_from_sealed, build_sealed_authorization, publish_heartbeat,
 )
 from cardx.integrated.xai_generation import (
-    GenerationProvider, XaiTransport, immutable_json, request_body, verify_grant,
+    GenerationProvider, XaiTransport, immutable_json, request_body, seal_live_grant, verify_grant,
 )
 from cardx.resources import AuthorizationLedger, memory_bytes
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
@@ -36,7 +38,15 @@ TRAIN_PER_GENERATION = 450_000
 CHARGED_TRAIN_PER_GENERATION = 510_000
 EVALUATION_PER_GENERATION = 44_000
 RECONSTRUCTION_PER_GENERATION = 1_800
+CAMPAIGN_COMMITTED = 1_350_000
+CAMPAIGN_CHARGED_TRAIN = 1_530_000
+CAMPAIGN_EVALUATION = 132_000
+CAMPAIGN_RECONSTRUCTION = 5_400
 POLICY = "SHARED_THIN_3_V1"
+WORKER_MARKERS = (
+    "cardx.integrated", "_integrated_live_segment_worker", "_integrated_live_eval_worker",
+    "scientific_pilot", "live_smoke", "xai_campaign", "tap_", "run_h5",
+)
 
 
 def seed_registry():
@@ -90,6 +100,7 @@ def child_authorization(root, generation, sealed, grant):
         development_episode_ceiling=120, verification_episode_ceiling=100, wall_ceiling_seconds=duration,
         cpu_ceiling_seconds=duration, elapsed_ceiling_seconds=duration, max_additional_disk_bytes=20 * GIB,
         issued_epoch_seconds=grant["issued_epoch_seconds"], expires_epoch_seconds=grant["expires_epoch_seconds"],
+        min_available_ram_bytes=3 * GIB, min_free_disk_bytes=50 * GIB,
     )
     arms = [replace(arm, network_seed=planned["network_seed"], learner_seed=planned["learner_seed"],
                     train_env_seed=planned["train_env_seed"])
@@ -97,7 +108,7 @@ def child_authorization(root, generation, sealed, grant):
     return seal_authorization(body), arms
 
 
-def development_feedback(generation, admission, envelope, result, traces, provenance):
+def development_feedback(generation, admission, envelope, result, traces, provenance, resources=None):
     """Provide only development aggregates and development decisions to the provider."""
     slots = []
     for row in admission["admission"]["slots"]:
@@ -121,10 +132,11 @@ def development_feedback(generation, admission, envelope, result, traces, proven
                 "development_steps_physical": event["physical_evaluation_steps"],
                 "development_steps_charged": event["charged_evaluation_interactions"],
                 "reconstruction_charged": event["reconstruction_charged"],
-                "reward_component_diagnostics": event["reward_component_diagnostics"],
+                "reward_component_diagnostics": event.get("reward_component_diagnostics"),
             })
         candidate = {"slot": slot, "candidate_id": cid, "admission": row["status"],
-                     "lineage": f"L_{cid}", "development_looks": looks}
+                     "rejection_reason": row.get("reason"), "lineage": f"L_{cid}",
+                     "development_looks": looks, "learning_curve_ages": [look["age"] for look in looks]}
         if slot in admission["sealed"]:
             candidate.update(reward_spec=envelope[slot], spec_digest=admission["sealed"][slot]["spec_digest"])
         slots.append(candidate)
@@ -132,12 +144,64 @@ def development_feedback(generation, admission, envelope, result, traces, proven
         raise H5Error("No admissible development evidence for another generation")
     # Verification can modify top-level status/reason. Use the actual H2 intents only.
     terminal = [row for row in result["decisions"] if row["action"] in ("LOCK", "ABSTAIN")][-1]
-    return {
+    packet = {
         "generation": generation, "candidate_slots": slots,
         "h2_decision": {"action": terminal["action"], "candidate_id": terminal["candidate_id"],
                         "reason": terminal["reason"]},
         "provider_usage": {key: provenance[key] for key in ("input_tokens", "output_tokens", "cost_in_usd_ticks")},
+        "held_out_or_verification_excluded": True,
     }
+    if resources is not None:
+        packet["resource_consumption"] = resources
+    return packet
+
+
+def campaign_totals(root, generations):
+    totals = {"committed_training": 0, "charged_training": 0, "charged_evaluation": 0, "reconstruction": 0}
+    for generation in range(1, generations + 1):
+        stage = Path(root) / f"g{generation}"
+        ledger = load_campaign_ledger(stage)
+        totals["committed_training"] += int(ledger["totals"].get("committed_training") or 0)
+        totals["charged_training"] += int(ledger["totals"].get("physical_training_interactions") or 0)
+        totals["charged_evaluation"] += int(ledger["totals"].get("charged_evaluation_interactions") or 0)
+        totals["reconstruction"] += int(ledger["totals"].get("reconstruction_interactions") or 0)
+    if (totals["committed_training"] > CAMPAIGN_COMMITTED
+            or totals["charged_training"] > CAMPAIGN_CHARGED_TRAIN
+            or totals["charged_evaluation"] > CAMPAIGN_EVALUATION
+            or totals["reconstruction"] > CAMPAIGN_RECONSTRUCTION):
+        raise H5Error("xAI campaign exceeded a sealed cumulative resource ceiling")
+    return totals
+
+
+def active_foreign_workers(current_pid=None):
+    current_pid = os.getpid() if current_pid is None else current_pid
+    if os.name != "nt":
+        return []
+    command = (
+        "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" | "
+        "Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress"
+    )
+    try:
+        raw = subprocess.check_output(
+            ["powershell", "-NoProfile", "-Command", command], text=True, timeout=20,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        raise H5Error("Unable to inspect active Python workers before dispatch") from None
+    if not raw:
+        return []
+    rows = json.loads(raw)
+    if isinstance(rows, dict):
+        rows = [rows]
+    found = []
+    for row in rows:
+        pid = int(row.get("ProcessId") or 0)
+        line = row.get("CommandLine") or ""
+        if pid in (0, current_pid) or not line:
+            continue
+        lowered = line.lower()
+        if any(marker.lower() in lowered for marker in WORKER_MARKERS):
+            found.append({"pid": pid, "command": line})
+    return found
 
 
 def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
@@ -171,6 +235,10 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
             verify_grant(grant, root)
             if (root / "STOP").is_file():
                 raise H5Error("Campaign has been paused at an operator boundary")
+            if not fixture:
+                workers = active_foreign_workers()
+                if workers:
+                    raise H5Error("Another CARD-X training worker is active; dispatch refused")
             stage = root / f"g{generation}"
             stage.mkdir(exist_ok=True)
             publish_heartbeat(root, "GENERATION", generation=generation, worker_status=str(stage / "HEARTBEAT.json"))
@@ -209,9 +277,14 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
             if not fixture and backend.pending_replay:
                 raise H5Error("Paid worker receipts remain unmatched during scheduler replay")
             immutable_json(stage / "RESULT.json", outcome)
+            resources = None
             if not fixture:
-                write_json(stage / "ACTUAL_RESOURCES.json", summarize_worker_journal(stage, child))
-            feedback = development_feedback(generation, admitted, proposals, outcome, driver.traces, provenance)
+                resources = summarize_worker_journal(stage, child)
+                write_json(stage / "ACTUAL_RESOURCES.json", resources)
+                campaign_totals(root, generation)
+            feedback = development_feedback(
+                generation, admitted, proposals, outcome, driver.traces, provenance, resources,
+            )
             immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
             summaries.append(outcome["status"])
         result = {"status": "COMPLETE" if len(summaries) == grant["generations"] else "TERMINAL",
@@ -219,6 +292,8 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
                   "reserved_provider_ticks": sum(r["metadata"]["reserved_ticks"] for r in provider.reservations()),
                   "provider_request_reservations": len(provider.reservations()),
                   "authorization_sha256": digest}
+        if not fixture:
+            result["campaign_totals"] = campaign_totals(root, len(summaries) if summaries else 0)
         immutable_json(root / "COMPLETE.json", result)
         publish_heartbeat(root, result["status"])
         return result
@@ -227,6 +302,8 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
 def live_preflight(grant, root, transport):
     if type(transport) is not XaiTransport:
         raise H5Error("Real campaign requires the fixed xAI transport")
+    if not transport.credential_available():
+        raise H5Error("xAI credential unavailable")
     # Reject before any launch or disk reservation if the provider full-input limit
     # cannot be enforced. Recheck each next-generation request at dispatch.
     transport.input_upper_bound(request_body(1, None))
@@ -237,14 +314,36 @@ def live_preflight(grant, root, transport):
     target = next(path for path in (root, *root.parents) if path.exists())
     if available is None or available < 4 * GIB or shutil.disk_usage(target).free < 70 * GIB:
         raise H5Error("Live host resource floor failed")
+    if active_foreign_workers():
+        raise H5Error("Another CARD-X training worker is active; dispatch refused")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--grant", type=Path, required=True)
+    parser.add_argument("--grant", type=Path)
+    parser.add_argument("--issue-grant", type=Path)
+    parser.add_argument("--run-root", type=Path)
+    parser.add_argument("--evidence-root", type=Path)
     parser.add_argument("--detach", action="store_true")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.issue_grant:
+        if args.grant or not args.run_root or not args.evidence_root:
+            raise H5Error("Grant issuance requires --run-root and --evidence-root")
+        now = int(time())
+        grant = seal_live_grant(
+            run_root=args.run_root, evidence_root=args.evidence_root,
+            runtime_binding=campaign_runtime_binding(), seed_registry=seed_registry(),
+            issued_epoch_seconds=now, expires_epoch_seconds=now + 21 * 3600,
+        )
+        args.issue_grant.parent.mkdir(parents=True, exist_ok=True)
+        if args.issue_grant.exists():
+            raise H5Error("Refusing to overwrite an existing campaign grant")
+        write_json(args.issue_grant, grant)
+        print(json.dumps({"grant": str(args.issue_grant), "authorization_sha256": grant["authorization_sha256"]}))
+        return
+    if not args.grant:
+        raise H5Error("A sealed grant is required")
     grant_path = args.grant.resolve()
     grant = load_json_strict(grant_path)
     root = Path(grant["run_root"])

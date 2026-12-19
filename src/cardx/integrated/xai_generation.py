@@ -7,14 +7,14 @@ from time import time
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
-from cardx.auth_seal import verify_authorization_digest
+from cardx.auth_seal import seal_authorization, verify_authorization_digest
 from cardx.files import atomic_write_bytes
+from cardx.h4.generation import REQUIRED_SLOTS
 from cardx.h5.contracts import H5Error
 from cardx.integrated.external_llm_interface import (
     active_component_registry, generation_prompt_packet, h4_json_schema, load_json_strict,
     parse_json_strict, protected_event_contract,
 )
-from cardx.h4.generation import REQUIRED_SLOTS
 from cardx.llm import ENDPOINTS, NoRedirect, api_key_for
 from cardx.resources import AuthorizationLedger
 from cardx.transitions import write_json
@@ -24,9 +24,16 @@ MODEL = "grok-4.3"
 MAX_GENERATIONS = 3
 MAX_INPUT = 10_000
 MAX_OUTPUT = 2_048
-MAX_TICKS = 1_000_000_000  # USD 0.10
+MAX_TICKS = 1_000_000_000  # USD 0.10; 1 USD = 10^10 ticks
+# Standard grok-4.3 rates: $1.25 / 1M input, $2.50 / 1M output.
+# 10000 * 1.25e-6 + 2048 * 2.50e-6 = USD 0.01762.
 RESERVE_TICKS = 176_200_000
 MAX_RESPONSE_BYTES = 1_048_576
+CHAT_FRAMING_TOKENS = 256
+DISPATCH_TIMEOUT_SECONDS = 180
+TOKENIZE_URL = "https://api.x.ai/v1/tokenize-text"
+INPUT_USD_PER_MILLION = 1.25
+OUTPUT_USD_PER_MILLION = 2.50
 
 
 def encoded(value):
@@ -41,6 +48,10 @@ def immutable_json(path, value):
         write_json(path, value)
 
 
+def worst_case_request_usd():
+    return (MAX_INPUT * INPUT_USD_PER_MILLION + MAX_OUTPUT * OUTPUT_USD_PER_MILLION) / 1_000_000
+
+
 def verify_grant(grant, root):
     digest = verify_authorization_digest(grant)
     if (grant.get("scope") != SCOPE or grant.get("researcher_approved") is not True
@@ -50,7 +61,10 @@ def verify_grant(grant, root):
             or grant.get("max_input_tokens") != MAX_INPUT or grant.get("max_output_tokens") != MAX_OUTPUT
             or type(grant.get("generations")) is not int or not 1 <= grant["generations"] <= MAX_GENERATIONS
             or type(grant.get("max_requests")) is not int or not 1 <= grant["max_requests"] <= grant["generations"]
-            or type(grant.get("cost_ceiling_ticks")) is not int or not 0 < grant["cost_ceiling_ticks"] <= MAX_TICKS):
+            or type(grant.get("cost_ceiling_ticks")) is not int or not 0 < grant["cost_ceiling_ticks"] <= MAX_TICKS
+            or grant.get("h5_selective_refinement") is not False
+            or grant.get("vanilla_fallback") is not False
+            or grant.get("held_out_access") is not False):
         raise H5Error("Invalid xAI campaign grant")
     issued, expires = grant["issued_epoch_seconds"], grant["expires_epoch_seconds"]
     if not issued <= time() < expires <= issued + 21 * 3600:
@@ -72,6 +86,22 @@ def request_body(generation, feedback):
         "response_format": {"type": "json_object"}, "max_completion_tokens": MAX_OUTPUT,
         "reasoning_effort": "none", "n": 1, "stream": False,
     }
+
+
+def prompt_text(body):
+    messages = body.get("messages") if isinstance(body, dict) else None
+    if (not isinstance(messages, list) or len(messages) != 1
+            or not isinstance(messages[0], dict) or messages[0].get("role") != "user"
+            or not isinstance(messages[0].get("content"), str)):
+        raise H5Error("xAI request must contain exactly one user prompt")
+    return messages[0]["content"]
+
+
+def byte_token_upper_bound(prompt):
+    """UTF-8 bytes plus a fixed chat-framing allowance. Valid because BPE tokens are non-empty."""
+    if not isinstance(prompt, str) or not prompt:
+        raise H5Error("xAI prompt is empty")
+    return len(prompt.encode("utf-8")) + CHAT_FRAMING_TOKENS
 
 
 def completion(raw):
@@ -104,23 +134,46 @@ def completion(raw):
     }
 
 
+def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
+                    issued_epoch_seconds, expires_epoch_seconds):
+    return seal_authorization({
+        "scope": SCOPE, "researcher_approved": True, "fixture_only": False, "provider": "xai",
+        "model": MODEL, "reasoning_effort": "none", "automatic_retries": 0, "generations": 3,
+        "max_requests": 3, "max_input_tokens": MAX_INPUT, "max_output_tokens": MAX_OUTPUT,
+        "cost_ceiling_ticks": MAX_TICKS, "run_root": str(Path(run_root).resolve()),
+        "evidence_root": str(Path(evidence_root).resolve()), "runtime_binding": runtime_binding,
+        "seed_registry": seed_registry, "issued_epoch_seconds": int(issued_epoch_seconds),
+        "expires_epoch_seconds": int(expires_epoch_seconds), "h5_selective_refinement": False,
+        "vanilla_fallback": False, "held_out_access": False, "new_donor_training": 0,
+        "committed_training_ceiling": 1_350_000, "charged_training_ceiling": 1_530_000,
+        "charged_evaluation_ceiling": 132_000, "reconstruction_ceiling": 5_400,
+        "slots_per_generation": 3, "policy": "SHARED_THIN_3_V1",
+        "official_pricing": {
+            "model": MODEL, "input_usd_per_million": INPUT_USD_PER_MILLION,
+            "output_usd_per_million": OUTPUT_USD_PER_MILLION, "long_context_threshold_tokens": 200_000,
+            "source": "https://docs.grok.com/developers/models/grok-4.3",
+        },
+        "worst_case_request_usd": worst_case_request_usd(),
+        "endpoint": ENDPOINTS["xai"][0],
+    })
+
+
 @dataclass(frozen=True)
 class XaiTransport:
     credential_root: Path
 
-    def input_upper_bound(self, body):
-        # The public API counts additional undocumented chat framing and exposes no
-        # input-cap field. Do not equate UTF-8 bytes or tokenize-text with billed tokens.
-        raise H5Error("No qualified xAI pre-dispatch bound for full billed chat input")
+    def credential_available(self):
+        return bool(api_key_for("xai", root=self.credential_root))
 
-    def send(self, body, timeout):
+    def _authorized_request(self, url, payload, timeout):
         key = api_key_for("xai", root=self.credential_root)
         if not key:
             raise H5Error("xAI credential unavailable")
         key_bytes = key.encode("ascii")
+        body = payload if isinstance(payload, bytes) else encoded(payload)
         if key_bytes in body:
             raise H5Error("Credential unexpectedly present in xAI prompt")
-        request = Request(ENDPOINTS["xai"][0], data=body, method="POST", headers={
+        request = Request(url, data=body, method="POST", headers={
             "Authorization": "Bearer " + key, "Content-Type": "application/json",
             "Accept": "application/json",
         })
@@ -135,6 +188,29 @@ class XaiTransport:
         if key_bytes in raw or (request_id and key in request_id):
             raise H5Error("xAI returned credential material; response withheld")
         return raw, request_id
+
+    def tokenize_count(self, prompt):
+        raw, _ = self._authorized_request(TOKENIZE_URL, {"model": MODEL, "text": prompt}, 30)
+        try:
+            payload = parse_json_strict(raw.decode("utf-8"))
+            tokens = payload["token_ids"]
+            if not isinstance(tokens, list) or not tokens:
+                raise ValueError
+            return len(tokens)
+        except (UnicodeError, ValueError, KeyError, TypeError, RecursionError):
+            raise H5Error("xAI tokenize-text response is unusable for input admission") from None
+
+    def input_upper_bound(self, body):
+        prompt = prompt_text(body)
+        bound = byte_token_upper_bound(prompt)
+        if bound <= MAX_INPUT:
+            return bound
+        # Byte count can exceed the cap while billed tokens still fit. Count the exact
+        # prompt with the free tokenize endpoint, then add chat-framing tokens.
+        return self.tokenize_count(prompt) + CHAT_FRAMING_TOKENS
+
+    def send(self, body, timeout):
+        return self._authorized_request(ENDPOINTS["xai"][0], body, timeout)
 
 
 class GenerationProvider:
@@ -165,6 +241,7 @@ class GenerationProvider:
         request_id = f"{self.root}#generation-{generation}"
         request_sha = sha256(body).hexdigest()
         request_file = root / "request.json"
+        prompt_file = root / "prompt.txt"
         response_file = root / "response.json"
         capture_file = root / "response_capture.json"
         entry = self.journal.find(attempt_key=request_id)
@@ -183,18 +260,33 @@ class GenerationProvider:
             reservations = self.reservations()
             if len(reservations) >= self.grant["max_requests"]:
                 raise H5Error("xAI request count exhausted")
-            if sum(r["metadata"]["reserved_ticks"] for r in reservations) + RESERVE_TICKS > self.grant["cost_ceiling_ticks"]:
+            reserved = sum(r["metadata"]["reserved_ticks"] for r in reservations)
+            if reserved + RESERVE_TICKS > self.grant["cost_ceiling_ticks"]:
                 raise H5Error("xAI cost reservation exceeds the remaining authorization")
+            remaining_usd = (self.grant["cost_ceiling_ticks"] - reserved) / 10_000_000_000
+            if worst_case_request_usd() > remaining_usd:
+                raise H5Error("xAI worst-case request cost exceeds the remaining monetary authorization")
             bound = self.transport.input_upper_bound(request)
             if type(bound) is not int or not 1 <= bound <= MAX_INPUT:
                 raise H5Error("xAI complete input exceeds the qualified pre-dispatch token limit")
+            prompt = prompt_text(request)
+            if prompt_file.exists() and prompt_file.read_text(encoding="utf-8") != prompt:
+                raise H5Error("Existing prompt.txt differs from the computed prompt")
+            if not prompt_file.exists():
+                atomic_write_bytes(prompt_file, prompt.encode("utf-8"))
+            immutable_json(root / "input_admission.json", {
+                "generation": generation, "input_upper_bound": bound,
+                "utf8_bytes": len(prompt.encode("utf-8")), "max_input_tokens": MAX_INPUT,
+                "chat_framing_tokens": CHAT_FRAMING_TOKENS,
+                "used_tokenize": byte_token_upper_bound(prompt) > MAX_INPUT,
+            })
             immutable_json(request_file, request)
             self.journal.seal_open(authorization_sha256=f"{self.digest}:{generation}", attempt_key=request_id,
                                    interactions={}, metadata=self._metadata(generation, request_sha))
             remaining = self.grant["expires_epoch_seconds"] - time()
             if remaining <= 0:
                 raise H5Error("xAI grant expired after reservation")
-            raw, provider_request_id = self.transport.send(body, min(45, remaining))
+            raw, provider_request_id = self.transport.send(body, min(DISPATCH_TIMEOUT_SECONDS, remaining))
             if len(raw) > MAX_RESPONSE_BYTES:
                 raise H5Error("xAI response too large; reservation retained")
             atomic_write_bytes(response_file, raw)
