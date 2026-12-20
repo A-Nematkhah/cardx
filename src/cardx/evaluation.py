@@ -14,6 +14,10 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
              panels=None, event_sink=None, capture_events=False, environment_profile=H10,
              development_spec=None):
     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""
+    from cardx.resources import require_physical_execution
+
+    require_physical_execution("evaluation dispatch", bucket="development")
+
     def run():
         env = PilotEnvironment("val", seed, reset_observer=reset_observer,
                                environment_profile=environment_profile)

@@ -346,6 +346,19 @@ class BudgetJournal:
                 })
 
 
+def require_physical_execution(operation, *, reservation_required=True, bucket=None):
+    """Enforce the execution scope at runtime, including in child processes."""
+    scope = os.environ.get("CARDX_EXECUTION_SCOPE", "legacy")
+    if scope == "offline":
+        raise PermissionError(f"Offline authorization denies physical {operation}")
+    if scope == "reserved":
+        attempt = current_attempt()
+        if reservation_required and (attempt is None or (bucket and attempt.reserved[bucket] <= 0)):
+            raise PermissionError(f"Physical {operation} requires an active resource reservation")
+    elif scope != "legacy":
+        raise PermissionError(f"Unknown CARD-X execution scope: {scope}")
+
+
 def current_attempt():
     return _ATTEMPT.get()
 

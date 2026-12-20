@@ -8,7 +8,7 @@ import gym
 import numpy as np
 from cardx._vendor.crowd_sim.envs.crowd_sim_var_num import CrowdSimVarNum
 from cardx.observation import MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, flatten_observation
-from cardx.resources import account_reset, account_step, current_attempt
+from cardx.resources import account_reset, account_step, current_attempt, require_physical_execution
 from cardx.environment_profile import H15, h15_configuration
 from cardx._vendor.crowd_sim.envs.utils.action import ActionXY
 
@@ -199,7 +199,16 @@ def extract_feedback_state_from_obs(obs: np.ndarray) -> Dict[str, Any]:
 class MeteredCrowdSim(CrowdSimVarNum):
     """The concrete H10 simulator boundary, including direct simulator calls."""
 
+    def __init__(self):
+        require_physical_execution("simulator initialization")
+        super().__init__()
+
+    def reset(self, *args, **kwargs):
+        require_physical_execution("simulator reset")
+        return super().reset(*args, **kwargs)
+
     def step(self, action, update=True, *, budget_role=None):
+        require_physical_execution("simulator step")
         account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self.phase))
         return super().step(action, update=update)
 
@@ -220,6 +229,7 @@ class RandomizedH15CrowdSim(MeteredCrowdSim):
                 for human, action in zip(self.humans, super().get_human_actions())]
 
     def step(self, action, update=True, *, budget_role=None):
+        require_physical_execution("simulator step")
         speed = float(np.linalg.norm(action))
         if speed > self.robot.v_pref:
             action = action * (self.robot.v_pref / speed)

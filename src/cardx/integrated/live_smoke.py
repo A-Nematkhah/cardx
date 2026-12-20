@@ -324,6 +324,9 @@ class SubprocessLiveBackend:
         )
 
     def train_until(self, **kwargs) -> dict[str, Any]:
+        from cardx.resources import require_physical_execution
+
+        require_physical_execution("learner dispatch", reservation_required=False)
         attempt_id = str(kwargs["attempt_id"])
         receipt = self.run_root / "receipts" / f"{attempt_id}.json"
         receipt.parent.mkdir(parents=True, exist_ok=True)
@@ -374,6 +377,9 @@ class SubprocessLiveBackend:
         return self._eval(kind="verification", **kwargs)
 
     def _eval(self, *, kind: str, **kwargs) -> dict[str, Any]:
+        from cardx.resources import require_physical_execution
+
+        require_physical_execution("evaluation dispatch", reservation_required=False)
         attempt_id = str(kwargs["attempt_id"])
         receipt = self.run_root / "receipts" / f"{attempt_id}.json"
         receipt.parent.mkdir(parents=True, exist_ok=True)

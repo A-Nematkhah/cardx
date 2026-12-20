@@ -191,6 +191,9 @@ def components(model):
 
 def advance(model, target, *, horizon, after_update=None):
     """Run SB3's one-step SAC training loop with one fixed cumulative schedule horizon."""
+    from cardx.resources import require_physical_execution
+
+    require_physical_execution("learner execution", bucket="train_probe")
     vec, _, _ = components(model)
     if not model.num_timesteps < target <= horizon:
         raise ValueError("Invalid cumulative pilot training boundary")

@@ -38,8 +38,24 @@ def bounds(count, total):
 
 def decide(generation, looks, eligible_proposals, remaining, policy, *, maximum=3):
     """Receipt references are carried in looks; independent evaluation has no input."""
-    from cardx.h2.contracts import H, TASK_A_MAX_UNSAFE, TASK_A_MIN_CLEAN
+    from cardx.h2.contracts import DEV_EPISODES, H, THIN3_PROMOTE, THIN3_SCREEN
 
+    return _decide(generation, looks, eligible_proposals, remaining, policy, maximum,
+                   (THIN3_SCREEN, THIN3_PROMOTE, H), DEV_EPISODES)
+
+
+def decide_qualification_smoke(generation, looks, eligible_proposals, remaining, policy):
+    """Diagnostic decisions on the frozen reduced smoke schedule and actual one-episode looks."""
+    from cardx.h2.contracts import THIN3_SMOKE_SCREEN, THIN3_SMOKE_PROMOTE, THIN3_SMOKE_FULL
+
+    return _decide(generation, looks, eligible_proposals, remaining, policy, 2,
+                   (THIN3_SMOKE_SCREEN, THIN3_SMOKE_PROMOTE, THIN3_SMOKE_FULL), 1)
+
+
+def _decide(generation, looks, eligible_proposals, remaining, policy, maximum, milestones, episodes):
+    from cardx.h2.contracts import TASK_A_MAX_UNSAFE, TASK_A_MIN_CLEAN
+
+    _, promote, full_age = milestones
     if not 1 <= generation <= maximum <= 3:
         raise H5Error("Invalid AGS generation boundary")
     evidence = sorted(looks, key=lambda row: (row["generation"], row["candidate_id"], row["age"]))
@@ -49,7 +65,7 @@ def decide(generation, looks, eligible_proposals, remaining, policy, *, maximum=
         key = (row["generation"], row["candidate_id"], row["age"])
         n, clean, unsafe = (row[k] for k in ("episode_count", "clean_success", "unsafe_episodes"))
         if (row["source_role"] != "development" or not 1 <= key[0] <= generation or key in seen
-                or key[2] not in (50_000, 100_000, H) or n != 20
+                or key[2] not in milestones or n != episodes
                 or any(type(x) is not int or not 0 <= x <= n for x in (clean, unsafe))
                 or clean + unsafe > n):
             raise H5Error("AGS received incompatible development evidence")
@@ -58,27 +74,27 @@ def decide(generation, looks, eligible_proposals, remaining, policy, *, maximum=
 
     candidates = {}
     for cid, panels in by_generation.get(generation, {}).items():
-        full = panels.get(H)
+        full = panels.get(full_age)
         eligible = full is not None and feasible_task_a(full["clean_success"], full["unsafe_episodes"])
-        windows = [panels.get(age) for age in (100_000, H)]
+        windows = [panels.get(age) for age in (promote, full_age)]
         target = eligible and all(
             row is not None and row["unsafe_episodes"] == 0
-            and bounds(row["unsafe_episodes"], 20)[1] <= policy.max_unsafe_upper
-            and bounds(row["clean_success"], 20)[0] >= policy.min_clean_lower
+            and bounds(row["unsafe_episodes"], episodes)[1] <= policy.max_unsafe_upper
+            and bounds(row["clean_success"], episodes)[0] >= policy.min_clean_lower
             for row in windows
-        ) and abs(windows[0]["clean_success"] - windows[1]["clean_success"]) / 20 <= policy.max_clean_change
+        ) and abs(windows[0]["clean_success"] - windows[1]["clean_success"]) / episodes <= policy.max_clean_change
         candidates[cid] = {"h2_eligible": eligible, "development_target": target}
 
     def safe_finalists(index):
         return [
-            panels[H]["clean_success"]
+            panels[full_age]["clean_success"]
             for panels in by_generation.get(index, {}).values()
-            if H in panels and panels[H]["unsafe_episodes"] == 0
-            and feasible_task_a(panels[H]["clean_success"], 0)
+            if full_age in panels and panels[full_age]["unsafe_episodes"] == 0
+            and feasible_task_a(panels[full_age]["clean_success"], 0)
         ]
 
     prior, current = safe_finalists(generation - 1), safe_finalists(generation)
-    gain_upper = bounds(max(current), 20)[1] - bounds(max(prior), 20)[0] if prior and current else None
+    gain_upper = bounds(max(current), episodes)[1] - bounds(max(prior), episodes)[0] if prior and current else None
     if not eligible_proposals:
         reason = "NO_ADMISSIBLE_PROPOSALS"
     elif set(eligible_proposals) != set(candidates):
@@ -101,4 +117,6 @@ def decide(generation, looks, eligible_proposals, remaining, policy, *, maximum=
         "remaining_resources": remaining, "candidate_eligibility": candidates,
         "admitted_candidates": sorted(eligible_proposals), "adjacent_gain_upper": gain_upper,
     }
+    if episodes != 20:
+        decision.update(qualification_only=True, panel_size=episodes, milestones=list(milestones))
     return {**decision, "decision_digest": canonical_digest(decision)}

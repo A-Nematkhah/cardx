@@ -132,6 +132,9 @@ def train(
     reward_mode=None,
     reward_id=None,
 ):
+    from cardx.resources import require_physical_execution
+
+    require_physical_execution("learner execution", bucket="train_probe")
     clock = perf_counter(), process_time()
     if resume:
         if reward_mode is not None or reward_id is not None:

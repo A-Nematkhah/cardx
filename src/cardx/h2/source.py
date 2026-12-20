@@ -135,6 +135,11 @@ def bind_campaign_donor(metadata, *, verify_filesystem, smoke_digest=None):
             raise ValueError("Smoke donor cannot be selected by a production grant")
         horizon = SMOKE_DONOR_STEPS
         seal_path = path.resolve().parents[1] / "SMOKE_NAMESPACE.json"
+        if metadata.get("experience_bank_version") == 2:
+            publication = Path(metadata["bank_publication"]).resolve()
+            if publication != path.resolve().parent / "BANK.json":
+                raise ValueError("Invalid DEB smoke publication namespace")
+            seal_path = publication.parents[2] / "donor" / "SMOKE_NAMESPACE.json"
         if verify_filesystem and json.loads(seal_path.read_text(encoding="utf-8")) != {
             "grant_sha256": smoke_digest, "production_eligible": False,
         }:

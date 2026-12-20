@@ -111,7 +111,7 @@ def verify_publication(metadata, *, verify_filesystem):
         raise ValueError("Experience bank publication does not match the pin")
 
 
-def publish(root, version, native, rule, *, campaign_digest, ages=None, fixture=False):
+def publish(root, version, native, rule, *, campaign_digest, ages=None, fixture=False, smoke_grant=None):
     """Commit a directory rename under the campaign lock; an interrupted build is invisible."""
     from cardx.integrated.campaign_donor import training_archive
     from cardx.experience.bank import _reject_forbidden_path
@@ -125,6 +125,18 @@ def publish(root, version, native, rule, *, campaign_digest, ages=None, fixture=
     manifest_path = path / "manifest.json"
     manifest, head = load_manifest(path)
     capacity = head["step"] if fixture else CAPACITY
+    if smoke_grant is not None:
+        from cardx.integrated.campaign_donor import SMOKE_DONOR_STEPS
+        from cardx.integrated.h15_qualification_contract import verify_smoke_authorization
+
+        smoke_digest = verify_smoke_authorization(smoke_grant, root)
+        if (fixture or not smoke_grant.get("ags_deb_qualification") or version > 2
+                or native.get("smoke_authorization_sha256") != smoke_digest
+                or smoke_digest != campaign_digest):
+            raise H5Error("DEB qualification bank identity mismatch")
+        capacity = SMOKE_DONOR_STEPS
+    elif native.get("smoke_only"):
+        raise H5Error("A smoke donor cannot seed a production bank")
     if (not 0 < capacity <= CAPACITY or file_sha256(manifest_path) != native["manifest_sha256"]
             or manifest["identity"].get("environment_contract") != environment_contract(H15)):
         raise H5Error("DEB native archive differs from the original pin")
