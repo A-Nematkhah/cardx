@@ -1,0 +1,625 @@
+{
+  "status": "DEVELOPMENT_TRANSITION_WITNESSES_UNAVAILABLE",
+  "surrogate_partition": "training",
+  "sample": "every 97th active row through 50k on each of nine candidate archives",
+  "common_factual_support": "both compared composers receive the same row",
+  "supports": [
+    {
+      "generation": 1,
+      "source_slot": "slot_0",
+      "archive": "runs/xai_three_generation_v1/g1/candidates/gen1_slot_0/transitions",
+      "rows": 516,
+      "protected": 3,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 6,
+          "progress_delta@1": 513,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 4,
+          "progress_clip@1": 513,
+          "goal_distance_penalty@1": 513
+        },
+        "slot_2": {
+          "clearance_normalized@1": 1,
+          "progress_clip@1": 513,
+          "stall@1": 1
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.0028112776706866877,
+          "progress_delta@1": 0.22152884632617284,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -8.557810533716657e-05,
+          "progress_clip@1": 0.15032314572133162,
+          "goal_distance_penalty@1": -2.696710152301368
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.0009544079944534008,
+          "progress_clip@1": 0.24526407986111998,
+          "stall@1": -0.0017543859649122807
+        }
+      }
+    },
+    {
+      "generation": 1,
+      "source_slot": "slot_1",
+      "archive": "runs/xai_three_generation_v1/g1/candidates/gen1_slot_1/transitions",
+      "rows": 516,
+      "protected": 60,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 33,
+          "progress_delta@1": 456,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 21,
+          "progress_clip@1": 456,
+          "goal_distance_penalty@1": 456
+        },
+        "slot_2": {
+          "clearance_normalized@1": 17,
+          "progress_clip@1": 456,
+          "stall@1": 0
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.02470629011025686,
+          "progress_delta@1": 0.44505421646768023,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.0017249156977402447,
+          "progress_clip@1": 0.30200107546021204,
+          "goal_distance_penalty@1": -3.889787443642138
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.02560154711961587,
+          "progress_clip@1": 0.4927385968035037,
+          "stall@1": 0.0
+        }
+      }
+    },
+    {
+      "generation": 1,
+      "source_slot": "slot_2",
+      "archive": "runs/xai_three_generation_v1/g1/candidates/gen1_slot_2/transitions",
+      "rows": 516,
+      "protected": 4,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 6,
+          "progress_delta@1": 512,
+          "stall@1": 1
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 3,
+          "progress_clip@1": 512,
+          "goal_distance_penalty@1": 512
+        },
+        "slot_2": {
+          "clearance_normalized@1": 1,
+          "progress_clip@1": 512,
+          "stall@1": 2
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.0025689446271840604,
+          "progress_delta@1": 0.23293537644630657,
+          "stall@1": -0.0013671875
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.0001922504867403377,
+          "progress_clip@1": 0.15806329115999387,
+          "goal_distance_penalty@1": -2.6514315871104213
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.002733621398567545,
+          "progress_clip@1": 0.257892738208411,
+          "stall@1": -0.003515625
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "source_slot": "slot_0",
+      "archive": "runs/xai_three_generation_v1/g2/candidates/gen2_slot_0/transitions",
+      "rows": 516,
+      "protected": 5,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 0,
+          "progress_delta@1": 511,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 0,
+          "progress_clip@1": 511,
+          "goal_distance_penalty@1": 511
+        },
+        "slot_2": {
+          "clearance_normalized@1": 0,
+          "progress_clip@1": 511,
+          "stall@1": 1
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": 0.0,
+          "progress_delta@1": 0.21269712958299392,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 0.0,
+          "progress_clip@1": 0.14433019507417458,
+          "goal_distance_penalty@1": -2.8665841941138908
+        },
+        "slot_2": {
+          "clearance_normalized@1": 0.0,
+          "progress_clip@1": 0.23548610775260065,
+          "stall@1": -0.0017612524461839531
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "source_slot": "slot_1",
+      "archive": "runs/xai_three_generation_v1/g2/candidates/gen2_slot_1/transitions",
+      "rows": 516,
+      "protected": 45,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 26,
+          "progress_delta@1": 471,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 16,
+          "progress_clip@1": 471,
+          "goal_distance_penalty@1": 471
+        },
+        "slot_2": {
+          "clearance_normalized@1": 10,
+          "progress_clip@1": 471,
+          "stall@1": 0
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.015645761918369427,
+          "progress_delta@1": 0.44229844593731904,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.0008608875139883006,
+          "progress_clip@1": 0.30013108831460933,
+          "goal_distance_penalty@1": -3.8329966822867974
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.012594116644913235,
+          "progress_clip@1": 0.4896875651448895,
+          "stall@1": 0.0
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "source_slot": "slot_2",
+      "archive": "runs/xai_three_generation_v1/g2/candidates/gen2_slot_2/transitions",
+      "rows": 516,
+      "protected": 2,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 7,
+          "progress_delta@1": 514,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 5,
+          "progress_clip@1": 514,
+          "goal_distance_penalty@1": 514
+        },
+        "slot_2": {
+          "clearance_normalized@1": 3,
+          "progress_clip@1": 514,
+          "stall@1": 1
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.004538162934553206,
+          "progress_delta@1": 0.2444412617565211,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.0003228344179396277,
+          "progress_clip@1": 0.1658708561919249,
+          "goal_distance_penalty@1": -2.6672758863708927
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.00487190678454915,
+          "progress_clip@1": 0.27063139694471966,
+          "stall@1": -0.0017509727626459145
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "source_slot": "slot_0",
+      "archive": "runs/xai_three_generation_v1/g3/candidates/gen3_slot_0/transitions",
+      "rows": 516,
+      "protected": 5,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 3,
+          "progress_delta@1": 511,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 2,
+          "progress_clip@1": 511,
+          "goal_distance_penalty@1": 511
+        },
+        "slot_2": {
+          "clearance_normalized@1": 1,
+          "progress_clip@1": 511,
+          "stall@1": 2
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.001955777737937108,
+          "progress_delta@1": 0.2350113130569618,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.00017945549892562528,
+          "progress_clip@1": 0.15947196243150988,
+          "goal_distance_penalty@1": -2.53430223993609
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.002644595149300276,
+          "progress_clip@1": 0.2601910965987792,
+          "stall@1": -0.0035225048923679062
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "source_slot": "slot_1",
+      "archive": "runs/xai_three_generation_v1/g3/candidates/gen3_slot_1/transitions",
+      "rows": 516,
+      "protected": 44,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 25,
+          "progress_delta@1": 472,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 18,
+          "progress_clip@1": 472,
+          "goal_distance_penalty@1": 472
+        },
+        "slot_2": {
+          "clearance_normalized@1": 12,
+          "progress_clip@1": 472,
+          "stall@1": 0
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.01763404356830131,
+          "progress_delta@1": 0.469196082892912,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": -0.0011099398791619977,
+          "progress_clip@1": 0.31838305608538414,
+          "goal_distance_penalty@1": -3.9387909901230373
+        },
+        "slot_2": {
+          "clearance_normalized@1": -0.016922717000463643,
+          "progress_clip@1": 0.5194670917742953,
+          "stall@1": 0.0
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "source_slot": "slot_2",
+      "archive": "runs/xai_three_generation_v1/g3/candidates/gen3_slot_2/transitions",
+      "rows": 516,
+      "protected": 6,
+      "activation_unprotected": {
+        "slot_0": {
+          "clearance_linear@1": 5,
+          "progress_delta@1": 510,
+          "stall@1": 0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 0,
+          "progress_clip@1": 510,
+          "goal_distance_penalty@1": 510
+        },
+        "slot_2": {
+          "clearance_normalized@1": 0,
+          "progress_clip@1": 510,
+          "stall@1": 0
+        }
+      },
+      "weighted_term_means": {
+        "slot_0": {
+          "clearance_linear@1": -0.00038196172254006293,
+          "progress_delta@1": 0.24891951039469226,
+          "stall@1": 0.0
+        },
+        "slot_1": {
+          "clearance_quadratic@1": 0.0,
+          "progress_clip@1": 0.1689096677678269,
+          "goal_distance_penalty@1": -2.666620294335265
+        },
+        "slot_2": {
+          "clearance_normalized@1": 0.0,
+          "progress_clip@1": 0.2755894579369805,
+          "stall@1": 0.0
+        }
+      }
+    }
+  ],
+  "cross_slot_pairs": [
+    {
+      "slots": [
+        "slot_0",
+        "slot_1"
+      ],
+      "component_jaccard": 0.0,
+      "shared_term_parameter_distances": [],
+      "training_only_functional_results": [
+        {
+          "generation": 1,
+          "source_slot": "slot_0",
+          "p95_abs": 6.142306875356528,
+          "mean_abs": 2.765190153340858,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_1",
+          "p95_abs": 6.525644863053826,
+          "mean_abs": 4.009859210237089,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_2",
+          "p95_abs": 6.061928658535794,
+          "mean_abs": 2.7225597907562893,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_0",
+          "p95_abs": 6.294738715655377,
+          "mean_abs": 2.934951128622708,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_1",
+          "p95_abs": 6.93546168990061,
+          "mean_abs": 3.9603791655051213,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_2",
+          "p95_abs": 5.954035369028367,
+          "mean_abs": 2.741630963418876,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_0",
+          "p95_abs": 5.968622455496952,
+          "mean_abs": 2.6080652683225316,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_1",
+          "p95_abs": 6.971492629087638,
+          "mean_abs": 4.073079913241423,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_2",
+          "p95_abs": 6.049562034837084,
+          "mean_abs": 2.746248175239589,
+          "close_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "slots": [
+        "slot_0",
+        "slot_2"
+      ],
+      "component_jaccard": 0.2,
+      "shared_term_parameter_distances": [
+        {
+          "component": "stall@1",
+          "parameter": "weight",
+          "normalized_absolute_delta": 0.20000000000000007
+        },
+        {
+          "component": "stall@1",
+          "parameter": "speed_m_s",
+          "normalized_absolute_delta": 0.1724137931034483
+        },
+        {
+          "component": "stall@1",
+          "parameter": "goal_distance_m",
+          "normalized_absolute_delta": 0.24137931034482757
+        }
+      ],
+      "training_only_functional_results": [
+        {
+          "generation": 1,
+          "source_slot": "slot_0",
+          "p95_abs": 0.07469028443285416,
+          "mean_abs": 0.04838859157979838,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_1",
+          "p95_abs": 0.10556646551139495,
+          "mean_abs": 0.07081189913609197,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_2",
+          "p95_abs": 0.07471791934790067,
+          "mean_abs": 0.05000077174664082,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_0",
+          "p95_abs": 0.07436183736178753,
+          "mean_abs": 0.04617761641745095,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_1",
+          "p95_abs": 0.07499751237652563,
+          "mean_abs": 0.06671320969327492,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_2",
+          "p95_abs": 0.07464852722291182,
+          "mean_abs": 0.05003733188239503,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_0",
+          "p95_abs": 0.07454910412003729,
+          "mean_abs": 0.049693721538067,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_1",
+          "p95_abs": 0.07499986360555291,
+          "mean_abs": 0.06640052833455433,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_2",
+          "p95_abs": 0.07439692971820937,
+          "mean_abs": 0.044597965531352174,
+          "close_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "slots": [
+        "slot_1",
+        "slot_2"
+      ],
+      "component_jaccard": 0.2,
+      "shared_term_parameter_distances": [
+        {
+          "component": "progress_clip@1",
+          "parameter": "weight",
+          "normalized_absolute_delta": 0.30000000000000004
+        },
+        {
+          "component": "progress_clip@1",
+          "parameter": "clip_m",
+          "normalized_absolute_delta": 0.15151515151515155
+        }
+      ],
+      "training_only_functional_results": [
+        {
+          "generation": 1,
+          "source_slot": "slot_0",
+          "p95_abs": 6.156196142315597,
+          "mean_abs": 2.789027870587126,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_1",
+          "p95_abs": 6.514385508097728,
+          "mean_abs": 4.056648333563553,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 1,
+          "source_slot": "slot_2",
+          "p95_abs": 6.110019687324195,
+          "mean_abs": 2.74520403824701,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_0",
+          "p95_abs": 6.330405195605744,
+          "mean_abs": 2.9559788543461303,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_1",
+          "p95_abs": 6.941793198566714,
+          "mean_abs": 4.010819929986147,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 2,
+          "source_slot": "slot_2",
+          "p95_abs": 5.984221066616523,
+          "mean_abs": 2.7657363819944334,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_0",
+          "p95_abs": 5.998457800804804,
+          "mean_abs": 2.6290337295606183,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_1",
+          "p95_abs": 6.990676352505688,
+          "mean_abs": 4.124062248690644,
+          "close_fraction": 0.0
+        },
+        {
+          "generation": 3,
+          "source_slot": "slot_2",
+          "p95_abs": 6.100656708468668,
+          "mean_abs": 2.7733000845044176,
+          "close_fraction": 0.0
+        }
+      ]
+    }
+  ]
+}

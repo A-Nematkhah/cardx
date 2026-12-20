@@ -1,0 +1,126 @@
+{
+  "generation_2_repair_parent": {
+    "source_role": "development",
+    "candidate_id": "gen1_slot_1",
+    "generation": 1,
+    "age": 50000,
+    "spec_digest": "f0acb6919c3fc41086b43177e2754fdc3469680a2c3f204846280e867c88246d",
+    "lineage": "L_gen1_slot_1",
+    "metrics": {
+      "n": 20,
+      "native_success": 3,
+      "clean": 3,
+      "unsafe": 17,
+      "collision": 17,
+      "overlap": 17,
+      "timeout": 0,
+      "median_clearance_m": -0.16991,
+      "median_progress": -0.01095,
+      "median_steps": 12.0,
+      "discomfort_steps": 70,
+      "negative_progress": 11,
+      "unsafe_cases": [
+        "xai-gen1-dev-0",
+        "xai-gen1-dev-1",
+        "xai-gen1-dev-2",
+        "xai-gen1-dev-3",
+        "xai-gen1-dev-4",
+        "xai-gen1-dev-7",
+        "xai-gen1-dev-8",
+        "xai-gen1-dev-9",
+        "xai-gen1-dev-10",
+        "xai-gen1-dev-11",
+        "xai-gen1-dev-12",
+        "xai-gen1-dev-13",
+        "xai-gen1-dev-14",
+        "xai-gen1-dev-16",
+        "xai-gen1-dev-17",
+        "xai-gen1-dev-18",
+        "xai-gen1-dev-19"
+      ]
+    },
+    "receipt_sha256": "0ba65f79722813e34e498973a1cc3c121975d9e09edd46e73bd6bb3fe3718359",
+    "resource_consumption": {
+      "training_charged": 50000,
+      "development_steps_physical": 321,
+      "development_steps_charged": 4000,
+      "reconstruction_charged": 0
+    },
+    "reward_component_diagnostics_available": false
+  },
+  "generation_3_repair_parent": {
+    "source_role": "development",
+    "candidate_id": "gen2_slot_1",
+    "generation": 2,
+    "age": 50000,
+    "spec_digest": "f0acb6919c3fc41086b43177e2754fdc3469680a2c3f204846280e867c88246d",
+    "lineage": "L_gen2_slot_1",
+    "metrics": {
+      "n": 20,
+      "native_success": 1,
+      "clean": 1,
+      "unsafe": 19,
+      "collision": 19,
+      "overlap": 19,
+      "timeout": 0,
+      "median_clearance_m": -0.37511,
+      "median_progress": -0.03175,
+      "median_steps": 8.5,
+      "discomfort_steps": 53,
+      "negative_progress": 13,
+      "unsafe_cases": [
+        "xai-gen2-dev-0",
+        "xai-gen2-dev-1",
+        "xai-gen2-dev-2",
+        "xai-gen2-dev-4",
+        "xai-gen2-dev-5",
+        "xai-gen2-dev-6",
+        "xai-gen2-dev-7",
+        "xai-gen2-dev-8",
+        "xai-gen2-dev-9",
+        "xai-gen2-dev-10",
+        "xai-gen2-dev-11",
+        "xai-gen2-dev-12",
+        "xai-gen2-dev-13",
+        "xai-gen2-dev-14",
+        "xai-gen2-dev-15",
+        "xai-gen2-dev-16",
+        "xai-gen2-dev-17",
+        "xai-gen2-dev-18",
+        "xai-gen2-dev-19"
+      ]
+    },
+    "receipt_sha256": "7b4a03892ec01bd7abe7c85cc398ccac6c1494482c0fac5b546857bd3d844f65",
+    "resource_consumption": {
+      "training_charged": 50000,
+      "development_steps_physical": 238,
+      "development_steps_charged": 4000,
+      "reconstruction_charged": 0
+    },
+    "reward_component_diagnostics_available": false
+  },
+  "cumulative_unchanged_spec": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "clearance_quadratic@1",
+        "params": {
+          "margin_m": 0.15
+        },
+        "weight": 4.2
+      },
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 1.9
+      },
+      {
+        "component": "goal_distance_penalty@1",
+        "params": {},
+        "weight": 0.6
+      }
+    ]
+  }
+}

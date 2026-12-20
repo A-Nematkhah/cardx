@@ -1,0 +1,71 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "new_review_consumption": {
+    "api_calls": 0,
+    "api_cost_usd": 0,
+    "training": 0,
+    "evaluation": 0,
+    "reconstruction": 0,
+    "simulator_interactions": 0
+  },
+  "model": "grok-4.3",
+  "reasoning": "none",
+  "input_per_call_max": 10000,
+  "output_per_call_max": 2048,
+  "short_context_input_usd_per_million": 1.25,
+  "short_context_output_usd_per_million": 2.5,
+  "pricing_source": "https://docs.grok.com/developers/pricing",
+  "pricing_and_token_enforcement_must_be_rechecked_before_any_grant": true,
+  "per_request_formula_upper_usd": 0.01762,
+  "four_paired_blocks_A_B_C": {
+    "campaigns": 12,
+    "generations": 36,
+    "proposed_candidate_slots": 108,
+    "max_committed_training_steps": 16200000,
+    "max_charged_training_steps": 18360000,
+    "max_charged_development_interactions": 864000,
+    "max_charged_independent_evaluation_interactions": 720000,
+    "max_total_charged_evaluation_interactions": 1584000,
+    "max_reconstruction_steps": 64800,
+    "max_generation_requests": 36,
+    "model_cost_formula_upper_usd": 0.63432,
+    "estimated_serial_wall_hours_at_historical_campaign_elapsed": 84.09,
+    "max_elapsed_grant_hours_if_run_serially": 252,
+    "historical_retained_bytes_scale_estimate": 54171274704,
+    "historical_frozen_donor_acquisition_once": {
+      "training": 300000,
+      "development_evaluation": 15883,
+      "new_donor_training": 0
+    },
+    "donor_inclusive_nominal_committed_training_steps": 16500000
+  },
+  "with_optional_D": {
+    "campaigns": 16,
+    "generations": 48,
+    "proposed_candidate_slots": 144,
+    "max_committed_training_steps": 21600000,
+    "max_charged_training_steps": 24480000,
+    "max_charged_development_interactions": 1152000,
+    "max_charged_independent_evaluation_interactions": 960000,
+    "max_total_charged_evaluation_interactions": 2112000,
+    "max_reconstruction_steps": 86400,
+    "max_generation_requests": 48,
+    "model_cost_formula_upper_usd": 0.84576,
+    "estimated_serial_wall_hours_at_historical_campaign_elapsed": 112.12,
+    "max_elapsed_grant_hours_if_run_serially": 336,
+    "historical_retained_bytes_scale_estimate": 72228366272,
+    "historical_frozen_donor_acquisition_once": {
+      "training": 300000,
+      "development_evaluation": 15883,
+      "new_donor_training": 0
+    },
+    "donor_inclusive_nominal_committed_training_steps": 21900000
+  },
+  "planning_notes": [
+    "Actual charge and realized horizons depend on eligibility, rejection and abstention.",
+    "No retries or paid repair are budgeted. No live execution is authorized.",
+    "Original campaign observed duration about seven hours. Report disk footprint and peak working set as measured on future host checks.",
+    "Historical scratch, physical/charged evaluation and historical engineering overspend stay separate from these future projections.",
+    "Reserve additional room beyond archival file footprint for scratch, worker memory and protected free disk floor."
+  ]
+}

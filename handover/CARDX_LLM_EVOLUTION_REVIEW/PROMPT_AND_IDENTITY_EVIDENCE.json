@@ -1,0 +1,188 @@
+[
+  {
+    "generation": 1,
+    "identical_instruction_prefix_sha256": "e8cff710f2953e704b40bfb527acff89efa86ae0863dc0b7aee8b43efe8ef176",
+    "payload_keys_in_order": [
+      "component_registry",
+      "generation",
+      "prior_development_feedback",
+      "protected_events",
+      "slot_schema"
+    ],
+    "utf8_bytes": 2950,
+    "billed_input": 1086,
+    "cached_input": 128,
+    "output": 263,
+    "finish_reason": "stop",
+    "raw_slot_format_digest": "49073e11284f021565b4a8281f76c5aa3e7746fe2746b26fbcee99a4354674bf",
+    "canonical_slots": {
+      "slot_0": "6dec6d59aea3bb42017288c6bf7531c7dfc8fe1a9f261d1297be9b633dadb1ea",
+      "slot_1": "f0acb6919c3fc41086b43177e2754fdc3469680a2c3f204846280e867c88246d",
+      "slot_2": "5f358e0aeb3038f3061b437dba64b100ab8fdee8383639d981214298ba1f41c3"
+    },
+    "full_feedback_matches_previous": false,
+    "shared_donor": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "scenarios": {
+      "gen1_slot_0": {
+        "network_seed": 1110000001,
+        "learner_seed": 1110000002,
+        "train_env_seed": 1110000003,
+        "validation_seed": 1111000000,
+        "verification_seed": 1112000000
+      },
+      "gen1_slot_1": {
+        "network_seed": 1110000001,
+        "learner_seed": 1110000002,
+        "train_env_seed": 1110000003,
+        "validation_seed": 1111000000,
+        "verification_seed": 1112000000
+      },
+      "gen1_slot_2": {
+        "network_seed": 1110000001,
+        "learner_seed": 1110000002,
+        "train_env_seed": 1110000003,
+        "validation_seed": 1111000000,
+        "verification_seed": 1112000000
+      }
+    },
+    "verdict": {
+      "clean": 98,
+      "unsafe": 2,
+      "episodes": 100,
+      "timeout_only": 0,
+      "receipt": "runs/xai_three_generation_v1/g1/receipts/g1-verify-gen1_slot_2.json"
+    },
+    "verification_resource_metadata_in_feedback": {
+      "reservation_ids": [
+        "g1-verify-gen1_slot_2"
+      ],
+      "charged_steps_in_mixed_bucket": 20000,
+      "physical_steps_in_mixed_bucket": 5436,
+      "verification_scores_in_feedback": false
+    }
+  },
+  {
+    "generation": 2,
+    "identical_instruction_prefix_sha256": "e8cff710f2953e704b40bfb527acff89efa86ae0863dc0b7aee8b43efe8ef176",
+    "payload_keys_in_order": [
+      "component_registry",
+      "generation",
+      "prior_development_feedback",
+      "protected_events",
+      "slot_schema"
+    ],
+    "utf8_bytes": 9551,
+    "billed_input": 3050,
+    "cached_input": 128,
+    "output": 431,
+    "finish_reason": "stop",
+    "raw_slot_format_digest": "4a73835e20804fb3cc9860c5023e85b8b5c22da4807915460db20af3fa30c120",
+    "canonical_slots": {
+      "slot_0": "6dec6d59aea3bb42017288c6bf7531c7dfc8fe1a9f261d1297be9b633dadb1ea",
+      "slot_1": "f0acb6919c3fc41086b43177e2754fdc3469680a2c3f204846280e867c88246d",
+      "slot_2": "5f358e0aeb3038f3061b437dba64b100ab8fdee8383639d981214298ba1f41c3"
+    },
+    "full_feedback_matches_previous": true,
+    "shared_donor": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "scenarios": {
+      "gen2_slot_0": {
+        "network_seed": 1120000001,
+        "learner_seed": 1120000002,
+        "train_env_seed": 1120000003,
+        "validation_seed": 1121000000,
+        "verification_seed": 1122000000
+      },
+      "gen2_slot_1": {
+        "network_seed": 1120000001,
+        "learner_seed": 1120000002,
+        "train_env_seed": 1120000003,
+        "validation_seed": 1121000000,
+        "verification_seed": 1122000000
+      },
+      "gen2_slot_2": {
+        "network_seed": 1120000001,
+        "learner_seed": 1120000002,
+        "train_env_seed": 1120000003,
+        "validation_seed": 1121000000,
+        "verification_seed": 1122000000
+      }
+    },
+    "verdict": {
+      "clean": 96,
+      "unsafe": 3,
+      "episodes": 100,
+      "timeout_only": 1,
+      "receipt": "runs/xai_three_generation_v1/g2/receipts/g1-verify-gen2_slot_0.json"
+    },
+    "verification_resource_metadata_in_feedback": {
+      "reservation_ids": [
+        "g1-verify-gen2_slot_0"
+      ],
+      "charged_steps_in_mixed_bucket": 20000,
+      "physical_steps_in_mixed_bucket": 6473,
+      "verification_scores_in_feedback": false
+    }
+  },
+  {
+    "generation": 3,
+    "identical_instruction_prefix_sha256": "e8cff710f2953e704b40bfb527acff89efa86ae0863dc0b7aee8b43efe8ef176",
+    "payload_keys_in_order": [
+      "component_registry",
+      "generation",
+      "prior_development_feedback",
+      "protected_events",
+      "slot_schema"
+    ],
+    "utf8_bytes": 9559,
+    "billed_input": 3049,
+    "cached_input": 128,
+    "output": 377,
+    "finish_reason": "stop",
+    "raw_slot_format_digest": "33ab2567e432854daa7cebeda4bd082e7c53eef29409e1a81221f3db09521f2b",
+    "canonical_slots": {
+      "slot_0": "6dec6d59aea3bb42017288c6bf7531c7dfc8fe1a9f261d1297be9b633dadb1ea",
+      "slot_1": "f0acb6919c3fc41086b43177e2754fdc3469680a2c3f204846280e867c88246d",
+      "slot_2": "5f358e0aeb3038f3061b437dba64b100ab8fdee8383639d981214298ba1f41c3"
+    },
+    "full_feedback_matches_previous": true,
+    "shared_donor": "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f",
+    "scenarios": {
+      "gen3_slot_0": {
+        "network_seed": 1130000001,
+        "learner_seed": 1130000002,
+        "train_env_seed": 1130000003,
+        "validation_seed": 1131000000,
+        "verification_seed": 1132000000
+      },
+      "gen3_slot_1": {
+        "network_seed": 1130000001,
+        "learner_seed": 1130000002,
+        "train_env_seed": 1130000003,
+        "validation_seed": 1131000000,
+        "verification_seed": 1132000000
+      },
+      "gen3_slot_2": {
+        "network_seed": 1130000001,
+        "learner_seed": 1130000002,
+        "train_env_seed": 1130000003,
+        "validation_seed": 1131000000,
+        "verification_seed": 1132000000
+      }
+    },
+    "verdict": {
+      "clean": 97,
+      "unsafe": 2,
+      "episodes": 100,
+      "timeout_only": 1,
+      "receipt": "runs/xai_three_generation_v1/g3/receipts/g1-verify-gen3_slot_2.json"
+    },
+    "verification_resource_metadata_in_feedback": {
+      "reservation_ids": [
+        "g1-verify-gen3_slot_2"
+      ],
+      "charged_steps_in_mixed_bucket": 20000,
+      "physical_steps_in_mixed_bucket": 6143,
+      "verification_scores_in_feedback": false
+    }
+  }
+]
