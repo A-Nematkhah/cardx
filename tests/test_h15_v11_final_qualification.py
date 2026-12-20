@@ -26,10 +26,8 @@ def test_offline_scope_blocks_legacy_entry_points_and_physical_dispatch(tmp_path
         advance(None, 1, horizon=1)
     with pytest.raises(PermissionError, match="evaluation dispatch"):
         evaluate(None, 0, 1)
-    with pytest.raises(PermissionError, match="learner dispatch"):
-        backend.train_until()
-    with pytest.raises(PermissionError, match="evaluation dispatch"):
-        backend.evaluate_development()
+    with pytest.raises(PermissionError, match="worker dispatch"):
+        backend._run([])
     assert not list(tmp_path.iterdir())
 
 

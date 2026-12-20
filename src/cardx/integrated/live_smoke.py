@@ -266,6 +266,9 @@ class SubprocessLiveBackend:
         return summarize_worker_journal(self.run_root, auth)
 
     def _run(self, cmd: list[str]) -> None:
+        from cardx.resources import require_physical_execution
+
+        require_physical_execution("worker dispatch", reservation_required=False)
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
         log_path = self.run_root / "worker.log"
@@ -324,9 +327,6 @@ class SubprocessLiveBackend:
         )
 
     def train_until(self, **kwargs) -> dict[str, Any]:
-        from cardx.resources import require_physical_execution
-
-        require_physical_execution("learner dispatch", reservation_required=False)
         attempt_id = str(kwargs["attempt_id"])
         receipt = self.run_root / "receipts" / f"{attempt_id}.json"
         receipt.parent.mkdir(parents=True, exist_ok=True)
@@ -377,9 +377,6 @@ class SubprocessLiveBackend:
         return self._eval(kind="verification", **kwargs)
 
     def _eval(self, *, kind: str, **kwargs) -> dict[str, Any]:
-        from cardx.resources import require_physical_execution
-
-        require_physical_execution("evaluation dispatch", reservation_required=False)
         attempt_id = str(kwargs["attempt_id"])
         receipt = self.run_root / "receipts" / f"{attempt_id}.json"
         receipt.parent.mkdir(parents=True, exist_ok=True)
