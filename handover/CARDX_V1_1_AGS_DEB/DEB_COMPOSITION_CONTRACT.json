@@ -1,0 +1,7 @@
+{
+  "version": "DEB_V1",
+  "parameters": {
+    "native_anchor_percent": 50,
+    "seed": 0
+  }
+}

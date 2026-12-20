@@ -1,0 +1,9 @@
+{
+  "version": "AGS_V1",
+  "parameters": {
+    "min_clean_lower": 0.8,
+    "max_unsafe_upper": 0.12,
+    "max_clean_change": 0.05,
+    "meaningful_clean_gain": 0.15
+  }
+}

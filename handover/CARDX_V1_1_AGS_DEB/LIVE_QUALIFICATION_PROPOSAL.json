@@ -1,0 +1,71 @@
+{
+  "status": "PROPOSAL_ONLY_AUTHORIZATION_REQUIRED",
+  "boundary": "WAIT_AT_CARDX_V1_1_AGS_DEB_OFFLINE_REVIEW",
+  "production_activation": false,
+  "proposed_stages": [
+    {
+      "stage": "offline_capacity_and_recovery",
+      "scope": "One 300k-row bank build, one guarded learner allocation with no optimizer updates, and one interrupted publication/recovery using synthetic H15 archives",
+      "ceilings": {
+        "provider_requests": 0,
+        "simulator": 0,
+        "reconstruction": 0,
+        "optimizer_updates": 0,
+        "additional_disk_bytes": 2147483648,
+        "wall_seconds": 900
+      },
+      "accept": [
+        "Existing memory and disk guards pass throughout",
+        "Capture process-tree peak, disk, wall time and resume overhead",
+        "Published bank identity and receipt are recovered without a second publication"
+      ]
+    },
+    {
+      "stage": "provider_wire_requalification",
+      "scope": "One exact compact H15 continuation prompt, with a new one-use grant after quota returns. Require offline token preflight to fit by conservative bound, or separately budget the authenticated tokenization call.",
+      "ceilings": {
+        "provider_requests": 1,
+        "input_tokens": 10000,
+        "output_tokens": 2048,
+        "provider_reservation_usd": 0.01762,
+        "simulator": 0,
+        "reconstruction": 0
+      },
+      "accept": [
+        "Measured usage under grant",
+        "Typed Evolution V2 envelope and role rules settle",
+        "Record authenticated source and runtime identity"
+      ]
+    },
+    {
+      "stage": "bounded_physical_mock_smoke",
+      "scope": "Separate reduced-schedule smoke grant, with two continuation opportunities in a disposable qualification namespace",
+      "ceilings": {
+        "native_donor_training": 800,
+        "candidate_training": 6500,
+        "charged_development": 2600,
+        "reconstruction": 1800,
+        "independent_evaluation": 0,
+        "provider_requests": 0
+      },
+      "accept": [
+        "Both features exercise their runtime paths with settled evidence",
+        "Check real learner bank load and checkpoint pin under an injected resume boundary",
+        "Zero additional interactions from bank compilation",
+        "Any reduced-schedule tooling requires a separately reviewed identity before launch"
+      ]
+    }
+  ],
+  "unchanged_production_caps": {
+    "native_donor": 300000,
+    "candidate_committed": 1350000,
+    "total_committed": 1650000,
+    "total_charged": 1830000,
+    "charged_evaluation": 132000,
+    "reconstruction": 7200,
+    "generations": 3
+  },
+  "provider_quota": "PENDING",
+  "production_capacity": "UNQUALIFIED",
+  "scientific_effectiveness": "UNVERIFIED"
+}

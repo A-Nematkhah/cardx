@@ -91,7 +91,7 @@ def test_independent_look_is_rejected():
                {"can_dispatch": True}, StoppingThresholds())
 
 
-def test_bank_publication_resume_and_corruption(tmp_path):
+def test_bank_publication_resume_and_corruption(tmp_path, monkeypatch):
     donor = native(tmp_path)
     rule = Composition()
     initial = publish(tmp_path, 1, donor, rule, campaign_digest="test", fixture=True)
@@ -108,6 +108,22 @@ def test_bank_publication_resume_and_corruption(tmp_path):
     batches = [batch for _, batch in iter_shards(second["path"])]
     assert np.array_equal(np.concatenate([batch["training_step"] for batch in batches]), np.arange(1, 121))
     assert not any(batch["sac_reward"].any() for batch in batches)
+    from cardx.h2 import source
+    from cardx.h2.live_train import load_h15_campaign_bank
+    from cardx.experience.relabel import RelabelCache, h4_modular_reward_spec
+
+    monkeypatch.setattr(source, "H", 120)
+    receiving_bank = load_h15_campaign_bank(second)
+    assert receiving_bank.identity.content_digest == second["bank_version_digest"]
+    reward = h4_modular_reward_spec(json.dumps({
+        "schema_version": "h4_modular_v1", "components": [
+            {"component": "clearance_normalized@1", "params": {"margin_m": .3}, "weight": .2},
+        ],
+    }), reward_id="h15_fixture")
+    ids = np.arange(len(receiving_bank))
+    labels = RelabelCache(reward).label_batch(receiving_bank, ids)
+    assert np.isfinite(labels).all() and (labels != receiving_bank.original_sac_reward).any()
+    assert receiving_bank.sim_collision.any()
     (tmp_path / "banks/v2/transitions/shard-00000001.npz").write_bytes(b"partial")
     with pytest.raises(ValueError, match="SHA-256"):
         publish(tmp_path, 2, donor, rule, campaign_digest="test", ages=ages, fixture=True)
