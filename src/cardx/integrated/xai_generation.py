@@ -53,6 +53,8 @@ def worst_case_request_usd():
 
 
 def verify_grant(grant, root):
+    from cardx.environment_profile import H10, environment_contract
+
     digest = verify_authorization_digest(grant)
     if (grant.get("scope") != SCOPE or grant.get("researcher_approved") is not True
             or grant.get("run_root") != str(root.resolve())
@@ -66,21 +68,33 @@ def verify_grant(grant, root):
             or grant.get("vanilla_fallback") is not False
             or grant.get("held_out_access") is not False):
         raise H5Error("Invalid xAI campaign grant")
+    profile = grant.get("environment_profile", H10)
+    if profile != H10:
+        donor = grant.get("h15_donor") or {}
+        if donor.get("environment_contract") != environment_contract(profile):
+            raise H5Error("H15 grant environment and donor differ")
+    elif "h15_donor" in grant:
+        raise H5Error("H10 grant includes an incompatible donor")
     issued, expires = grant["issued_epoch_seconds"], grant["expires_epoch_seconds"]
     if not issued <= time() < expires <= issued + 21 * 3600:
         raise H5Error("xAI campaign grant is outside its original 21-hour window")
     return digest
 
 
-def request_body(generation, feedback):
+def request_body(generation, feedback, *, environment_profile="H10"):
     if (generation == 1 and feedback is not None
             or generation > 1 and (not feedback or feedback.get("generation") != generation - 1)):
         raise H5Error("xAI prompt requires the immediately preceding development packet")
-    prompt = generation_prompt_packet()["exact_prompt"] + "\n" + encoded({
+    from cardx.environment_profile import H10, environment_contract, h15_configuration
+
+    packet = {
         "slot_schema": h4_json_schema(), "component_registry": active_component_registry(),
         "protected_events": protected_event_contract(),
         "generation": generation, "prior_development_feedback": feedback,
-    }).decode("utf-8")
+    }
+    if environment_profile != H10:
+        packet["environment"] = h15_configuration() | {"contract": environment_contract(environment_profile)}
+    prompt = generation_prompt_packet()["exact_prompt"] + "\n" + encoded(packet).decode("utf-8")
     return {
         "model": MODEL, "messages": [{"role": "user", "content": prompt}],
         "response_format": {"type": "json_object"}, "max_completion_tokens": MAX_OUTPUT,
@@ -135,8 +149,10 @@ def completion(raw):
 
 
 def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
-                    issued_epoch_seconds, expires_epoch_seconds):
-    return seal_authorization({
+                    issued_epoch_seconds, expires_epoch_seconds, environment_profile="H10", h15_donor=None):
+    from cardx.environment_profile import H10, environment_contract
+
+    grant = {
         "scope": SCOPE, "researcher_approved": True, "fixture_only": False, "provider": "xai",
         "model": MODEL, "reasoning_effort": "none", "automatic_retries": 0, "generations": 3,
         "max_requests": 3, "max_input_tokens": MAX_INPUT, "max_output_tokens": MAX_OUTPUT,
@@ -155,7 +171,15 @@ def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
         },
         "worst_case_request_usd": worst_case_request_usd(),
         "endpoint": ENDPOINTS["xai"][0],
-    })
+    }
+    if environment_profile != H10:
+        contract = environment_contract(environment_profile)
+        if not h15_donor or h15_donor.get("environment_contract") != contract:
+            raise H5Error("H15 requires a separately pinned compatible donor")
+        grant.update(environment_profile=environment_profile, h15_donor=h15_donor)
+    elif h15_donor is not None:
+        raise H5Error("An H15 donor cannot be used in the H10 campaign")
+    return seal_authorization(grant)
 
 
 @dataclass(frozen=True)
@@ -236,7 +260,7 @@ class GenerationProvider:
         verify_grant(self.grant, self.root)
         if type(generation) is not int or not 1 <= generation <= self.grant["generations"]:
             raise H5Error("xAI request falls outside the fixed generation schedule")
-        request = request_body(generation, feedback)
+        request = request_body(generation, feedback, environment_profile=self.grant.get("environment_profile", "H10"))
         body = encoded(request)
         request_id = f"{self.root}#generation-{generation}"
         request_sha = sha256(body).hexdigest()

@@ -5,6 +5,7 @@ from cardx.crowdnav import make_crowdnav_env
 from cardx.event_reward import EventAwareReward, build_events_from_sim
 from cardx.reward import _scalar_reward
 from cardx.safety import event_before, observe_event
+from cardx.environment_profile import H10, H15, environment_contract, h15_configuration
 
 DEFAULT_HUMAN_NUM = 10
 
@@ -27,9 +28,17 @@ def step_circle_gt(env, action: np.ndarray):
 
 
 class SACEnvironment(gym.Env):
-    def __init__(self, phase, seed, reward_fn=None, *, human_num=DEFAULT_HUMAN_NUM):
-        self.human_num = human_num
-        self.env = make_crowdnav_env("circle-crossing-v0", {"human_num": human_num})
+    def __init__(self, phase, seed, reward_fn=None, *, human_num=None, environment_profile=H10):
+        self.environment_profile = environment_profile
+        self.environment_contract = environment_contract(environment_profile)
+        if environment_profile == H15:
+            self.human_num = h15_configuration()["human_count"]
+            if human_num is not None and human_num != self.human_num:
+                raise ValueError("H15 requires exactly 15 humans")
+            self.env = make_crowdnav_env(H15)
+        else:
+            self.human_num = DEFAULT_HUMAN_NUM if human_num is None else human_num
+            self.env = make_crowdnav_env("circle-crossing-v0", {"human_num": self.human_num})
         self.env.sim.phase = phase
         self.env.seed(seed)
         self.reward_fn = reward_fn

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from cardx.files import file_sha256
+from cardx.environment_profile import H15, environment_contract
 from cardx.h2.contracts import (
     EXPECTED_DONOR_DIGEST,
     EXPECTED_DONOR_PATH,
@@ -110,6 +111,43 @@ def bind_existing_frozen_donor(
         donor_horizon=H,
         sealed=True,
         selection_notes=notes,
+    )
+
+
+def bind_campaign_donor(metadata, *, verify_filesystem):
+    """Keep the original H10 pin and admit explicitly pinned H15 training archives."""
+    contract = metadata.get("environment_contract")
+    if contract is None:
+        return bind_existing_frozen_donor(
+            path=str(metadata.get("path") or EXPECTED_DONOR_PATH),
+            expected_digest=str(metadata.get("expected_digest") or EXPECTED_DONOR_DIGEST),
+            verify_filesystem=verify_filesystem,
+        )
+    if contract != environment_contract(H15):
+        raise ValueError("Unrecognized campaign donor environment")
+    path = Path(metadata["path"])
+    digests = (metadata.get("expected_digest"), metadata.get("manifest_sha256"))
+    if not path.is_absolute() or any(
+        not isinstance(value, str) or len(value) != 64
+        or any(c not in "0123456789abcdef" for c in value) for value in digests
+    ):
+        raise ValueError("H15 requires an absolute archive and explicit content and manifest pins")
+    if verify_filesystem:
+        from cardx.transitions import load_manifest
+
+        manifest, head = load_manifest(path)
+        if (file_sha256(path / "manifest.json") != metadata["manifest_sha256"]
+                or manifest["identity"].get("environment_contract") != contract
+                or head["step"] != H):
+            raise ValueError("H15 donor archive has incompatible identity, horizon or manifest")
+        for shard in manifest["shards"]:
+            if shard["active"] and file_sha256(path / shard["file"]) != shard["sha256"]:
+                raise ValueError(f"H15 donor shard digest mismatch: {shard['file']}")
+    return DonorProvenance(
+        mode=DonorMode.EXISTING_FROZEN, selection_policy=DonorSelectionPolicy.EXPLICIT,
+        selected_candidate_id=None, selection_seed=None, pool_digest="",
+        available_information="pinned_h15_training_archive", donor_digest=digests[0],
+        donor_path=str(path), donor_horizon=H, sealed=True, selection_notes="explicit_h15_donor",
     )
 
 

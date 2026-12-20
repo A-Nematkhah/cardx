@@ -15,7 +15,8 @@ from time import time
 from cardx.auth_seal import seal_authorization
 from cardx.files import file_sha256
 from cardx.h2.contracts import EXPECTED_DONOR_PATH
-from cardx.h2.source import bind_existing_frozen_donor
+from cardx.h2.source import bind_campaign_donor, bind_existing_frozen_donor
+from cardx.environment_profile import H10, H15, environment_contract
 from cardx.h5.contracts import H5Error
 from cardx.integrated.campaign_ledger import load_campaign_ledger, summarize_worker_journal
 from cardx.integrated.external_llm_interface import load_json_strict
@@ -49,12 +50,12 @@ WORKER_MARKERS = (
 )
 
 
-def seed_registry():
+def seed_registry(profile=H10):
     """Distinct prospective train, development and verification blocks."""
     registry = {}
     ranges = {"train": [], "development": [], "validation": []}
     for generation in range(1, 4):
-        base = 1_100_000_000 + generation * 10_000_000
+        base = (1_100_000_000 if profile == H10 else 1_200_000_000) + generation * 10_000_000
         row = {"network_seed": base + 1, "learner_seed": base + 2, "train_env_seed": base + 3,
                "validation_seed": base + 1_000_000, "verification_seed": base + 2_000_000}
         ranges["train"].append(Reservation("train", row["train_env_seed"], 0, 300_001, CASE_SIZES["train"]))
@@ -73,6 +74,9 @@ def child_authorization(root, generation, sealed, grant):
     prefix = f"gen{generation}"
     body = build_sealed_authorization(run_root=root, sealed=sealed, generation_slots={prefix: sealed})
     planned = grant["seed_registry"][str(generation)]
+    profile = grant.get("environment_profile", H10)
+    if profile != H10:
+        prefix = f"h15-{prefix}"
     dev = {"panel_id": f"xai-{prefix}-dev", "seed": planned["validation_seed"],
            "start_case": 0, "scenario_ids": [f"xai-{prefix}-dev-{i}" for i in range(20)]}
     verify = {"panel_id": f"xai-{prefix}-independent", "seed": planned["verification_seed"],
@@ -82,9 +86,14 @@ def child_authorization(root, generation, sealed, grant):
                              steps=300_000, checkpoint_every=50_000, shard_size=500)
         cfg["scenario"].update(planned, development_panel_id=dev["panel_id"],
                                verification_panel_id=verify["panel_id"])
+        if profile != H10:
+            cfg["config"]["environment_profile"] = profile
+            cfg["scenario"]["environment_contract"] = environment_contract(profile)
         cfg.update(horizon=300_000, recovery_every=50_000, fingerprint_steps=[50_000, 100_000, 300_000])
     body["donor"].update(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH),
                          evidence_repo_root=grant["evidence_root"])
+    if profile != H10:
+        body["donor"].update(grant["h15_donor"])
     duration = grant["expires_epoch_seconds"] - grant["issued_epoch_seconds"]
     body.update(
         status="AUTHORIZED_XAI_H4_TRAINING_CHILD", execution_mode="LIVE_SCIENTIFIC_PILOT", policy=POLICY,
@@ -213,7 +222,7 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
     fixture = grant.get("fixture_only") is True
     if fixture != (backend_factory is not None):
         raise H5Error("Only offline fixtures can inject a learner backend")
-    if grant.get("seed_registry") != seed_registry():
+    if grant.get("seed_registry") != seed_registry(grant.get("environment_profile", H10)):
         raise H5Error("Campaign seed allocation failed its sealed identity")
     if not fixture:
         live_preflight(grant, root, transport)
@@ -308,10 +317,17 @@ def live_preflight(grant, root, transport):
         raise H5Error("xAI credential unavailable")
     # Reject before any launch or disk reservation if the provider full-input limit
     # cannot be enforced. Recheck each next-generation request at dispatch.
-    transport.input_upper_bound(request_body(1, None))
+    profile = grant.get("environment_profile", H10)
+    transport.input_upper_bound(request_body(1, None, environment_profile=profile))
     if campaign_runtime_binding() != grant["runtime_binding"]:
         raise H5Error("Live runtime/source/worker identity changed")
-    bind_existing_frozen_donor(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH), verify_filesystem=True)
+    if profile == H10:
+        bind_existing_frozen_donor(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH), verify_filesystem=True)
+    else:
+        donor = grant.get("h15_donor") or {}
+        if donor.get("environment_contract") != environment_contract(profile):
+            raise H5Error("H15 requires a compatible frozen donor before dispatch")
+        bind_campaign_donor(donor, verify_filesystem=True)
     available = memory_bytes()[0]
     target = next(path for path in (root, *root.parents) if path.exists())
     if available is None or available < 4 * GIB or shutil.disk_usage(target).free < 70 * GIB:
@@ -326,6 +342,8 @@ def main():
     parser.add_argument("--issue-grant", type=Path)
     parser.add_argument("--run-root", type=Path)
     parser.add_argument("--evidence-root", type=Path)
+    parser.add_argument("--environment", choices=(H10, H15), default=H10)
+    parser.add_argument("--h15-donor-pin", type=Path)
     parser.add_argument("--detach", action="store_true")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
@@ -333,10 +351,16 @@ def main():
         if args.grant or not args.run_root or not args.evidence_root:
             raise H5Error("Grant issuance requires --run-root and --evidence-root")
         now = int(time())
+        donor = load_json_strict(args.h15_donor_pin) if args.h15_donor_pin else None
+        if args.environment == H15:
+            if not donor or donor.get("environment_contract") != environment_contract(H15):
+                raise H5Error("H15 grant issuance requires a verified H15 donor pin")
+            bind_campaign_donor(donor, verify_filesystem=True)
         grant = seal_live_grant(
             run_root=args.run_root, evidence_root=args.evidence_root,
-            runtime_binding=campaign_runtime_binding(), seed_registry=seed_registry(),
+            runtime_binding=campaign_runtime_binding(), seed_registry=seed_registry(args.environment),
             issued_epoch_seconds=now, expires_epoch_seconds=now + 21 * 3600,
+            environment_profile=args.environment, h15_donor=donor,
         )
         args.issue_grant.parent.mkdir(parents=True, exist_ok=True)
         if args.issue_grant.exists():
@@ -346,6 +370,8 @@ def main():
         return
     if not args.grant:
         raise H5Error("A sealed grant is required")
+    if args.environment != H10 or args.h15_donor_pin:
+        raise H5Error("Execution takes its environment and donor only from the sealed grant")
     grant_path = args.grant.resolve()
     grant = load_json_strict(grant_path)
     root = Path(grant["run_root"])

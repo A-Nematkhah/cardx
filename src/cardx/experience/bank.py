@@ -11,6 +11,7 @@ from typing import Any, Iterable, Literal, Mapping
 import numpy as np
 
 from cardx.scenarios import canonical_digest
+from cardx.environment_profile import H15, environment_contract
 from cardx.transitions import SCHEMA, iter_shards, load_manifest
 
 
@@ -464,6 +465,9 @@ class ExperienceBank:
         if int(manifest.get("schema_version", -1)) != 1:
             raise BankIngestError("Archive schema version is incompatible")
         source_identity = dict(manifest.get("identity", {}))
+        source_contract = source_identity.get("environment_contract")
+        if (source_contract is not None or env_contract == environment_contract(H15)) and source_contract != env_contract:
+            raise BankIngestError("Archive environment identity does not match the replay contract")
         if expected_source_identity is not None and dict(expected_source_identity) != source_identity:
             raise BankIngestError("Archive source identity does not match expected experiment manifest")
         digest = _archive_manifest_digest(root)

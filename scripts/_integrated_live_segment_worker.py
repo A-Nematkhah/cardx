@@ -18,7 +18,7 @@ from cardx.files import file_sha256  # noqa: E402
 from cardx.h2.adapter import LiveAdapterConfig, LiveExecutionAdapter  # noqa: E402
 from cardx.h2.contracts import ArmSpec, Lifecycle, ReplayRegime, TaskMode  # noqa: E402
 from cardx.h2.registry import admit_search  # noqa: E402
-from cardx.h2.source import bind_existing_frozen_donor  # noqa: E402
+from cardx.h2.source import bind_campaign_donor  # noqa: E402
 from cardx.instrumentation import process_tree_rss_bytes  # noqa: E402
 from cardx.recording import checkpoint_link  # noqa: E402
 from cardx.resources import BudgetExceeded, BudgetJournal, _disk_bytes, memory_bytes  # noqa: E402
@@ -141,14 +141,7 @@ def main(argv=None):
         if shutil.disk_usage(ROOT).free < int(auth.get("min_free_disk_bytes") or (MIN_DISK_GIB << 30)):
             raise SystemExit("INSUFFICIENT_DISK")
 
-    donor = bind_existing_frozen_donor(
-        path=str((auth.get("donor") or {}).get("path") or "runs/rq2/scout/attempt-fresh-postfrq/transitions"),
-        expected_digest=str(
-            (auth.get("donor") or {}).get("expected_digest")
-            or "9415567aa567de7e9eca6c80d3aa019a388d130b9be38fd9777a7a7fd1bae32f"
-        ),
-        verify_filesystem=True,
-    )
+    donor = bind_campaign_donor(auth.get("donor") or {}, verify_filesystem=True)
     arms = []
     for cid, cfg in auth["candidate_configs"].items():
         scen = cfg["scenario"]

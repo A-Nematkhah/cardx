@@ -1,9 +1,10 @@
 """Configuration for fixed-horizon H10 SAC and separate development validation."""
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import json
 
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
 from cardx.learner import SAC_PROFILES
+from cardx.environment_profile import H10, environment_contract
 
 
 @dataclass(frozen=True)
@@ -17,9 +18,12 @@ class Config:
     validation_episodes: int
     validation_start_case: int = 0
     sac_profile: str = "legacy"
+    environment_profile: str = H10
 
     def __post_init__(self):
-        values = (value for key, value in vars(self).items() if key != "sac_profile")
+        environment_contract(self.environment_profile)
+        values = (value for key, value in vars(self).items()
+                  if key not in ("sac_profile", "environment_profile"))
         if any(type(value) is not int or value < 0 for value in values):
             raise ValueError("Configuration values must be nonnegative integers")
         if min(self.steps, self.checkpoint_every, self.shard_size, self.threads, self.validation_episodes) < 1:
@@ -39,3 +43,9 @@ class Config:
     @classmethod
     def load(cls, path):
         return cls(**json.loads(path.read_text(encoding="utf-8")))
+
+    def fields(self):
+        data = asdict(self)
+        if self.environment_profile == H10:
+            del data["environment_profile"]
+        return data

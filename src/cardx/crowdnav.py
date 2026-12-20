@@ -8,6 +8,8 @@ import numpy as np
 from cardx._vendor.crowd_sim.envs.crowd_sim_var_num import CrowdSimVarNum
 from cardx.observation import MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, flatten_observation
 from cardx.resources import account_reset, account_step
+from cardx.environment_profile import H15, h15_configuration
+from cardx._vendor.crowd_sim.envs.utils.action import ActionXY
 
 INFO_PREFIX = "convert_info/"
 
@@ -33,6 +35,11 @@ CROWDNAV_TASKS = {
         "randomization": "with_random",
     },
 }
+CROWDNAV_TASKS[H15] = dict(
+    CROWDNAV_TASKS["circle-crossing-v0"],
+    human_num=h15_configuration()["human_count"],
+    circle_radius=h15_configuration()["human_spawn_circle_radius_m"],
+)
 
 def _ns(**kwargs: Any) -> SimpleNamespace:
     return SimpleNamespace(**kwargs)
@@ -43,6 +50,8 @@ def build_config(task_name, env_config=None):
     if task_name not in CROWDNAV_TASKS:
         raise KeyError(f"Unknown CrowdNav task: {task_name}")
     task = dict(CROWDNAV_TASKS[task_name])
+    if env_config and task_name == H15:
+        raise ValueError("The versioned H15 configuration is immutable")
     if env_config:
         task.update(env_config)
 
@@ -194,6 +203,29 @@ class MeteredCrowdSim(CrowdSimVarNum):
         return super().step(action, update=update)
 
 
+class RandomizedH15CrowdSim(MeteredCrowdSim):
+    """Keep simulated centers inside the square with the existing ORCA controller."""
+
+    def bounded_velocity(self, agent, velocity):
+        half = self.arena_size
+        x, y = velocity
+        return (
+            min(max(x, (-half - agent.px) / self.time_step), (half - agent.px) / self.time_step),
+            min(max(y, (-half - agent.py) / self.time_step), (half - agent.py) / self.time_step),
+        )
+
+    def get_human_actions(self):
+        return [ActionXY(*self.bounded_velocity(human, action))
+                for human, action in zip(self.humans, super().get_human_actions())]
+
+    def step(self, action, update=True, *, budget_role=None):
+        speed = float(np.linalg.norm(action))
+        if speed > self.robot.v_pref:
+            action = action * (self.robot.v_pref / speed)
+        velocity = np.asarray(self.bounded_velocity(self.robot, action), dtype=np.float64)
+        return super().step(velocity, update=update, budget_role=budget_role)
+
+
 class CrowdNavEnv(gym.Env):
     """gym 0.21 wrapper: Box obs/action around CrowdNav++ ``CrowdSimVarNum``."""
 
@@ -203,7 +235,7 @@ class CrowdNavEnv(gym.Env):
         super().__init__()
         self.task_name = task_name
         self.config = build_config(task_name, env_config)
-        self._sim = MeteredCrowdSim()
+        self._sim = RandomizedH15CrowdSim() if task_name == H15 else MeteredCrowdSim()
         self._sim.configure(self.config)
         self._sim.thisSeed = 0
         self._sim.nenv = 1
@@ -228,7 +260,7 @@ class CrowdNavEnv(gym.Env):
         account_reset(self._sim.phase)
         self._elapsed_steps = 0
         self._sim.reset(phase=self._sim.phase or "train")
-        return flatten_observation(self._sim)
+        return flatten_observation(self._sim, visible_only=self.task_name == H15)
 
     def step(self, action, *, budget_role=None):
         action = np.asarray(action, dtype=np.float32).reshape(2)
@@ -240,7 +272,7 @@ class CrowdNavEnv(gym.Env):
 
         episode_info = info.get("info", info) if isinstance(info, dict) else info
         success, collided, timeout = _episode_flags(episode_info)
-        obs = flatten_observation(self._sim)
+        obs = flatten_observation(self._sim, visible_only=self.task_name == H15)
 
         out_info: Dict[str, Any] = {
             "success": float(success),

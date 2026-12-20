@@ -6,7 +6,6 @@ SharedReplay. The H2 adapter orchestrates admission, binding, pause/resume and c
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Optional
@@ -38,6 +37,7 @@ from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoin
 from cardx.resources import BudgetExceeded, current_attempt
 from cardx.scenarios import canonical_digest
 from cardx.scout import H1_DONOR_ARCHIVE, H1_DONOR_DIGEST, index_checkpoint, prune_recovery
+from cardx.environment_profile import H10, H15, environment_contract
 from cardx.transitions import open_recorder, read_json, write_json
 
 ENV_CONTRACT = "crowdnav-h10-obs116-act2"
@@ -76,17 +76,17 @@ def reward_spec_for_authorized(
 
 def build_modular_identity(config: Config, modular_identity: dict, scenario: dict) -> dict:
     """Checkpoint identity for sealed modular rewards (device=cpu, same resolve_identity path)."""
-    from dataclasses import asdict
-
     from cardx.scenarios import canonical_digest
 
     digest = str(modular_identity["composer_sha256"])
     identity = resolve_identity(
         digest,
-        canonical_digest(asdict(config)),
+        canonical_digest(config.fields()),
         canonical_digest(scenario),
     )
     identity["runtime"]["device"] = "cpu"
+    if config.environment_profile != H10:
+        identity["environment_contract"] = environment_contract(config.environment_profile)
     return identity
 
 
@@ -122,6 +122,26 @@ def load_frozen_donor_bank_only(root: Path) -> ExperienceBank:
 
 def load_frozen_donor_bank(root: Path, reward_id: str):
     return load_frozen_donor_bank_only(root), reward_spec_for(reward_id)
+
+
+def load_h15_campaign_bank(metadata):
+    from cardx.h2.source import bind_campaign_donor
+    from cardx.transitions import load_manifest
+
+    provenance = bind_campaign_donor(metadata, verify_filesystem=True)
+    if metadata.get("environment_contract") != environment_contract(H15):
+        raise ValueError("Expected the pinned H15 campaign donor")
+    root = Path(provenance.donor_path)
+    manifest, _ = load_manifest(root)
+    bank = ExperienceBank.from_transition_archive(
+        root, bank_id="h15-randomized-v1-frozen-donor", replicate_id="h15-donor",
+        capacity=provenance.donor_horizon, env_contract=metadata["environment_contract"],
+        experiment_id="h15-randomized-v1-donor", partition="training", ingestion_policy="complete",
+        expected_source_identity=manifest["identity"],
+    )
+    if (len(bank) != provenance.donor_horizon or bank.identity.content_digest != provenance.donor_digest):
+        raise ValueError("H15 donor materialization does not match the authorized identity")
+    return bank
 
 
 def build_identity(config: Config, reward_id: str, scenario: dict) -> dict:
@@ -225,7 +245,7 @@ def _ensure_run_metadata(
         return
     root.mkdir(parents=True, exist_ok=True)
     write_json(root / "run.json", {
-        "configuration": asdict(config),
+        "configuration": config.fields(),
         "identity": identity,
         "reward": REWARD_ABI,
         "reward_id": reward_id,
@@ -289,6 +309,9 @@ def execute_shared_segment(
         raise ValueError("recovery_every must be positive")
     if require_eval:
         raise ValueError("execute_shared_segment does not run evaluation; call validate_checkpoint separately")
+    contract = environment_contract(config.environment_profile)
+    if bank.identity.env_contract != contract:
+        raise ValueError("Shared donor belongs to a different environment")
     recovery_every = int(recovery_every)
 
     modular_path = Path(modular_artifact) if modular_artifact else None
@@ -352,6 +375,7 @@ def execute_shared_segment(
         reward,
         reset_observer=observe,
         scenario_seed=int(scenario["train_env_seed"]),
+        environment_profile=config.environment_profile,
     )
     env.env.sim.case_counter["train"] = int(scenario.get("train_start_case", 0))
     env._clean_tracker = EpisodeCleanSuccessTracker()
@@ -417,7 +441,7 @@ def execute_shared_segment(
                 bank=bank,
                 relabel_cache=cache,
                 sampler_seed=int(scenario["learner_seed"]),
-                env_contract=ENV_CONTRACT,
+                env_contract=contract,
                 consumer_replicate_id=f"h2-smoke-{candidate_id}",
                 allowed_replicate_ids=[bank.identity.replicate_id, f"h2-smoke-{candidate_id}"],
                 scientific=True,

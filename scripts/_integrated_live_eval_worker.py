@@ -162,6 +162,11 @@ def main(argv=None):
     cand_root = args.run_root / "candidates" / args.candidate_id
     directory, cursor = checkpoint_link(cand_root)
     identity = read_json(cand_root / "run.json")["identity"]
+    from cardx.environment_profile import H10, environment_contract
+
+    profile = cfg["config"].get("environment_profile", H10)
+    if identity.get("environment_contract") != (None if profile == H10 else environment_contract(profile)):
+        raise SystemExit("Authorized evaluation environment disagrees with checkpoint")
     if int(cursor["step"]) != int(args.train_age):
         raise SystemExit(f"checkpoint age mismatch {cursor['step']} != {args.train_age}")
 
@@ -261,6 +266,7 @@ def main(argv=None):
                 start_case=start_case,
                 frozen=True,
                 capture_events=True,
+                **({"environment_profile": profile} if profile != H10 else {}),
             )
             if isinstance(rows, tuple):
                 rows, _ = rows

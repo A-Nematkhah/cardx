@@ -10,8 +10,6 @@ from cardx.auth_seal import AuthorizationImmutabilityError, verify_authorization
 from cardx.files import file_sha256
 from cardx.h2.contracts import (
     DEV_EPISODES,
-    EXPECTED_DONOR_DIGEST,
-    EXPECTED_DONOR_PATH,
     POLICY_MILESTONES,
     VERIFY_EPISODES,
     ArmSpec,
@@ -22,7 +20,7 @@ from cardx.h2.contracts import (
 )
 from cardx.h2.policy import OfflineScheduler, Intent
 from cardx.h2.registry import admit_search
-from cardx.h2.source import bind_existing_frozen_donor
+from cardx.h2.source import bind_campaign_donor
 from cardx.h4.contracts import ModularRewardSpec
 from cardx.h4.generation import REQUIRED_SLOTS, admit_three_slot_generation
 from cardx.h4.integration import seal_modular_artifact, verify_sealed_modular_artifact
@@ -370,11 +368,7 @@ class LiveThinDriver:
 
     def build_state(self, arms: Sequence[ArmSpec], *, search_id: str) -> SearchState:
         donor_meta = self.authorization.get("donor") or {}
-        donor = bind_existing_frozen_donor(
-            path=str(donor_meta.get("path") or EXPECTED_DONOR_PATH),
-            expected_digest=str(donor_meta.get("expected_digest") or EXPECTED_DONOR_DIGEST),
-            verify_filesystem=False,
-        )
+        donor = bind_campaign_donor(donor_meta, verify_filesystem=bool(donor_meta.get("environment_contract")))
         state = admit_search(
             search_id=search_id,
             task=TaskMode.A_BEST_FEASIBLE_AT_H,

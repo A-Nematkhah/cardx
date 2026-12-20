@@ -69,7 +69,7 @@ def _checkpoint(run, config, source):
     if not (run / "run.json").is_file():
         return 0, 0
     record = read_json(run / "run.json")
-    if record["configuration"] != asdict(config) or record["identity"]["reward_sha256"] != expected_sha:
+    if record["configuration"] != config.fields() or record["identity"]["reward_sha256"] != expected_sha:
         raise IntegrityError("Stored learner configuration or reward does not match the candidate")
     if source is not None and (run / "reward.txt").read_text(encoding="utf-8") != source:
         raise IntegrityError("Stored learner reward differs")
@@ -92,7 +92,7 @@ def train_and_evaluate(folder, config, source, budget):
         run.parent.mkdir(parents=True, exist_ok=True)
         learner = config.learner(seed)
         cfg_file = run.with_suffix(".json")
-        text(cfg_file, json.dumps(asdict(learner), indent=2) + "\n")
+        text(cfg_file, json.dumps(learner.fields(), indent=2) + "\n")
         step, recorded_updates = _checkpoint(run, learner, source)
         if step < config.steps:
             budget.check_work("training", config.steps - step)

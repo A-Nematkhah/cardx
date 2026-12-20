@@ -24,6 +24,7 @@ import torch
 
 from cardx.files import file_sha256, publish_path
 from cardx.environment import SACEnvironment
+from cardx.environment_profile import H10
 from cardx.scenarios import canonical_digest
 from cardx.resources import current_attempt
 
@@ -110,18 +111,22 @@ def simulator_fingerprint(env):
         tuple(getattr(agent, field) for field in ("px", "py", "vx", "vy", "gx", "gy", "theta", "v_pref", "radius"))
         for agent in (sim.robot, *sim.humans)
     ]
-    return fingerprint((
+    payload = (
         sim.rand_seed, sim.case_counter, sim.global_time, sim.step_counter, agents,
         sim.last_human_states, sim.observed_human_ids, sim.potential, env.previous_obs,
-    ))
+    )
+    if env.environment_profile != H10:
+        payload += (env.environment_contract,)
+    return fingerprint(payload)
 
 
 class PilotEnvironment(SACEnvironment):
     """The deployed H10 environment with an action prefix for reconstructing hidden ORCA state."""
 
     def __init__(self, phase, seed, reward_fn=None, *, reset_observer=None, step_observer=None,
-                 scenario_seed=None):
-        super().__init__(phase, seed if scenario_seed is None else scenario_seed, reward_fn)
+                 scenario_seed=None, environment_profile=H10):
+        super().__init__(phase, seed if scenario_seed is None else scenario_seed, reward_fn,
+                         environment_profile=environment_profile)
         self.scenario_seed = scenario_seed
         self._scenario_rng = None if scenario_seed is None else np.random.RandomState(scenario_seed).get_state()
         self.reset_observer = reset_observer
@@ -290,6 +295,10 @@ def load_frozen_model(directory, identity):
 def restore_checkpoint(directory, env, identity):
     """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
     directory = Path(directory)
+    if identity.get("environment_contract") != (
+        None if env.environment_profile == H10 else env.environment_contract
+    ):
+        raise ValueError("Checkpoint environment does not match the restoration environment")
     manifest = verified_checkpoint(directory, identity)
     with (directory / "state.pkl").open("rb") as stream:
         payload = pickle.load(stream)

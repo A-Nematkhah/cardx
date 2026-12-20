@@ -92,9 +92,12 @@ def scene_identity(environment, observation):
     sim = environment.env.sim
     fields = ("px", "py", "vx", "vy", "gx", "gy", "theta", "radius", "v_pref")
     agents = [[float(getattr(agent, key)) for key in fields] for agent in (sim.robot, *sim.humans)]
-    return {"scenario_case": environment.start_case, "effective_seed": int(sim.rand_seed),
+    identity = {"scenario_case": environment.start_case, "effective_seed": int(sim.rand_seed),
             "initial_state_sha256": state_digest(agents[0], agents[1:]),
             "initial_observation_sha256": hashlib.sha256(np.asarray(observation, dtype="<f4").tobytes()).hexdigest()}
+    if getattr(environment, "environment_profile", "H10") != "H10":
+        identity["environment_contract"] = environment.environment_contract
+    return identity
 
 
 class PanelRegistry:

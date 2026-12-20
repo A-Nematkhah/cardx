@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import math
-from typing import Optional, Tuple
+from typing import Optional
 
 import numpy as np
 
@@ -66,7 +66,7 @@ def _detected_human_num(sim) -> float:
     )
 
 
-def _human_features(sim) -> Tuple[np.ndarray, float, float, float, float, np.ndarray, np.ndarray]:
+def _human_features(sim, *, visible_only=False):
     """Return padded human block + nearest/second/third distances and nearest rel pos/vel."""
     robot = sim.robot
     rpx, rpy = float(robot.px), float(robot.py)
@@ -76,7 +76,10 @@ def _human_features(sim) -> Tuple[np.ndarray, float, float, float, float, np.nda
     for human in sim.humans:
         dx = float(human.px) - rpx
         dy = float(human.py) - rpy
-        dist = math.hypot(dx, dy) - float(human.radius) - rr
+        center_distance = math.hypot(dx, dy)
+        if visible_only and center_distance > robot.sensor_range:
+            continue
+        dist = center_distance - float(human.radius) - rr
         rows.append((dist, dx, dy, float(human.vx) - rvx, float(human.vy) - rvy, float(human.radius)))
     rows.sort(key=lambda item: item[0])
 
@@ -100,12 +103,12 @@ def _human_features(sim) -> Tuple[np.ndarray, float, float, float, float, np.nda
         nearest_rel_v = np.zeros(2, dtype=np.float32)
         min_sep = 15.0
 
-    return pad, min_sep, dist_at(0), dist_at(1), dist_at(2), nearest_rel, nearest_rel_v
+    return pad, min_sep, dist_at(0), dist_at(1), dist_at(2), nearest_rel, nearest_rel_v, len(rows)
 
 
-def flatten_observation(sim) -> np.ndarray:
+def flatten_observation(sim, *, visible_only=False) -> np.ndarray:
     robot = sim.robot
-    pad, min_sep, d0, d1, d2, nearest_rel, nearest_rel_v = _human_features(sim)
+    pad, min_sep, d0, d1, d2, nearest_rel, nearest_rel_v, count = _human_features(sim, visible_only=visible_only)
     out = np.empty(OBS_DIM, dtype=np.float32)
     out[0] = float(robot.px)
     out[1] = float(robot.py)
@@ -122,6 +125,6 @@ def flatten_observation(sim) -> np.ndarray:
     out[12] = nearest_rel_v[1]
     out[13] = d1
     out[14] = d2
-    out[15] = _detected_human_num(sim)
+    out[15] = count if visible_only else _detected_human_num(sim)
     out[16:] = pad.reshape(-1)
     return out

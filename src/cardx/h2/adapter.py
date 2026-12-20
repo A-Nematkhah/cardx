@@ -245,12 +245,14 @@ class LiveExecutionAdapter:
         candidate_id: str | None = None,
     ):
         """Bank is cached once; reward specs are per reward_id (no redundant donor reload)."""
-        from cardx.h2.live_train import load_frozen_donor_bank_only, reward_spec_for_authorized
+        from cardx.h2.live_train import load_frozen_donor_bank_only, load_h15_campaign_bank, reward_spec_for_authorized
 
         repo = Path(self.config.repo_root or Path.cwd())
-        bank_key = "_frozen_donor_bank"
+        donor = (authorization or {}).get("donor", {})
+        h15 = donor.get("environment_contract") is not None
+        bank_key = donor["expected_digest"] if h15 else "_frozen_donor_bank"
         if bank_key not in self._bank_cache:
-            self._bank_cache[bank_key] = load_frozen_donor_bank_only(repo)
+            self._bank_cache[bank_key] = load_h15_campaign_bank(donor) if h15 else load_frozen_donor_bank_only(repo)
         return self._bank_cache[bank_key], reward_spec_for_authorized(
             reward_id,
             authorization=authorization,

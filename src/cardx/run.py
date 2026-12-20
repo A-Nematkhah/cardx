@@ -1,12 +1,12 @@
 """Run and account for a recorded native, numeric, or event-aware SAC experiment."""
 from contextlib import contextmanager
-from dataclasses import asdict
 from hashlib import sha256
 from time import perf_counter, process_time
 from uuid import uuid4
 
 import torch
 
+from cardx.environment_profile import H10, environment_contract
 from cardx.checkpoint import (
     PilotEnvironment, advance, load_frozen_model, resolve_identity, restore_checkpoint, restore_rng, rng_state,
 )
@@ -75,7 +75,7 @@ def _resolve_reward(source, reward_mode, reward_id):
 
 def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None, scenario_contract=None):
     reward, digest, kind, meta = _resolve_reward(source, reward_mode, reward_id)
-    fields = asdict(config)
+    fields = config.fields()
     default_scenario = {
         "train_seed": config.seed, "train_max_resets": config.steps + 1,
         "validation_seed": config.validation_seed, "validation_start_case": config.validation_start_case,
@@ -86,6 +86,8 @@ def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None, sc
     ))
     if scenario_contract is not None:
         identity["runtime"]["device"] = "cpu"
+    if config.environment_profile != H10:
+        identity["environment_contract"] = environment_contract(config.environment_profile)
     return reward, identity, kind, meta
 
 
@@ -167,7 +169,7 @@ def train(
                 if source is not None:
                     atomic_write_text(root / "reward.txt", source)
                 payload = {
-                    "configuration": asdict(config),
+                    "configuration": config.fields(),
                     "identity": identity,
                     "reward": kind,
                     "reward_meta": meta,
@@ -182,7 +184,7 @@ def train(
 
 
 def _advance_run(root, config, reward, identity, target, clock, panels=None):
-    env = PilotEnvironment("train", config.seed, reward)
+    env = PilotEnvironment("train", config.seed, reward, environment_profile=config.environment_profile)
     if reward is not None and getattr(reward, "abi", None) == REWARD_ABI:
         env._clean_tracker = EpisodeCleanSuccessTracker()
     def record_reset(environment, observation):
@@ -289,14 +291,17 @@ def _validate(root, *, frozen=False, panels=None, event_sink=None):
         if identity != expected:
             raise ValueError("Incompatible run identity")
         path, cursor = checkpoint_link(root)
-        env = None if frozen else PilotEnvironment("train", config.seed, reward)
+        env = None if frozen else PilotEnvironment("train", config.seed, reward,
+                                                    environment_profile=config.environment_profile)
         started = perf_counter()
         try:
             model = load_frozen_model(path, identity) if frozen else restore_checkpoint(path, env, identity)
             restore_seconds = perf_counter() - started
             rows, rollout_seconds = evaluate(model, config.validation_seed, config.validation_episodes,
                                               start_case=config.validation_start_case, frozen=frozen,
-                                              panels=panels, event_sink=event_sink)
+                                              panels=panels, event_sink=event_sink,
+                                              **({"environment_profile": config.environment_profile}
+                                                 if config.environment_profile != H10 else {}))
         finally:
             if env is not None:
                 env.close()
@@ -358,6 +363,8 @@ def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None
             model, config.validation_seed, episodes,
             start_case=start_case, frozen=True, panels=panels,
             event_sink=event_sink if event_sink is not None else (lambda _e: None),
+            **({"environment_profile": config.environment_profile}
+               if config.environment_profile != H10 else {}),
         )
         if link_path.is_file():
             if link_before != link_path.read_bytes():

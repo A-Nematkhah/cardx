@@ -4,14 +4,16 @@ from time import perf_counter
 from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng, rng_state
 from cardx.scenarios import scene_identity
 from cardx.safety import EVENT_CONTRACT
+from cardx.environment_profile import H10
 
 NORMALIZED_GOAL_PROGRESS_UNITS = "unitless_normalized_goal_progress"
 
 def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False,
-             panels=None, event_sink=None, capture_events=False):
+             panels=None, event_sink=None, capture_events=False, environment_profile=H10):
     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""
     def run():
-        env = PilotEnvironment("val", seed, reset_observer=reset_observer)
+        env = PilotEnvironment("val", seed, reset_observer=reset_observer,
+                               environment_profile=environment_profile)
         env.observe_events = capture_events or event_sink is not None or panels is not None
         env.env.sim.case_counter["val"] = start_case
         rows = []
