@@ -1,0 +1,29 @@
+{
+  "scope": "short_V1.1_H15_smoke_linear_projection_at_production_maximum",
+  "donor_steps_sec": 41.05772058078126,
+  "candidate_steps_sec": 32.99468076914871,
+  "development_steps_sec": 63.47881755480355,
+  "training_dispatch_hours": 13.395131277079296,
+  "historical_39795_eval_projection_hours": 13.579300239640046,
+  "full_132000_eval_projection_hours": 13.982781290273794,
+  "separate_max_reconstruction_sensitivity_seconds_using_eval_rate": 113.4236628428685,
+  "bank_refresh_scaling_two_versions_seconds": 36.106228714260006,
+  "bank_basis": "synthetic 350k source scan time, linear scaling to 750k per refresh; real bytes and repeated hash I/O vary",
+  "existing_grant_window_hours": 21,
+  "max_recovery_provider_seconds_and_memory_contention_included": false,
+  "input_USD_per_million": 1.25,
+  "output_USD_per_million": 2.5,
+  "provider_per_request_upper_usd": 0.01762,
+  "provider_upper_usd_for_three": 0.05286,
+  "provider_max_requests": 3,
+  "optional_input_tokenization_network_calls": "not included in generation reservations; separate justification or prove all inputs fit the byte guard",
+  "production_ceilings": {
+    "donor_training": 300000,
+    "candidate_training": 1350000,
+    "committed_training": 1650000,
+    "charged_training": 1830000,
+    "charged_evaluation": 132000,
+    "reconstruction": 7200,
+    "provider_generation_requests": 3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "old_attempt": {
+    "status": "TWO_HTTP_402",
+    "receipts_sha256": "3216aa37b910ae4039413a9722a3940b2bf465ee7c03371887f406c460ee3b40",
+    "historic_reservation_usd": 0.03524,
+    "actual_billed_usd": null
+  },
+  "run": {
+    "authorization_sha256": "f9b60dbd2636154fa2669b9b9d4f8d0e30714eb18a6c67f65eca8a6855fe3756",
+    "context_A": {
+      "context": "A",
+      "http_status": 402,
+      "body_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+      "provider_request_id": "baae9f97-85e5-9e1f-956e-0150b273b502",
+      "received_at_utc": "2026-12-20T20:34:41.008978+00:00",
+      "status": "UNRESOLVED_OR_REJECTED",
+      "reservation_retained": true,
+      "safe_error": "xAI returned HTTP 402",
+      "response_sha256": "11d34edb9d36e960a9df9b69c9c68949fcb0d5a120ffc25b4da26e06eceaa173",
+      "provider_error_code": "personal-team-blocked:spending-limit",
+      "raw_file": "provider/A.error.raw"
+    },
+    "context_B": {
+      "status": "NOT_DISPATCHED_AFTER_A_ACCOUNT_FAILURE",
+      "body_sha256": "a9570b90a798336da7a009f5b9eb52817e327d7ca375502d86fd2f22675a8678"
+    },
+    "generation_requests_dispatched": 1,
+    "valid_model_completions": 0,
+    "automatic_retries": 0,
+    "paid_repairs": 0,
+    "information_isolation": "PASS_VERIFIED_FROZEN_H10_INPUTS"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dispatch_runner": {
+    "committed_lf_sha256": "3fdc2308cf29b6c1a2907bd896f6a22e4ae6de0f59227191b297f0273d392288",
+    "executed_sha256": "4dad8be84a7c902ca4d9bba4373fe494a7bc5717bb9bf263d878de33238d9c3b",
+    "exact_executed_bytes": "Replace only the final LF in the committed run_provider_e11.py with CRLF"
+  },
+  "detached_probe": {
+    "launcher_receipt_log_name": "DETACHED_NOOP.log",
+    "committed_log_copy": "DETACHED_NOOP_OUTPUT.txt",
+    "sha256": "8f88acda34a4801d2759fa115fd91954edb147467ee5e3aad28d968451064533"
+  }
+}

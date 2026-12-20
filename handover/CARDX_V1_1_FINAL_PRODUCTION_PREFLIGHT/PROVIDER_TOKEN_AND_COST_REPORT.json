@@ -1,0 +1,21 @@
+{
+  "official_source": "https://docs.grok.com/developers/models/grok-4.3",
+  "standard_input_usd_per_million": 1.25,
+  "standard_output_usd_per_million": 2.5,
+  "input_budget_per_request": 10000,
+  "output_budget_per_request": 2048,
+  "frozen_input_upper_bounds": {
+    "A": 6448,
+    "B": 7533
+  },
+  "additional_authorized_cost_usd": 0.05,
+  "reserved_this_run_usd": 0.01762,
+  "provider_reported_input_tokens": null,
+  "provider_reported_output_tokens": null,
+  "actual_billed_usd": null,
+  "old_unreconciled_reservation_usd": 0.03524,
+  "combined_conservative_unreconciled_usd": 0.05286,
+  "authoritative_billing_evidence": "NOT_AVAILABLE",
+  "nominal_2_request_reservation_usd": 0.03524,
+  "output_fit_at_2048": "UNVERIFIED_NO_COMPLETION"
+}

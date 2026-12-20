@@ -1,0 +1,24 @@
+{
+  "modeled_by_component_bytes": {
+    "native_donor_transition_archive": 304200000,
+    "additional_DEB_versions_two": 608400000,
+    "candidate_transition_archives": 1368900000,
+    "retained_donor_checkpoints_six": 6160629888,
+    "retained_candidate_checkpoints_twenty_seven": 27722834496,
+    "temporary_checkpoint_publication_two": 2053543296,
+    "recovery_artifacts_and_superseded_prefix_allowance": 2147483648,
+    "development_telemetry_allowance": 536870912,
+    "independent_verification_receipts_allowance": 134217728,
+    "provider_payloads_and_raw_responses_allowance": 33554432,
+    "final_evidence_and_logs_allowance": 536870912
+  },
+  "estimated_full_peak_additional_bytes": 41607505312,
+  "same_volume_floor_bytes": 75161927680,
+  "minimum_start_free_bytes_with_no_cleanup": 116769432992,
+  "measured_free_bytes": 81109356544,
+  "shortfall_bytes": 35660076448,
+  "actual_current_disk_guard_pass": true,
+  "artifact_estimate_is_not_a_protocol_limit": true,
+  "estimated_checkpoint_bundle_bytes": 1026771648,
+  "all_true_H15_compressed_sizes_measured": false
+}

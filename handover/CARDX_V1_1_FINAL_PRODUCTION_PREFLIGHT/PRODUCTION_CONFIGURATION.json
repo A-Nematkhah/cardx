@@ -1,0 +1,136 @@
+{
+  "status": "FROZEN_PROPOSAL_ONLY",
+  "campaign_owned_native_sac_donor": 300000,
+  "environment": {
+    "profile": "H15_RANDOMIZED_V1",
+    "workspace_bounds_m": [
+      [
+        -6.0,
+        6.0
+      ],
+      [
+        -6.0,
+        6.0
+      ]
+    ],
+    "boundary": "clip_next_center_motion",
+    "human_count": 15,
+    "human_spawn_circle_radius_m": 4.0,
+    "human_spawn_axis_jitter_m": [
+      0.0,
+      2.0
+    ],
+    "human_controller": "ORCA",
+    "human_human_reactivity": true,
+    "human_robot_reactivity": false,
+    "human_randomization": true,
+    "human_max_speed_range_m_s": [
+      0.5,
+      1.5
+    ],
+    "human_radius_range_m": [
+      0.3,
+      0.5
+    ],
+    "human_mid_episode_goal_switching": true,
+    "human_goal_switch_interval_s": 5.0,
+    "human_goal_switch_probability": 0.5,
+    "human_goal_replacement_on_arrival": true,
+    "human_goal_replacement_probability_setting": 1.0,
+    "robot_count": 1,
+    "robot_kinematics": "holonomic",
+    "robot_max_speed_m_s": 1.0,
+    "robot_radius_m": 0.3,
+    "robot_goal_threshold_m": 0.3,
+    "robot_start_goal_minimum_distance_m": 8.0,
+    "robot_fov_rad": "2*pi",
+    "robot_sensing_range_m": 5.0,
+    "robot_sensing_distance": "center_to_center",
+    "time_step_s": 0.25,
+    "time_limit_s": 50.0,
+    "adapter_horizon_steps": 200,
+    "native_timeout_check_s": 49.0,
+    "orca": {
+      "neighbor_distance_m": 10,
+      "safety_space_m": 0.15,
+      "time_horizon_s": 5,
+      "obstacle_time_horizon_s": 5
+    },
+    "observation": {
+      "width": 116,
+      "human_slots": 20,
+      "padding": "zero_radius",
+      "human_order": "visible_sorted_by_surface_clearance"
+    },
+    "action_width": 2
+  },
+  "environment_fingerprint": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "share_ratio": 0.5,
+  "bank_capacity": 300000,
+  "thin3": {
+    "screen": 50000,
+    "promote": 100000,
+    "full": 300000,
+    "max_nominal_train": 450000,
+    "scientific_qualification": "NOT_CLAIMED",
+    "profile": "scientific_reference"
+  },
+  "h4": true,
+  "evolution_v2": true,
+  "adaptive_stopping": {
+    "version": "AGS_V1",
+    "parameters": {
+      "min_clean_lower": 0.8,
+      "max_unsafe_upper": 0.12,
+      "max_clean_change": 0.05,
+      "meaningful_clean_gain": 0.15
+    }
+  },
+  "dynamic_bank": {
+    "version": "DEB_V1",
+    "parameters": {
+      "native_anchor_percent": 50,
+      "seed": 0
+    }
+  },
+  "minimum_generations": 1,
+  "maximum_generations": 3,
+  "slots_per_generation": 3,
+  "physical_workers": 1,
+  "h3": false,
+  "h5": false,
+  "tap": false,
+  "wra": false,
+  "seed_registry": {
+    "1": {
+      "network_seed": 1210000001,
+      "learner_seed": 1210000002,
+      "train_env_seed": 1210000003,
+      "validation_seed": 1211000000,
+      "verification_seed": 1212000000
+    },
+    "2": {
+      "network_seed": 1220000001,
+      "learner_seed": 1220000002,
+      "train_env_seed": 1220000003,
+      "validation_seed": 1221000000,
+      "verification_seed": 1222000000
+    },
+    "3": {
+      "network_seed": 1230000001,
+      "learner_seed": 1230000002,
+      "train_env_seed": 1230000003,
+      "validation_seed": 1231000000,
+      "verification_seed": 1232000000
+    }
+  },
+  "ceilings": {
+    "donor_training": 300000,
+    "candidate_training": 1350000,
+    "committed_training": 1650000,
+    "charged_training": 1830000,
+    "charged_evaluation": 132000,
+    "reconstruction": 7200,
+    "provider_generation_requests": 3
+  }
+}

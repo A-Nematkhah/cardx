@@ -1,0 +1,30 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_A_GRANT",
+  "researcher_approved": false,
+  "execution_authorized": false,
+  "qualified_runtime_source_sha256": "555f2b6f87c66184752b174cb827701fb4761b59fdbc686bff33c6c0377b1f45",
+  "configuration": "PRODUCTION_CONFIGURATION.json",
+  "ceilings": {
+    "donor_training": 300000,
+    "candidate_training": 1350000,
+    "committed_training": 1650000,
+    "charged_training": 1830000,
+    "charged_evaluation": 132000,
+    "reconstruction": 7200,
+    "provider_generation_requests": 3
+  },
+  "physical_workers": 1,
+  "max_outstanding_generation_requests": 1,
+  "maximum_launch_window_seconds": 75600,
+  "three_generation_token_reservation_usd": 0.05286,
+  "current_program_grant_cost_ceiling_usd": 0.1,
+  "output_volume_minimum_free_bytes_for_estimated_full_peak": 116769432992,
+  "required_before_issuance": [
+    "restored provider account access",
+    "fresh separately authorized exact E1.1 completion and frozen scoring",
+    "compatible current-source H15 compact provider payload evidence",
+    "H15 input-admission traffic reconciled with request cap",
+    "accepted V1.1 capacity receipt and production storage gate",
+    "fresh production authorization"
+  ]
+}

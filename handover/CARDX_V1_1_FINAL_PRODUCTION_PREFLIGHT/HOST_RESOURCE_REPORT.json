@@ -1,0 +1,330 @@
+{
+  "machine": {
+    "TotalPhysicalMemory": 16850071552,
+    "NumberOfLogicalProcessors": 16,
+    "AutomaticManagedPagefile": true
+  },
+  "os": {
+    "TotalVisibleMemorySize": 16455148,
+    "TotalVirtualMemorySize": 23533036,
+    "FreeVirtualMemory": 11382300
+  },
+  "cpu": [
+    {
+      "Name": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16,
+      "LoadPercentage": 4,
+      "MaxClockSpeed": 2304
+    }
+  ],
+  "pagefile": [
+    {
+      "Name": "C:\\pagefile.sys",
+      "AllocatedBaseSize": 6912,
+      "CurrentUsage": 452,
+      "PeakUsage": 1531
+    }
+  ],
+  "drives": [
+    {
+      "DeviceID": "C:",
+      "Size": 214317395968,
+      "FreeSpace": 23316168704,
+      "FileSystem": "NTFS"
+    },
+    {
+      "DeviceID": "D:",
+      "Size": 807821897728,
+      "FreeSpace": 81109364736,
+      "FileSystem": "NTFS"
+    }
+  ],
+  "paths": {
+    "temp": "C:\\Users\\AmirHossein\\AppData\\Local\\Temp\\",
+    "proposed_campaign": "D:\\Thesis\\Implementation\\cardx\\runs\\cardx-h15-v11-production",
+    "checkpoint_parent": "D:\\Thesis\\Implementation\\cardx\\runs"
+  },
+  "largest": [
+    {
+      "ProcessName": "chrome",
+      "Id": 10384,
+      "WorkingSet64": 557486080,
+      "PrivateMemorySize64": 444284928
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 22696,
+      "WorkingSet64": 504557568,
+      "PrivateMemorySize64": 581070848
+    },
+    {
+      "ProcessName": "MsMpEng",
+      "Id": 4996,
+      "WorkingSet64": 290770944,
+      "PrivateMemorySize64": 552480768
+    },
+    {
+      "ProcessName": "Memory Compression",
+      "Id": 3532,
+      "WorkingSet64": 285978624,
+      "PrivateMemorySize64": 3190784
+    },
+    {
+      "ProcessName": "chrome",
+      "Id": 13380,
+      "WorkingSet64": 283914240,
+      "PrivateMemorySize64": 141582336
+    },
+    {
+      "ProcessName": "steamwebhelper",
+      "Id": 12416,
+      "WorkingSet64": 269258752,
+      "PrivateMemorySize64": 359092224
+    },
+    {
+      "ProcessName": "chrome",
+      "Id": 22900,
+      "WorkingSet64": 260800512,
+      "PrivateMemorySize64": 202665984
+    },
+    {
+      "ProcessName": "codex",
+      "Id": 25088,
+      "WorkingSet64": 255168512,
+      "PrivateMemorySize64": 306016256
+    },
+    {
+      "ProcessName": "explorer",
+      "Id": 20716,
+      "WorkingSet64": 234897408,
+      "PrivateMemorySize64": 250646528
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 16216,
+      "WorkingSet64": 217595904,
+      "PrivateMemorySize64": 322850816
+    },
+    {
+      "ProcessName": "msedge",
+      "Id": 22196,
+      "WorkingSet64": 139022336,
+      "PrivateMemorySize64": 40292352
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 17500,
+      "WorkingSet64": 123531264,
+      "PrivateMemorySize64": 173027328
+    }
+  ],
+  "active_workers_start": [],
+  "power_scheme": [
+    "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+  ],
+  "power_sleep": [
+    "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "  GUID Alias: SCHEME_BALANCED",
+    "  Subgroup GUID: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Sleep)",
+    "    GUID Alias: SUB_SLEEP",
+    "    Power Setting GUID: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Sleep after)",
+    "      GUID Alias: STANDBYIDLE",
+    "      Minimum Possible Setting: 0x00000000",
+    "      Maximum Possible Setting: 0xffffffff",
+    "      Possible Settings increment: 0x00000001",
+    "      Possible Settings units: Seconds",
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000",
+    "",
+    "    Power Setting GUID: 94ac6d29-73ce-41a6-809f-6363ba21b47e  (Allow hybrid sleep)",
+    "      GUID Alias: HYBRIDSLEEP",
+    "      Possible Setting Index: 000",
+    "      Possible Setting Friendly Name: Off",
+    "      Possible Setting Index: 001",
+    "      Possible Setting Friendly Name: On",
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000",
+    "",
+    "    Power Setting GUID: 9d7815a6-7ee4-497e-8888-515a05f02364  (Hibernate after)",
+    "      GUID Alias: HIBERNATEIDLE",
+    "      Minimum Possible Setting: 0x00000000",
+    "      Maximum Possible Setting: 0xffffffff",
+    "      Possible Settings increment: 0x00000001",
+    "      Possible Settings units: Seconds",
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000",
+    "",
+    "    Power Setting GUID: bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d  (Allow wake timers)",
+    "      GUID Alias: RTCWAKE",
+    "      Possible Setting Index: 000",
+    "      Possible Setting Friendly Name: Disable",
+    "      Possible Setting Index: 001",
+    "      Possible Setting Friendly Name: Enable",
+    "      Possible Setting Index: 002",
+    "      Possible Setting Friendly Name: Important Wake Timers Only",
+    "    Current AC Power Setting Index: 0x00000001",
+    "    Current DC Power Setting Index: 0x00000000",
+    ""
+  ],
+  "power_sleep_states": [
+    "The following sleep states are available on this system:",
+    "    Standby (S3)",
+    "    Hibernate",
+    "    Fast Startup",
+    "",
+    "The following sleep states are not available on this system:",
+    "    Standby (S1)",
+    "\tThe system firmware does not support this standby state.",
+    "",
+    "    Standby (S2)",
+    "\tThe system firmware does not support this standby state.",
+    "",
+    "    Standby (S0 Low Power Idle)",
+    "\tThe system firmware does not support this standby state.",
+    "",
+    "    Hybrid Sleep",
+    "\tThe hypervisor does not support this standby state.",
+    ""
+  ],
+  "samples": [
+    {
+      "working_set": 768602112,
+      "peak_working_set": 768602112,
+      "private_commit": 2118787072,
+      "host_available": 7731118080,
+      "host_commit_headroom": 9535700992,
+      "elapsed_seconds": 0.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 768610304,
+      "peak_working_set": 768610304,
+      "private_commit": 2118787072,
+      "host_available": 7709175808,
+      "host_commit_headroom": 9527332864,
+      "elapsed_seconds": 5.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 768618496,
+      "peak_working_set": 768618496,
+      "private_commit": 2118787072,
+      "host_available": 7720161280,
+      "host_commit_headroom": 9539547136,
+      "elapsed_seconds": 10.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 768622592,
+      "peak_working_set": 768622592,
+      "private_commit": 2118787072,
+      "host_available": 7743209472,
+      "host_commit_headroom": 9552601088,
+      "elapsed_seconds": 15.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 768626688,
+      "peak_working_set": 768626688,
+      "private_commit": 2118787072,
+      "host_available": 7748411392,
+      "host_commit_headroom": 9566031872,
+      "elapsed_seconds": 20.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 768626688,
+      "peak_working_set": 768626688,
+      "private_commit": 2118787072,
+      "host_available": 7496654848,
+      "host_commit_headroom": 9489846272,
+      "elapsed_seconds": 25.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769396736,
+      "peak_working_set": 769396736,
+      "private_commit": 2119426048,
+      "host_available": 7641317376,
+      "host_commit_headroom": 9514962944,
+      "elapsed_seconds": 30.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769409024,
+      "peak_working_set": 769409024,
+      "private_commit": 2119426048,
+      "host_available": 7365341184,
+      "host_commit_headroom": 9313951744,
+      "elapsed_seconds": 35.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769437696,
+      "peak_working_set": 769437696,
+      "private_commit": 2119426048,
+      "host_available": 7639920640,
+      "host_commit_headroom": 9511100416,
+      "elapsed_seconds": 40.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769437696,
+      "peak_working_set": 769437696,
+      "private_commit": 2119426048,
+      "host_available": 7680782336,
+      "host_commit_headroom": 9559855104,
+      "elapsed_seconds": 45.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769437696,
+      "peak_working_set": 769437696,
+      "private_commit": 2119426048,
+      "host_available": 7681818624,
+      "host_commit_headroom": 9563004928,
+      "elapsed_seconds": 50.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769376256,
+      "peak_working_set": 769441792,
+      "private_commit": 2119311360,
+      "host_available": 7683129344,
+      "host_commit_headroom": 9562746880,
+      "elapsed_seconds": 55.01500000001397,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    },
+    {
+      "working_set": 769376256,
+      "peak_working_set": 769441792,
+      "private_commit": 2119311360,
+      "host_available": 7622856704,
+      "host_commit_headroom": 9508700160,
+      "elapsed_seconds": 60.0,
+      "live_guard_pass": true,
+      "capacity_admission_guard_pass": true
+    }
+  ],
+  "observation_seconds": 60.0,
+  "capacity_projection_bytes": 2176800000,
+  "free_by_path": {
+    "C:\\Users\\AMIRHO~1\\AppData\\Local\\Temp": 23315558400,
+    "D:\\Thesis\\Implementation\\cardx\\.t\\v11": 81109356544,
+    "D:\\Thesis\\Implementation\\cardx": 81109356544
+  },
+  "active_workers_end": []
+}

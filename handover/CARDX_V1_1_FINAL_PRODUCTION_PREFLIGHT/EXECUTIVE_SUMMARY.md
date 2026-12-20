@@ -1,0 +1,7 @@
+# Final CARD-X V1.1 production preflight
+
+**NO_GO** at `WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION`. The two workstreams completed independently. The authorized E1.1 dispatch stopped after context A returned HTTP 402, spending-limit block. Context B was not sent, and no completion was available to qualify the provider schema or 2,048-token cap. The frozen H10 context hashes and information-isolation checks passed. The new conservative reservation is USD 0.01762. Actual billing and the prior USD 0.03524 reservation remain unreconciled.
+
+The 60-second host window passed memory and commit guards, with minimum sampled RAM availability of 6.86 GiB and available system commit of 8.67 GiB. Runtime identity matched the accepted V1.1 source. The detached Windows launcher completed an inert no-op. The earlier capacity and recovery evidence was reused. D: had 75.54 GiB free. The conservative peak needs approximately 108.75 GiB to maintain the existing floor, and the old read-only reviewer does not recognize the V1.1 capacity schema.
+
+The frozen H15 configuration uses AGS plus DEB and preserves the resource ceilings. A short-smoke scaling projects about 13.98 hours with evaluation at its ceiling, before provider latency, substantial recovery and sustained host contention. Three fully reserved generation calls cost up to USD 0.05286 at verified standard-context rates. No physical workload, production grant, execution, held-out access, push or merge occurred.
