@@ -204,9 +204,11 @@ def test_h15_llm_description_and_donor_pin_fail_closed(tmp_path):
     with pytest.raises(ValueError, match="explicit content and manifest pins"):
         bind_campaign_donor({"path": str(tmp_path), "environment_contract": environment_contract(H15)},
                             verify_filesystem=False)
-    with pytest.raises(ValueError, match="compatible donor"):
-        seal_live_grant(run_root=tmp_path, evidence_root=tmp_path, runtime_binding={}, seed_registry={},
-                        issued_epoch_seconds=1, expires_epoch_seconds=2, environment_profile=H15)
+    grant = seal_live_grant(run_root=tmp_path, evidence_root=tmp_path, runtime_binding={}, seed_registry=seed_registry(H15),
+                            issued_epoch_seconds=1, expires_epoch_seconds=2, environment_profile=H15)
+    assert grant["donor_bootstrap"] == "CAMPAIGN_OWNED_NATIVE_V1"
+    assert grant["new_donor_training"] == 300_000 and "h15_donor" not in grant
+    assert grant["donor_inclusive_committed_training_ceiling"] == 1_650_000
 
 
 def test_fresh_evaluation_gets_h15_profile_and_actual_scene_identity(monkeypatch):

@@ -1,5 +1,6 @@
 """Headless legacy CrowdNav simulator adapter."""
 import math
+from time import perf_counter
 from types import SimpleNamespace
 from typing import Any, Dict, Optional, Tuple
 
@@ -7,7 +8,7 @@ import gym
 import numpy as np
 from cardx._vendor.crowd_sim.envs.crowd_sim_var_num import CrowdSimVarNum
 from cardx.observation import MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, flatten_observation
-from cardx.resources import account_reset, account_step
+from cardx.resources import account_reset, account_step, current_attempt
 from cardx.environment_profile import H15, h15_configuration
 from cardx._vendor.crowd_sim.envs.utils.action import ActionXY
 
@@ -223,7 +224,13 @@ class RandomizedH15CrowdSim(MeteredCrowdSim):
         if speed > self.robot.v_pref:
             action = action * (self.robot.v_pref / speed)
         velocity = np.asarray(self.bounded_velocity(self.robot, action), dtype=np.float64)
-        return super().step(velocity, update=update, budget_role=budget_role)
+        account_step(budget_role or {"train": "train_probe", "val": "development"}.get(self.phase))
+        started = perf_counter()
+        try:
+            return CrowdSimVarNum.step(self, velocity, update=update)
+        finally:
+            if (attempt := current_attempt()) is not None:
+                attempt.simulator_seconds += perf_counter() - started
 
 
 class CrowdNavEnv(gym.Env):

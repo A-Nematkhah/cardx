@@ -105,10 +105,12 @@ def resolve_eval_scenario(auth: dict, cfg: dict, *, kind: str) -> dict:
 
 def require_reserved_panel(auth, cfg, selected, episodes):
     from cardx.h2.contracts import DEV_EPISODES, VERIFY_EPISODES
+    from cardx.integrated.h15_qualification_contract import development_episodes_for_child
     from cardx.scenarios import Reservation, check_isolation
 
     panels = {}
-    for kind, role, count in (("development", "development", DEV_EPISODES), ("verification", "validation", VERIFY_EPISODES)):
+    dev_count = development_episodes_for_child(auth, DEV_EPISODES)
+    for kind, role, count in (("development", "development", dev_count), ("verification", "validation", VERIFY_EPISODES)):
         panel = selected if selected["kind"] == kind else resolve_eval_scenario(auth, cfg, kind=kind)
         if not 0 <= panel["start_case"] < panel["start_case"] + count <= CASE_SIZES["val"]:
             raise ValueError(f"{kind} panel wraps simulator cases")

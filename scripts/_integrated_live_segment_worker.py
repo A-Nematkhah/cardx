@@ -41,6 +41,7 @@ class WallGuard:
         self.run_root = run_root
         self.campaign_disk_root = run_root.parent if authorization.get("xai_generation_child") else run_root
         self.peak_rss = 0
+        self.minimum_available_ram = None
         self.disk_ceiling = int(authorization["max_additional_disk_bytes"])
         self.last_disk_check = 0.0
         self.peak_disk = 0
@@ -65,6 +66,10 @@ class WallGuard:
         if process_time() > self.cpu_ceiling:
             raise BudgetExceeded("Campaign CPU allowance exhausted")
         avail, working, peak = memory_bytes()
+        if avail is not None:
+            self.minimum_available_ram = (
+                avail if self.minimum_available_ram is None else min(avail, self.minimum_available_ram)
+            )
         rss = process_tree_rss_bytes() or working or 0
         self.peak_rss = max(self.peak_rss, int(rss or 0), int(peak or 0))
         if avail is None or avail < self.min_ram:
@@ -83,6 +88,11 @@ class WallGuard:
         self.peak_disk = max(self.peak_disk, used)
         if used > self.disk_ceiling:
             raise BudgetExceeded("Campaign disk allowance exhausted")
+
+    def receipt(self):
+        return {"minimum_sampled_available_ram_bytes": self.minimum_available_ram,
+                "peak_sampled_process_tree_rss_bytes": self.peak_rss,
+                "peak_sampled_artifact_bytes": self.peak_disk}
 
 
 def main(argv=None):
@@ -141,7 +151,8 @@ def main(argv=None):
         if shutil.disk_usage(ROOT).free < int(auth.get("min_free_disk_bytes") or (MIN_DISK_GIB << 30)):
             raise SystemExit("INSUFFICIENT_DISK")
 
-    donor = bind_campaign_donor(auth.get("donor") or {}, verify_filesystem=True)
+    donor = bind_campaign_donor(auth.get("donor") or {}, verify_filesystem=True,
+                                smoke_digest=auth.get("h15_qualification_parent"))
     arms = []
     for cid, cfg in auth["candidate_configs"].items():
         scen = cfg["scenario"]

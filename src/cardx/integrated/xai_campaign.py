@@ -70,13 +70,16 @@ def seed_registry(profile=H10):
     return registry
 
 
-def child_authorization(root, generation, sealed, grant):
+def generation_prefix(generation, profile=H10):
     prefix = f"gen{generation}"
-    body = build_sealed_authorization(run_root=root, sealed=sealed, generation_slots={prefix: sealed})
+    return prefix if profile == H10 else f"h15-{prefix}"
+
+
+def child_authorization(root, generation, sealed, grant, donor_pin=None):
     planned = grant["seed_registry"][str(generation)]
     profile = grant.get("environment_profile", H10)
-    if profile != H10:
-        prefix = f"h15-{prefix}"
+    prefix = generation_prefix(generation, profile)
+    body = build_sealed_authorization(run_root=root, sealed=sealed, generation_slots={prefix: sealed})
     dev = {"panel_id": f"xai-{prefix}-dev", "seed": planned["validation_seed"],
            "start_case": 0, "scenario_ids": [f"xai-{prefix}-dev-{i}" for i in range(20)]}
     verify = {"panel_id": f"xai-{prefix}-independent", "seed": planned["verification_seed"],
@@ -93,7 +96,11 @@ def child_authorization(root, generation, sealed, grant):
     body["donor"].update(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH),
                          evidence_repo_root=grant["evidence_root"])
     if profile != H10:
-        body["donor"].update(grant["h15_donor"])
+        pin = donor_pin if donor_pin is not None else grant.get("h15_donor")
+        if not pin:
+            raise H5Error("H15 candidate training requires the campaign donor pin")
+        body["donor"].update(pin)
+        body["donor"].update(shared_ratio=0.5, mode="EXISTING_FROZEN")
     duration = grant["expires_epoch_seconds"] - grant["issued_epoch_seconds"]
     body.update(
         status="AUTHORIZED_XAI_H4_TRAINING_CHILD", execution_mode="LIVE_SCIENTIFIC_PILOT", policy=POLICY,
@@ -114,15 +121,19 @@ def child_authorization(root, generation, sealed, grant):
     arms = [replace(arm, network_seed=planned["network_seed"], learner_seed=planned["learner_seed"],
                     train_env_seed=planned["train_env_seed"])
             for arm in arms_from_sealed(prefix, sealed, allow_partial=True)]
+    if profile != H10:
+        arms = [replace(arm, donor_digest=body["donor"]["expected_digest"]) for arm in arms]
     return seal_authorization(body), arms
 
 
-def development_feedback(generation, admission, envelope, result, traces, provenance, resources=None):
+def development_feedback(generation, admission, envelope, result, traces, provenance, resources=None,
+                         candidate_prefix=None):
     """Provide only development aggregates and development decisions to the provider."""
     slots = []
+    prefix = candidate_prefix or f"gen{generation}"
     for row in admission["admission"]["slots"]:
         slot = row["slot"]
-        cid = f"gen{generation}_{slot}"
+        cid = f"{prefix}_{slot}"
         looks = []
         for event in traces:
             if event["event"] != "train_eval" or event["candidate_id"] != cid:
@@ -179,6 +190,22 @@ def campaign_totals(root, generations):
             or totals["charged_evaluation"] > CAMPAIGN_EVALUATION
             or totals["reconstruction"] > CAMPAIGN_RECONSTRUCTION):
         raise H5Error("xAI campaign exceeded a sealed cumulative resource ceiling")
+    donor_root = Path(root) / "donor"
+    if donor_root.exists():
+        from cardx.integrated.campaign_donor import (
+            DONOR_EVALUATION_CEILING, DONOR_RECONSTRUCTION_CEILING, DONOR_TRAINING_CEILING,
+            donor_resource_summary,
+        )
+        donor = donor_resource_summary(root)
+        if (donor["committed_training"] > DONOR_TRAINING_CEILING
+                or donor["charged_evaluation"] > DONOR_EVALUATION_CEILING
+                or donor["reconstruction"] > DONOR_RECONSTRUCTION_CEILING):
+            raise H5Error("Campaign donor acquisition exceeded its sealed resource ceiling")
+        totals["donor_committed_training"] = donor["committed_training"]
+        totals["donor_charged_training"] = donor["charged_training"]
+        totals["donor_charged_evaluation"] = donor["charged_evaluation"]
+        totals["donor_reconstruction"] = donor["reconstruction"]
+        totals["donor_inclusive_committed_training"] = totals["committed_training"] + donor["committed_training"]
     return totals
 
 
@@ -215,7 +242,7 @@ def active_foreign_workers(current_pid=None):
     return found
 
 
-def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
+def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, donor_acquirer=None):
     """Use one parent provider grant and distinct serial learner-only child stages."""
     root = Path(root).resolve()
     digest = verify_grant(grant, root)
@@ -240,6 +267,9 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
             if resume:
                 raise H5Error("Missing original campaign launch seal")
             registry.seal_open(authorization_sha256=digest, attempt_key=str(root), interactions={})
+        from cardx.integrated.campaign_donor import resolve_campaign_donor
+
+        donor_pin = resolve_campaign_donor(root, grant, fixture=fixture, acquirer=donor_acquirer)
         feedback = None
         summaries = []
         for generation in range(1, grant["generations"] + 1):
@@ -263,7 +293,7 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
                 immutable_json(stage / "RESULT.json", outcome)
                 summaries.append(outcome["status"])
                 break
-            child, arms = child_authorization(stage, generation, admitted["sealed"], grant)
+            child, arms = child_authorization(stage, generation, admitted["sealed"], grant, donor_pin=donor_pin)
             auth_path = stage / "LEARNER_AUTH.json"
             requires_recovery = auth_path.is_file()
             if fixture:
@@ -295,6 +325,7 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
                 campaign_totals(root, generation)
             feedback = development_feedback(
                 generation, admitted, proposals, outcome, driver.traces, provenance, resources,
+                candidate_prefix=generation_prefix(generation, grant.get("environment_profile", H10)),
             )
             immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
             summaries.append(outcome["status"])
@@ -305,6 +336,9 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False):
                   "authorization_sha256": digest}
         if not fixture:
             result["campaign_totals"] = campaign_totals(root, len(summaries) if summaries else 0)
+        elif donor_pin is not None:
+            result["donor_bootstrap"] = grant.get("donor_bootstrap")
+            result["donor_digest"] = donor_pin.get("expected_digest")
         immutable_json(root / "COMPLETE.json", result)
         publish_heartbeat(root, result["status"])
         return result
@@ -324,10 +358,16 @@ def live_preflight(grant, root, transport):
     if profile == H10:
         bind_existing_frozen_donor(path=str(Path(grant["evidence_root"]) / EXPECTED_DONOR_PATH), verify_filesystem=True)
     else:
-        donor = grant.get("h15_donor") or {}
-        if donor.get("environment_contract") != environment_contract(profile):
-            raise H5Error("H15 requires a compatible frozen donor before dispatch")
-        bind_campaign_donor(donor, verify_filesystem=True)
+        if grant.get("donor_bootstrap") == "EXTERNAL_FROZEN_MODE_A":
+            donor = grant.get("h15_donor") or {}
+            if donor.get("environment_contract") != environment_contract(profile):
+                raise H5Error("H15 requires a compatible frozen donor before dispatch")
+            bind_campaign_donor(donor, verify_filesystem=True)
+        elif grant.get("donor_bootstrap") != "CAMPAIGN_OWNED_NATIVE_V1":
+            raise H5Error("H15 preflight requires campaign-owned acquisition or a frozen donor pin")
+        else:
+            from cardx.integrated.campaign_donor import assert_donor_seeds_isolated
+            assert_donor_seeds_isolated(grant["seed_registry"])
     available = memory_bytes()[0]
     target = next(path for path in (root, *root.parents) if path.exists())
     if available is None or available < 4 * GIB or shutil.disk_usage(target).free < 70 * GIB:
@@ -352,9 +392,9 @@ def main():
             raise H5Error("Grant issuance requires --run-root and --evidence-root")
         now = int(time())
         donor = load_json_strict(args.h15_donor_pin) if args.h15_donor_pin else None
-        if args.environment == H15:
-            if not donor or donor.get("environment_contract") != environment_contract(H15):
-                raise H5Error("H15 grant issuance requires a verified H15 donor pin")
+        if args.environment == H15 and donor is not None:
+            if donor.get("environment_contract") != environment_contract(H15):
+                raise H5Error("External H15 donor pin does not match the H15 environment")
             bind_campaign_donor(donor, verify_filesystem=True)
         grant = seal_live_grant(
             run_root=args.run_root, evidence_root=args.evidence_root,

@@ -21,6 +21,7 @@ from cardx.h2.contracts import (
 from cardx.h2.policy import OfflineScheduler, Intent
 from cardx.h2.registry import admit_search
 from cardx.h2.source import bind_campaign_donor
+from cardx.integrated.h15_qualification_contract import development_episodes_for_child
 from cardx.h4.contracts import ModularRewardSpec
 from cardx.h4.generation import REQUIRED_SLOTS, admit_three_slot_generation
 from cardx.h4.integration import seal_modular_artifact, verify_sealed_modular_artifact
@@ -342,6 +343,7 @@ class LiveThinDriver:
         if self.policy not in POLICY_MILESTONES:
             raise H5Error(f"unsupported live thin policy: {self.policy}")
         self.milestones = POLICY_MILESTONES[self.policy]
+        self.development_episodes = development_episodes_for_child(self.authorization, DEV_EPISODES)
         self.campaign = load_campaign_ledger(self.root)
         check_campaign_headroom(self.campaign, self.authorization)
 
@@ -368,7 +370,12 @@ class LiveThinDriver:
 
     def build_state(self, arms: Sequence[ArmSpec], *, search_id: str) -> SearchState:
         donor_meta = self.authorization.get("donor") or {}
-        donor = bind_campaign_donor(donor_meta, verify_filesystem=bool(donor_meta.get("environment_contract")))
+        fixture_donor = donor_meta.get("fixture_only") is True
+        donor = bind_campaign_donor(
+            donor_meta,
+            verify_filesystem=bool(donor_meta.get("environment_contract")) and not fixture_donor,
+            smoke_digest=self.authorization.get("h15_qualification_parent"),
+        )
         state = admit_search(
             search_id=search_id,
             task=TaskMode.A_BEST_FEASIBLE_AT_H,
@@ -404,6 +411,7 @@ class LiveThinDriver:
             self.policy, allow_partial_thin=self.authorization.get("xai_generation_child") in (1, 2, 3),
         )
         attempt_n = 0
+        dev_episodes = self.development_episodes
         restore_done = False
 
         while not state.stopped:
@@ -437,7 +445,7 @@ class LiveThinDriver:
                     raise H5Error("scheduler requested a nonadvancing training frontier")
                 train_receipt = self._recover(train_attempt, {"candidate_id": cid, "step": target})
                 if train_receipt is None:
-                    self._check_budget(train=delta, development_eps=DEV_EPISODES)
+                    self._check_budget(train=delta, development_eps=dev_episodes)
                     ceilings = ceilings_from_authorization(self.authorization)
                     remaining_recon = int(
                         ceilings["reconstruction_interactions"]
@@ -457,9 +465,9 @@ class LiveThinDriver:
                             "physical_training_interactions": delta,
                             "attempted_gradient_updates": delta,
                             "reconstruction_interactions": recon_budget,
-                            "development_episodes": DEV_EPISODES,
-                            "charged_evaluation_interactions": DEV_EPISODES * EPISODE_MAX_STEPS,
-                            "physical_evaluation_steps": DEV_EPISODES * EPISODE_MAX_STEPS,
+                            "development_episodes": dev_episodes,
+                            "charged_evaluation_interactions": dev_episodes * EPISODE_MAX_STEPS,
+                            "physical_evaluation_steps": dev_episodes * EPISODE_MAX_STEPS,
                         },
                     )
                     train_receipt = self.backend.train_until(
@@ -506,35 +514,35 @@ class LiveThinDriver:
                     },
                 )
                 eval_receipt = self._recover(eval_attempt, {
-                    "candidate_id": cid, "train_age": target, "episodes": DEV_EPISODES, "kind": "development",
+                    "candidate_id": cid, "train_age": target, "episodes": dev_episodes, "kind": "development",
                 })
                 if eval_receipt is None:
-                    self._check_budget(development_eps=DEV_EPISODES)
+                    self._check_budget(development_eps=dev_episodes)
                     check_campaign_headroom(
                         self.campaign,
                         self.authorization,
                         delta={
-                            "development_episodes": DEV_EPISODES,
-                            "charged_evaluation_interactions": DEV_EPISODES * EPISODE_MAX_STEPS,
-                            "physical_evaluation_steps": DEV_EPISODES * EPISODE_MAX_STEPS,
+                            "development_episodes": dev_episodes,
+                            "charged_evaluation_interactions": dev_episodes * EPISODE_MAX_STEPS,
+                            "physical_evaluation_steps": dev_episodes * EPISODE_MAX_STEPS,
                         },
                     )
                     eval_receipt = self.backend.evaluate_development(
                         candidate_id=cid,
                         train_age=target,
-                        episodes=DEV_EPISODES,
+                        episodes=dev_episodes,
                         attempt_id=eval_attempt,
-                        development_budget=DEV_EPISODES * EPISODE_MAX_STEPS,
+                        development_budget=dev_episodes * EPISODE_MAX_STEPS,
                     )
                 if train_receipt.get("checkpoint_digest") and eval_receipt.get("checkpoint_digest") != train_receipt["checkpoint_digest"]:
                     raise H5Error("development evaluation differs from the settled training checkpoint")
                 if eval_receipt.get("settlement_status") != "complete":
                     raise H5Error("development evaluation settlement incomplete")
-                self._dev_episodes_used += DEV_EPISODES
+                self._dev_episodes_used += dev_episodes
                 physical_steps = int(eval_receipt.get("physical_evaluation_steps") or 0)
                 charged_eval = int(
                     eval_receipt.get("charged_evaluation_interactions")
-                    or (DEV_EPISODES * EPISODE_MAX_STEPS)
+                    or (dev_episodes * EPISODE_MAX_STEPS)
                 )
                 eval_recovered = bool(eval_receipt.get("recovered_receipt"))
                 self.campaign = record_campaign_event(
@@ -545,7 +553,7 @@ class LiveThinDriver:
                     recovered=eval_recovered,
                     journal_settlement=eval_receipt.get("journal_settlement"),
                     delta={
-                        "development_episodes": DEV_EPISODES,
+                        "development_episodes": dev_episodes,
                         "physical_evaluation_steps": physical_steps,
                         "charged_evaluation_interactions": charged_eval,
                         "wall_seconds": float(eval_receipt.get("wall_seconds") or 0.0),

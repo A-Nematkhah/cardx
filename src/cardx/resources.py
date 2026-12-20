@@ -67,6 +67,9 @@ class Attempt:
     update_iterations_started: int = 0
     update_iterations_completed: int = 0
     checkpoint_seconds: float = 0.0
+    restore_seconds: float = 0.0
+    simulator_seconds: float = 0.0
+    replay_array_bytes: int = 0
     publication_retries: int = 0
     publication_retry_seconds: float = 0.0
     runtime_guard: object = None
@@ -331,6 +334,8 @@ class BudgetJournal:
                        if attempt.receipt_sha256 and status == "complete" else {}),
                     "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
                     "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
+                    "restore_seconds": attempt.restore_seconds, "simulator_seconds": attempt.simulator_seconds,
+                    "replay_array_bytes": attempt.replay_array_bytes,
                     "wall_seconds": startup_wall + perf_counter() - wall,
                     "cpu_seconds": startup_cpu + process_time() - cpu, "peak_working_set_bytes": peak,
                     "scratch_bytes_at_end": end_bytes,

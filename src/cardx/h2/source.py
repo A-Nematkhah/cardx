@@ -114,7 +114,7 @@ def bind_existing_frozen_donor(
     )
 
 
-def bind_campaign_donor(metadata, *, verify_filesystem):
+def bind_campaign_donor(metadata, *, verify_filesystem, smoke_digest=None):
     """Keep the original H10 pin and admit explicitly pinned H15 training archives."""
     contract = metadata.get("environment_contract")
     if contract is None:
@@ -126,6 +126,28 @@ def bind_campaign_donor(metadata, *, verify_filesystem):
     if contract != environment_contract(H15):
         raise ValueError("Unrecognized campaign donor environment")
     path = Path(metadata["path"])
+    horizon = H
+    if metadata.get("smoke_only") or smoke_digest is not None:
+        from cardx.integrated.campaign_donor import SMOKE_DONOR_STEPS
+        if (not smoke_digest or metadata.get("smoke_only") is not True
+                or metadata.get("eligible_for_reuse") is not False
+                or metadata.get("smoke_authorization_sha256") != smoke_digest):
+            raise ValueError("Smoke donor cannot be selected by a production grant")
+        horizon = SMOKE_DONOR_STEPS
+        seal_path = path.resolve().parents[1] / "SMOKE_NAMESPACE.json"
+        if verify_filesystem and json.loads(seal_path.read_text(encoding="utf-8")) != {
+            "grant_sha256": smoke_digest, "production_eligible": False,
+        }:
+            raise ValueError("Smoke donor namespace seal mismatch")
+    elif (path.resolve().parents[1] / "SMOKE_NAMESPACE.json").exists():
+        raise ValueError("Smoke donor archive is outside the production donor namespace")
+    from cardx.experience.bank import _reject_forbidden_path
+    _reject_forbidden_path(path)
+    lowered = path.resolve().as_posix().lower()
+    if any(marker in lowered for marker in ("/development/", "/verification/", "/validation/", "/held_out/", "/held-out/")):
+        raise ValueError("H15 donor archive cannot be a development, verification, or held-out path")
+    if metadata.get("partition") not in (None, "training"):
+        raise ValueError("H15 donor archive must be a training partition")
     digests = (metadata.get("expected_digest"), metadata.get("manifest_sha256"))
     if not path.is_absolute() or any(
         not isinstance(value, str) or len(value) != 64
@@ -138,7 +160,7 @@ def bind_campaign_donor(metadata, *, verify_filesystem):
         manifest, head = load_manifest(path)
         if (file_sha256(path / "manifest.json") != metadata["manifest_sha256"]
                 or manifest["identity"].get("environment_contract") != contract
-                or head["step"] != H):
+                or head["step"] != horizon):
             raise ValueError("H15 donor archive has incompatible identity, horizon or manifest")
         for shard in manifest["shards"]:
             if shard["active"] and file_sha256(path / shard["file"]) != shard["sha256"]:
@@ -147,7 +169,7 @@ def bind_campaign_donor(metadata, *, verify_filesystem):
         mode=DonorMode.EXISTING_FROZEN, selection_policy=DonorSelectionPolicy.EXPLICIT,
         selected_candidate_id=None, selection_seed=None, pool_digest="",
         available_information="pinned_h15_training_archive", donor_digest=digests[0],
-        donor_path=str(path), donor_horizon=H, sealed=True, selection_notes="explicit_h15_donor",
+        donor_path=str(path), donor_horizon=horizon, sealed=True, selection_notes="explicit_h15_donor",
     )
 
 

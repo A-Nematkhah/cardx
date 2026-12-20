@@ -124,21 +124,18 @@ def load_frozen_donor_bank(root: Path, reward_id: str):
     return load_frozen_donor_bank_only(root), reward_spec_for(reward_id)
 
 
-def load_h15_campaign_bank(metadata):
+def load_h15_campaign_bank(metadata, *, smoke_digest=None):
     from cardx.h2.source import bind_campaign_donor
     from cardx.transitions import load_manifest
+    from cardx.integrated.campaign_donor import materialize_bank
 
-    provenance = bind_campaign_donor(metadata, verify_filesystem=True)
+    provenance = bind_campaign_donor(metadata, verify_filesystem=True, smoke_digest=smoke_digest)
     if metadata.get("environment_contract") != environment_contract(H15):
         raise ValueError("Expected the pinned H15 campaign donor")
     root = Path(provenance.donor_path)
     manifest, _ = load_manifest(root)
-    bank = ExperienceBank.from_transition_archive(
-        root, bank_id="h15-randomized-v1-frozen-donor", replicate_id="h15-donor",
-        capacity=provenance.donor_horizon, env_contract=metadata["environment_contract"],
-        experiment_id="h15-randomized-v1-donor", partition="training", ingestion_policy="complete",
-        expected_source_identity=manifest["identity"],
-    )
+    bank = materialize_bank(root, provenance.donor_horizon, metadata["environment_contract"],
+                            manifest["identity"], smoke=bool(smoke_digest))
     if (len(bank) != provenance.donor_horizon or bank.identity.content_digest != provenance.donor_digest):
         raise ValueError("H15 donor materialization does not match the authorized identity")
     return bank
@@ -483,7 +480,12 @@ def execute_shared_segment(
             while step < target:
                 boundary = min(target, (step // recovery_every + 1) * recovery_every)
                 advance(model, boundary, horizon=horizon, after_update=after_update)
-                publish_checkpoint(model, candidate_root, identity, recorder)
+                publication_started = perf_counter()
+                try:
+                    publish_checkpoint(model, candidate_root, identity, recorder)
+                finally:
+                    if config.environment_profile == H15:
+                        attempt.checkpoint_seconds += perf_counter() - publication_started
                 attempt.mark_committed(train_probe=boundary - step)
                 recon_delta = attempt.used["reconstruction"] - attempt.committed["reconstruction"]
                 if recon_delta > 0:

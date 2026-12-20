@@ -218,6 +218,9 @@ def advance(model, target, *, horizon, after_update=None):
 def save_checkpoint(model, directory, identity):
     """Save at a completed rollout/update boundary and publish by same-volume rename."""
     vec, monitor, env = components(model)
+    if env.environment_profile != H10 and (attempt := current_attempt()) is not None:
+        attempt.replay_array_bytes = sum(array.nbytes for array in vars(model.replay_buffer).values()
+                                         if isinstance(array, np.ndarray))
     directory = Path(directory)
     if directory.exists():
         raise FileExistsError(directory)
@@ -294,6 +297,7 @@ def load_frozen_model(directory, identity):
 
 def restore_checkpoint(directory, env, identity):
     """Restore only a trusted pilot checkpoint, rejecting incomplete or incompatible state."""
+    started = perf_counter()
     directory = Path(directory)
     if identity.get("environment_contract") != (
         None if env.environment_profile == H10 else env.environment_contract
@@ -355,6 +359,8 @@ def restore_checkpoint(directory, env, identity):
     env.env.action_space._np_random = state["inner_action"]
     env.env.observation_space._np_random = state["inner_observation"]
     restore_rng(payload["global_rng"])
+    if env.environment_profile != H10 and (attempt := current_attempt()) is not None:
+        attempt.restore_seconds += perf_counter() - started
     return model
 
 

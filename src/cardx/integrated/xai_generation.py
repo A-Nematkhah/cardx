@@ -70,10 +70,25 @@ def verify_grant(grant, root):
         raise H5Error("Invalid xAI campaign grant")
     profile = grant.get("environment_profile", H10)
     if profile != H10:
-        donor = grant.get("h15_donor") or {}
-        if donor.get("environment_contract") != environment_contract(profile):
-            raise H5Error("H15 grant environment and donor differ")
-    elif "h15_donor" in grant:
+        bootstrap = grant.get("donor_bootstrap")
+        donor = grant.get("h15_donor")
+        if bootstrap == "CAMPAIGN_OWNED_NATIVE_V1":
+            if donor or grant.get("new_donor_training") != 300_000:
+                raise H5Error("Campaign-owned H15 grant cannot carry a pre-existing donor pin")
+            if (grant.get("donor_training_ceiling") != 300_000 or grant.get("donor_evaluation_ceiling") != 0
+                    or grant.get("donor_reconstruction_ceiling") != 1_800
+                    or grant.get("donor_inclusive_committed_training_ceiling") != 1_650_000
+                    or grant.get("donor_inclusive_charged_training_ceiling") != 1_830_000
+                    or grant.get("donor_inclusive_reconstruction_ceiling") != 7_200):
+                raise H5Error("Campaign-owned H15 grant is missing donor resource ceilings")
+        elif bootstrap == "EXTERNAL_FROZEN_MODE_A":
+            if not isinstance(donor, dict) or donor.get("environment_contract") != environment_contract(profile):
+                raise H5Error("H15 grant environment and donor differ")
+            if grant.get("new_donor_training") != 0:
+                raise H5Error("External frozen H15 donor cannot authorize new donor training")
+        else:
+            raise H5Error("H15 grant must declare campaign-owned acquisition or an external frozen donor")
+    elif "h15_donor" in grant or "donor_bootstrap" in grant:
         raise H5Error("H10 grant includes an incompatible donor")
     issued, expires = grant["issued_epoch_seconds"], grant["expires_epoch_seconds"]
     if not issued <= time() < expires <= issued + 21 * 3600:
@@ -149,7 +164,8 @@ def completion(raw):
 
 
 def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
-                    issued_epoch_seconds, expires_epoch_seconds, environment_profile="H10", h15_donor=None):
+                    issued_epoch_seconds, expires_epoch_seconds, environment_profile="H10", h15_donor=None,
+                    donor_bootstrap=None):
     from cardx.environment_profile import H10, environment_contract
 
     grant = {
@@ -174,10 +190,25 @@ def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
     }
     if environment_profile != H10:
         contract = environment_contract(environment_profile)
-        if not h15_donor or h15_donor.get("environment_contract") != contract:
-            raise H5Error("H15 requires a separately pinned compatible donor")
-        grant.update(environment_profile=environment_profile, h15_donor=h15_donor)
-    elif h15_donor is not None:
+        if h15_donor is not None:
+            if donor_bootstrap not in (None, "EXTERNAL_FROZEN_MODE_A"):
+                raise H5Error("An external H15 donor pin selects the frozen Mode A comparison path")
+            if h15_donor.get("environment_contract") != contract:
+                raise H5Error("H15 requires a separately pinned compatible donor")
+            grant.update(environment_profile=environment_profile, h15_donor=h15_donor,
+                         donor_bootstrap="EXTERNAL_FROZEN_MODE_A", new_donor_training=0)
+        else:
+            if donor_bootstrap not in (None, "CAMPAIGN_OWNED_NATIVE_V1"):
+                raise H5Error("Fresh H15 campaigns acquire their donor inside the campaign")
+            grant.update(
+                environment_profile=environment_profile, donor_bootstrap="CAMPAIGN_OWNED_NATIVE_V1",
+                new_donor_training=300_000, donor_training_ceiling=300_000,
+                donor_evaluation_ceiling=0, donor_reconstruction_ceiling=1_800,
+                donor_inclusive_committed_training_ceiling=1_650_000,
+                donor_inclusive_charged_training_ceiling=1_830_000,
+                donor_inclusive_reconstruction_ceiling=7_200,
+            )
+    elif h15_donor is not None or donor_bootstrap is not None:
         raise H5Error("An H15 donor cannot be used in the H10 campaign")
     return seal_authorization(grant)
 

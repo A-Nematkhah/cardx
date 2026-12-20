@@ -252,7 +252,10 @@ class LiveExecutionAdapter:
         h15 = donor.get("environment_contract") is not None
         bank_key = donor["expected_digest"] if h15 else "_frozen_donor_bank"
         if bank_key not in self._bank_cache:
-            self._bank_cache[bank_key] = load_h15_campaign_bank(donor) if h15 else load_frozen_donor_bank_only(repo)
+            self._bank_cache[bank_key] = (
+                load_h15_campaign_bank(donor, smoke_digest=(authorization or {}).get("h15_qualification_parent"))
+                if h15 else load_frozen_donor_bank_only(repo)
+            )
         return self._bank_cache[bank_key], reward_spec_for_authorized(
             reward_id,
             authorization=authorization,
