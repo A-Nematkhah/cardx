@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "scope": "cardx_h15_production_capacity",
+  "source_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
+  "runtime_source_sha256": "555f2b6f87c66184752b174cb827701fb4761b59fdbc686bff33c6c0377b1f45",
+  "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "online_replay_capacity": 1000000,
+  "bank_capacity": 300000,
+  "provenance": {
+    "engineering_evidence_commit": "5a0a20f",
+    "verified_checkpoint_bundle": true,
+    "verified_bank_shards": 74,
+    "original_runs_directory": "runs/h15-v11-offline-capacity"
+  },
+  "artifacts": {
+    "measurements": {
+      "path": "MEASUREMENTS.json",
+      "sha256": "4b5d80eed78f5dcedc09e92613e3ad8269ae21c825886e9ade36f1a243b08af5"
+    },
+    "bank": {
+      "path": "BANK.json",
+      "sha256": "f7e47c611ead7eb234f7e3ddc13c5e7d28d75e66809d0f9a315d6d90d4d50f8c"
+    },
+    "bank_archive": {
+      "path": "BANK_ARCHIVE_MANIFEST.json",
+      "sha256": "eecfd28d8c774bf50708abf12bfafd8255682b9806c2cbbd8aeef96295bc9e01"
+    },
+    "checkpoint": {
+      "path": "SHARED_CHECKPOINT_COMPLETE.json",
+      "sha256": "2a852d8dacdc0ca22b8a3584809c4b187e152eed7fb211d8e5396f13b4b2dc52"
+    },
+    "checkpoint_base": {
+      "path": "CHECKPOINT.json",
+      "sha256": "39078fd04d2d390bf52d83ac3ef1c24737b8b1e7f46042f0b2b527e35f571eaa"
+    }
+  }
+}

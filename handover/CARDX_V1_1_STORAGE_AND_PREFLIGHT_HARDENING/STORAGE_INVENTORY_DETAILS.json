@@ -1,0 +1,931 @@
+{
+  "roots": [
+    "D:\\Thesis\\Implementation\\cardx",
+    "C:\\Users\\AmirHossein\\.codex\\worktrees\\claude-remediation\\cardx",
+    "D:\\Thesis\\Implementation\\cardx_h3_v01_offline"
+  ],
+  "git_worktrees": [
+    "D:\\Thesis\\Implementation\\cardx",
+    "C:\\Users\\AmirHossein\\.codex\\worktrees\\claude-remediation\\cardx",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\evo2",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\h15",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\int",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\v11",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3",
+    "D:\\Thesis\\Implementation\\cardx_h3_v01_offline"
+  ],
+  "reparse_points_excluded_count": 3218,
+  "reparse_examples": [
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t2\\test_fail_closed_before_learnicurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t2\\test_real_transport_cannot_rescurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t2\\test_request_count_exhaustion_current",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t2\\test_three_generations_route_ccurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t\\test_fail_closed_before_learnicurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t\\test_real_transport_cannot_rescurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t\\test_request_count_exhaustion_current",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3t\\test_three_generations_route_ccurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_01_identical_reward_relabcurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_07_evaluation_data_ingestcurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_18_checkpoint_interrupt_ecurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_19_corrupted_donor_artifacurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_adapter_rejects_replaced_current",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_adapter_rejects_tampered_current",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_admission_refuses_to_replcurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_authorized_flag_still_reqcurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_binding_rejects_donor_miscurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_binding_rejects_regime_chcurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_budget_exhaustion_via_joucurrent",
+    "D:\\Thesis\\Implementation\\cardx\\.t\\x3r2575f7\\test_campaign_grant_has_a_shorcurrent"
+  ],
+  "read_errors": [],
+  "duplicate_scope": "replay/model/shared sidecar names, >=128 KiB, matching names and sizes, fully hashed",
+  "duplicates": [
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "205ab031f286a4eebcef4fc612a96ccf092ed44357874ae5df85d06bc90eb960",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000300000_ee674b74feee_3f616e16\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "42d88c352c93ad5070cba6a984e0eeec985bd4af0e26d1b264b38677ec8232d8",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000150000_e6f444a76235_14a44f52\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "5746176f8690e55c5d5d1c9340a7ad10b10df621140cdec3cddb3004630f8075",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000300000_cbd4116acdc1_25ee1bbc\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "52f6e3b45e0cf903c5c99398a5f408735182fddd8212bb871f2629dd45db08e1",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000150000_8af62e7c8584_7151f41c\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "2dcf1c187ab2abc1244449ed996b96cfc7052b567d982e92f968ad0c81186373",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000300000_94e5d96938df_d20715d0\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301813,
+      "sha256": "397cd47cc72f0d2b4c83993a1cae19b219c986452858fb51364be8ae5f26a8eb",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000150000_24cbcd7c1db8_8711807e\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301813
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "6bfcfd301571b342c209fe16ea29ff4241fba81af16286693b335bbc5aebd7da",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000250000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000250000_0364ddf9f5c3_57c4b017\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "d991c58bbc2545749e338f0bee8cb62451d466ddd8639858b1b5add32a900643",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000200000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000200000_d8d9fdbac54b_d09a8f63\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "4546a467005b5f2797d6dc75d9b6da0b9eb89ae028a94f270868b83e3989745c",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000250000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000250000_514e59b95a47_ab230b85\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "c28ec33de9b7438542e2690c7a20678997b2cd5b3a75a1ed0ee50fd95c43e6e9",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000200000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000200000_4fcdab6bc320_1677d510\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "4d130ca636dd6433dc8332ae320da804b3efdc916c592444b5321889b8804af4",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000250000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000250000_754e69263ecc_398bb232\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301829,
+      "sha256": "47610316ca21e03adec13f37da1b7b7521f15485b70ac97da4be9e91280ffe3f",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000200000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000200000_a8f1acfa1bf9_d306d2d5\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301829
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "cfa2c736cec106bfb92793af0272510c14768c98f8cc3c16820efa50c35f7b57",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000100000_eeea58d7dba6_3e78d40c\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "adaa00e10d7bb69daf2ef9d1b0adf64e5053ccf00925d539bd7a22f3258b3d73",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_0\\checkpoints\\step_000000100000_80406535440f_23e32434\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "7a52a84949f4c577e0078886736121d623eca3929a16a7d329eb7a03ab4da965",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_2\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_2\\checkpoints\\step_000000100000_4f933e6d65ec_195e0745\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "d87c37e6ea9dec98c9d515880e6ed26e7a548e9008908cd656202478575e86f4",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000100000_590f3d87b907_bfff5c3e\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "cb1adce7b4d2a84927f14739d3334af85729aae81c4a1073f0ba72c54624f2ba",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000100000_bf2ff6a7b2fa_5239701e\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "ab4470b90087ad792dfce9d06de25d95bf35487528cbbb8003f96247f985ce31",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_0\\checkpoints\\step_000000100000_4c776a8f97d7_84628e41\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "1f8e089f81cad43577b8bce11514b0f0ccb3ed31d934a8dbec30048f3532240a",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000250000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000250000_6f49fb286aa4_c28f9073\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301826,
+      "sha256": "15f8b13b19bf3a79c9a94810cf38dee97a60d041e75c2e62199c4c75ca72df8c",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000200000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000200000_0be0148ef4e6_c560aeef\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301826
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "4473b0f52f074d57b6dbf4e2c183e7e71a02bf53e4b5daf5ad04e387dd4720b3",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_2\\checkpoints\\step_000000050000_fbd14550a4ca_b41e47f5\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "0896fa0cfd1934be4f79836ca392cd36888d514c070c0298fb35908123f483c4",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_0\\checkpoints\\step_000000050000_c14f05677d3c_77182268\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "1109df381c04069b5f34770669bed7e242f70574a74a9e6bebcfea444f5c35da",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_2\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_2\\checkpoints\\step_000000050000_9330a33ea491_605667be\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "cbca0310b31b9706a044bc18fe701009706279e6c4466a7fa9c4e5d1b76e85e0",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_0\\checkpoints\\step_000000050000_14d04843d613_620b5f30\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "c29908af00164496204e40cc5c89b049a501c151c631eead6f39b6fe0188eba3",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_2\\checkpoints\\step_000000050000_1c40cf945a7b_9c9eb880\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301820,
+      "sha256": "0bf03c50a360d2d33707296ed2c0fc250cf46488b0d24051c436c06a402a041f",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_0\\checkpoints\\step_000000050000_ad4608a48e81_3c53a5e8\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301820
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301821,
+      "sha256": "4be1bfb69184da783e5ec2b2eb729bcacbd15d45e8073467606171b3332d1bc7",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g3\\candidates\\gen3_slot_1\\checkpoints\\step_000000050000_cde30b21424a_d396fc5f\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301821
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301821,
+      "sha256": "bf89c37bb20efdfa9b3cc595050bdfe2688491c7fb55fa2347338bf8c554bf54",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g2\\candidates\\gen2_slot_1\\checkpoints\\step_000000050000_8685d19fdfc4_bb3fdb40\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301821
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301821,
+      "sha256": "c03f21212119d17bd53fe68d85fa39feda06da74f8d54696780328931403265f",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\xai_three_generation_v1\\g1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_00fc876a9195_ca67fa41\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301821
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4302392,
+      "sha256": "87a9150bc54cd832b1f4523714edb3e430b4004e5b4a9f0985246d6fb86ce3ec",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\rq3\\scout\\attempt-reward-b-unpaired\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\rq3\\scout\\attempt-reward-b-unpaired\\checkpoints\\step_000000300000_b74867f3e1d6_1a357dd8\\model.zip"
+      ],
+      "logical_redundant_bytes": 4302392
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4302392,
+      "sha256": "a19f40dc908f4fd1e6fc7989a0f7a663e447aad27ec390a1b01bac2e13e53f3a",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\rq2\\scout\\attempt-fresh-postfrq\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\rq2\\scout\\attempt-fresh-postfrq\\checkpoints\\step_000000300000_1f536bdf2a4c_e452d3da\\model.zip"
+      ],
+      "logical_redundant_bytes": 4302392
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4302392,
+      "sha256": "3f9a4bc388704347099796e3447fc4a0ae6e46b98b3440b1b1a2c733de5b58d8",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\reward-c-v0\\attempt-control\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\reward-c-v0\\attempt-control\\checkpoints\\step_000000300000_a6d97f078ecb_8a0111ba\\model.zip"
+      ],
+      "logical_redundant_bytes": 4302392
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4302392,
+      "sha256": "31d5a1d870f4c88e5c64496bfa4985c69aee1e7521d1cf118f01057898ec348c",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v2\\attempt-control\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v2\\attempt-control\\checkpoints\\step_000000300000_83021db09754_caaa2bc5\\model.zip"
+      ],
+      "logical_redundant_bytes": 4302392
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4302392,
+      "sha256": "8d4ac64c0b902db337e94cb4b770d6bf4e2805b326053560ee3d5415674c2434",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-control\\checkpoints\\step_000000300000_47291e44881d_4918e764\\model.zip"
+      ],
+      "logical_redundant_bytes": 4302392
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 12129422,
+      "sha256": "b3e1c159dce6754398a6d97baf7476658101a1c24d500e1a73a5a80285517d9e",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\candidates\\gen1_slot_2\\checkpoints\\step_000000001000_f97ef9b03ae7_a5bd01c9\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b219\\r\\candidates\\gen1_slot_2\\checkpoints\\step_000000001000_f97ef9b03ae7_229016bf\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 12129422
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 5972775,
+      "sha256": "e8a1f6a463c0157284f4b37f4e605d36964e351420d7a032fd4d5b158a34637d",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\candidates\\gen1_slot_2\\checkpoints\\step_000000000500_9a90975b5a89_e98aad59\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b219\\r\\candidates\\gen1_slot_2\\checkpoints\\step_000000000500_9a90975b5a89_e4c08ee2\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 5972775
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 5968994,
+      "sha256": "3ef6b8617d122a466fcf7ab62670188961400d4e8cc42713a925df07d90edf52",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000000500_cb771120df87_2863e10c\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b219\\r\\candidates\\gen1_slot_1\\checkpoints\\step_000000000500_cb771120df87_037cecb9\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 5968994
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 12146105,
+      "sha256": "52807a626eac8123426947e9764d769eef400f5659e9449b7198cae0d4f3d17a",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\candidates\\gen1_slot_0\\checkpoints\\step_000000001000_d44c3919355c_748cc919\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b219\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000001000_d44c3919355c_48d797b8\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 12146105
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 5982181,
+      "sha256": "767024d1516cdcade61c1534c3859120ed8122c867d73d60bf743452ce87d1af",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\live_smoke_v1\\candidates\\gen1_slot_0\\checkpoints\\step_000000000500_8a0b065c520e_c8841bc1\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b219\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000000500_8a0b065c520e_5f03fa18\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\b218\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000000500_8a0b065c520e_a11dcf44\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 11964362
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 5982181,
+      "sha256": "a4bdc5b3994c9dd18c70df93ed19143e072ab8bd0ee459df964bb084db0bf986",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h5l\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000000500_4ed09105fdce_7f58358f\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h5fi_prepare\\r\\candidates\\gen1_slot_0\\checkpoints\\step_000000000500_4ed09105fdce_24a38f4d\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 5982181
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "f1350cc212ea0b055acf23e1357be1208f0e53c36c53b8577e3cb32e14189549",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\policies\\000000150000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\model.zip"
+      ],
+      "logical_redundant_bytes": 21509050
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "5ee7f4786e248a39ad0b8309da303226246df1597f20a3c494dd57ade94282f5",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000300000_d632c2bf0542_ee35742a\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_independent_verification_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000300000_d632c2bf0542_ee35742a\\model.zip"
+      ],
+      "logical_redundant_bytes": 8603620
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "c9429253378a2985c8ca4603905c44c4b5dac62cb1cd955ceb268559c3ae9ab3",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_D\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_D\\checkpoints\\step_000000300000_db0d3e3760a9_982f6b73\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "a83e23f8cb7aec104833171b55fb7f0d0872eaa45379023665329c22e53f85a7",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_C\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_C\\checkpoints\\step_000000300000_050778d535cb_faf2abe7\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "1bf5d0b001d85c2d96b3540d2640d72d82747348787610b829f0a5a9a5f3f6ae",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_B\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_B\\checkpoints\\step_000000300000_20238ce85978_62cd8451\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "2ae50d2579a245740e4e9e9ec96e526befaed78aaa8351d9d0c4f750bafdcf34",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_A\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\independent_validation\\h2-independent-validation-v1\\candidates\\IV_A\\checkpoints\\step_000000300000_782279405470_e56d12be\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "dcb78d52625f3f8c0dbdb2dc9b37ee1294323e293b61087d1ad257703ce2c41a",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_E\\checkpoints\\step_000000300000_28f1f835065f_473bb733\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "b398e8a21d871ad6b59c056899a463358754dcc08edb9e399d4ecd13937d4399",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_C\\checkpoints\\step_000000300000_537cd4f2418a_de016756\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "b43a071f640cb79a8b09f54ed06af9ff6c4cab1d483b8d4daad10e74973d8ebc",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_B\\checkpoints\\step_000000300000_cf624f9fbcde_0896a393\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301810,
+      "sha256": "f6b47df12fd1dd8572da1ea3f77ec3205144b3753a9e08d31af7c75ab33948bb",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h2\\calibration\\h2-shared-50k-cal-v1\\candidates\\R_A\\checkpoints\\step_000000300000_8cdaf680c358_c837d060\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301810
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301822,
+      "sha256": "905009ede5d7c849dca3207f293b10a690ada44f38b3407bc36b19a351ba2f01",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip"
+      ],
+      "logical_redundant_bytes": 30112754
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301822,
+      "sha256": "8e8ccc6076c969eb61f38914a8522cf6132d08ea31a09aa10bb68fe7fa087255",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_0\\checkpoints\\step_000000100000_240ef4bb63ba_9ba12afb\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301822
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301822,
+      "sha256": "89198bdf466c074f9bb118e17c4fa4a019fda9d08aab35dde6a9e5f097cc4276",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_cfddd29eff30_f7fff26b\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301822
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301822,
+      "sha256": "2d27a2b01343ffdd646509bd239d20325af0bc48ef803061bc266df49d4f0d74",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_0\\checkpoints\\step_000000100000_dfa098f7141e_0c264d4b\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301822
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301817,
+      "sha256": "458bba9237c818c2f11519cd52986ce8a8fe77bf38ac87e0451a96015c17b244",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip"
+      ],
+      "logical_redundant_bytes": 30112719
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301817,
+      "sha256": "b5821ab781ffa446ed405f68af130a8582fa529dd9ccb690fa6c7dbf95c8418e",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_2\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_2\\checkpoints\\step_000000050000_785e0fd694da_7f1c7a71\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301817
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301817,
+      "sha256": "07531a7116fe980962cb0bd2244d863171568a269e82d242ff1dff14c751fd24",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_0\\checkpoints\\step_000000050000_da0709253b2b_a844985f\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301817
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301817,
+      "sha256": "b0a7afdb2756f8111d27c35da937ce2727a5124314e44be8e75a7b0f1df89df3",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_01\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_01\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\model.zip"
+      ],
+      "logical_redundant_bytes": 21509085
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301817,
+      "sha256": "bce79f1bb703cc3a3967ab99579f4148bf45d50174522e39ed6d2ef2d0e353ef",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_0\\checkpoints\\step_000000050000_df002c30d496_80e152a3\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301817
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 73081146,
+      "sha256": "d628263c0f1d401c9fec4873b48e19d308c04761fab59f5455f221eaf34d3163",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 146162292
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 38008348,
+      "sha256": "2c57cf8df24611a13483d0b645ccf958ca3f5c0d908dafce5edd0a8dfa956557",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\checkpoints\\step_000000150000_01968e4446aa_5c3c9b7a\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 76016696
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 52576068,
+      "sha256": "3e6c98757717f8f749c2d1f4d9b5f273e92e1d6dd023d6abec60cd845dd12381",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 105152136
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 38008323,
+      "sha256": "35c7cdb67b5642a7cd2fbbfffed25165f5a037587cd04ffd04dc0f285bd07fce",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_0e540363bb44_9b10f2ee\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 152033292
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 31750567,
+      "sha256": "eff612e6ab1ba06cc4ef10cfac9722467b8626a713b0dd15732f5f91d7d3ccfe",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 63501134
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 38008074,
+      "sha256": "413cf777cc7a819a0eefaa584788d82683f7071535e5bd2e9f4b97d25632bd3a",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v2\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_recovery_from_150k_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\integrated\\gen1_real_training_v1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\gen1-150k-proof-ced7ff4e\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_71788bf7fd15_05bb2746\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 152032296
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301823,
+      "sha256": "49b6fc5b293cc030ec3abd096dcd2c64468f541a70843b03d652bdf8887c08e7",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\candidates\\gen1_slot_2\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\candidates\\gen1_slot_2\\checkpoints\\step_000000100000_c17fdf2a92b7_649f3fa1\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301823
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301823,
+      "sha256": "6003e77759a5af304b0a47f72947d08c54a6007954db069c32e9f9a78ea54fb9",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\candidates\\gen1_slot_1\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\candidates\\gen1_slot_1\\checkpoints\\step_000000100000_49588ffde76e_10845532\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301823
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301823,
+      "sha256": "4cc8edf21f70749c23e895761dad177683233d378c33bb09e6a0badec965f67c",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\candidates\\gen1_slot_0\\policies\\000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\candidates\\gen1_slot_0\\checkpoints\\step_000000100000_f51d15afb46a_cc7297d6\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301823
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301818,
+      "sha256": "88415176d73570d72ffb9fc817deee9eafc7883c67880e484a24acdde721aa41",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\candidates\\gen1_slot_2\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_2\\candidates\\gen1_slot_2\\checkpoints\\step_000000050000_5949ad3562be_870ee510\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301818
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301818,
+      "sha256": "4a6326bc7f3a76653df28a8b9c65235f7d466c13339628c710a21d9c7819b096",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\candidates\\gen1_slot_1\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_1\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_979eecde901d_71fc8005\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301818
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301818,
+      "sha256": "4f6f0fd024712df908aab452efc482baca9d504d57152992e3a41b9970b03c07",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\candidates\\gen1_slot_0\\policies\\000000050000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_selective_refinement_pilot_v0.2\\gen1_slot_0\\candidates\\gen1_slot_0\\checkpoints\\step_000000050000_e13bea45957c_ee3a73bc\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301818
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 31739428,
+      "sha256": "d4e371803ffbb4e2187c0253e180f2bd63d16da43de0a5f95be0dc2e0f57f1cc",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_01\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 63478856
+    },
+    {
+      "name": "shared_experience.pkl",
+      "bytes": 38008097,
+      "sha256": "0cc62dcf9b036fd572ef38a65ab3a714e8c9baaf293e4bfe2bd4da1e728b1017",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_02\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a_recovery_01\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\shared_experience.pkl",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h5_scientific_phase_a\\candidates\\gen1_slot_1\\checkpoints\\step_000000050000_2bc9e31198ea_97d7bb45\\shared_experience.pkl"
+      ],
+      "logical_redundant_bytes": 76016194
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 4323191,
+      "sha256": "6df2948981e1ed2187d84432d9be2208fd6a4923021c770e03767177b754ea71",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification\\donor\\run\\checkpoints\\step_000000000800_48cfcfb71a8d_242f2ab8\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\complete\\checkpoints\\step_000000000800_48cfcfb71a8d_645f941a\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 4323191
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4299167,
+      "sha256": "6d75f49dd58d13d3ce535171ed7c800d337da1dccbc43b1e764092c077bd9018",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification\\donor\\run\\checkpoints\\step_000000000400_25fb0f811032_975d2ddc\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\during\\checkpoints\\prior\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\corrupt\\checkpoints\\prior\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\complete\\checkpoints\\prior\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-host\\during\\checkpoints\\prior\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault\\during\\checkpoints\\prior\\model.zip"
+      ],
+      "logical_redundant_bytes": 21495835
+    },
+    {
+      "name": "replay.pkl.gz",
+      "bytes": 4245218,
+      "sha256": "41b2812e8aca091e5913bacbe2b54d23ea60f72f06618ded4f492a1afaea6d83",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification\\donor\\run\\checkpoints\\step_000000000400_25fb0f811032_975d2ddc\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\during\\checkpoints\\prior\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\corrupt\\checkpoints\\prior\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\complete\\checkpoints\\prior\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-host\\during\\checkpoints\\prior\\replay.pkl.gz",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault\\during\\checkpoints\\prior\\replay.pkl.gz"
+      ],
+      "logical_redundant_bytes": 21226090
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301808,
+      "sha256": "3830937b7f00bb09dba7aa7b38f6ecf9fb2cb1b7ec8445ee1ee0faeaea76bf38",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\reward-c-v0\\attempt-treatment\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\reward-c-v0\\attempt-treatment\\checkpoints\\step_000000300000_fc146ffbb448_def8b338\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301808
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301808,
+      "sha256": "44f1436d1964145e04b2ac3d259d4d8d129f20fb0bac62cefba38f7a7a358db7",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v2\\attempt-treatment\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v2\\attempt-treatment\\checkpoints\\step_000000300000_8a3a50a364d0_5e3eb1fd\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301808
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4301808,
+      "sha256": "aafb9328db703eb96fb7b702732fe3df341a2d416c5e091a99ce6da20347fd5f",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-treatment\\policies\\000000300000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\runs\\h1\\matched-v1\\attempt-treatment\\checkpoints\\step_000000300000_6715fda240f9_ae0a2e6b\\model.zip"
+      ],
+      "logical_redundant_bytes": 4301808
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4303080,
+      "sha256": "42d7c76b2aea5434374f704c08c0bb53f39d9ae8d3ef2d485a337258136fa05f",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02a2\\evidence\\policies\\step_000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02a2\\evidence\\native_seed2\\checkpoints\\step_000000100000_ffedb589ee59_1e28e387\\model.zip"
+      ],
+      "logical_redundant_bytes": 4303080
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4303080,
+      "sha256": "9f3447a5c546c5cf49d98939d4cc082e3a4fd215d4f99e5632cfd5e1573396c0",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02\\evidence\\policies\\step_000000100000\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_02\\evidence\\native_seed1\\checkpoints\\step_000000100000_d26bc045d07f_059ab170\\model.zip"
+      ],
+      "logical_redundant_bytes": 4303080
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4297903,
+      "sha256": "10c8c63cf45e170e6779cde4917f3b4a0938b75079d8341fbfce73c640b14991",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_v3_step_24\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_corrupt_sidecar_v6\\model.zip"
+      ],
+      "logical_redundant_bytes": 4297903
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4297903,
+      "sha256": "8b2e1412bffb885a40efb14e17c49fde6960ad29f54fa1dd31c32b565281efce",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_step_24\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_corrupt_sidecar_v5\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_corrupt_sidecar_v4\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_corrupt_sidecar_v3\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\handover\\phase_03b\\evidence\\checkpoint_e2e\\ckpt_corrupt_sidecar\\model.zip"
+      ],
+      "logical_redundant_bytes": 17191612
+    },
+    {
+      "name": "model.zip",
+      "bytes": 4299289,
+      "sha256": "02e277135bd9fcb175cbd6e23fae75f66a11fb086e381b269b60566b4c053c3e",
+      "paths": [
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification\\donor\\run\\checkpoints\\step_000000000800_48cfcfb71a8d_242f2ab8\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\corrupt\\checkpoints\\step_000000000800_48cfcfb71a8d_37ed4494\\model.zip",
+        "D:\\Thesis\\Implementation\\cardx\\.t\\h15-int-fault-stream\\complete\\checkpoints\\step_000000000800_48cfcfb71a8d_645f941a\\model.zip"
+      ],
+      "logical_redundant_bytes": 8598578
+    }
+  ],
+  "logical_redundant_bytes": 1331349879
+}

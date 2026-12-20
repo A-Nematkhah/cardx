@@ -1,0 +1,9 @@
+# Storage actions and retention
+
+No historical evidence, checkpoint, dependency artifact, worktree or cache was deleted or migrated. The inventory includes the main repository and all registered worktrees, skips reparse points, and reports logical bytes. Free space comes from the actual mounted volumes. Duplicate logical bytes do not establish freeable allocation because hard links, filesystems and active reference chains can share storage.
+
+The scan found 84 exact duplicate groups totaling about 1.24 GiB in qualifying replay, model and shared-sidecar names. The largest duplicate groups are in integrated Gen1 recovery records, where old paths participate in evidence and receipt lineage. Current DEB v1 references its native donor. Candidate workers share a generation-level immutable pin. The replay checkpoint excludes the shared bank arrays and restores its exact bank via identity and hashes. The in-memory bank loader and compiled v2/v3 archives encode distinct recovery roles.
+
+The compatibility receipt adds only small manifests plus the frozen raw measurements. Full replay arrays, bank shards, model weights and checkpoint payloads were verified in place. This preserves reuse without an extra bank or checkpoint copy. Current writer staging already uses same-volume temporary paths and cleans successfully settled staging in its normal flow. Historical partial paths can hold interrupted recovery evidence. The 0.05 GiB temporary inventory did not justify enabling cleanup or changing retention. The 70 GiB floor and all physical runtime contracts remain intact.
+
+The before-audit D: measurement was already far above the previous 75.54 GiB snapshot. This task neither performed nor identified the external event that changed its free space. [Inventory](STORAGE_AUDIT.csv) · [Duplicate paths and scope](STORAGE_INVENTORY_DETAILS.json)

@@ -1,0 +1,26 @@
+{
+  "reference": "Historical H10 comparison only; file metadata, no evaluation outcomes read",
+  "stage_sizes": [
+    {
+      "generation": 1,
+      "checkpoint_bundles": 9,
+      "retained_bundle_bytes": 996531589,
+      "largest_bundle_bytes": 176892073,
+      "compressed_training_shard_bytes": 199661059
+    },
+    {
+      "generation": 2,
+      "checkpoint_bundles": 9,
+      "retained_bundle_bytes": 996977518,
+      "largest_bundle_bytes": 176930788,
+      "compressed_training_shard_bytes": 199775323
+    },
+    {
+      "generation": 3,
+      "checkpoint_bundles": 9,
+      "retained_bundle_bytes": 996866957,
+      "largest_bundle_bytes": 176841653,
+      "compressed_training_shard_bytes": 199709789
+    }
+  ]
+}

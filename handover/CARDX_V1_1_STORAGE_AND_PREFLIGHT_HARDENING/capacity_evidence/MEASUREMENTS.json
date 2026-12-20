@@ -1,0 +1,97 @@
+{
+  "completed": true,
+  "simulator": 0,
+  "optimizer_updates": 0,
+  "provider_requests": 0,
+  "initial_bytes": {
+    "working_set": 771932160,
+    "peak_working_set": 771932160,
+    "private_commit": 2123182080,
+    "host_available": 9169756160,
+    "host_commit_headroom": 10729017344
+  },
+  "preflight_projection_bytes": 2176800000,
+  "bank_version": 2,
+  "bank_digest": "670b52430eb98456afb9f7cecd5e542b754a3075f1fda51f6c785d7bb8c72833",
+  "shared_ratio": 0.5,
+  "online_replay_bytes": 948000000,
+  "bank_rows": 300000,
+  "checkpoint_bytes": 4607416,
+  "phase_seconds": {
+    "preflight": 0.0003619000199250877,
+    "admitted": 0.0013897999888285995,
+    "synthetic_source_archives": 4.013993800035678,
+    "native_bank_load": 3.8057699999772012,
+    "dynamic_compile_and_publish": 8.424786699994002,
+    "dynamic_bank_load": 3.2658690999960527,
+    "shared_replay_allocation": 0.11734080000314862,
+    "replay_checkpoint_publication": 1.7637238000170328,
+    "replay_checkpoint_restoration": 1.2361008999869227
+  },
+  "disk_bytes": 13497540,
+  "phase_memory": {
+    "admitted": {
+      "samples": 1,
+      "peak_working_set_bytes": 771936256,
+      "peak_private_commit_bytes": 2123182080,
+      "minimum_available_ram_bytes": 9169756160,
+      "minimum_system_commit_headroom_bytes": 10729017344
+    },
+    "synthetic_source_archives": {
+      "samples": 36,
+      "peak_working_set_bytes": 778809344,
+      "peak_private_commit_bytes": 2129817600,
+      "minimum_available_ram_bytes": 9159118848,
+      "minimum_system_commit_headroom_bytes": 10718101504
+    },
+    "native_bank_load": {
+      "samples": 33,
+      "peak_working_set_bytes": 1933373440,
+      "peak_private_commit_bytes": 3274801152,
+      "minimum_available_ram_bytes": 8028712960,
+      "minimum_system_commit_headroom_bytes": 9727684608
+    },
+    "dynamic_compile_and_publish": {
+      "samples": 77,
+      "peak_working_set_bytes": 1933373440,
+      "peak_private_commit_bytes": 2182148096,
+      "minimum_available_ram_bytes": 9063219200,
+      "minimum_system_commit_headroom_bytes": 10607341568
+    },
+    "dynamic_bank_load": {
+      "samples": 27,
+      "peak_working_set_bytes": 1935740928,
+      "peak_private_commit_bytes": 3276857344,
+      "minimum_available_ram_bytes": 8028995584,
+      "minimum_system_commit_headroom_bytes": 9734373376
+    },
+    "shared_replay_allocation": {
+      "samples": 2,
+      "peak_working_set_bytes": 2047836160,
+      "peak_private_commit_bytes": 3487027200,
+      "minimum_available_ram_bytes": 7906729984,
+      "minimum_system_commit_headroom_bytes": 9378045952
+    },
+    "replay_checkpoint_publication": {
+      "samples": 17,
+      "peak_working_set_bytes": 2135281664,
+      "peak_private_commit_bytes": 3492524032,
+      "minimum_available_ram_bytes": 7811964928,
+      "minimum_system_commit_headroom_bytes": 9374244864
+    },
+    "replay_checkpoint_restoration": {
+      "samples": 11,
+      "peak_working_set_bytes": 2576289792,
+      "peak_private_commit_bytes": 3934875648,
+      "minimum_available_ram_bytes": 7831240704,
+      "minimum_system_commit_headroom_bytes": 8934174720
+    },
+    "completed": {
+      "samples": 1,
+      "peak_working_set_bytes": 2576289792,
+      "peak_private_commit_bytes": 2177318912,
+      "minimum_available_ram_bytes": 9118867456,
+      "minimum_system_commit_headroom_bytes": 10690134016
+    }
+  }
+}

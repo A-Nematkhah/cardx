@@ -13,20 +13,7 @@ from cardx.integrated.xai_campaign import active_foreign_workers, campaign_total
 from cardx.integrated.xai_generation import request_body, prompt_text, byte_token_upper_bound, MAX_INPUT
 from cardx.resources import memory_bytes
 from cardx.transitions import read_json
-
-
-def capacity_cleared(receipt):
-    phases = receipt.get("phase_memory")
-    return (receipt.get("scope") == "synthetic_production_capacity_no_simulator_no_sac_training"
-            and receipt.get("completed") is True
-            and receipt.get("online_replay_capacity") == 1_000_000
-            and receipt.get("online_replay_bytes") == 948_000_000
-            and receipt.get("synthetic_donor_rows") == 300_000
-            and receipt.get("synthetic_donor_observation_action_bytes") == 280_800_000
-            and isinstance(phases, dict) and set(phases) == {"allocation", "publication", "restoration"}
-            and receipt.get("minimum_available_host_bytes", 0) >= 4 << 30
-            and 0 < receipt.get("peak_working_set_bytes", 0) < 8 << 30
-            and receipt.get("disk_free_bytes_after", 0) >= 70 << 30)
+from scripts.h15_capacity_receipts import v1_measurement_shape as capacity_cleared, verify_capacity_receipt
 
 
 def preflight(root, qualification, capacity):
@@ -38,12 +25,12 @@ def preflight(root, qualification, capacity):
     free = shutil.disk_usage(target).free
     binding = campaign_runtime_binding()
     ready_evidence = qualification and qualification.is_file() and provider_cleared(read_json(qualification), binding)
-    ready_memory = capacity and capacity.is_file() and capacity_cleared(read_json(capacity))
-    assertions = {"provider_qualification_pass": bool(ready_evidence), "production_capacity_pass": bool(ready_memory),
+    capacity_verdict = verify_capacity_receipt(capacity, binding)
+    assertions = {"provider_qualification_pass": bool(ready_evidence), "production_capacity_pass": capacity_verdict["pass"],
                   "ram_pass": (available or 0) >= 4 << 30,
                   "disk_pass": free >= 70 << 30, "gen1_input_guard_pass": bound <= MAX_INPUT,
                   "worker_guard_pass": not active_foreign_workers()}
-    return {"preflight_pass": all(assertions.values()), "checks": assertions, "fresh_root": str(root),
+    return {"preflight_pass": all(assertions.values()), "checks": assertions, "capacity_receipt": capacity_verdict, "fresh_root": str(root),
             "physical_ram_available_bytes": available, "disk_free_bytes": free, "gen1_input_guard": bound,
             "runtime_binding": binding, "environment_contract": environment_contract(H15),
             "seed_registry": seed_registry(H15), "provider_calls": 0, "execution_grant_issued": False}

@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "files": {
+    "model.zip": "fff1cc305b9ff0a8f1dc762643d78a7f1c7db80d8d9700c76273b85bd31ae850",
+    "replay.pkl.gz": "d25e27465b17c2dfd076834344d911ba528c94f2a6ea053992e20e05fbbc5c71",
+    "state.pkl": "fff1cc305b9ff0a8f1dc762643d78a7f1c7db80d8d9700c76273b85bd31ae850",
+    "checkpoint.json": "39078fd04d2d390bf52d83ac3ef1c24737b8b1e7f46042f0b2b527e35f571eaa",
+    "shared_experience.pkl": "0b5416f1685a923274cc516c4035d44d4be05ed015a35e3ba5810fd58db6c082",
+    "shared_experience.pkl.sha256": "e7a0e664fb4a17873b9ab917851c1ba2341c50d4248515e352880b4277f2c7cc"
+  },
+  "cursor": null,
+  "bank_content_digest": "670b52430eb98456afb9f7cecd5e542b754a3075f1fda51f6c785d7bb8c72833",
+  "shared_ratio": 0.5,
+  "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+  "reward_abi": "event_aware_v1",
+  "reward_id": "fixed_task_v0__progress_clip025_v0",
+  "env_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "consumer_replicate_id": null,
+  "allowed_replicate_ids": []
+}

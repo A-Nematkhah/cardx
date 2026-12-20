@@ -1,5 +1,5 @@
 # WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION
 
-Production readiness is NO_GO. The authorized E1.1 provider run stopped on one HTTP 402 spending-limit response. The second frozen request was not sent. Review current H15 wire qualification requirements, the full-campaign disk margin and the V1.1 capacity receipt interface before asking for separate production authority. Current sampled memory and commit checks passed. There is no production grant or campaign.
+Production remains NO_GO. The read-only V1.1 receipt compatibility gate passes, and D: clears the unchanged full-campaign storage envelope in the current snapshot. The previous xAI HTTP 402 remains unresolved. Recheck quiet host RAM against the capacity projection before launch, then complete separately authorized provider qualification for the current H15 runtime. Separate production authorization remains required.
 
-[Final preflight](../../handover/CARDX_V1_1_FINAL_PRODUCTION_PREFLIGHT/EXECUTIVE_SUMMARY.md)
+[Storage and preflight hardening](../../handover/CARDX_V1_1_STORAGE_AND_PREFLIGHT_HARDENING/EXECUTIVE_SUMMARY.md)

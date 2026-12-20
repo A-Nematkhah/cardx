@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-21T00:09:15.879939+03:30",
+  "updated_at": "2026-12-21T00:27:44.833201+03:30",
   "phase": 3,
   "phase_status": "WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION",
   "branch": "feature/cardx-v1.1-ags-deb",
@@ -1732,5 +1732,19 @@
     "production_grant_issued": false,
     "physical_steps": 0,
     "handover": "handover/CARDX_V1_1_FINAL_PRODUCTION_PREFLIGHT/EXECUTIVE_SUMMARY.md"
+  },
+  "v1_1_storage_and_preflight_hardening": {
+    "boundary": "WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION",
+    "overall": "NO_GO",
+    "receipt_v1_1_compatibility": "PASS",
+    "provider": "HTTP_402_UNRESOLVED",
+    "remaining_disk_deficit_bytes": 0,
+    "after_d_free_bytes": 238886191104,
+    "quiet_projected_floor_pass_samples": 0,
+    "production_grant_issued": false,
+    "real_provider_attempts": 0,
+    "physical_steps": 0,
+    "regression_passed": 46,
+    "evidence": "handover/CARDX_V1_1_STORAGE_AND_PREFLIGHT_HARDENING/EXECUTIVE_SUMMARY.md"
   }
 }

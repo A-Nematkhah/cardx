@@ -1,0 +1,14 @@
+{
+  "identity": {
+    "reward_sha256": "7544cdd475c4d77610938a0ba862e5820045e7157cc52a5b55b73bd5ce351809",
+    "scope": "NO_MODEL_SYNTHETIC_CAPACITY"
+  },
+  "version": 2,
+  "training_steps": 1000000,
+  "updates": 0,
+  "files": {
+    "model.zip": "fff1cc305b9ff0a8f1dc762643d78a7f1c7db80d8d9700c76273b85bd31ae850",
+    "replay.pkl.gz": "d25e27465b17c2dfd076834344d911ba528c94f2a6ea053992e20e05fbbc5c71",
+    "state.pkl": "fff1cc305b9ff0a8f1dc762643d78a7f1c7db80d8d9700c76273b85bd31ae850"
+  }
+}

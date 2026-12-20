@@ -1,0 +1,132 @@
+[
+  {
+    "working_set": 766664704,
+    "peak_working_set": 766664704,
+    "private_commit": 2116325376,
+    "host_available": 6161022976,
+    "host_commit_headroom": 7929151488,
+    "elapsed_seconds": 0.0,
+    "output_disk_free_bytes": 238886236160,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 766672896,
+    "peak_working_set": 766672896,
+    "private_commit": 2116325376,
+    "host_available": 6222675968,
+    "host_commit_headroom": 8011153408,
+    "elapsed_seconds": 5.0,
+    "output_disk_free_bytes": 238886236160,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 766676992,
+    "peak_working_set": 766676992,
+    "private_commit": 2116325376,
+    "host_available": 6230024192,
+    "host_commit_headroom": 8021745664,
+    "elapsed_seconds": 10.01600000000326,
+    "output_disk_free_bytes": 238886236160,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 766681088,
+    "peak_working_set": 766681088,
+    "private_commit": 2116325376,
+    "host_available": 6119100416,
+    "host_commit_headroom": 7889457152,
+    "elapsed_seconds": 15.01600000000326,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 766685184,
+    "peak_working_set": 766685184,
+    "private_commit": 2116325376,
+    "host_available": 6098681856,
+    "host_commit_headroom": 7865647104,
+    "elapsed_seconds": 20.0,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 766693376,
+    "peak_working_set": 766693376,
+    "private_commit": 2116325376,
+    "host_available": 6114848768,
+    "host_commit_headroom": 7902486528,
+    "elapsed_seconds": 25.01600000000326,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767385600,
+    "peak_working_set": 767385600,
+    "private_commit": 2116857856,
+    "host_available": 6128041984,
+    "host_commit_headroom": 7923687424,
+    "elapsed_seconds": 30.0,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767385600,
+    "peak_working_set": 767385600,
+    "private_commit": 2116857856,
+    "host_available": 6121279488,
+    "host_commit_headroom": 7909330944,
+    "elapsed_seconds": 35.0,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767385600,
+    "peak_working_set": 767385600,
+    "private_commit": 2116857856,
+    "host_available": 6327296000,
+    "host_commit_headroom": 7951790080,
+    "elapsed_seconds": 40.01600000000326,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767389696,
+    "peak_working_set": 767389696,
+    "private_commit": 2116857856,
+    "host_available": 6338772992,
+    "host_commit_headroom": 7972753408,
+    "elapsed_seconds": 45.01600000000326,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767397888,
+    "peak_working_set": 767397888,
+    "private_commit": 2116857856,
+    "host_available": 6318456832,
+    "host_commit_headroom": 7952240640,
+    "elapsed_seconds": 50.01600000000326,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767356928,
+    "peak_working_set": 767414272,
+    "private_commit": 2116751360,
+    "host_available": 6317072384,
+    "host_commit_headroom": 7947284480,
+    "elapsed_seconds": 55.0,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  },
+  {
+    "working_set": 767365120,
+    "peak_working_set": 767414272,
+    "private_commit": 2116751360,
+    "host_available": 6250098688,
+    "host_commit_headroom": 7864811520,
+    "elapsed_seconds": 60.0,
+    "output_disk_free_bytes": 238886232064,
+    "existing_capacity_guard_pass": false
+  }
+]
