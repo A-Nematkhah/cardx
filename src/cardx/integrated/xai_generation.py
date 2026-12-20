@@ -76,6 +76,21 @@ def verify_grant(grant, root):
                 or grant.get("donor_bootstrap") != "CAMPAIGN_OWNED_NATIVE_V1"
                 or grant["generations"] != 3 or grant["max_requests"] != 3):
             raise H5Error("Evolution V2 is bound to the fixed H15 campaign")
+    for field, contract in (("adaptive_stopping", "AGS_V1"), ("dynamic_bank", "DEB_V1")):
+        if field not in grant:
+            continue
+        config = grant[field]
+        if (not grant.get("evolution_contract") or not isinstance(config, dict)
+                or set(config) != {"version", "parameters"} or config["version"] != contract):
+            raise H5Error(f"Invalid sealed H15 {field} configuration")
+        if field == "adaptive_stopping":
+            from cardx.integrated.adaptive_stopping import StoppingThresholds
+
+            StoppingThresholds.from_config(config["parameters"])
+        else:
+            from cardx.integrated.dynamic_bank import Composition
+
+            Composition.from_config(config["parameters"])
     if profile != H10:
         bootstrap = grant.get("donor_bootstrap")
         donor = grant.get("h15_donor")
@@ -91,6 +106,8 @@ def verify_grant(grant, root):
         elif bootstrap == "EXTERNAL_FROZEN_MODE_A":
             if not isinstance(donor, dict) or donor.get("environment_contract") != environment_contract(profile):
                 raise H5Error("H15 grant environment and donor differ")
+            if "experience_bank_version" in donor:
+                raise H5Error("A DEB publication cannot serve as an external campaign donor")
             if grant.get("new_donor_training") != 0:
                 raise H5Error("External frozen H15 donor cannot authorize new donor training")
         else:
@@ -172,7 +189,7 @@ def completion(raw):
 
 def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
                     issued_epoch_seconds, expires_epoch_seconds, environment_profile="H10", h15_donor=None,
-                    donor_bootstrap=None, evolution_contract=None):
+                    donor_bootstrap=None, evolution_contract=None, adaptive_stopping=None, dynamic_bank=None):
     from cardx.environment_profile import H10, environment_contract
 
     grant = {
@@ -198,6 +215,8 @@ def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
     if environment_profile != H10:
         contract = environment_contract(environment_profile)
         if h15_donor is not None:
+            if "experience_bank_version" in h15_donor:
+                raise H5Error("A DEB publication cannot serve as an external campaign donor")
             if donor_bootstrap not in (None, "EXTERNAL_FROZEN_MODE_A"):
                 raise H5Error("An external H15 donor pin selects the frozen Mode A comparison path")
             if h15_donor.get("environment_contract") != contract:
@@ -217,8 +236,13 @@ def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
             )
     elif h15_donor is not None or donor_bootstrap is not None:
         raise H5Error("An H15 donor cannot be used in the H10 campaign")
+    if adaptive_stopping is not None:
+        grant["adaptive_stopping"] = adaptive_stopping
+    if dynamic_bank is not None:
+        grant["dynamic_bank"] = dynamic_bank
     if evolution_contract is not None:
         grant["evolution_contract"] = evolution_contract
+    if evolution_contract is not None or adaptive_stopping is not None or dynamic_bank is not None:
         sealed = seal_authorization(grant)
         verify_grant(sealed, Path(run_root))
         return sealed

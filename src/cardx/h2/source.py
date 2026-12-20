@@ -154,6 +154,10 @@ def bind_campaign_donor(metadata, *, verify_filesystem, smoke_digest=None):
         or any(c not in "0123456789abcdef" for c in value) for value in digests
     ):
         raise ValueError("H15 requires an absolute archive and explicit content and manifest pins")
+    if "experience_bank_version" in metadata:
+        from cardx.integrated.dynamic_bank import verify_publication
+
+        verify_publication(metadata, verify_filesystem=verify_filesystem)
     if verify_filesystem:
         from cardx.transitions import load_manifest
 

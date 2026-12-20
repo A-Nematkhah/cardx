@@ -28,7 +28,7 @@ from cardx.integrated.live_smoke import (
     SubprocessLiveBackend, arms_from_sealed, build_sealed_authorization, publish_heartbeat,
 )
 from cardx.integrated.xai_generation import (
-    GenerationProvider, XaiTransport, immutable_json, request_body, seal_live_grant, verify_grant,
+    RESERVE_TICKS, GenerationProvider, XaiTransport, immutable_json, request_body, seal_live_grant, verify_grant,
 )
 from cardx.resources import AuthorizationLedger, memory_bytes
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
@@ -246,6 +246,33 @@ def active_foreign_workers(current_pid=None):
     return found
 
 
+def _remaining_resources(generation, grant, provider):
+    from cardx.integrated.xai_generation import worst_case_request_usd
+
+    # Ignore later journal entries when replaying a closed generation boundary.
+    reserved = [r["metadata"]["reserved_ticks"] for r in provider.reservations()
+                if r["metadata"]["generation"] <= generation]
+    requests = grant["max_requests"] - len(reserved)
+    ticks = grant["cost_ceiling_ticks"] - sum(reserved)
+    return {
+        "provider_requests": requests, "provider_ticks": ticks,
+        "committed_training_unallocated": CAMPAIGN_COMMITTED - generation * TRAIN_PER_GENERATION,
+        "charged_training_unallocated": CAMPAIGN_CHARGED_TRAIN - generation * CHARGED_TRAIN_PER_GENERATION,
+        "charged_evaluation_unallocated": CAMPAIGN_EVALUATION - generation * EVALUATION_PER_GENERATION,
+        "reconstruction_unallocated": CAMPAIGN_RECONSTRUCTION - generation * RECONSTRUCTION_PER_GENERATION,
+        "can_dispatch": (generation < grant["generations"] and requests > 0 and ticks >= RESERVE_TICKS
+                         and ticks / 10_000_000_000 >= worst_case_request_usd()),
+    }
+
+def _stop_decision(stage, generation, grant, provider, policy, evidence, candidates):
+    from cardx.integrated.adaptive_stopping import decide
+
+    decision = decide(generation, evidence, candidates, _remaining_resources(generation, grant, provider),
+                      policy, maximum=grant["generations"])
+    immutable_json(stage / "AGS_DECISION.json", decision)
+    return decision
+
+
 def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, donor_acquirer=None):
     """Use one parent provider grant and distinct serial learner-only child stages."""
     root = Path(root).resolve()
@@ -274,6 +301,20 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
         from cardx.integrated.campaign_donor import resolve_campaign_donor
 
         donor_pin = resolve_campaign_donor(root, grant, fixture=fixture, acquirer=donor_acquirer)
+        policy = rule = None
+        native_pin = donor_pin
+        if grant.get("adaptive_stopping"):
+            from cardx.integrated.adaptive_stopping import StoppingThresholds
+
+            policy = StoppingThresholds.from_config(grant["adaptive_stopping"]["parameters"])
+        if grant.get("dynamic_bank"):
+            from cardx.integrated.dynamic_bank import Composition, publish
+
+            rule = Composition.from_config(grant["dynamic_bank"]["parameters"])
+            donor_pin = publish(root, 1, native_pin, rule, campaign_digest=digest, fixture=fixture)
+        decision = None
+        ags_evidence = []
+        bank_budget_exhausted = False
         feedback = None
         history = ([], [])
         evolving = grant.get("evolution_contract") == EVOLUTION_VERSION
@@ -301,6 +342,12 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
             if not admitted["sealed"]:
                 outcome = {"status": "ABSTAINED_NO_ADMITTED_SLOTS", "decisions": [], "ages": {}}
                 immutable_json(stage / "RESULT.json", outcome)
+                if policy is not None:
+                    prefix = generation_prefix(generation, grant.get("environment_profile", H10))
+                    feedback = append_development(generation, prefix, admitted, envelope, evolution, [], history,
+                                                  episodes=20)
+                    immutable_json(stage / "EVOLUTION_MEMORY.json", feedback)
+                    decision = _stop_decision(stage, generation, grant, provider, policy, ags_evidence, [])
                 summaries.append(outcome["status"])
                 break
             child, arms = child_authorization(stage, generation, admitted["sealed"], grant, donor_pin=donor_pin)
@@ -345,11 +392,42 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
                 )
                 immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
             summaries.append(outcome["status"])
+            if policy is not None:
+                for event in driver.traces:
+                    if event["event"] == "train_eval":
+                        ags_evidence.append({
+                            "source_role": "development", "generation": generation,
+                            "candidate_id": event["candidate_id"], "age": event["target"],
+                            "episode_count": len(event["development_rows"]), "clean_success": event["clean"],
+                            "unsafe_episodes": event["unsafe"], "receipt": event["development_attempt_id"],
+                        })
+                candidates = [f"{prefix}_{slot}" for slot in admitted["sealed"]]
+                decision = _stop_decision(stage, generation, grant, provider, policy, ags_evidence, candidates)
+                if decision["state"] == "TERMINAL":
+                    break
+            if rule is not None and generation < grant["generations"]:
+                if not _remaining_resources(generation, grant, provider)["can_dispatch"]:
+                    bank_budget_exhausted = True
+                    break
+                if (root / "STOP").is_file():
+                    raise H5Error("Campaign has been paused at an operator boundary")
+                verify_grant(grant, root)
+                donor_pin = publish(root, generation + 1, native_pin, rule, campaign_digest=digest,
+                                    ages=outcome["ages"], fixture=fixture)
         result = {"status": "COMPLETE" if len(summaries) == grant["generations"] else "TERMINAL",
                   "generations": summaries, "fixture_only": fixture,
                   "reserved_provider_ticks": sum(r["metadata"]["reserved_ticks"] for r in provider.reservations()),
                   "provider_request_reservations": len(provider.reservations()),
                   "authorization_sha256": digest}
+        if decision is not None:
+            result.update(status="TERMINAL", stop_reason=decision["reason"],
+                          stopping_decision_digest=decision["decision_digest"],
+                          terminal_generation_verification_status=summaries[-1])
+        if bank_budget_exhausted:
+            result.update(status="TERMINAL", stop_reason="RESOURCE_EXHAUSTED")
+        if rule is not None:
+            result["experience_bank"] = {"version": donor_pin["experience_bank_version"],
+                                         "digest": donor_pin["bank_version_digest"]}
         if not fixture:
             result["campaign_totals"] = campaign_totals(root, len(summaries) if summaries else 0)
         elif donor_pin is not None:
@@ -403,6 +481,8 @@ def main():
     parser.add_argument("--environment", choices=(H10, H15), default=H10)
     parser.add_argument("--h15-donor-pin", type=Path)
     parser.add_argument("--evolution-v2", action="store_true")
+    parser.add_argument("--adaptive-stopping-config", type=Path)
+    parser.add_argument("--dynamic-bank-config", type=Path)
     parser.add_argument("--provider-qualification", type=Path)
     parser.add_argument("--detach", action="store_true")
     parser.add_argument("--resume", action="store_true")
@@ -431,6 +511,8 @@ def main():
             issued_epoch_seconds=now, expires_epoch_seconds=now + 21 * 3600,
             environment_profile=args.environment, h15_donor=donor,
             evolution_contract=EVOLUTION_VERSION if args.evolution_v2 else None,
+            adaptive_stopping=load_json_strict(args.adaptive_stopping_config) if args.adaptive_stopping_config else None,
+            dynamic_bank=load_json_strict(args.dynamic_bank_config) if args.dynamic_bank_config else None,
         )
         if args.provider_qualification:
             grant = seal_authorization({**grant, "provider_qualification_sha256": file_sha256(args.provider_qualification)})
@@ -442,7 +524,8 @@ def main():
         return
     if not args.grant:
         raise H5Error("A sealed grant is required")
-    if args.environment != H10 or args.h15_donor_pin or args.evolution_v2 or args.provider_qualification:
+    if (args.environment != H10 or args.h15_donor_pin or args.evolution_v2 or args.provider_qualification
+            or args.adaptive_stopping_config or args.dynamic_bank_config):
         raise H5Error("Execution takes its environment and donor only from the sealed grant")
     grant_path = args.grant.resolve()
     grant = load_json_strict(grant_path)

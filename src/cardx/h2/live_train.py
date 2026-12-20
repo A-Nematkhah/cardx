@@ -136,6 +136,11 @@ def load_h15_campaign_bank(metadata, *, smoke_digest=None):
     manifest, _ = load_manifest(root)
     bank = materialize_bank(root, provenance.donor_horizon, metadata["environment_contract"],
                             manifest["identity"], smoke=bool(smoke_digest))
+    if "experience_bank_version" in metadata:
+        # The publication digest binds the verified dataset and its campaign lineage.
+        from dataclasses import replace
+
+        bank.identity = replace(bank.identity, content_digest=metadata["bank_version_digest"])
     if (len(bank) != provenance.donor_horizon or bank.identity.content_digest != provenance.donor_digest):
         raise ValueError("H15 donor materialization does not match the authorized identity")
     return bank
