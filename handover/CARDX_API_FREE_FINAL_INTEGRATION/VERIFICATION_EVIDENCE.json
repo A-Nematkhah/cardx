@@ -1,0 +1,138 @@
+{
+  "CARDX_E1_REAL_EVOLUTION_QUALIFICATION": {
+    "files": 42,
+    "mismatches": []
+  },
+  "CARDX_E1_1_EVOLUTION_V2_QUALIFICATION": {
+    "files": 21,
+    "mismatches": []
+  },
+  "CARDX_EVOLUTION_V2_REMEDIATION": {
+    "files": 17,
+    "mismatches": []
+  },
+  "CARDX_H15_FINAL_QUALIFICATION": {
+    "files": 11,
+    "mismatches": []
+  },
+  "frozen_payloads": {
+    "hashes": [
+      "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+      "a9570b90a798336da7a009f5b9eb52817e327d7ca375502d86fd2f22675a8678"
+    ],
+    "match": true
+  },
+  "historical_h10": {
+    "tag_commit": "5e28b19d3a66c5414d589aa4909ed29026daf955",
+    "objects": {
+      "src": true,
+      "scripts": true,
+      "tests": true,
+      "vendor": true,
+      "configs": true,
+      "pyproject.toml": true,
+      "requirements-win-py310.txt": true,
+      "PROVENANCE.json": true
+    }
+  },
+  "h15": {
+    "head": "85d2530274cf01f37f4c93827919fc97b707b9d5",
+    "tag": "85d2530274cf01f37f4c93827919fc97b707b9d5",
+    "status": ""
+  },
+  "evolution_v2": {
+    "head": "18f440690041d251f2fda4d004678ed4a3436023",
+    "status": ""
+  },
+  "smoke_hashes": {
+    "files": 17,
+    "mismatches": []
+  },
+  "smoke_resources": {
+    "attempts_sampled": 27,
+    "peak_working_set_sampled_bytes": 1973743616,
+    "minimum_available_sampled_bytes": 5234900992,
+    "peak_sampled_artifact_bytes": 139441851,
+    "max_checkpoint_seconds": 3.7723883999860846,
+    "max_restore_seconds": 2.4119182999711484,
+    "max_replay_array_bytes": 948000000,
+    "simulator_train_steps_per_simulator_second": 119.18850307674998,
+    "artifact_bytes_at_completion": 139478306
+  },
+  "checkpoint_fault": {
+    "path": ".t/h15-int-fault-stream/RESULT.json",
+    "sha256": "2256a2bfca6e92ccfd06d53502ed5e9ef8f62a165b95d4b84dc29a306a7d694c",
+    "receipt": {
+      "cases": {
+        "during": {
+          "disposition": "unpublished_bundle_retained_for_diagnostics",
+          "cursor": 400,
+          "serialization_and_optimizer": {
+            "training_steps": 400,
+            "updates": 300,
+            "decompressed_replay_payload_sha256": "3c86033bb728c4a8d73693b496969555b2a22aba0f39c5aedb7bc0e1bd932d77",
+            "parameters_and_optimizer_fingerprint": "da6078b99d953c5ebd916fc938180a3e8c02399221e18ce7a9fd7338845842bf"
+          },
+          "reconciled_physical": {
+            "train_probe": 0,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "child_returncode": 73
+        },
+        "complete": {
+          "disposition": "promoted_verified_bundle",
+          "cursor": 800,
+          "serialization_and_optimizer": {
+            "training_steps": 800,
+            "updates": 700,
+            "decompressed_replay_payload_sha256": "6a0add7e03e0cd88ee1e06c6c1cd2add891228d79668c307d1f5bb09efb99819",
+            "parameters_and_optimizer_fingerprint": "3db20b63111b6a37fea4374d14aa060aee6c7f97ea990db189b79f4f232c962f"
+          },
+          "reconciled_physical": {
+            "train_probe": 0,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "child_returncode": 73
+        },
+        "corrupt": {
+          "disposition": "integrity_error_prior_kept",
+          "cursor": 400,
+          "serialization_and_optimizer": {
+            "training_steps": 400,
+            "updates": 300,
+            "decompressed_replay_payload_sha256": "3c86033bb728c4a8d73693b496969555b2a22aba0f39c5aedb7bc0e1bd932d77",
+            "parameters_and_optimizer_fingerprint": "da6078b99d953c5ebd916fc938180a3e8c02399221e18ce7a9fd7338845842bf"
+          },
+          "reconciled_physical": {
+            "train_probe": 0,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "child_returncode": 73
+        }
+      },
+      "original_preserved": true,
+      "simulator_interactions": 0,
+      "scope": "disposable_h15_donor_checkpoint"
+    }
+  },
+  "memory_capacity": {
+    "path": ".t/h15-int-capacity-host/MEASUREMENTS.json",
+    "sha256": "65e47ca1fa145cfd8ac4ec3dadd30148a3c10d28bbf958219934f07ccf15fbdd",
+    "receipt": {
+      "scope": "production_capacity_preflight_blocked",
+      "initial_bytes": {
+        "working_set": 503844864,
+        "peak_working_set": 503844864,
+        "private_commit": 1408348160,
+        "host_available": 1070059520,
+        "host_commit_headroom": 5640830976
+      },
+      "projected_additional_bytes": 2176800000,
+      "disk_free_bytes": 81936666624,
+      "completed": false
+    }
+  }
+}

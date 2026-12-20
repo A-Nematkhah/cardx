@@ -1,0 +1,5 @@
+# Three-generation fixture campaign
+
+Three deterministic paths in `tests/test_h15_evolution_pipeline.py` cover an admissible three-role campaign, invalid semantic edits and reward duplicates, and explicit abstention with an empty eligible set. They use the integrated request builder, admission and memory projection. The controlled receipt fixtures are synthetic input for testing decisions. They support no navigation performance claim.
+
+The fixture enters with no donor pin, creates and reuses a campaign-owned donor binding, routes Gen1 H4 proposals and projects development receipts into Gen2. Gen2 exercises exploitation, repair and exploration. Gen3 receives cumulative Gen1 and Gen2 memory. H2 selection and abstention routes are checked. Invalid semantic edits and duplicates cannot become H4 candidates. An empty set finishes as abstained. Resume verifies the same completed generation results and preserves the sealed donor identity. Physical donor acquisition and SAC updates are covered separately in the [live smoke](LIVE_SMOKE_QUALIFICATION.md).

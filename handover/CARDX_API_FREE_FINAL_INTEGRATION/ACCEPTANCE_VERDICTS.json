@@ -1,0 +1,18 @@
+{
+  "boundary": "WAIT_AT_CARDX_INTEGRATED_PIPELINE_PROVIDER_REQUALIFICATION",
+  "integration_branch": "codex/h15-evolution-v2-integration",
+  "integration_source_commit": "19a145484431390409069054c890a63d41c53dd8",
+  "offline_integration": "PASS",
+  "live_h15_mock_three_generations": "PASS_ENGINEERING_SMOKE",
+  "checkpoint_interruption": "PASS_BOUNDED_FAULT_INJECTION",
+  "regression": {"verdict": "PASS", "distinct_tests_passed": 615, "initial_path_skip_resolved": true},
+  "production_capacity_memory": "BLOCKED_BY_EXISTING_HOST_RESOURCE_GUARD",
+  "real_provider_evolution_v2": "PENDING_SEPARATE_REQUALIFICATION",
+  "production_readiness": "BLOCKED_PENDING_PROVIDER_AND_CAPACITY_REVIEW",
+  "production_execution_grant_issued": false,
+  "production_donor_launched": false,
+  "real_provider_requests": 0,
+  "api_cost_usd": 0,
+  "final_held_out_access": false,
+  "scientific_effectiveness": "NOT_VERIFIED"
+}

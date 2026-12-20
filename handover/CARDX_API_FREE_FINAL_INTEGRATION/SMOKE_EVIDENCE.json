@@ -1,0 +1,576 @@
+{
+  "smoke_grant": "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification-int\\SMOKE_GRANT.json",
+  "complete": {
+    "generations": [
+      {
+        "generation": 1,
+        "status": "ABSTAINED",
+        "cost": {
+          "train_probe": 2500,
+          "development": 1000,
+          "reconstruction": 79
+        }
+      },
+      {
+        "generation": 2,
+        "status": "ABSTAINED",
+        "cost": {
+          "train_probe": 2000,
+          "development": 800,
+          "reconstruction": 64
+        }
+      },
+      {
+        "generation": 3,
+        "status": "ABSTAINED",
+        "cost": {
+          "train_probe": 2000,
+          "development": 800,
+          "reconstruction": 238
+        }
+      }
+    ],
+    "costs": {
+      "committed_training": 7300,
+      "charged_training": 7300,
+      "development": 2600,
+      "reconstruction": 381
+    },
+    "donor": {
+      "charged_training": 800,
+      "charged_evaluation": 0,
+      "reconstruction": 0,
+      "committed_training": 800,
+      "wall_seconds": 20.307811499980744,
+      "checkpoint_seconds": 3.7723883999860846,
+      "updates_completed": 700
+    },
+    "provider_requests": 0,
+    "api_cost_usd": 0,
+    "duration_seconds": 329.04900097846985
+  },
+  "stages": {
+    "g1": {
+      "result": {
+        "status": "ABSTAINED",
+        "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+        "selected_policy": false,
+        "authorizes_release": false,
+        "runner_up_release": false,
+        "publish_policy": false,
+        "candidate_id": null,
+        "committed_train": 2500,
+        "decisions": [
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen1_slot_0",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen1_slot_1",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen1_slot_2",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen1_slot_0",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen1_slot_1",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "ABSTAIN",
+            "candidate_id": null,
+            "target": null,
+            "reason": "THIN3_NO_ELIGIBLE_FINALIST"
+          }
+        ],
+        "ages": {
+          "h15-gen1_slot_0": 1000,
+          "h15-gen1_slot_1": 1000,
+          "h15-gen1_slot_2": 500
+        },
+        "restore_exercised": false
+      },
+      "journal": {
+        "reserved": {
+          "g1-train-1-h15-gen1_slot_0-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-1-h15-gen1_slot_0-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-2-h15-gen1_slot_1-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-2-h15-gen1_slot_1-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-3-h15-gen1_slot_2-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-3-h15-gen1_slot_2-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-4-h15-gen1_slot_0-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-4-h15-gen1_slot_0-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-5-h15-gen1_slot_1-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-5-h15-gen1_slot_1-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 2500,
+          "development": 1000,
+          "reconstruction": 79
+        },
+        "committed": {
+          "train_probe": 2500,
+          "development": 872,
+          "reconstruction": 79
+        },
+        "physical_lower": {
+          "train_probe": 2500,
+          "development": 872,
+          "reconstruction": 79
+        },
+        "physical_upper": {
+          "train_probe": 2500,
+          "development": 872,
+          "reconstruction": 79
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 921
+        },
+        "updates_started_upper": 2200,
+        "updates_completed_lower": 2200,
+        "settled_wall_seconds": 86.67690370016498,
+        "measured_cpu_seconds": 83.0,
+        "elapsed_since_grant_issue_seconds": 138.7162163257599,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "g1-train-1-h15-gen1_slot_0-500",
+          "g1-eval-1-h15-gen1_slot_0-500",
+          "g1-train-2-h15-gen1_slot_1-500",
+          "g1-eval-2-h15-gen1_slot_1-500",
+          "g1-train-3-h15-gen1_slot_2-500",
+          "g1-eval-3-h15-gen1_slot_2-500",
+          "g1-train-4-h15-gen1_slot_0-1000",
+          "g1-eval-4-h15-gen1_slot_0-1000",
+          "g1-train-5-h15-gen1_slot_1-1000",
+          "g1-eval-5-h15-gen1_slot_1-1000"
+        ]
+      },
+      "memory_generations": [
+        1
+      ],
+      "input_memory_generations": [],
+      "input_guard_utf8_plus_256": 4524,
+      "mock_roles": null,
+      "telemetry_look_count": 5
+    },
+    "g2": {
+      "result": {
+        "status": "ABSTAINED",
+        "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+        "selected_policy": false,
+        "authorizes_release": false,
+        "runner_up_release": false,
+        "publish_policy": false,
+        "candidate_id": null,
+        "committed_train": 2000,
+        "decisions": [
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen2_slot_1",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen2_slot_2",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen2_slot_1",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen2_slot_2",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "ABSTAIN",
+            "candidate_id": null,
+            "target": null,
+            "reason": "THIN3_NO_ELIGIBLE_FINALIST"
+          }
+        ],
+        "ages": {
+          "h15-gen2_slot_1": 1000,
+          "h15-gen2_slot_2": 1000
+        },
+        "restore_exercised": false
+      },
+      "journal": {
+        "reserved": {
+          "g1-train-1-h15-gen2_slot_1-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-1-h15-gen2_slot_1-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-2-h15-gen2_slot_2-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-2-h15-gen2_slot_2-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-3-h15-gen2_slot_1-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-3-h15-gen2_slot_1-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-4-h15-gen2_slot_2-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-4-h15-gen2_slot_2-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 2000,
+          "development": 800,
+          "reconstruction": 64
+        },
+        "committed": {
+          "train_probe": 2000,
+          "development": 733,
+          "reconstruction": 64
+        },
+        "physical_lower": {
+          "train_probe": 2000,
+          "development": 733,
+          "reconstruction": 64
+        },
+        "physical_upper": {
+          "train_probe": 2000,
+          "development": 733,
+          "reconstruction": 64
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 500,
+          "development": 200,
+          "reconstruction": 857
+        },
+        "updates_started_upper": 1800,
+        "updates_completed_lower": 1800,
+        "settled_wall_seconds": 70.95247809990542,
+        "measured_cpu_seconds": 68.5,
+        "elapsed_since_grant_issue_seconds": 233.6919379234314,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "g1-train-1-h15-gen2_slot_1-500",
+          "g1-eval-1-h15-gen2_slot_1-500",
+          "g1-train-2-h15-gen2_slot_2-500",
+          "g1-eval-2-h15-gen2_slot_2-500",
+          "g1-train-3-h15-gen2_slot_1-1000",
+          "g1-eval-3-h15-gen2_slot_1-1000",
+          "g1-train-4-h15-gen2_slot_2-1000",
+          "g1-eval-4-h15-gen2_slot_2-1000"
+        ]
+      },
+      "memory_generations": [
+        1,
+        2
+      ],
+      "input_memory_generations": [
+        1
+      ],
+      "input_guard_utf8_plus_256": 7271,
+      "mock_roles": {
+        "slot_0": "ABSTAINED",
+        "slot_1": "ACCEPTED_PROPOSAL_CONTRACT",
+        "slot_2": "ACCEPTED_PROPOSAL_CONTRACT"
+      },
+      "telemetry_look_count": 9
+    },
+    "g3": {
+      "result": {
+        "status": "ABSTAINED",
+        "reason": "THIN3_NO_ELIGIBLE_FINALIST",
+        "selected_policy": false,
+        "authorizes_release": false,
+        "runner_up_release": false,
+        "publish_policy": false,
+        "candidate_id": null,
+        "committed_train": 2000,
+        "decisions": [
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen3_slot_1",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen3_slot_2",
+            "target": 500,
+            "reason": "thin3-screen"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen3_slot_1",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "TRAIN",
+            "candidate_id": "h15-gen3_slot_2",
+            "target": 1000,
+            "reason": "thin3-promote"
+          },
+          {
+            "action": "ABSTAIN",
+            "candidate_id": null,
+            "target": null,
+            "reason": "THIN3_NO_ELIGIBLE_FINALIST"
+          }
+        ],
+        "ages": {
+          "h15-gen3_slot_1": 1000,
+          "h15-gen3_slot_2": 1000
+        },
+        "restore_exercised": false
+      },
+      "journal": {
+        "reserved": {
+          "g1-train-1-h15-gen3_slot_1-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-1-h15-gen3_slot_1-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-2-h15-gen3_slot_2-500": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 0
+          },
+          "g1-eval-2-h15-gen3_slot_2-500": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-3-h15-gen3_slot_1-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-3-h15-gen3_slot_1-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          },
+          "g1-train-4-h15-gen3_slot_2-1000": {
+            "train_probe": 500,
+            "development": 0,
+            "reconstruction": 264
+          },
+          "g1-eval-4-h15-gen3_slot_2-1000": {
+            "train_probe": 0,
+            "development": 200,
+            "reconstruction": 0
+          }
+        },
+        "unknown_reserved": {},
+        "charged": {
+          "train_probe": 2000,
+          "development": 800,
+          "reconstruction": 238
+        },
+        "committed": {
+          "train_probe": 2000,
+          "development": 788,
+          "reconstruction": 238
+        },
+        "physical_lower": {
+          "train_probe": 2000,
+          "development": 788,
+          "reconstruction": 238
+        },
+        "physical_upper": {
+          "train_probe": 2000,
+          "development": 788,
+          "reconstruction": 238
+        },
+        "uncertain_physical": {
+          "train_probe": 0,
+          "development": 0,
+          "reconstruction": 0
+        },
+        "remaining_after_reservations": {
+          "train_probe": 500,
+          "development": 200,
+          "reconstruction": 619
+        },
+        "updates_started_upper": 1800,
+        "updates_completed_lower": 1800,
+        "settled_wall_seconds": 71.29297409992432,
+        "measured_cpu_seconds": 68.390625,
+        "elapsed_since_grant_issue_seconds": 329.04158186912537,
+        "cpu_unmeasured_attempts": 0,
+        "failed_attempts": {},
+        "unresolved_dispatch": [],
+        "settled_dispatch_order": [
+          "g1-train-1-h15-gen3_slot_1-500",
+          "g1-eval-1-h15-gen3_slot_1-500",
+          "g1-train-2-h15-gen3_slot_2-500",
+          "g1-eval-2-h15-gen3_slot_2-500",
+          "g1-train-3-h15-gen3_slot_1-1000",
+          "g1-eval-3-h15-gen3_slot_1-1000",
+          "g1-train-4-h15-gen3_slot_2-1000",
+          "g1-eval-4-h15-gen3_slot_2-1000"
+        ]
+      },
+      "memory_generations": [
+        1,
+        2,
+        3
+      ],
+      "input_memory_generations": [
+        1,
+        2
+      ],
+      "input_guard_utf8_plus_256": 9636,
+      "mock_roles": {
+        "slot_0": "ABSTAINED",
+        "slot_1": "ACCEPTED_PROPOSAL_CONTRACT",
+        "slot_2": "ACCEPTED_PROPOSAL_CONTRACT"
+      },
+      "telemetry_look_count": 13
+    }
+  },
+  "telemetry": {
+    "episodes": 13,
+    "physical_steps": 2393,
+    "compute_seconds": 0.12907399947289377,
+    "fields_json_bytes": 2784,
+    "stall_episodes": 12,
+    "stall_run_count": 59,
+    "stall_seconds": 193.75,
+    "compute_fraction_of_measured_eval_worker_wall": 0.0038566378713672557
+  },
+  "resource_estimates": {
+    "donor_steps_per_second": 39.39370817976908,
+    "shared_steps_per_second": 33.25584811109593,
+    "eval_physical_steps_per_second": 71.50111148543103,
+    "nominal_donor_candidate_hours": 13.39160922548399,
+    "with_historical_H10_eval_seconds_as_reference_hours": 13.54621055177133,
+    "all_132000_eval_interactions_physical_hours": 13.904421766504948,
+    "production_runtime_measured": false
+  },
+  "runtime_binding_verified": true,
+  "raw_root": "D:\\Thesis\\Implementation\\cardx\\.t\\h15-self-contained-qualification-int",
+  "sha256": {
+    "COMPLETE.json": "6e603132302e58b02b0411e99bfa6892f2b699c4b3ddd5a38dbf395c95bb1e9b",
+    "SMOKE_GRANT.json": "11c6381ec927544be038758c780ab58467af406526bc9e36b4feb1b35aca397e",
+    "donor/H15_DONOR_PIN.json": "716e4d566e490f726db2ab81ff3a171ddc5b851e711bfe1cc33656e294181701",
+    "g1/ACTUAL_RESOURCES.json": "d586a2e9ac3da604b53b17d49d1695c0295cdbf539054ead0b9b5cffa52395ed",
+    "g1/EVOLUTION_MEMORY.json": "9c0aba9d9fdeb0318309679398cba8f717112bc998b676eb129add212c3a2fd9",
+    "g1/MOCK_REQUEST.json": "1e077a0382185ab2aa0c850c5f07c6802b729c031b51653227fe2de3f5ab69a7",
+    "g1/MOCK_RESPONSE.json": "04aa4b588bfdbb1c406cfc9e24f67f5996008873b25a66dd6eb712d7f3657594",
+    "g2/ACTUAL_RESOURCES.json": "b6e0620ecfc5857aa60031c4bb1b2acc5562fda41b19704ad013e7d58f3f2c22",
+    "g2/EVOLUTION_ADMISSION.json": "26c2185e6b97dddc893486351e4ee2c79cddc6b4a0a792086ca9c2f21a06c47d",
+    "g2/EVOLUTION_MEMORY.json": "bb9e8b84a5c4f1f68390373ccee4e658238c239931492bf69343307a93d4be0b",
+    "g2/MOCK_REQUEST.json": "d4d66b2d83cd023b30f59b52b089b2e6504ea5815ea34119b0413d44b7a8bd05",
+    "g2/MOCK_RESPONSE.json": "5955c3b7c18546b2aba600219defa2160589f7ff7fba6f6dbc789dad48048419",
+    "g3/ACTUAL_RESOURCES.json": "3be868e4184e2ec42728df505eb55fbf40f4e10f8557eb67b769f5851a277855",
+    "g3/EVOLUTION_ADMISSION.json": "71c94600b1145b93a7bd3b8592df837cf2edf04516c2c1da68e173b821cc4cf8",
+    "g3/EVOLUTION_MEMORY.json": "fd292e815f3ba5c984eea4dd0d383e09ada8a929dedd17c260bce9f9565155d2",
+    "g3/MOCK_REQUEST.json": "d3e30a82b4f0258d09e9f3c96ed32d367be1958f70260e8d97f05c2d35271301",
+    "g3/MOCK_RESPONSE.json": "22bf9acbe8e1a1662000b8c9d10da4ed17f7ab89b58749652f501a3e4beb6689"
+  }
+}
