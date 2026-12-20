@@ -34,7 +34,7 @@ from cardx.resources import AuthorizationLedger, memory_bytes
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
 from cardx.transitions import write_json, writer_lock
 from cardx.evolution_v2 import VERSION as EVOLUTION_VERSION
-from cardx.integrated.evolution_campaign import append_development, candidate_boundary
+from cardx.integrated.evolution_campaign import append_development, candidate_boundary, provider_cleared
 
 GIB = 1 << 30
 TRAIN_PER_GENERATION = 450_000
@@ -411,13 +411,13 @@ def main():
         if args.grant or not args.run_root or not args.evidence_root:
             raise H5Error("Grant issuance requires --run-root and --evidence-root")
         now = int(time())
+        runtime_binding = campaign_runtime_binding()
         if args.evolution_v2:
             if not args.provider_qualification:
                 raise H5Error("Evolution V2 launch requires a successful provider qualification")
             evidence = load_json_strict(args.provider_qualification)
-            if (evidence.get("REAL_PROVIDER_EVOLUTION_V2_COMPATIBILITY", {}).get("verdict") != "PASS"
-                    or evidence.get("H15_INTEGRATION_READINESS", {}).get("verdict") != "GO_FOR_H15_INTEGRATION"):
-                raise H5Error("Provider qualification has not cleared Evolution V2 integration")
+            if not provider_cleared(evidence, runtime_binding):
+                raise H5Error("Provider qualification has not cleared this H15 Evolution V2 runtime and prompt")
         elif args.provider_qualification:
             raise H5Error("Provider qualification path requires Evolution V2 mode")
         donor = load_json_strict(args.h15_donor_pin) if args.h15_donor_pin else None
@@ -427,7 +427,7 @@ def main():
             bind_campaign_donor(donor, verify_filesystem=True)
         grant = seal_live_grant(
             run_root=args.run_root, evidence_root=args.evidence_root,
-            runtime_binding=campaign_runtime_binding(), seed_registry=seed_registry(args.environment),
+            runtime_binding=runtime_binding, seed_registry=seed_registry(args.environment),
             issued_epoch_seconds=now, expires_epoch_seconds=now + 21 * 3600,
             environment_profile=args.environment, h15_donor=donor,
             evolution_contract=EVOLUTION_VERSION if args.evolution_v2 else None,

@@ -6,7 +6,7 @@ import io
 from pathlib import Path
 import pickle
 import shutil
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 from time import perf_counter
 
 import numpy as np
@@ -70,23 +70,30 @@ def main():
     bytes_online = capacity * (2 * obs.shape[0] + act.shape[0] + 3) * 4
     bytes_donor = donor_rows * (2 * obs.shape[0] + act.shape[0]) * 4
     initial = memory_sample()
+    projected = 2 * bytes_online + bytes_donor
     try:
-        samples = [guard(root, 2 * bytes_online + bytes_donor)]
+        samples = [guard(root, projected)]
     except RuntimeError:
         write_json(root / "MEASUREMENTS.json", {"scope": "production_capacity_preflight_blocked",
-                   "initial_bytes": initial, "projected_additional_bytes": 2 * bytes_online + bytes_donor,
+                   "initial_bytes": initial, "projected_additional_bytes": projected,
+                   "required_available_bytes_at_admission": 4 * GIB + projected,
                    "disk_free_bytes": shutil.disk_usage(root).free, "completed": False})
         raise
     started = perf_counter()
     stop = Event()
+    sampling_lock = Lock()
+    phase = "allocation"
+    phase_samples = {name: [] for name in ("allocation", "publication", "restoration")}
 
     def monitor():
         while not stop.wait(0.05):
-            samples.append(memory_sample())
+            with sampling_lock:
+                phase_samples[phase].append(memory_sample())
 
     thread = Thread(target=monitor, daemon=True)
     thread.start()
     stages = {}
+    completed = False
     try:
         replay = ReplayBuffer(capacity, obs, act, device="cpu", optimize_memory_usage=False)
         arrays = {name: arr for name, arr in vars(replay).items() if isinstance(arr, np.ndarray)}
@@ -96,39 +103,53 @@ def main():
         donor = tuple(np.full((donor_rows, width), 0.125, dtype=np.float32)
                       for width in (obs.shape[0], act.shape[0], obs.shape[0]))
         stages["allocation_seconds"] = perf_counter() - started
-        samples.append(guard(root, bytes_online))
+        with sampling_lock:
+            phase_samples[phase].append(guard(root, bytes_online))
+            phase = "publication"
         checkpoint = root / "synthetic_replay.pkl.gz"
         started = perf_counter()
         with gzip.open(checkpoint, "wb", compresslevel=1) as stream:
             with io.BufferedWriter(stream) as buffered:
                 pickle.dump(replay, buffered, protocol=pickle.HIGHEST_PROTOCOL)
         stages["serialization_seconds"] = perf_counter() - started
-        samples.append(guard(root, bytes_online))
+        with sampling_lock:
+            phase_samples[phase].append(guard(root, bytes_online))
+            phase = "restoration"
         started = perf_counter()
         with gzip.open(checkpoint, "rb") as stream:
             with io.BufferedReader(stream) as buffered:
                 restored = pickle.load(buffered)
         stages["restore_seconds"] = perf_counter() - started
-        samples.append(guard(root))
+        with sampling_lock:
+            phase_samples[phase].append(guard(root))
         assert replay.full == restored.full and replay.pos == restored.pos
         for key, array in arrays.items():
             target = getattr(restored, key)
             assert array.shape == target.shape and float(target.flat[-1]) == 0.25
         assert sum(a.nbytes for a in arrays.values()) == bytes_online and sum(a.nbytes for a in donor) == bytes_donor
+        completed = True
     finally:
         stop.set()
         thread.join()
+        def summarize(rows):
+            return {"samples": len(rows),
+                    "peak_sampled_working_set_bytes": max(r["working_set"] for r in rows),
+                    "peak_private_commit_bytes": max(r["private_commit"] for r in rows),
+                    "minimum_available_host_bytes": min(r["host_available"] for r in rows),
+                    "minimum_commit_headroom_bytes": min(r["host_commit_headroom"] for r in rows)}
+
+        samples.extend(row for rows in phase_samples.values() for row in rows)
         write_json(root / "MEASUREMENTS.json", {
             "scope": "synthetic_production_capacity_no_simulator_no_sac_training",
             "online_replay_capacity": capacity, "online_replay_bytes": bytes_online,
             "synthetic_donor_rows": donor_rows, "synthetic_donor_observation_action_bytes": bytes_donor,
-            "stages": stages, "samples": len(samples),
+            "stages": stages, "phase_memory": {name: summarize(rows) for name, rows in phase_samples.items() if rows},
+            **summarize(samples),
             "peak_working_set_bytes": max(r["peak_working_set"] for r in samples),
-            "peak_private_commit_bytes": max(r["private_commit"] for r in samples),
-            "minimum_available_host_bytes": min(r["host_available"] for r in samples),
-            "minimum_commit_headroom_bytes": min(r["host_commit_headroom"] for r in samples),
             "synthetic_snapshot_disk_bytes": checkpoint.stat().st_size if "checkpoint" in locals() and checkpoint.exists() else None,
-            "completed": "restored" in locals() and "restore_seconds" in stages,
+            "online_replay_uncompressed_array_bytes": bytes_online,
+            "disk_free_bytes_after": shutil.disk_usage(root).free,
+            "completed": completed,
         })
 
 

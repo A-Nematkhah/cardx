@@ -8,30 +8,44 @@ from cardx.environment_profile import H15, environment_contract
 from cardx.files import file_sha256
 from cardx.integrated.live_driver import campaign_runtime_binding
 from cardx.integrated.campaign_ledger import summarize_worker_journal
+from cardx.integrated.evolution_campaign import provider_cleared
 from cardx.integrated.xai_campaign import active_foreign_workers, campaign_totals, seed_registry
 from cardx.integrated.xai_generation import request_body, prompt_text, byte_token_upper_bound, MAX_INPUT
 from cardx.resources import memory_bytes
 from cardx.transitions import read_json
 
 
-def preflight(root, qualification):
+def capacity_cleared(receipt):
+    phases = receipt.get("phase_memory")
+    return (receipt.get("scope") == "synthetic_production_capacity_no_simulator_no_sac_training"
+            and receipt.get("completed") is True
+            and receipt.get("online_replay_capacity") == 1_000_000
+            and receipt.get("online_replay_bytes") == 948_000_000
+            and receipt.get("synthetic_donor_rows") == 300_000
+            and receipt.get("synthetic_donor_observation_action_bytes") == 280_800_000
+            and isinstance(phases, dict) and set(phases) == {"allocation", "publication", "restoration"}
+            and receipt.get("minimum_available_host_bytes", 0) >= 4 << 30
+            and 0 < receipt.get("peak_working_set_bytes", 0) < 8 << 30
+            and receipt.get("disk_free_bytes_after", 0) >= 70 << 30)
+
+
+def preflight(root, qualification, capacity):
     if root.exists():
         raise ValueError("Fresh production root must not exist")
     target = next(path for path in root.parents if path.exists())
     available = memory_bytes()[0]
     bound = byte_token_upper_bound(prompt_text(request_body(1, None, environment_profile=H15)))
     free = shutil.disk_usage(target).free
-    ready_evidence = False
-    if qualification and qualification.is_file():
-        evidence = read_json(qualification)
-        ready_evidence = (evidence.get("REAL_PROVIDER_EVOLUTION_V2_COMPATIBILITY", {}).get("verdict") == "PASS"
-                          and evidence.get("H15_INTEGRATION_READINESS", {}).get("verdict") == "GO_FOR_H15_INTEGRATION")
-    assertions = {"provider_qualification_pass": ready_evidence, "ram_pass": (available or 0) >= 4 << 30,
+    binding = campaign_runtime_binding()
+    ready_evidence = qualification and qualification.is_file() and provider_cleared(read_json(qualification), binding)
+    ready_memory = capacity and capacity.is_file() and capacity_cleared(read_json(capacity))
+    assertions = {"provider_qualification_pass": bool(ready_evidence), "production_capacity_pass": bool(ready_memory),
+                  "ram_pass": (available or 0) >= 4 << 30,
                   "disk_pass": free >= 70 << 30, "gen1_input_guard_pass": bound <= MAX_INPUT,
                   "worker_guard_pass": not active_foreign_workers()}
     return {"preflight_pass": all(assertions.values()), "checks": assertions, "fresh_root": str(root),
             "physical_ram_available_bytes": available, "disk_free_bytes": free, "gen1_input_guard": bound,
-            "runtime_binding": campaign_runtime_binding(), "environment_contract": environment_contract(H15),
+            "runtime_binding": binding, "environment_contract": environment_contract(H15),
             "seed_registry": seed_registry(H15), "provider_calls": 0, "execution_grant_issued": False}
 
 
@@ -61,8 +75,9 @@ def main():
     p.add_argument("mode", choices=("preflight", "report"))
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--provider-qualification", type=Path)
+    p.add_argument("--capacity-receipt", type=Path)
     args = p.parse_args()
-    result = (preflight(args.root.resolve(), args.provider_qualification) if args.mode == "preflight"
+    result = (preflight(args.root.resolve(), args.provider_qualification, args.capacity_receipt) if args.mode == "preflight"
               else report(args.root.resolve()))
     print(json.dumps(result, indent=2))
     if args.mode == "preflight" and not result["preflight_pass"]:

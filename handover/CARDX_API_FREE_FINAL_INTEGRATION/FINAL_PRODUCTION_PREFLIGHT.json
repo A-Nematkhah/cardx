@@ -1,0 +1,68 @@
+{
+  "phase_boundary": "WAIT_AT_CARDX_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION",
+  "prior_evidence_commit": "640a9c5e9e1aa86bcaa20b183328485b4e389271",
+  "production_runtime_source_sha256": "50bee03cb10e026bcffc70abd60bfbfcdd7dd712c27aeb74b8b6f2674baace76",
+  "verdicts": {
+    "prompt_input_capacity": "PASS_OFFLINE_PRODUCTION_PRESSURE_FIXTURES",
+    "prompt_output_capacity": "PENDING_PROVIDER_USAGE_QUALIFICATION",
+    "production_memory": "BLOCKED_BY_EXISTING_HOST_RESOURCE_GUARD",
+    "integrated_runtime": "OFFLINE_ENGINEERING_PASS_PRODUCTION_ACTIVATION_BLOCKED",
+    "real_provider": "PENDING_SEPARATE_REQUALIFICATION",
+    "scientific_effectiveness": "NOT_VERIFIED"
+  },
+  "architecture": {
+    "environment": "H15_RANDOMIZED_V1",
+    "donor_bootstrap": "CAMPAIGN_OWNED_NATIVE_V1",
+    "native_donor_steps": 300000,
+    "external_donor_required": false,
+    "shared_ratio": 0.5,
+    "candidate_policy": "SHARED_THIN_3_V1",
+    "reward_contract": "h4_modular_v1",
+    "evolution_contract": "cardx_evolution_v2",
+    "slots_per_generation": 3,
+    "generations": 3,
+    "max_candidate_committed_steps": 1350000,
+    "max_donor_inclusive_committed_steps": 1650000,
+    "max_donor_inclusive_charged_training_steps": 1830000,
+    "max_charged_evaluation_interactions": 132000,
+    "max_reconstruction_interactions": 7200,
+    "h3_enabled": false,
+    "h5_enabled": false,
+    "adaptive_generation_stopping": false,
+    "held_out_access": false,
+    "frozen_shared_replay_bank": true
+  },
+  "provider_contract": {
+    "model": "grok-4.3",
+    "reasoning_effort": "none",
+    "memory_format": "cardx_h15_development_memory_compact_v1",
+    "max_input_tokens": 10000,
+    "max_output_tokens": 2048,
+    "max_requests": 3,
+    "automatic_retries": 0,
+    "per_request_reservation_usd": 0.01762,
+    "all_requests_reservation_usd": 0.05286,
+    "campaign_cost_ceiling_usd": 0.1,
+    "confirmation_required": true
+  },
+  "capacity_receipt_required": true,
+  "memory_guards": {
+    "ram_floor_bytes": 4294967296,
+    "worker_ceiling_bytes": 8589934592,
+    "disk_floor_bytes": 75161927680,
+    "probe_required_available_bytes": 6471767296,
+    "observed_available_bytes": 2578567168
+  },
+  "maximum_elapsed_authorization_hours": 21,
+  "fresh_run_root_required": true,
+  "separate_researcher_authorization_required": true,
+  "execution_grant_issued": false,
+  "production_launched": false,
+  "consumption": {
+    "training": 0,
+    "simulator": 0,
+    "reconstruction": 0,
+    "provider_requests": 0,
+    "api_cost_usd": 0
+  }
+}

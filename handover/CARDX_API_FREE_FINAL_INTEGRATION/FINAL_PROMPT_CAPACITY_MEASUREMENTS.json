@@ -1,0 +1,77 @@
+{
+  "production_gen1": {
+    "prompt_utf8_bytes": 4268,
+    "serialized_body_utf8_bytes": 4809,
+    "conservative_input_tokens_including_framing": 4524,
+    "remaining_input_guard": 5476,
+    "request_sha256": "8323ca5f973a731ea76fb4d3b001bbc9da0669c90740da46153fcea954b27f08"
+  },
+  "production_gen2": {
+    "prompt_utf8_bytes": 7409,
+    "serialized_body_utf8_bytes": 8163,
+    "conservative_input_tokens_including_framing": 7665,
+    "remaining_input_guard": 2335,
+    "request_sha256": "5515fa92cb0460edcf56fcc87f3a68270752d3628aa14057dcfb024a99764909"
+  },
+  "production_gen3": {
+    "prompt_utf8_bytes": 9031,
+    "serialized_body_utf8_bytes": 9901,
+    "conservative_input_tokens_including_framing": 9287,
+    "remaining_input_guard": 713,
+    "request_sha256": "023d4851ca650e909654205ae117ced5c5980d0e1a00a40f583c4179ef3d8b66"
+  },
+  "production_gen3_rejected_and_abstained": {
+    "prompt_utf8_bytes": 7703,
+    "serialized_body_utf8_bytes": 8467,
+    "conservative_input_tokens_including_framing": 7959,
+    "remaining_input_guard": 2041,
+    "request_sha256": "2bc04f133ae28a8c2627be4af78b06125c8bc36217cc9c2601480c7df6f3a977"
+  },
+  "smoke_gen1_original": {
+    "prompt_utf8_bytes": 4268,
+    "serialized_body_utf8_bytes": 4809,
+    "conservative_input_tokens_including_framing": 4524,
+    "remaining_input_guard": 5476,
+    "request_sha256": "8323ca5f973a731ea76fb4d3b001bbc9da0669c90740da46153fcea954b27f08"
+  },
+  "smoke_gen1_reencoded": {
+    "prompt_utf8_bytes": 4268,
+    "serialized_body_utf8_bytes": 4809,
+    "conservative_input_tokens_including_framing": 4524,
+    "remaining_input_guard": 5476,
+    "request_sha256": "8323ca5f973a731ea76fb4d3b001bbc9da0669c90740da46153fcea954b27f08"
+  },
+  "smoke_gen2_original": {
+    "prompt_utf8_bytes": 7015,
+    "serialized_body_utf8_bytes": 7737,
+    "conservative_input_tokens_including_framing": 7271,
+    "remaining_input_guard": 2729,
+    "request_sha256": "4773373a8b7388edf18c6457b5bd8451c5037f2f0872aebae9366e2789847fa1"
+  },
+  "smoke_gen2_reencoded": {
+    "prompt_utf8_bytes": 5730,
+    "serialized_body_utf8_bytes": 6362,
+    "conservative_input_tokens_including_framing": 5986,
+    "remaining_input_guard": 4014,
+    "request_sha256": "e12cb6bbc7514f29e910b911c59f6a5712845b15dab28b4c3f8e8535b7005fec"
+  },
+  "smoke_gen3_original": {
+    "prompt_utf8_bytes": 9380,
+    "serialized_body_utf8_bytes": 10300,
+    "conservative_input_tokens_including_framing": 9636,
+    "remaining_input_guard": 364,
+    "request_sha256": "40484d0e9261fc2cba0b10afc28405c9e6caa4435f94fb178fa168b166356bb7"
+  },
+  "smoke_gen3_reencoded": {
+    "prompt_utf8_bytes": 6816,
+    "serialized_body_utf8_bytes": 7538,
+    "conservative_input_tokens_including_framing": 7072,
+    "remaining_input_guard": 2928,
+    "request_sha256": "972301320051c9f93d3c8135c22e2eb849d66a58883c759722143c7b02182aa6"
+  },
+  "synthetic_output_content_utf8_bytes": {
+    "concise": 4075,
+    "long": 6268
+  },
+  "production_runtime_source_sha256": "50bee03cb10e026bcffc70abd60bfbfcdd7dd712c27aeb74b8b6f2674baace76"
+}

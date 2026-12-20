@@ -19,6 +19,7 @@ REJECTION_CODES = frozenset({"H4_REJECTED", "HISTORICAL_OR_SIBLING_REPEAT", "INV
                              "MISSING_EDITS", "REPAIR_EVIDENCE_MISMATCH", "REPAIR_HYPOTHESIS_MISMATCH",
                              "EXPLORATION_REQUIRES_NEW_COMPONENT_SET", "INVALID_OR_OVERCLAIMED_RATIONALE",
                              "INVALID_ABSTENTION", "ABSTAINED", "UNKNOWN_REJECTION"})
+COMPACT_CONTRACT = "cardx_h15_development_memory_compact_v1"
 
 
 def _id(value):
@@ -164,7 +165,49 @@ def require_projected(memory):
         raise ValueError("Only the exact development projection is accepted")
 
 
-def request_body(memory, *, environment, generation):
+def _provider_memory(memory, columns):
+    """Keep every look and reward identity while sending exact specs only for assigned parents."""
+    observations = memory["observations"]
+    parent_keys = {key for key in memory["parents"].values() if key is not None}
+    parent_digests = {observations[key]["spec_digest"] for key in parent_keys}
+    specs = {digest: memory["specs"][digest] for digest in sorted(parent_digests)}
+    component_order = sorted(COMPONENTS)
+    proposals = []
+    for row in memory["proposals"]:
+        summary = {k: row[k] for k in ("generation", "candidate_id", "status", "reason_code", "spec_digest",
+                                       "parent_digest", "hypothesis") if k in row}
+        digest = row.get("spec_digest")
+        if digest:
+            spec = memory["specs"][digest] if row["status"] == "admitted" else row["reward_spec"]
+            summary["component_set"] = sorted(component_order.index(term["component"]) for term in spec["components"])
+            if digest in parent_digests and row["status"] == "admitted":
+                summary["lineage"] = row["lineage"]
+        proposals.append(summary)
+
+    def compact_row(key, row):
+        values = [row.get(k) for k in columns]
+        for field in MEASURE_FIELDS:
+            index = columns.index(field)
+            if isinstance(values[index], float):
+                values[index] = float(format(values[index], ".6g"))
+        diagnostics = row.get("reward_diagnostics")
+        if key in parent_keys and diagnostics:
+            names = [term["component"] for term in specs[row["spec_digest"]]["components"]]
+            values[-1] = {
+                metric: [float(format(by_name[name], ".6g")) if isinstance(by_name.get(name), float)
+                         else by_name.get(name) for name in names]
+                for metric, by_name in diagnostics.items()
+            }
+        else:
+            values[-1] = None
+        return values
+
+    return {"through": memory["through"], "specs": specs, "proposals": proposals, "component_order": component_order,
+            "parent_evidence": memory["parents"], "observation_columns": columns,
+            "observations": {key: compact_row(key, row) for key, row in observations.items()}}
+
+
+def request_body(memory, *, environment, generation, compact=False):
     """Render a compact, config-bound request without a provider call."""
     if generation != memory["through"] + 1:
         raise ValueError("Request generation must follow the development cutoff")
@@ -201,6 +244,23 @@ def request_body(memory, *, environment, generation):
         "UPDATE_WEIGHT and UPDATE_PARAMS refer to retained components. No redundant ops. "
         "If a focused or grounded proposal cannot be made, use abstain. Null denotes an unknown observation.\n"
     )
+    if compact:
+        packet["memory_format"] = COMPACT_CONTRACT
+        packet["memory"] = _provider_memory(memory, columns)
+        instructions = (
+            "Return JSON with exactly slot_0,slot_1,slot_2 and their designated roles. Follow the exact propose "
+            "or abstain keys. RewardSpec keys: schema_version,components. Each term: component,params,weight. "
+            "Supply all params within inclusive bounds and positive bounded weights. Preserve protected events. "
+            "Never repeat or reorder a known or sibling spec. Proposal component_set indices refer to component_order "
+            "(zero-based); history includes H4-valid rejections. Exploration needs an unseen component set and no "
+            "parent or edits. Cite unique exact observation keys. Exploitation and repair must cite their assigned "
+            "look and full parent digest; specs gives their exact parent rewards. Describe the symptom, tentative "
+            "explanation, expected benefit and downside concisely. Preserve demonstrated strengths or abstain. "
+            "Repair quotes observed unsafe_episodes and episode_count with unsafe_episodes/decrease at that look age. "
+            "Edits must match the exact semantic difference: REPLACE pairs a removed and added term, UPDATE_WEIGHT "
+            "and UPDATE_PARAMS apply to retained terms. Null denotes unavailable data. Measurements are rounded; "
+            "counts are exact. Parent diagnostic vectors follow their RewardSpec component order.\n"
+        )
     prompt = instructions + canonical(packet)
     if byte_token_upper_bound(prompt) > MAX_INPUT:
         raise ValueError("Local input guard exceeded before dispatch")

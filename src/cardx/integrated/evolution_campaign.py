@@ -3,10 +3,22 @@ from hashlib import sha256
 from statistics import median
 
 from cardx.environment_profile import H15, environment_contract, h15_configuration
-from cardx.evolution_memory import REJECTION_CODES, build_memory, request_body
+from cardx.evolution_memory import COMPACT_CONTRACT, REJECTION_CODES, build_memory, request_body
 from cardx.evolution_v2 import VERSION, canonical, validate
 from cardx.h4.contracts import parse_modular_spec
 from cardx.h5.contracts import H5Error
+
+
+def provider_cleared(evidence, runtime_binding):
+    if not isinstance(evidence, dict):
+        return False
+    expected = {"REAL_PROVIDER_EVOLUTION_V2_COMPATIBILITY": {"verdict": "PASS"},
+                "H15_INTEGRATION_READINESS": {"verdict": "GO_FOR_H15_INTEGRATION"},
+                "H15_PROMPT_FORMAT": {"memory_format": COMPACT_CONTRACT,
+                                      "runtime_source_sha256": runtime_binding["runtime_source_sha256"]}}
+    return all(isinstance(evidence.get(key), dict) and
+               all(evidence[key].get(field) == value for field, value in fields.items())
+               for key, fields in expected.items())
 
 
 def evolutionary_request(generation, memory, profile):
@@ -16,7 +28,7 @@ def evolutionary_request(generation, memory, profile):
     context = {"profile": profile, "contract": environment_contract(profile), "human_count": cfg["human_count"],
                "sensor_range_m": cfg["robot_sensing_range_m"],
                "observation_width": cfg["observation"]["width"], "action_width": cfg["action_width"]}
-    return request_body(memory, environment=context, generation=generation)
+    return request_body(memory, environment=context, generation=generation, compact=True)
 
 
 def candidate_boundary(generation, enabled, memory, envelope):

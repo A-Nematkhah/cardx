@@ -1,9 +1,10 @@
 # Remaining blockers
 
-1. Obtain fresh authorization for a provider-only qualification after API access is restored. The previous E1.1 HTTP 402 evidence stays frozen. Successful provider use must return parseable proposals and usage receipts with adequate provenance.
-2. Repeat the guarded offline production-capacity probe with sufficient available host memory and preserve its allocation, publication and restoration measurements. The preflight block leaves the production-scale memory contract unqualified.
-3. Check later-generation input capacity during provider review and preserve the fail-closed guard. Gen3 smoke used 9,636 of 10,000 guard bytes. Production looks may be larger.
-4. Review the real-provider verdict and memory evidence before separate production authorization and one-use grant issuance. Use a fresh artifact namespace.
-5. Scientific effectiveness on H15 and the effect of Evolution V2 require prospective evaluation. The engineering smoke released no policy and accessed no final held-out data.
+1. **Production-capacity memory.** Repeat the bounded offline probe when the measured host can preserve its RAM, commit and disk guards. Latest admission had 2.40 GiB available against 6.03 GiB required by the conservative probe. Obtain a completed three-phase receipt.
+2. **Real provider.** Restore API quota and obtain fresh researcher authorization for provider-only qualification. E1.1 remains a frozen HTTP 402 result. Qualify the exact compact H15 format and current runtime, including complete six-term responses, within the original cost and token limits. The review must pin successful compatibility, H15 readiness and the exact prompt format and runtime identity.
+3. **Activation.** Review the successful memory and provider receipts, pass the read-only preflight, and obtain separate production authorization before issuing a one-use grant. No production grant exists.
+4. **Scientific effectiveness.** Remains unverified by the physical smoke and engineering qualification.
 
-The review boundary is `WAIT_AT_CARDX_INTEGRATED_PIPELINE_PROVIDER_REQUALIFICATION`.
+Offline prompt input capacity passed, with 713 tokens of conservative headroom in the largest pressure fixture. Actual output token fit is part of provider requalification. No research threshold or training budget was changed.
+
+Review boundary `WAIT_AT_CARDX_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION`.

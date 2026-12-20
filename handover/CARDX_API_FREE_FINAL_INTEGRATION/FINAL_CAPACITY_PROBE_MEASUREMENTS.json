@@ -1,0 +1,14 @@
+{
+  "scope": "production_capacity_preflight_blocked",
+  "initial_bytes": {
+    "working_set": 503783424,
+    "peak_working_set": 503783424,
+    "private_commit": 1408385024,
+    "host_available": 2578567168,
+    "host_commit_headroom": 3437428736
+  },
+  "projected_additional_bytes": 2176800000,
+  "required_available_bytes_at_admission": 6471767296,
+  "disk_free_bytes": 81775349760,
+  "completed": false
+}
