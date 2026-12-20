@@ -10,18 +10,21 @@ SCOPE = "H15_SELF_CONTAINED_QUALIFICATION_ONLY"
 NAME = "h15-self-contained-qualification"
 TOTAL_LIMITS = {"committed_training": 10_000, "charged_training": 12_000,
                 "development": 2_000, "reconstruction": 1_000}
+INTEGRATION_LIMITS = {**TOTAL_LIMITS, "development": 3_000}
 
 
 def verify_smoke_authorization(grant, root):
     root = Path(root).resolve()
     digest = verify_authorization_digest(grant)
+    integration = grant.get("integration_smoke") is True
+    expected = INTEGRATION_LIMITS if integration else TOTAL_LIMITS
     if (
         grant.get("scope") != SCOPE or not root.name.startswith(NAME)
         or grant.get("run_root") != str(root) or grant.get("environment_profile") != H15
-        or grant.get("limits") != TOTAL_LIMITS or grant.get("researcher_approved") is not True
+        or grant.get("limits") != expected or grant.get("researcher_approved") is not True
         or grant.get("provider_calls") != 0 or grant.get("api_cost_usd") != 0
         or not grant["issued_epoch_seconds"] <= time() < grant["expires_epoch_seconds"]
-        or grant["expires_epoch_seconds"] - grant["issued_epoch_seconds"] > 45 * 60
+        or grant["expires_epoch_seconds"] - grant["issued_epoch_seconds"] > (60 if integration else 45) * 60
     ):
         raise H5Error("H15 qualification authorization, limits or namespace mismatch")
     return digest

@@ -5,11 +5,14 @@ from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng,
 from cardx.scenarios import scene_identity
 from cardx.safety import EVENT_CONTRACT
 from cardx.environment_profile import H10
+from cardx.event_reward import build_events_from_sim
+from cardx.h4.composer import compose_modular_reward
 
 NORMALIZED_GOAL_PROGRESS_UNITS = "unitless_normalized_goal_progress"
 
 def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen=False,
-             panels=None, event_sink=None, capture_events=False, environment_profile=H10):
+             panels=None, event_sink=None, capture_events=False, environment_profile=H10,
+             development_spec=None):
     """Evaluate native task outcomes and geometric diagnostics on separate validation cases."""
     def run():
         env = PilotEnvironment("val", seed, reset_observer=reset_observer,
@@ -30,10 +33,32 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
                 minimum = float("inf")
                 task_return = 0.0
                 unsafe = False
+                if development_spec is not None:
+                    hits = {term.component: 0 for term in development_spec.components}
+                    sums = dict.fromkeys(hits, 0.0)
+                    stall_run = stall_runs = stall_steps = 0
+                    telemetry_seconds = 0.0
+                    dt = env.env.config.env.time_step
                 while True:
                     action, _ = model.predict(obs, deterministic=True)
                     next_obs, reward, terminated, truncated, info = env.step(action)
                     travel += float(np.linalg.norm(next_obs[:2] - obs[:2]))
+                    if development_spec is not None:
+                        started_telemetry = perf_counter()
+                        events = build_events_from_sim(sim, info, terminated or truncated)
+                        _, parts = compose_modular_reward(obs, action, next_obs, events, spec=development_spec)
+                        for name in hits:
+                            value = parts[f"w::{name}"]
+                            hits[name] += abs(value) > 1e-8
+                            sums[name] += value
+                        speed = np.linalg.norm(next_obs[2:4])
+                        goal_distance = np.linalg.norm(next_obs[:2] - next_obs[4:6])
+                        stall_run = stall_run + 1 if speed < 0.05 and goal_distance > 0.5 and not (
+                            events.unsafe_event or events.success
+                        ) else 0
+                        stall_runs += stall_run == 4
+                        stall_steps += 4 if stall_run == 4 else int(stall_run > 4)
+                        telemetry_seconds += perf_counter() - started_telemetry
                     obs = next_obs
                     robot = sim.robot
                     separation = min(float(np.hypot(robot.px - h.px, robot.py - h.py) - robot.radius - h.radius)
@@ -63,6 +88,10 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
                     "navigation_seconds": steps * dt if info["success"] else None,
                     "path_efficiency": initial / travel if travel and info["success"] else None,
                     "steps": steps, "simulator_return": task_return,
+                    **({"development_telemetry": {"activation_count": hits,
+                         "weighted_sum": sums, "stall_runs": stall_runs,
+                         "stall_seconds": stall_steps * dt, "compute_seconds": telemetry_seconds}}
+                       if development_spec is not None else {}),
                     **({
                         "unsafe_episode": unsafe,
                         # EpisodeCleanSuccess: independent of StepSafeSuccess / reward shaping.

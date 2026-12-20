@@ -33,6 +33,8 @@ from cardx.integrated.xai_generation import (
 from cardx.resources import AuthorizationLedger, memory_bytes
 from cardx.scenarios import CASE_SIZES, Reservation, check_isolation
 from cardx.transitions import write_json, writer_lock
+from cardx.evolution_v2 import VERSION as EVOLUTION_VERSION
+from cardx.integrated.evolution_campaign import append_development, candidate_boundary
 
 GIB = 1 << 30
 TRAIN_PER_GENERATION = 450_000
@@ -118,6 +120,8 @@ def child_authorization(root, generation, sealed, grant, donor_pin=None):
         issued_epoch_seconds=grant["issued_epoch_seconds"], expires_epoch_seconds=grant["expires_epoch_seconds"],
         min_available_ram_bytes=3 * GIB, min_free_disk_bytes=50 * GIB,
     )
+    if grant.get("evolution_contract"):
+        body["evolution_contract"] = grant["evolution_contract"]
     arms = [replace(arm, network_seed=planned["network_seed"], learner_seed=planned["learner_seed"],
                     train_env_seed=planned["train_env_seed"])
             for arm in arms_from_sealed(prefix, sealed, allow_partial=True)]
@@ -271,6 +275,8 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
 
         donor_pin = resolve_campaign_donor(root, grant, fixture=fixture, acquirer=donor_acquirer)
         feedback = None
+        history = ([], [])
+        evolving = grant.get("evolution_contract") == EVOLUTION_VERSION
         summaries = []
         for generation in range(1, grant["generations"] + 1):
             verify_grant(grant, root)
@@ -283,9 +289,13 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
             stage = root / f"g{generation}"
             stage.mkdir(exist_ok=True)
             publish_heartbeat(root, "GENERATION", generation=generation, worker_status=str(stage / "HEARTBEAT.json"))
-            proposals, provenance = provider.get(stage, generation, feedback)
+            envelope, provenance = provider.get(stage, generation, feedback)
+            proposals, evolution = candidate_boundary(generation, evolving, feedback, envelope)
+            if evolution is not None:
+                immutable_json(stage / "EVOLUTION_ADMISSION.json", evolution)
             admitted = admit_and_seal_accepted_only(
                 root=stage, generation_id=f"gen{generation}", proposals=proposals, resume=resume,
+                partial=evolution is not None,
             )
             immutable_json(stage / "ADMISSION.json", admitted)
             if not admitted["sealed"]:
@@ -323,11 +333,17 @@ def run_campaign(root, grant, transport, *, backend_factory=None, resume=False, 
                 resources = summarize_worker_journal(stage, child)
                 write_json(stage / "ACTUAL_RESOURCES.json", resources)
                 campaign_totals(root, generation)
-            feedback = development_feedback(
-                generation, admitted, proposals, outcome, driver.traces, provenance, resources,
-                candidate_prefix=generation_prefix(generation, grant.get("environment_profile", H10)),
-            )
-            immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
+            prefix = generation_prefix(generation, grant.get("environment_profile", H10))
+            if evolving:
+                feedback = append_development(generation, prefix, admitted, envelope, evolution, driver.traces, history,
+                                              episodes=driver.development_episodes)
+                immutable_json(stage / "EVOLUTION_MEMORY.json", feedback)
+            else:
+                feedback = development_feedback(
+                    generation, admitted, proposals, outcome, driver.traces, provenance, resources,
+                    candidate_prefix=prefix,
+                )
+                immutable_json(stage / "DEVELOPMENT_FEEDBACK.json", feedback)
             summaries.append(outcome["status"])
         result = {"status": "COMPLETE" if len(summaries) == grant["generations"] else "TERMINAL",
                   "generations": summaries, "fixture_only": fixture,
@@ -349,6 +365,8 @@ def live_preflight(grant, root, transport):
         raise H5Error("Real campaign requires the fixed xAI transport")
     if not transport.credential_available():
         raise H5Error("xAI credential unavailable")
+    if grant.get("evolution_contract") and len(grant.get("provider_qualification_sha256", "")) != 64:
+        raise H5Error("Evolution V2 provider qualification is missing from this live grant")
     # Reject before any launch or disk reservation if the provider full-input limit
     # cannot be enforced. Recheck each next-generation request at dispatch.
     profile = grant.get("environment_profile", H10)
@@ -384,6 +402,8 @@ def main():
     parser.add_argument("--evidence-root", type=Path)
     parser.add_argument("--environment", choices=(H10, H15), default=H10)
     parser.add_argument("--h15-donor-pin", type=Path)
+    parser.add_argument("--evolution-v2", action="store_true")
+    parser.add_argument("--provider-qualification", type=Path)
     parser.add_argument("--detach", action="store_true")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
@@ -391,6 +411,15 @@ def main():
         if args.grant or not args.run_root or not args.evidence_root:
             raise H5Error("Grant issuance requires --run-root and --evidence-root")
         now = int(time())
+        if args.evolution_v2:
+            if not args.provider_qualification:
+                raise H5Error("Evolution V2 launch requires a successful provider qualification")
+            evidence = load_json_strict(args.provider_qualification)
+            if (evidence.get("REAL_PROVIDER_EVOLUTION_V2_COMPATIBILITY", {}).get("verdict") != "PASS"
+                    or evidence.get("H15_INTEGRATION_READINESS", {}).get("verdict") != "GO_FOR_H15_INTEGRATION"):
+                raise H5Error("Provider qualification has not cleared Evolution V2 integration")
+        elif args.provider_qualification:
+            raise H5Error("Provider qualification path requires Evolution V2 mode")
         donor = load_json_strict(args.h15_donor_pin) if args.h15_donor_pin else None
         if args.environment == H15 and donor is not None:
             if donor.get("environment_contract") != environment_contract(H15):
@@ -401,7 +430,10 @@ def main():
             runtime_binding=campaign_runtime_binding(), seed_registry=seed_registry(args.environment),
             issued_epoch_seconds=now, expires_epoch_seconds=now + 21 * 3600,
             environment_profile=args.environment, h15_donor=donor,
+            evolution_contract=EVOLUTION_VERSION if args.evolution_v2 else None,
         )
+        if args.provider_qualification:
+            grant = seal_authorization({**grant, "provider_qualification_sha256": file_sha256(args.provider_qualification)})
         args.issue_grant.parent.mkdir(parents=True, exist_ok=True)
         if args.issue_grant.exists():
             raise H5Error("Refusing to overwrite an existing campaign grant")
@@ -410,7 +442,7 @@ def main():
         return
     if not args.grant:
         raise H5Error("A sealed grant is required")
-    if args.environment != H10 or args.h15_donor_pin:
+    if args.environment != H10 or args.h15_donor_pin or args.evolution_v2 or args.provider_qualification:
         raise H5Error("Execution takes its environment and donor only from the sealed grant")
     grant_path = args.grant.resolve()
     grant = load_json_strict(grant_path)

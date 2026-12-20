@@ -69,6 +69,13 @@ def verify_grant(grant, root):
             or grant.get("held_out_access") is not False):
         raise H5Error("Invalid xAI campaign grant")
     profile = grant.get("environment_profile", H10)
+    if "evolution_contract" in grant:
+        from cardx.evolution_v2 import VERSION
+        from cardx.environment_profile import H15
+        if (grant["evolution_contract"] != VERSION or profile != H15
+                or grant.get("donor_bootstrap") != "CAMPAIGN_OWNED_NATIVE_V1"
+                or grant["generations"] != 3 or grant["max_requests"] != 3):
+            raise H5Error("Evolution V2 is bound to the fixed H15 campaign")
     if profile != H10:
         bootstrap = grant.get("donor_bootstrap")
         donor = grant.get("h15_donor")
@@ -165,7 +172,7 @@ def completion(raw):
 
 def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
                     issued_epoch_seconds, expires_epoch_seconds, environment_profile="H10", h15_donor=None,
-                    donor_bootstrap=None):
+                    donor_bootstrap=None, evolution_contract=None):
     from cardx.environment_profile import H10, environment_contract
 
     grant = {
@@ -210,6 +217,11 @@ def seal_live_grant(*, run_root, evidence_root, runtime_binding, seed_registry,
             )
     elif h15_donor is not None or donor_bootstrap is not None:
         raise H5Error("An H15 donor cannot be used in the H10 campaign")
+    if evolution_contract is not None:
+        grant["evolution_contract"] = evolution_contract
+        sealed = seal_authorization(grant)
+        verify_grant(sealed, Path(run_root))
+        return sealed
     return seal_authorization(grant)
 
 
@@ -291,7 +303,12 @@ class GenerationProvider:
         verify_grant(self.grant, self.root)
         if type(generation) is not int or not 1 <= generation <= self.grant["generations"]:
             raise H5Error("xAI request falls outside the fixed generation schedule")
-        request = request_body(generation, feedback, environment_profile=self.grant.get("environment_profile", "H10"))
+        profile = self.grant.get("environment_profile", "H10")
+        if self.grant.get("evolution_contract") and generation > 1:
+            from cardx.integrated.evolution_campaign import evolutionary_request
+            request = evolutionary_request(generation, feedback, profile)
+        else:
+            request = request_body(generation, feedback, environment_profile=profile)
         body = encoded(request)
         request_id = f"{self.root}#generation-{generation}"
         request_sha = sha256(body).hexdigest()

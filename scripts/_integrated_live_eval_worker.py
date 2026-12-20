@@ -269,6 +269,8 @@ def main(argv=None):
                 frozen=True,
                 capture_events=True,
                 **({"environment_profile": profile} if profile != H10 else {}),
+                **({"development_spec": reward.spec}
+                   if args.kind == "development" and auth.get("evolution_contract") else {}),
             )
             if isinstance(rows, tuple):
                 rows, _ = rows

@@ -10,8 +10,9 @@ IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,48}")
 HEX = re.compile(r"[0-9a-f]{64}")
 FORBIDDEN_ID = re.compile(r"verif|held.?out|final|test", re.I)
 COUNT_FIELDS = ("episode_count", "clean_success", "unsafe_episodes", "timeout_episodes",
-                "collision_episodes", "geometric_unsafe_episodes", "discomfort_steps", "training_charged")
-MEASURE_FIELDS = ("median_progress", "median_clearance_m", "median_episode_steps")
+                "collision_episodes", "geometric_unsafe_episodes", "discomfort_steps", "training_charged",
+                "stall_episodes")
+MEASURE_FIELDS = ("median_progress", "median_clearance_m", "median_episode_steps", "stall_seconds")
 REJECTION_CODES = frozenset({"H4_REJECTED", "HISTORICAL_OR_SIBLING_REPEAT", "INVALID_ROLE_FIELDS",
                              "INVALID_ROLE", "INVALID_HYPOTHESIS", "INVALID_EVIDENCE", "INVALID_PARENT",
                              "INVALID_REPLACEMENT", "CLAIMED_EDITS_DISAGREE", "INVALID_EDIT_SCHEMA",
@@ -134,7 +135,7 @@ def build_memory(*, through, looks, proposals, parent_evidence):
             if key not in row:
                 raise ValueError("Incomplete development look")
         n = row["episode_count"]
-        if not n or any(row.get(k, 0) > n for k in COUNT_FIELDS[1:6]):
+        if not n or any(row.get(k, 0) > n for k in (*COUNT_FIELDS[1:6], "stall_episodes")):
             raise ValueError("Inconsistent development episode counts")
         diagnostics = _diagnostics(look.get("reward_diagnostics", {}))
         if diagnostics:

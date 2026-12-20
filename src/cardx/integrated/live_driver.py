@@ -279,13 +279,14 @@ def admit_and_seal_accepted_only(
     generation_id: str,
     proposals: Mapping[str, Any],
     resume: bool = False,
+    partial: bool = False,
 ) -> dict[str, Any]:
     """Admit three-slot generation; seal only accepted slots; never overwrite."""
-    if set(proposals.keys()) != set(REQUIRED_SLOTS):
+    if set(proposals) - set(REQUIRED_SLOTS) or (not partial and set(proposals) != set(REQUIRED_SLOTS)):
         raise H5Error("exactly three proposal slots required")
     envelope = {
         slot: proposals[slot].to_dict() if isinstance(proposals[slot], ModularRewardSpec) else proposals[slot]
-        for slot in REQUIRED_SLOTS
+        for slot in REQUIRED_SLOTS if slot in proposals
     }
     receipt = admit_three_slot_generation(envelope)
     sealed: dict[str, Any] = {}
