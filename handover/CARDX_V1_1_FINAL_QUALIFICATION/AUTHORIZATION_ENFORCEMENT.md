@@ -1,0 +1,11 @@
+# Physical execution authorization
+
+The qualification uses process-scoped `CARDX_EXECUTION_SCOPE`. With `offline`, the runtime raises before creating the concrete H10/H15 simulator, resetting or stepping it, entering legacy SAC training, entering the fixed-horizon learner loop, or launching a shared train/evaluation subprocess. Fresh evaluation has its own check before constructing its environment. Child processes inherit the same authority. The scope is a runtime guard for the normal repository entry points.
+
+With `reserved`, physical simulator work requires a current resource reservation. The learner and fresh evaluation additionally check their respective training and development buckets. The coordinator can dispatch a worker in this mode. Its existing sealed grant and per-worker journal checks remain in force. Unknown scopes fail closed. Existing legacy command behavior is retained outside these explicitly scoped qualification processes.
+
+The initial accidental regression receipts are preserved in [prior_deviation_evidence](prior_deviation_evidence/AUDIT.json). Seven original resource receipts attest 564 training steps, 264 optimizer updates and 336 evaluation steps. The old H15 evaluation test asserted one more evaluation step. Reconstruction and extra resets are unquantified. These costs remain attached to the original deviation.
+
+The three previously misselected legacy tests were deliberately selected under the offline runtime scope. Native training and H15 evaluation raised PermissionError at their execution gates. Discovery caught its learner denial and persisted it as its candidate failure. The harness therefore reports expected failed legacy assertions. Inspection found zero new transition archives, resource receipts or checkpoint links. The negative control log and captured discovery failure record the denials.
+
+The first guarded full suite exposed two recovery fixtures that replace the subprocess launch with an in-process receipt generator. The worker check moved to the real process launch operation so the two offline fixtures retain their coverage. The simulator, learner and evaluation gates remain where the physical operations begin. Reserved-mode smoke authorization semantics are unchanged by this move.

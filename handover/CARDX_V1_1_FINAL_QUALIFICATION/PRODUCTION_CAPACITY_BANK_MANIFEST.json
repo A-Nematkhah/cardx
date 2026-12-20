@@ -1,0 +1,88 @@
+{
+  "contract": "DEB_V1",
+  "version": 2,
+  "campaign_sha256": "72280db3f48c5b102c1b8927aa0c2b0ac02de1077623523e8017d358530b3d5a",
+  "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "sources": [
+    {
+      "path": "donor/run/transitions",
+      "candidate": "native",
+      "rows": 300000,
+      "manifest_sha256": "756515f2942614be74d489fdda8b9bab61816be0054b98cfc9243ba193722cd2",
+      "head": {
+        "step": 300000,
+        "head": "485a332e4a333ba19b3132aac449b245356d6b3631485f10deec1e3d33b8c576"
+      },
+      "checkpoint_sha256": null,
+      "reward_sha256": null
+    },
+    {
+      "path": "g1/candidates/h15-gen1_slot_0/transitions",
+      "candidate": "h15-gen1_slot_0",
+      "rows": 50000,
+      "manifest_sha256": "76f15f442f3dcb6bc549257bc487af3acd756cd1320689b7f3ad56ae2883f5d0",
+      "head": {
+        "step": 50000,
+        "head": "3c7850aa1d15b4b429237f85e6cfc25e14af97e8d7b387b0be60ffa417467e4f"
+      },
+      "checkpoint_sha256": "b1df3edaba0c1fd97c1e093d28548216483f158cf89f4100d684fb2287a809c0",
+      "reward_sha256": null
+    }
+  ],
+  "composition": {
+    "native_anchor_percent": 50,
+    "seed": 0
+  },
+  "archive": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-v11-offline-capacity\\banks\\v2\\transitions",
+  "capacity": 300000,
+  "counts": [
+    {
+      "candidate": "native",
+      "selected": 250000,
+      "strata": [
+        0,
+        0,
+        2000,
+        0,
+        0,
+        2000,
+        0,
+        0,
+        2000,
+        60000,
+        130000,
+        54000
+      ],
+      "selection_sha256": "2617acfb6912f4b4ae9e74458d832e27719f4fdbf4d285c9ff5ea713913b9787"
+    },
+    {
+      "candidate": "h15-gen1_slot_0",
+      "selected": 50000,
+      "strata": [
+        0,
+        0,
+        334,
+        0,
+        0,
+        333,
+        0,
+        0,
+        333,
+        10000,
+        30000,
+        9000
+      ],
+      "selection_sha256": "b8b8dd49035f090f7642f9dfcf307db32869134c181201cfe02fa37b68e5f1cd"
+    }
+  ],
+  "archive_manifest_sha256": "eecfd28d8c774bf50708abf12bfafd8255682b9806c2cbbd8aeef96295bc9e01",
+  "published_at": "2026-12-20T20:17:58.466148+00:00",
+  "compilation": {
+    "wall_seconds": 5.634521899977699,
+    "cpu_seconds": 5.296875,
+    "controller_peak_working_set_bytes": 1933373440,
+    "dataset_bytes_written": 4137722,
+    "simulator_interactions": 0
+  },
+  "bank_version_digest": "670b52430eb98456afb9f7cecd5e542b754a3075f1fda51f6c785d7bb8c72833"
+}

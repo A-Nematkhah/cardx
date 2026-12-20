@@ -1,0 +1,78 @@
+{
+  "slot_0": {
+    "role": "exploitation",
+    "action": "abstain",
+    "reason": "No assigned qualifying evidence in this fixture."
+  },
+  "slot_1": {
+    "role": "repair",
+    "action": "propose",
+    "evidence_ids": [
+      "h15-gen1_slot_0@1000"
+    ],
+    "rationale": "The cited development outcomes motivate a diagnostic alternative.",
+    "tradeoff": "The change may reduce progress.",
+    "expected_benefit": "The next matched developmental look may show improvement.",
+    "hypothesis": {
+      "metric": "unsafe_episodes",
+      "direction": "decrease",
+      "age": 1000
+    },
+    "parent_digest": "e2ba03751f874d6e50f496f21fe7190ff4b78a7007b357222d50a6971a29acde",
+    "reward_spec": {
+      "schema_version": "h4_modular_v1",
+      "components": [
+        {
+          "component": "clearance_normalized@1",
+          "params": {
+            "margin_m": 0.3
+          },
+          "weight": 1.02
+        },
+        {
+          "component": "progress_delta@1",
+          "params": {},
+          "weight": 0.8
+        }
+      ]
+    },
+    "edits": [
+      {
+        "op": "UPDATE_WEIGHT",
+        "from": "clearance_normalized@1"
+      }
+    ],
+    "observed": {
+      "unsafe_episodes": 1,
+      "episode_count": 1
+    }
+  },
+  "slot_2": {
+    "role": "exploration",
+    "action": "propose",
+    "evidence_ids": [
+      "h15-gen1_slot_0@1000"
+    ],
+    "rationale": "The cited development outcomes motivate a diagnostic alternative.",
+    "tradeoff": "The change may reduce progress.",
+    "expected_benefit": "The next matched developmental look may show improvement.",
+    "hypothesis": {
+      "metric": "median_progress",
+      "direction": "increase",
+      "age": 1000
+    },
+    "reward_spec": {
+      "schema_version": "h4_modular_v1",
+      "components": [
+        {
+          "component": "stall@1",
+          "params": {
+            "speed_m_s": 0.05,
+            "goal_distance_m": 1.0
+          },
+          "weight": 0.4
+        }
+      ]
+    }
+  }
+}

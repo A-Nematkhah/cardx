@@ -1,0 +1,42 @@
+{
+  "contract": "DEB_V1",
+  "version": 1,
+  "campaign_sha256": "caa1614231cf6350243a18d40297927c469ed729dcbfca0a0de2b1eed69bcbc8",
+  "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "sources": [
+    {
+      "path": "donor/run/transitions",
+      "candidate": "native",
+      "rows": 800,
+      "manifest_sha256": "157f1a01216dc18bd87eee7ea57b2cfbb348d3967699abb98ad343a7308a9098",
+      "head": {
+        "step": 800,
+        "head": "48cfcfb71a8d4bd2e6951aa28468809e653e5d13863cf8cb7bda78acf0774aa5"
+      },
+      "checkpoint_sha256": null,
+      "reward_sha256": null
+    }
+  ],
+  "composition": {
+    "native_anchor_percent": 50,
+    "seed": 0
+  },
+  "archive": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\donor\\run\\transitions",
+  "capacity": 800,
+  "counts": [
+    {
+      "candidate": "native",
+      "selected": 800
+    }
+  ],
+  "archive_manifest_sha256": "157f1a01216dc18bd87eee7ea57b2cfbb348d3967699abb98ad343a7308a9098",
+  "published_at": "2026-12-20T20:12:42.655912+00:00",
+  "compilation": {
+    "wall_seconds": 0.00612039997940883,
+    "cpu_seconds": 0.015625,
+    "controller_peak_working_set_bytes": 1812103168,
+    "dataset_bytes_written": 0,
+    "simulator_interactions": 0
+  },
+  "bank_version_digest": "46a6d3c5786dbb1ff9522683c79c08d088203dcda79937601ad924b349e664e1"
+}

@@ -1,0 +1,69 @@
+{
+  "retained_receipts": [
+    {
+      "original": ".t/r11/test_interrupted_training_resu0/control/resources/training-0d22521a45b64c9a80de30c516276d8d.json",
+      "copy": "prior_deviation_evidence/test_interrupted_training_resu0/control/resources/training-0d22521a45b64c9a80de30c516276d8d.json",
+      "sha256": "87f4ac5af76800f5d9385de9f916214bd098b8a5d980e0a4723eece4fc77bd0d",
+      "phase": "training",
+      "steps": 224,
+      "optimizer_updates": 124
+    },
+    {
+      "original": ".t/r11/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/training-305c5f9d0db84fbc8e929107607bcd4d.json",
+      "copy": "prior_deviation_evidence/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/training-305c5f9d0db84fbc8e929107607bcd4d.json",
+      "sha256": "1eef280a2d76a7d4c836306402baedf3af5d9db3681526877a49913867ff25b6",
+      "phase": "training",
+      "steps": 112,
+      "optimizer_updates": 12
+    },
+    {
+      "original": ".t/r11/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/training-56e3491197c64a5b873fb2b58c049e76.json",
+      "copy": "prior_deviation_evidence/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/training-56e3491197c64a5b873fb2b58c049e76.json",
+      "sha256": "b9ecd33467920a69fcc6f7853522fa38b36a4605f309d95041caf2cb560f2143",
+      "phase": "training",
+      "steps": 112,
+      "optimizer_updates": 112
+    },
+    {
+      "original": ".t/r11/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/validation-0b9b42a059994ec1835673c95784f04a.json",
+      "copy": "prior_deviation_evidence/test_interrupted_training_resu0/run/iterations/iteration_000/training/seed_1/resources/validation-0b9b42a059994ec1835673c95784f04a.json",
+      "sha256": "3d31ceaee0b93c96465dd12438eef0cf690b96d209e7693276121c6983012ae1",
+      "phase": "validation",
+      "steps": 139,
+      "optimizer_updates": null
+    },
+    {
+      "original": ".t/r11/test_native_entry_points_resum0/run/resources/training-8234c18dcc0d4fbfa6540dd459983502.json",
+      "copy": "prior_deviation_evidence/test_native_entry_points_resum0/run/resources/training-8234c18dcc0d4fbfa6540dd459983502.json",
+      "sha256": "1f48d57c4f69d63f2138ac57fb887d9d3974da06f4a80684d6f2fc02763218b3",
+      "phase": "training",
+      "steps": 58,
+      "optimizer_updates": 16
+    },
+    {
+      "original": ".t/r11/test_native_entry_points_resum0/run/resources/training-dd7152e187c645cea922e1444f6cd841.json",
+      "copy": "prior_deviation_evidence/test_native_entry_points_resum0/run/resources/training-dd7152e187c645cea922e1444f6cd841.json",
+      "sha256": "147fd6c88d5c2a83e308bc2c170c05200f6198c97c207c8af249e40da2ead87f",
+      "phase": "training",
+      "steps": 58,
+      "optimizer_updates": 0
+    },
+    {
+      "original": ".t/r11/test_native_entry_points_resum0/run/resources/validation-8a4349c1191d463c858b90797ea5f6d9.json",
+      "copy": "prior_deviation_evidence/test_native_entry_points_resum0/run/resources/validation-8a4349c1191d463c858b90797ea5f6d9.json",
+      "sha256": "628cd4f745ac369a9cf62fb75d7daab215d9b184c7e4ce558506be7655e2007b",
+      "phase": "validation",
+      "steps": 197,
+      "optimizer_updates": null
+    }
+  ],
+  "established_training_steps": 564,
+  "established_optimizer_updates": 264,
+  "established_development_steps": 337,
+  "asserted_h15_development_steps_without_receipt": 1,
+  "unreconciled": [
+    "reconstruction steps",
+    "additional reset count"
+  ],
+  "provider_calls": 0
+}

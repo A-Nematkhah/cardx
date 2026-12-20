@@ -1,0 +1,33 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+__________ test_interrupted_training_resumes_without_request_replay ___________
+tests\test_discovery.py:132: in test_interrupted_training_resumes_without_request_replay
+    with pytest.raises(KeyboardInterrupt):
+E   Failed: DID NOT RAISE KeyboardInterrupt
+________________ test_native_entry_points_resume_and_validate _________________
+tests\test_foundation.py:30: in test_native_entry_points_resume_and_validate
+    assert train(run, config_file=configuration, until=58)["end_step"] == 58
+src\cardx\run.py:137: in train
+    require_physical_execution("learner execution", bucket="train_probe")
+src\cardx\resources.py:353: in require_physical_execution
+    raise PermissionError(f"Offline authorization denies physical {operation}")
+E   PermissionError: Offline authorization denies physical learner execution
+______ test_fresh_evaluation_gets_h15_profile_and_actual_scene_identity _______
+tests\test_h15_randomized_environment.py:234: in test_fresh_evaluation_gets_h15_profile_and_actual_scene_identity
+    rows, _ = evaluation.evaluate(model, 1_209_008_000, 1, start_case=2, frozen=True,
+src\cardx\evaluation.py:19: in evaluate
+    require_physical_execution("evaluation dispatch", bucket="development")
+src\cardx\resources.py:353: in require_physical_execution
+    raise PermissionError(f"Offline authorization denies physical {operation}")
+E   PermissionError: Offline authorization denies physical evaluation dispatch
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_discovery.py::test_interrupted_training_resumes_without_request_replay
+FAILED tests/test_foundation.py::test_native_entry_points_resume_and_validate
+FAILED tests/test_h15_randomized_environment.py::test_fresh_evaluation_gets_h15_profile_and_actual_scene_identity
+3 failed, 1 warning in 8.44s

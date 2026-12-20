@@ -1,0 +1,15 @@
+{
+  "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\donor\\run\\transitions",
+  "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "manifest_sha256": "157f1a01216dc18bd87eee7ea57b2cfbb348d3967699abb98ad343a7308a9098",
+  "expected_digest": "9c65e88e72693916eaf3ed7f9864bbb7b67314b2fd240337d12cb1d7c7db5594",
+  "partition": "training",
+  "bootstrap": "CAMPAIGN_OWNED_NATIVE_V1",
+  "shared_ratio": 0.5,
+  "reward_mode": "native",
+  "donor_seed": 1243000001,
+  "eligible_for_reuse": false,
+  "fourth_reward_candidate": false,
+  "smoke_only": true,
+  "smoke_authorization_sha256": "caa1614231cf6350243a18d40297927c469ed729dcbfca0a0de2b1eed69bcbc8"
+}

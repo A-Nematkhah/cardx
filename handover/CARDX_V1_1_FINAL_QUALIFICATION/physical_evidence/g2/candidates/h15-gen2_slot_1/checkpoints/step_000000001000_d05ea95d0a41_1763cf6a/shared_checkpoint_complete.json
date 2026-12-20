@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "files": {
+    "model.zip": "49c0d9862e8cb84af8367c9559ee0d3eb741f167b4347eee0d910c17aa21e7b1",
+    "replay.pkl.gz": "c1a4c256bff6c29044c07db7ffa25254792610782661e942f4f916da133a18eb",
+    "state.pkl": "424d825bd1542f6ae4aa2074d03a947aed60c981324c3daf81b8c2d2b2921ff5",
+    "checkpoint.json": "c3269ce13f0624abf59bc8d159aa235e4a29f4476fc50261dc39dfb1442cd178",
+    "shared_experience.pkl": "9fae1bea5080a437b3e8993d20ae5dba267a777ff3d63b8afe64aaa2c6f3f053",
+    "shared_experience.pkl.sha256": "6a06aaf9967b96a8188249c90b22044578053036113bd87716cb3da76ef78bec"
+  },
+  "cursor": {
+    "step": 1000,
+    "head": "d05ea95d0a4190fa3c5501cf64c636b7603c437734c9b3a028d99b1735352409"
+  },
+  "bank_content_digest": "61c02572bc88134b1864f4b955785cf842789f031a242b4a5a730116d6732989",
+  "shared_ratio": 0.5,
+  "reward_sha256": "e7e77436e44a1a000224d048095dcbd5067331baadf015d9c3388bcf1016b218",
+  "reward_abi": "event_aware_v1",
+  "reward_id": "h4_modular_v1__11f8aab1f28260d4",
+  "env_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "consumer_replicate_id": "h2-smoke-h15-gen2_slot_1",
+  "allowed_replicate_ids": [
+    "h15-donor-qualification-only",
+    "h2-smoke-h15-gen2_slot_1"
+  ]
+}

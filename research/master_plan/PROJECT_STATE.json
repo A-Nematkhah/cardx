@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-20T21:32:33.426191+03:30",
+  "updated_at": "2026-12-20T23:54:03.592035+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_V1_1_AGS_DEB_OFFLINE_REVIEW",
+  "phase_status": "WAIT_AT_CARDX_V1_1_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION",
   "branch": "feature/cardx-v1.1-ags-deb",
-  "source_commit": "c27411f0b7103dd876619ffbedbdbb2f0e448a2c",
+  "source_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
   "vanilla_commit_historical": "654444deed367eb210d9f5d6c185aa745d1b80a3",
   "foundation_commit": "1c2720e9223eee67978da26f694685cb5384badf",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_V1_1_AGS_DEB_OFFLINE_REVIEW",
+  "next_action": "WAIT_AT_CARDX_V1_1_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -1681,5 +1681,42 @@
     },
     "handover": "handover/CARDX_V1_1_AGS_DEB/EXECUTIVE_SUMMARY.md",
     "handover_base_state": "Live prior H15 boundary snapshot from parent workspace"
+  },
+  "v1_1_final_qualification": {
+    "boundary": "WAIT_AT_CARDX_V1_1_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION",
+    "baseline": {
+      "tag": "cardx-v1-h15-baseline",
+      "commit": "b83a928ebb946f105685c7b2836a5a774ebcdab7"
+    },
+    "qualification_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
+    "physical_runtime_source_commit": "aeb79bb274d5366eeb3228e8a74ac4d54be8af62",
+    "authorization_enforcement": "PASS_RUNTIME_GATES_AND_THREE_ADVERSE_SELECTIONS",
+    "ags_statistical_audit": "PASS_AGS_V1_UNCHANGED",
+    "deb_audit": "PASS_DEB_V1_COMPOSITION_UNCHANGED_WITH_SMOKE_NAMESPACE_BINDING",
+    "physical_qualification": "PASS_BOUNDED_H15_WITH_OFFLINE_CLOSEOUT_RECONCILIATION",
+    "production_capacity": "PASS_SYNTHETIC_300K_BANK_1M_SHARED_REPLAY_AND_BUFFER_CHECKPOINT",
+    "full_production_training_memory": "UNMEASURED",
+    "offline_regression": {
+      "main_passed": 624,
+      "distinct_passed": 626,
+      "real_physical_steps": 0
+    },
+    "provider": "PENDING_REAL_PROVIDER_EVOLUTION_V2_REQUALIFICATION",
+    "production_grant_issued": false,
+    "scientific_effectiveness": "UNVERIFIED",
+    "final_held_out_access": false,
+    "completed_bounded_grants": 1,
+    "actual": {
+      "committed_training_including_donor": 5300,
+      "charged_training_including_donor": 5300,
+      "charged_evaluation": 1800,
+      "physical_development": 1660,
+      "reconstruction": 291,
+      "completed_gradient_updates": 4700,
+      "provider_requests": 0,
+      "api_cost_usd": 0,
+      "elapsed_seconds_including_reconciliation": 312.13300490379333
+    },
+    "handover": "handover/CARDX_V1_1_FINAL_QUALIFICATION/EXECUTIVE_SUMMARY.md"
   }
 }

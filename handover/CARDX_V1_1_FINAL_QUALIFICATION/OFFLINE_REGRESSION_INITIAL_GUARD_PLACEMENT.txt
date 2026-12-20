@@ -1,0 +1,43 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 80%]
+.......................................................s................ [ 92%]
+...............................FF................                        [100%]
+================================== FAILURES ===================================
+_ test_settled_checkpoint_replays_across_new_controllers_and_generations[True] _
+tests\test_stabilization_integrity.py:226: in test_settled_checkpoint_replays_across_new_controllers_and_generations
+    first.run_generation(search_id="g1", arms=arms[1], generation_index=1)
+src\cardx\integrated\live_driver.py:474: in run_generation
+    train_receipt = self.backend.train_until(
+src\cardx\integrated\live_smoke.py:329: in train_until
+    require_physical_execution("learner dispatch", reservation_required=False)
+src\cardx\resources.py:353: in require_physical_execution
+    raise PermissionError(f"Offline authorization denies physical {operation}")
+E   PermissionError: Offline authorization denies physical learner dispatch
+_ test_settled_checkpoint_replays_across_new_controllers_and_generations[False] _
+tests\test_stabilization_integrity.py:226: in test_settled_checkpoint_replays_across_new_controllers_and_generations
+    first.run_generation(search_id="g1", arms=arms[1], generation_index=1)
+src\cardx\integrated\live_driver.py:474: in run_generation
+    train_receipt = self.backend.train_until(
+src\cardx\integrated\live_smoke.py:329: in train_until
+    require_physical_execution("learner dispatch", reservation_required=False)
+src\cardx\resources.py:353: in require_physical_execution
+    raise PermissionError(f"Offline authorization denies physical {operation}")
+E   PermissionError: Offline authorization denies physical learner dispatch
+============================== warnings summary ===============================
+C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246
+  C:\Users\AmirHossein\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\python\framework\dtypes.py:246: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+    np.bool8: (False, True),
+
+tests/test_shared_experience.py::test_03_invalid_nonfinite_reward_rejection
+  <numeric reward>:2: RuntimeWarning: invalid value encountered in scalar divide
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_stabilization_integrity.py::test_settled_checkpoint_replays_across_new_controllers_and_generations[True]
+FAILED tests/test_stabilization_integrity.py::test_settled_checkpoint_replays_across_new_controllers_and_generations[False]
+2 failed, 622 passed, 1 skipped, 22 deselected, 2 warnings in 126.71s (0:02:06)

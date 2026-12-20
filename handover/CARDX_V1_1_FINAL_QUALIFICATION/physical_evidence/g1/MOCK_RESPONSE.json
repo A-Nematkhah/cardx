@@ -1,0 +1,53 @@
+{
+  "slot_0": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "clearance_normalized@1",
+        "params": {
+          "margin_m": 0.3
+        },
+        "weight": 0.2
+      },
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 0.8
+      }
+    ]
+  },
+  "slot_1": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "clearance_normalized@1",
+        "params": {
+          "margin_m": 0.3
+        },
+        "weight": 0.5
+      },
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 0.5
+      }
+    ]
+  },
+  "slot_2": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "clearance_quadratic@1",
+        "params": {
+          "margin_m": 0.3
+        },
+        "weight": 0.4
+      },
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 0.6
+      }
+    ]
+  }
+}

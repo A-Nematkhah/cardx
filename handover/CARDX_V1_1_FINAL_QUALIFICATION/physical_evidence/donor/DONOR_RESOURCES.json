@@ -1,0 +1,9 @@
+{
+  "charged_training": 800,
+  "charged_evaluation": 0,
+  "reconstruction": 0,
+  "committed_training": 800,
+  "wall_seconds": 19.48476409999421,
+  "checkpoint_seconds": 3.5563953000237234,
+  "updates_completed": 700
+}

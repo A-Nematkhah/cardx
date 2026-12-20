@@ -1,0 +1,32 @@
+{
+  "phase": "validation",
+  "wall_seconds": 2.947068399982527,
+  "process_cpu_seconds": 2.890625,
+  "checkpoint_step": 116,
+  "rollout_seconds": 0.8561428000102751,
+  "environment_steps": 197,
+  "success_rate": 0.0,
+  "collision_rate": 0.0,
+  "episodes": [
+    {
+      "scenario_case": 0,
+      "effective_seed": 980017,
+      "initial_state_sha256": "9e4591eb485b40d003dccf3f63fde2225d4891484e8b5e21dc8061cb420a42d6",
+      "initial_observation_sha256": "e85302259f8542786a4857c4dba3d17cb51e12aa46537b45587996e341e80f65",
+      "success": false,
+      "collision": false,
+      "timeout": true,
+      "terminated": false,
+      "truncated": true,
+      "normalized_goal_progress": -0.1619388744534194,
+      "discomfort_steps": 0,
+      "discomfort_seconds": 0.0,
+      "geometric_overlap_steps": 0,
+      "minimum_clearance_m": 0.33570564126908414,
+      "navigation_seconds": null,
+      "path_efficiency": null,
+      "steps": 197,
+      "simulator_return": -2.698506863425859
+    }
+  ]
+}

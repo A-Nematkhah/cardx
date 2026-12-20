@@ -1,0 +1,110 @@
+{
+  "admission": {
+    "status": "incomplete",
+    "provider_calls": 0,
+    "slots": [
+      {
+        "slot": "slot_0",
+        "status": "abstain",
+        "reason": "missing_slot",
+        "spec_digest": null,
+        "identity": null,
+        "repair_used": false
+      },
+      {
+        "slot": "slot_1",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__11f8aab1f28260d4",
+          "spec_sha256": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "e7e77436e44a1a000224d048095dcbd5067331baadf015d9c3388bcf1016b218"
+        },
+        "repair_used": false
+      },
+      {
+        "slot": "slot_2",
+        "status": "admitted",
+        "reason": "ok",
+        "spec_digest": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82",
+        "identity": {
+          "identity_version": "h4_modular_identity_v2",
+          "reward_abi": "event_aware_v1",
+          "fixed_task_version": "fixed_task_v0",
+          "representation": "h4_modular_v1",
+          "registry_version": "h4_catalog_design_v0.1",
+          "reward_id": "h4_modular_v1__3c693253dc54ca25",
+          "spec_sha256": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82",
+          "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+          "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+          "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+          "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+          "composer_sha256": "2df2744b8b77023a76dd72561c60de033c740b9cfc809a20435f853024497f94"
+        },
+        "repair_used": false
+      }
+    ],
+    "digests": [
+      "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+      "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82"
+    ],
+    "receipt_sha256": "e129918ea6bef50a84992d37c1b5bb284da4eb60e9aac7aa0f1ee32be5b74444"
+  },
+  "sealed": {
+    "slot_1": {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\g2\\artifacts\\gen2\\slot_1.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__11f8aab1f28260d4",
+        "spec_sha256": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "e7e77436e44a1a000224d048095dcbd5067331baadf015d9c3388bcf1016b218"
+      },
+      "spec_digest": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+      "status": "admitted"
+    },
+    "slot_2": {
+      "path": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\g2\\artifacts\\gen2\\slot_2.reward.json",
+      "identity": {
+        "identity_version": "h4_modular_identity_v2",
+        "reward_abi": "event_aware_v1",
+        "fixed_task_version": "fixed_task_v0",
+        "representation": "h4_modular_v1",
+        "registry_version": "h4_catalog_design_v0.1",
+        "reward_id": "h4_modular_v1__3c693253dc54ca25",
+        "spec_sha256": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82",
+        "registry_sha256": "93bb8d216ca8a59b0a9ef674a11966e0e24287debe5d59a596dbc81182eee3f2",
+        "kernel_source_sha256": "fda6aa474ad68225c9e44a9eebbe2461bc66442a49b5178b0a623722af59d3d4",
+        "composer_source_sha256": "49a1ad82dfea676a55e403e9e8e74298d8f8c9d814601393e9344e6ca4d96da6",
+        "fixed_task_contract_sha256": "7457c16366c59c658939b9f12ac75f729023c3b24c73c55ba0d9edb280a71374",
+        "composer_sha256": "2df2744b8b77023a76dd72561c60de033c740b9cfc809a20435f853024497f94"
+      },
+      "spec_digest": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82",
+      "status": "admitted"
+    }
+  },
+  "launched_slots": [
+    "slot_1",
+    "slot_2"
+  ],
+  "rejected_or_abstained": [
+    "slot_0"
+  ]
+}

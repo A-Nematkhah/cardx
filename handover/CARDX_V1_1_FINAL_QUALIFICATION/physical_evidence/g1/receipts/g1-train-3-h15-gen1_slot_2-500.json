@@ -1,0 +1,17 @@
+{
+  "pid": 20380,
+  "candidate_id": "h15-gen1_slot_2",
+  "step": 500,
+  "train_charged": 500,
+  "train_committed": 500,
+  "recon_charged": 0,
+  "checkpoint_directory": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\g1\\candidates\\h15-gen1_slot_2\\checkpoints\\step_000000000500_b6ddbe5bfc48_de627672",
+  "checkpoint_digest": "0b4b940e7a293ea584aebb2eea3a357f1b388bcd8615bdaed7cd3cde392583f2",
+  "shared_manifest_sha256": "891178470328690986df055f8f4b7885d7ef23a37685d76a7acb7fbaa0aadaf1",
+  "updates": 400,
+  "peak_rss_bytes": 1814351872,
+  "disk_bytes": 45522875,
+  "resume": false,
+  "attempt_id": "g1-train-3-h15-gen1_slot_2-500",
+  "execution_mode": "LIVE_SMOKE"
+}

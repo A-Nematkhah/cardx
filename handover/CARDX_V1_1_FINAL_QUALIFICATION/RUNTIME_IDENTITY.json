@@ -1,0 +1,11 @@
+{
+  "physical_runtime_source_commit": "aeb79bb274d5366eeb3228e8a74ac4d54be8af62",
+  "physical_runtime_source_sha256": "90b4b765eb3e86eb998665b23e1b9f8df118557f307d5bf4a438a758dea49a70",
+  "final_source_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
+  "final_runtime_source_sha256": "555f2b6f87c66184752b174cb827701fb4761b59fdbc686bff33c6c0377b1f45",
+  "runtime_difference_since_physical_smoke": [
+    "integrated/live_smoke.py"
+  ],
+  "technical_difference": "Physical authorization guard moved immediately before real worker process launch; reserved-mode physical semantics unchanged.",
+  "repeat_physical_smoke": false
+}

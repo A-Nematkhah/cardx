@@ -1,0 +1,10 @@
+{
+  "initial_controller_exit_status": 1,
+  "initial_error": "Recovery changed bank pin, scheduler or worker accounting",
+  "identified_cause": "elapsed_since_grant_issue_seconds was included in equality of durable accounting",
+  "corrective_replay": "offline_only_same_grant_same_artifacts",
+  "new_physical_dispatches": 0,
+  "replacement_compilation": false,
+  "donor_reacquisition": false,
+  "corrective_result": "PASS"
+}

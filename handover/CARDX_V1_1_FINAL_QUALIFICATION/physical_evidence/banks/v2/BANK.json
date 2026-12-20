@@ -1,0 +1,150 @@
+{
+  "contract": "DEB_V1",
+  "version": 2,
+  "campaign_sha256": "caa1614231cf6350243a18d40297927c469ed729dcbfca0a0de2b1eed69bcbc8",
+  "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+  "sources": [
+    {
+      "path": "donor/run/transitions",
+      "candidate": "native",
+      "rows": 800,
+      "manifest_sha256": "157f1a01216dc18bd87eee7ea57b2cfbb348d3967699abb98ad343a7308a9098",
+      "head": {
+        "step": 800,
+        "head": "48cfcfb71a8d4bd2e6951aa28468809e653e5d13863cf8cb7bda78acf0774aa5"
+      },
+      "checkpoint_sha256": null,
+      "reward_sha256": null
+    },
+    {
+      "path": "g1/candidates/h15-gen1_slot_0/transitions",
+      "candidate": "h15-gen1_slot_0",
+      "rows": 1000,
+      "manifest_sha256": "7c3a25512dd4f9fd8d4ba0ca61ac43c677c5ade47c2510e43b5a4ca7d1f49fa8",
+      "head": {
+        "step": 1000,
+        "head": "437079b461c9d5c2e07e9039781a7e8159d5cdc2b423ffb361cae6b3581a025f"
+      },
+      "checkpoint_sha256": "141ca8866e3778904feed140c05ba9ef2b14bcbd65d01aa2c561f62328e29838",
+      "reward_sha256": "3e9827d63403e0174bbb7ef0d594b30ea9d25ed26fa1c1a59500e7f247ef6420"
+    },
+    {
+      "path": "g1/candidates/h15-gen1_slot_1/transitions",
+      "candidate": "h15-gen1_slot_1",
+      "rows": 1000,
+      "manifest_sha256": "5891b402b513c554f07fd7cdbe5d811d201b5da8ab2b503b6d64f407422166e2",
+      "head": {
+        "step": 1000,
+        "head": "6082c8ac4a984ddd2d2d1cfb5b4755f95eca05bda8b172025526bf40756a1bf0"
+      },
+      "checkpoint_sha256": "4265f10011a439ac6ba2c265524adaa24bb5b49b3a4b88f29617db91049c9dbb",
+      "reward_sha256": "d6a34f3f7951b3487b7a499ea268df685fead222fcb3f5530de3f17ce8092db6"
+    },
+    {
+      "path": "g1/candidates/h15-gen1_slot_2/transitions",
+      "candidate": "h15-gen1_slot_2",
+      "rows": 500,
+      "manifest_sha256": "a257b4c1c5e0d723fa4021c88b04f13c7a1ddc5a1de4eb941aa0db767a893961",
+      "head": {
+        "step": 500,
+        "head": "b6ddbe5bfc489a6bd31482757f0d1f9e6e59849d271aaadfbcd21f83cd5bc046"
+      },
+      "checkpoint_sha256": "0b4b940e7a293ea584aebb2eea3a357f1b388bcd8615bdaed7cd3cde392583f2",
+      "reward_sha256": "a69323154b59a4c96900fc283c563cb744605e09a74186c7c9ca39d28703ac0b"
+    }
+  ],
+  "composition": {
+    "native_anchor_percent": 50,
+    "seed": 0
+  },
+  "archive": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\banks\\v2\\transitions",
+  "capacity": 800,
+  "counts": [
+    {
+      "candidate": "native",
+      "selected": 401,
+      "strata": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        70,
+        161,
+        160
+      ],
+      "selection_sha256": "1224b2fc9b3b9cbf497b8ad2deaeb36279099e7e04ddff0780e3f3207d68efd9"
+    },
+    {
+      "candidate": "h15-gen1_slot_0",
+      "selected": 133,
+      "strata": [
+        8,
+        6,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        37,
+        36,
+        36
+      ],
+      "selection_sha256": "7ccffe42ef979b5675575aeef55187ea1eac3874db993cfcf8a01910c63bdba2"
+    },
+    {
+      "candidate": "h15-gen1_slot_1",
+      "selected": 133,
+      "strata": [
+        8,
+        6,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        37,
+        37,
+        36
+      ],
+      "selection_sha256": "3b297342958901ac9c0e61a26d2d57156b2a0eeb9ae1c76e8435adc8b0cd4f3f"
+    },
+    {
+      "candidate": "h15-gen1_slot_2",
+      "selected": 133,
+      "strata": [
+        8,
+        6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        38,
+        38,
+        38
+      ],
+      "selection_sha256": "764071488a233d584703372fd96750682de2c7bfca46e4d354fbaee90f6f4061"
+    }
+  ],
+  "archive_manifest_sha256": "1f94e454bd9d59c3d156c5149a6518f7f38a5418cadcaa1dcd6d0811bcaf5eaa",
+  "published_at": "2026-12-20T20:15:15.735838+00:00",
+  "compilation": {
+    "wall_seconds": 0.10790069994982332,
+    "cpu_seconds": 0.09375,
+    "controller_peak_working_set_bytes": 1813618688,
+    "dataset_bytes_written": 233658,
+    "simulator_interactions": 0
+  },
+  "bank_version_digest": "61c02572bc88134b1864f4b955785cf842789f031a242b4a5a730116d6732989"
+}

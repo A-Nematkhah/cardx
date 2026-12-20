@@ -1,0 +1,99 @@
+{
+  "slots": {
+    "slot_0": {
+      "status": "ABSTAINED",
+      "h4_valid": false,
+      "h4_reason": null,
+      "reason": "No assigned qualifying evidence in this fixture."
+    },
+    "slot_1": {
+      "status": "ACCEPTED_PROPOSAL_CONTRACT",
+      "h4_valid": true,
+      "h4_reason": "ok",
+      "spec_digest": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a",
+      "novelty": {
+        "exact": false,
+        "cosmetic": false,
+        "structural": false,
+        "parameter": true
+      },
+      "sibling_duplicate": false,
+      "analysis": {
+        "operations": [
+          {
+            "op": "UPDATE_WEIGHT",
+            "from": "clearance_normalized@1"
+          }
+        ],
+        "term_changes": [
+          {
+            "component": "clearance_normalized@1",
+            "before": {
+              "component": "clearance_normalized@1",
+              "params": {
+                "margin_m": 0.3
+              },
+              "weight": 0.2
+            },
+            "after": {
+              "component": "clearance_normalized@1",
+              "params": {
+                "margin_m": 0.3
+              },
+              "weight": 1.02
+            }
+          }
+        ]
+      },
+      "functional_influence": "UNKNOWN"
+    },
+    "slot_2": {
+      "status": "ACCEPTED_PROPOSAL_CONTRACT",
+      "h4_valid": true,
+      "h4_reason": "ok",
+      "spec_digest": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82",
+      "novelty": {
+        "exact": false,
+        "cosmetic": false,
+        "structural": true,
+        "parameter": false
+      },
+      "sibling_duplicate": false,
+      "analysis": {},
+      "functional_influence": "UNKNOWN"
+    }
+  },
+  "h4_input": {
+    "slot_1": {
+      "schema_version": "h4_modular_v1",
+      "components": [
+        {
+          "component": "clearance_normalized@1",
+          "params": {
+            "margin_m": 0.3
+          },
+          "weight": 1.02
+        },
+        {
+          "component": "progress_delta@1",
+          "params": {},
+          "weight": 0.8
+        }
+      ]
+    },
+    "slot_2": {
+      "schema_version": "h4_modular_v1",
+      "components": [
+        {
+          "component": "stall@1",
+          "params": {
+            "goal_distance_m": 1.0,
+            "speed_m_s": 0.05
+          },
+          "weight": 0.4
+        }
+      ]
+    }
+  },
+  "disposition": "ADMIT_ELIGIBLE"
+}

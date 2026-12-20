@@ -1,0 +1,93 @@
+{
+  "reserved": {
+    "g1-train-1-h15-gen2_slot_1-500": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "g1-eval-1-h15-gen2_slot_1-500": {
+      "train_probe": 0,
+      "development": 200,
+      "reconstruction": 0
+    },
+    "g1-train-2-h15-gen2_slot_2-500": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 0
+    },
+    "g1-eval-2-h15-gen2_slot_2-500": {
+      "train_probe": 0,
+      "development": 200,
+      "reconstruction": 0
+    },
+    "g1-train-3-h15-gen2_slot_1-1000": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 264
+    },
+    "g1-eval-3-h15-gen2_slot_1-1000": {
+      "train_probe": 0,
+      "development": 200,
+      "reconstruction": 0
+    },
+    "g1-train-4-h15-gen2_slot_2-1000": {
+      "train_probe": 500,
+      "development": 0,
+      "reconstruction": 264
+    },
+    "g1-eval-4-h15-gen2_slot_2-1000": {
+      "train_probe": 0,
+      "development": 200,
+      "reconstruction": 0
+    }
+  },
+  "unknown_reserved": {},
+  "charged": {
+    "train_probe": 2000,
+    "development": 800,
+    "reconstruction": 212
+  },
+  "committed": {
+    "train_probe": 2000,
+    "development": 788,
+    "reconstruction": 212
+  },
+  "physical_lower": {
+    "train_probe": 2000,
+    "development": 788,
+    "reconstruction": 212
+  },
+  "physical_upper": {
+    "train_probe": 2000,
+    "development": 788,
+    "reconstruction": 212
+  },
+  "uncertain_physical": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 0
+  },
+  "remaining_after_reservations": {
+    "train_probe": 500,
+    "development": 200,
+    "reconstruction": 709
+  },
+  "updates_started_upper": 1800,
+  "updates_completed_lower": 1800,
+  "settled_wall_seconds": 73.73666649998631,
+  "measured_cpu_seconds": 70.578125,
+  "elapsed_since_grant_issue_seconds": 299.9331476688385,
+  "cpu_unmeasured_attempts": 0,
+  "failed_attempts": {},
+  "unresolved_dispatch": [],
+  "settled_dispatch_order": [
+    "g1-train-1-h15-gen2_slot_1-500",
+    "g1-eval-1-h15-gen2_slot_1-500",
+    "g1-train-2-h15-gen2_slot_2-500",
+    "g1-eval-2-h15-gen2_slot_2-500",
+    "g1-train-3-h15-gen2_slot_1-1000",
+    "g1-eval-3-h15-gen2_slot_1-1000",
+    "g1-train-4-h15-gen2_slot_2-1000",
+    "g1-eval-4-h15-gen2_slot_2-1000"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "receipt_schema": "cardx-integrated-evaluation-v1",
+  "candidate_id": "h15-gen1_slot_0",
+  "train_age": 500,
+  "kind": "development",
+  "clean": 0,
+  "unsafe": 0,
+  "episodes": 1,
+  "scenario_count": 1,
+  "checkpoint_directory": "D:\\Thesis\\Implementation\\cardx\\runs\\h15-self-contained-qualification-v11\\g1\\candidates\\h15-gen1_slot_0\\checkpoints\\step_000000000500_3800cbb5738a_03566414",
+  "checkpoint_digest": "bf147959a359649a9527ac1b88123769715902913f3a5cba16631489c1c57659",
+  "model_sha256": "c73148c6e8d0707fe7d1a718f04b5d40e120468df6fca3e6bd8fb7ae2f88fd69",
+  "expected_checkpoint_digest": null,
+  "physical_evaluation_steps": 197,
+  "charged_evaluation_interactions": 200,
+  "peak_rss_bytes": 843984896,
+  "disk_bytes": 27072055,
+  "rows": [
+    {
+      "scenario_case": 0,
+      "effective_seed": 1211000000,
+      "initial_state_sha256": "2d764e611104793283bcf6491a25cb3e142bec869251957c773c31b2371bc0b1",
+      "initial_observation_sha256": "fb960aca78ae9967d0709009d6718d84b452299b287349b32c87ca74644fa742",
+      "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+      "success": false,
+      "collision": false,
+      "timeout": true,
+      "terminated": false,
+      "truncated": true,
+      "normalized_goal_progress": 0.2251480052852987,
+      "discomfort_steps": 8,
+      "discomfort_seconds": 2.0,
+      "geometric_overlap_steps": 0,
+      "minimum_clearance_m": 0.057327456246106856,
+      "navigation_seconds": null,
+      "path_efficiency": null,
+      "steps": 197,
+      "simulator_return": 2.280246149818544,
+      "development_telemetry": {
+        "activation_count": {
+          "clearance_normalized@1": 8,
+          "progress_delta@1": 197
+        },
+        "weighted_sum": {
+          "clearance_normalized@1": -0.9059945182924152,
+          "progress_delta@1": 1.8678635437376117
+        },
+        "stall_runs": 3,
+        "stall_seconds": 7.25,
+        "compute_seconds": 0.010847100638784468
+      },
+      "unsafe_episode": false,
+      "clean_success": false,
+      "episode_clean_success": false,
+      "registry_index": 0,
+      "registry_scenario_id": "xai-h15-gen1-dev-0",
+      "native_success": false,
+      "native_collision": false,
+      "geometric_unsafe": false
+    }
+  ],
+  "progress_units": "unitless_normalized_goal_progress",
+  "authorization_sha256": "ba242d5b055253975472ba5458c3572bd0464bd075ec341346eb909be27f474a",
+  "evaluated_epoch_seconds": 1797797591.545731,
+  "reward_id": "h4_modular_v1__e2ba03751f874d6e",
+  "executable_sha256": "3e9827d63403e0174bbb7ef0d594b30ea9d25ed26fa1c1a59500e7f247ef6420",
+  "reward_spec_sha256": "e2ba03751f874d6e50f496f21fe7190ff4b78a7007b357222d50a6971a29acde",
+  "scenario_panel_id": "xai-h15-gen1-dev",
+  "eval_seed": 1211000000,
+  "start_case": 0,
+  "attempt_id": "g1-eval-1-h15-gen1_slot_0-500"
+}

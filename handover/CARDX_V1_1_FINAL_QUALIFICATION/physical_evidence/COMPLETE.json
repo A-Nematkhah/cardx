@@ -1,0 +1,47 @@
+{
+  "generations": [
+    {
+      "generation": 1,
+      "status": "ABSTAINED",
+      "cost": {
+        "train_probe": 2500,
+        "development": 1000,
+        "reconstruction": 79
+      },
+      "bank_version": 1,
+      "bank_digest": "46a6d3c5786dbb1ff9522683c79c08d088203dcda79937601ad924b349e664e1",
+      "ags_reason": "CONTINUE"
+    },
+    {
+      "generation": 2,
+      "status": "ABSTAINED",
+      "cost": {
+        "train_probe": 2000,
+        "development": 800,
+        "reconstruction": 212
+      },
+      "bank_version": 2,
+      "bank_digest": "61c02572bc88134b1864f4b955785cf842789f031a242b4a5a730116d6732989",
+      "ags_reason": "GENERATION_LIMIT"
+    }
+  ],
+  "costs": {
+    "committed_training": 5300,
+    "charged_training": 5300,
+    "development": 1800,
+    "reconstruction": 291
+  },
+  "donor": {
+    "charged_training": 800,
+    "charged_evaluation": 0,
+    "reconstruction": 0,
+    "committed_training": 800,
+    "wall_seconds": 19.48476409999421,
+    "checkpoint_seconds": 3.5563953000237234,
+    "updates_completed": 700
+  },
+  "provider_requests": 0,
+  "api_cost_usd": 0,
+  "duration_seconds": 312.13300490379333,
+  "evidence_reconciliation_only": true
+}

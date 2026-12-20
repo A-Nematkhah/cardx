@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "path": "checkpoints/step_000000001000_03d4b93ac391_329b1b00",
+  "cursor": {
+    "step": 1000,
+    "head": "03d4b93ac39106262f9d5d23cd33f6edd642027569713e1bdbf733967ab0626c"
+  },
+  "checkpoint_sha256": "5d7b815a227833cbf87d88aeabdd44abb79859aa6f29ad5ccd9692c01fe61463",
+  "shared_manifest_sha256": "c8985277ce1ee917dc3dcd5c067efd72524b6dd7ac0e25a43a2b0a468e666cc0"
+}

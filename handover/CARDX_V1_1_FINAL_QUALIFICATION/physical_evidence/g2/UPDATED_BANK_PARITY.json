@@ -1,0 +1,19 @@
+{
+  "bank_digest": "61c02572bc88134b1864f4b955785cf842789f031a242b4a5a730116d6732989",
+  "recipients": [
+    {
+      "candidate": "h15-gen2_slot_1",
+      "updates": 900,
+      "rows": 800,
+      "max_abs_error": 0.0,
+      "spec_sha256": "11f8aab1f28260d4f6cd8e641847f4fd7b81f878ddedc7d048fe7d74b4f2cb9a"
+    },
+    {
+      "candidate": "h15-gen2_slot_2",
+      "updates": 900,
+      "rows": 800,
+      "max_abs_error": 0.0,
+      "spec_sha256": "3c693253dc54ca25edebcdd86ab064cc9903cae5cc38c2874080ea9cb5127b82"
+    }
+  ]
+}

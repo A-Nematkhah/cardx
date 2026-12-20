@@ -1,0 +1,29 @@
+{
+  "status": "CONFIGURATION_ONLY_NO_GRANT",
+  "mode": "C_DEB",
+  "grant_issuance_setting_argv": [
+    "--environment",
+    "H15_RANDOMIZED_V1",
+    "--evolution-v2",
+    "--dynamic-bank-config",
+    "handover/CARDX_V1_1_AGS_DEB/DEB_COMPOSITION_CONTRACT.json"
+  ],
+  "common_required_at_future_issuance": [
+    "--issue-grant",
+    "--run-root",
+    "--evidence-root",
+    "--provider-qualification"
+  ],
+  "requires_new_researcher_authorization": true,
+  "provider_evolution_v2_qualification": "PENDING",
+  "production_limits": {
+    "candidate_committed": 1350000,
+    "native_donor": 300000,
+    "total_committed": 1650000,
+    "total_charged": 1830000,
+    "charged_evaluation": 132000,
+    "reconstruction": 7200,
+    "generations": 3,
+    "provider_generation_requests": 3
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "boundary": "WAIT_AT_CARDX_V1_1_FINAL_PROVIDER_AND_PRODUCTION_AUTHORIZATION",
+  "baseline": {
+    "tag": "cardx-v1-h15-baseline",
+    "commit": "b83a928ebb946f105685c7b2836a5a774ebcdab7"
+  },
+  "qualification_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
+  "physical_runtime_source_commit": "aeb79bb274d5366eeb3228e8a74ac4d54be8af62",
+  "authorization_enforcement": "PASS_RUNTIME_GATES_AND_THREE_ADVERSE_SELECTIONS",
+  "ags_statistical_audit": "PASS_AGS_V1_UNCHANGED",
+  "deb_audit": "PASS_DEB_V1_COMPOSITION_UNCHANGED_WITH_SMOKE_NAMESPACE_BINDING",
+  "physical_qualification": "PASS_BOUNDED_H15_WITH_OFFLINE_CLOSEOUT_RECONCILIATION",
+  "production_capacity": "PASS_SYNTHETIC_300K_BANK_1M_SHARED_REPLAY_AND_BUFFER_CHECKPOINT",
+  "full_production_training_memory": "UNMEASURED",
+  "offline_regression": {
+    "main_passed": 624,
+    "distinct_passed": 626,
+    "real_physical_steps": 0
+  },
+  "provider": "PENDING_REAL_PROVIDER_EVOLUTION_V2_REQUALIFICATION",
+  "production_grant_issued": false,
+  "scientific_effectiveness": "UNVERIFIED",
+  "final_held_out_access": false
+}

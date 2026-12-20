@@ -1,0 +1,139 @@
+{
+  "controller_version": "AGS_V1",
+  "generation": 2,
+  "maximum_generations": 2,
+  "state": "TERMINAL",
+  "reason": "GENERATION_LIMIT",
+  "evidence": [
+    {
+      "source_role": "development",
+      "generation": 1,
+      "candidate_id": "h15-gen1_slot_0",
+      "age": 500,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-1-h15-gen1_slot_0-500"
+    },
+    {
+      "source_role": "development",
+      "generation": 1,
+      "candidate_id": "h15-gen1_slot_0",
+      "age": 1000,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 1,
+      "receipt": "g1-eval-4-h15-gen1_slot_0-1000"
+    },
+    {
+      "source_role": "development",
+      "generation": 1,
+      "candidate_id": "h15-gen1_slot_1",
+      "age": 500,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-2-h15-gen1_slot_1-500"
+    },
+    {
+      "source_role": "development",
+      "generation": 1,
+      "candidate_id": "h15-gen1_slot_1",
+      "age": 1000,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-5-h15-gen1_slot_1-1000"
+    },
+    {
+      "source_role": "development",
+      "generation": 1,
+      "candidate_id": "h15-gen1_slot_2",
+      "age": 500,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-3-h15-gen1_slot_2-500"
+    },
+    {
+      "source_role": "development",
+      "generation": 2,
+      "candidate_id": "h15-gen2_slot_1",
+      "age": 500,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-1-h15-gen2_slot_1-500"
+    },
+    {
+      "source_role": "development",
+      "generation": 2,
+      "candidate_id": "h15-gen2_slot_1",
+      "age": 1000,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-3-h15-gen2_slot_1-1000"
+    },
+    {
+      "source_role": "development",
+      "generation": 2,
+      "candidate_id": "h15-gen2_slot_2",
+      "age": 500,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-2-h15-gen2_slot_2-500"
+    },
+    {
+      "source_role": "development",
+      "generation": 2,
+      "candidate_id": "h15-gen2_slot_2",
+      "age": 1000,
+      "episode_count": 1,
+      "clean_success": 0,
+      "unsafe_episodes": 0,
+      "receipt": "g1-eval-4-h15-gen2_slot_2-1000"
+    }
+  ],
+  "thresholds": {
+    "min_clean_lower": 0.8,
+    "max_unsafe_upper": 0.12,
+    "max_clean_change": 0.05,
+    "meaningful_clean_gain": 0.15
+  },
+  "h2_task_a": {
+    "min_clean": 9,
+    "max_unsafe": 2
+  },
+  "remaining_resources": {
+    "committed_training": 4700,
+    "charged_training": 6700,
+    "development": 1200,
+    "reconstruction": 709,
+    "can_dispatch": false
+  },
+  "candidate_eligibility": {
+    "h15-gen2_slot_1": {
+      "h2_eligible": false,
+      "development_target": false
+    },
+    "h15-gen2_slot_2": {
+      "h2_eligible": false,
+      "development_target": false
+    }
+  },
+  "admitted_candidates": [
+    "h15-gen2_slot_1",
+    "h15-gen2_slot_2"
+  ],
+  "adjacent_gain_upper": null,
+  "qualification_only": true,
+  "panel_size": 1,
+  "milestones": [
+    500,
+    1000,
+    2000
+  ],
+  "decision_digest": "d7260611b4c90a36998889ea27d234ca80bb2231563cb3686728c9aa1abf491e"
+}
