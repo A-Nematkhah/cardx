@@ -1,0 +1,7 @@
+context,slot,returned,h4_valid,h4_reason,fixed_validator_status,fixed_validator_reason,within_generation_duplicate,role_and_exact_field_schema_valid,parent_lineage_valid,evidence_valid,repair_counts_valid,hypothesis_valid,verified_semantic_edits,tradeoff
+A,slot_0,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,
+A,slot_1,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,
+A,slot_2,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,
+B,slot_0,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,
+B,slot_1,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,
+B,slot_2,False,False,invalid:parse_error:TypeError:'NoneType' object is not iterable,REJECTED,INVALID_ROLE,,False,,,,,,

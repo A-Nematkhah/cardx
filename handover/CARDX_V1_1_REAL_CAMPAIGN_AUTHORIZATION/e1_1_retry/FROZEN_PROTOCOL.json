@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-21T11:21:00.387769+00:00",
+  "evolution_commit": "18f440690041d251f2fda4d004678ed4a3436023",
+  "h15_commit": "85d2530274cf01f37f4c93827919fc97b707b9d5",
+  "integrity": {
+    "original_e1_files": 42,
+    "remediation_files": 17
+  },
+  "frozen_protocol_sha256": "d6b34704183b49f14fefa2842eda2da7a0d7f3c6bcdce2b395f74f911f8a4234",
+  "contexts": [
+    {
+      "context": "A",
+      "development_cutoff": 1,
+      "body_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+      "memory_sha256": "4f98509f143e589263bff144f3565bb9706f1654d6a2632446e1afce847da950",
+      "input_guard": 6448
+    },
+    {
+      "context": "B",
+      "development_cutoff": 2,
+      "body_sha256": "a9570b90a798336da7a009f5b9eb52817e327d7ca375502d86fd2f22675a8678",
+      "memory_sha256": "a67a9e77234d2c0438b7c338d2fb48137fe6743ad240fa607d1918034ea4492b",
+      "input_guard": 7533
+    }
+  ],
+  "frozen_request_manifest_sha256": "b37ac08914791809166f9679bfa173d0e79935be860ac02d18dea4b62f5f19bf",
+  "sources": {
+    "pricing": "https://docs.grok.com/developers/pricing",
+    "model": "https://docs.grok.com/developers/models/grok-4.3",
+    "reasoning": "https://docs.grok.com/developers/model-capabilities/text/reasoning",
+    "chat_completions": "https://docs.grok.com/developers/rest-api-reference/inference/chat-completions"
+  },
+  "global_short_context_input_usd_per_million": 1.25,
+  "global_short_context_output_usd_per_million": 2.5,
+  "endpoint": "https://api.x.ai/v1/chat/completions",
+  "model": "grok-4.3",
+  "reasoning_effort": "none",
+  "maximum_requests": 2,
+  "maximum_input_tokens": 10000,
+  "maximum_output_tokens": 2048,
+  "each_reservation_ticks": 176200000,
+  "total_reservation_ticks": 352400000,
+  "authorized_cost_ceiling_ticks": 500000000,
+  "retries": 0,
+  "paid_repairs": 0,
+  "physical_work": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 0,
+    "simulator": 0,
+    "donor": 0,
+    "independent_evaluation": 0,
+    "final_held_out": 0
+  },
+  "researcher_authorization": "researcher follow-up: \u062f\u0648\u0628\u0627\u0631\u0647 \u0627\u0645\u062a\u062d\u0627\u0646 \u06a9\u0646",
+  "runner_sha256": "09bc2edd520eac755466743bf8c28e6ef0f9c32f69744b7c55525b9b58a82202",
+  "analysis_sha256": "8bcd18198d3130333b30b8f70a949ac34ca447d7305e99cbd14130a3dc24b86f",
+  "strict_transport_sha256": "d4add4f54f3280290ed39af5b07bd2e8f7b0aa073551898904865238ce9de95b",
+  "stop_on_first_access_or_ambiguous_failure": true,
+  "observed_pricing_at_utc": "2026-12-21T11:21:00.407701+00:00"
+}

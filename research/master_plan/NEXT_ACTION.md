@@ -1,5 +1,5 @@
-# WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION
+# WAIT_AT_CARDX_V1_1_REAL_CAMPAIGN_REVIEW
 
-Production remains NO_GO. The read-only V1.1 receipt compatibility gate passes, and D: clears the unchanged full-campaign storage envelope in the current snapshot. The previous xAI HTTP 402 remains unresolved. Recheck quiet host RAM against the capacity projection before launch, then complete separately authorized provider qualification for the current H15 runtime. Separate production authorization remains required.
+Production remains blocked before launch. The frozen E1.1 attempts ended with HTTP 403 regional rejection and HTTP 400 incorrect-key rejection. Resolve provider access and confirm stable RAM headroom under the existing capacity projection before renewed qualification. No production grant was issued.
 
-[Storage and preflight hardening](../../handover/CARDX_V1_1_STORAGE_AND_PREFLIGHT_HARDENING/EXECUTIVE_SUMMARY.md)
+[Campaign authorization review](../../handover/CARDX_V1_1_REAL_CAMPAIGN_AUTHORIZATION/EXECUTIVE_SUMMARY.md)

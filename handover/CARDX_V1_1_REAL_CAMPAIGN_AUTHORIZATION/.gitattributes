@@ -1,0 +1,2 @@
+*.raw binary
+EXECUTION_AUTHORIZATION.json -text whitespace=cr-at-eol

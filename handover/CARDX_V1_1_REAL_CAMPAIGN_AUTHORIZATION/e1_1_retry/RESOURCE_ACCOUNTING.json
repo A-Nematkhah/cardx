@@ -1,0 +1,22 @@
+{
+  "real_request_reservations": 1,
+  "captured_responses": 0,
+  "confirmed_cost_ticks": 0,
+  "confirmed_cost_usd": "0.",
+  "conservative_unresolved_ticks": 176200000,
+  "reserved_max_ticks": 176200000,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "automatic_retries": 0,
+  "paid_repairs": 0,
+  "physical": {
+    "train_probe": 0,
+    "development": 0,
+    "reconstruction": 0,
+    "simulator": 0,
+    "donor": 0,
+    "independent_evaluation": 0,
+    "final_held_out": 0
+  }
+}

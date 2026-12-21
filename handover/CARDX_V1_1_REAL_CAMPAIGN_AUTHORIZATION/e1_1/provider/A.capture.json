@@ -1,0 +1,11 @@
+{
+  "context": "A",
+  "http_status": 403,
+  "body_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+  "provider_request_id": null,
+  "received_at_utc": "2026-12-21T11:18:58.393487+00:00",
+  "status": "UNRESOLVED_OR_REJECTED",
+  "reservation_retained": true,
+  "safe_error": "xAI returned HTTP 403",
+  "response_sha256": "dcc8713cddf59182b468349e3fc97b3f134d0037281cad88e309abdd73123b92"
+}

@@ -1,0 +1,22 @@
+{
+  "fixture": "tests/test_h15_prompt_capacity.py::pressure_request(2, mixed=False)",
+  "synthetic": true,
+  "wire_sha256": "023d4851ca650e909654205ae117ced5c5980d0e1a00a40f583c4179ef3d8b66",
+  "memory_sha256": "92d575f66f00ee4aaedbea02ec0f29571b1bea4bd3e51bb81200919c62acb459",
+  "runtime_source_sha256": "555f2b6f87c66184752b174cb827701fb4761b59fdbc686bff33c6c0377b1f45",
+  "input_byte_framing_guard": 9287,
+  "maximum_requests": 1,
+  "cost_ceiling_usd": 0.025,
+  "reservation_usd": 0.01762,
+  "retries": 0,
+  "max_input": 10000,
+  "max_output": 2048,
+  "requires_E1_1_pass": true,
+  "acceptance": [
+    "Authenticated HTTP 200 from the fixed model with complete termination and measured usage within the caps",
+    "Exactly three role slots and every disposition canonical Evolution V2 valid",
+    "H4 admission for all proposed slots and repair a genuine, grounded, semantically valid proposal",
+    "Explicit abstention permitted for other roles under the existing contract",
+    "No protected-event violation or non-development input"
+  ]
+}

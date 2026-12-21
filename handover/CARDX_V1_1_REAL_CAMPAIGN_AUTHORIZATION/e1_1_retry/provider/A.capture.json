@@ -1,0 +1,11 @@
+{
+  "context": "A",
+  "http_status": 400,
+  "body_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+  "provider_request_id": null,
+  "received_at_utc": "2026-12-21T11:21:06.736638+00:00",
+  "status": "UNRESOLVED_OR_REJECTED",
+  "reservation_retained": true,
+  "safe_error": "xAI returned HTTP 400",
+  "response_sha256": "d3e5d9dc38ff20bb47b66fdd2cf7f376a8ab87d13ccecc527173164c33844c9a"
+}

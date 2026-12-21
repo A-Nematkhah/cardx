@@ -1,0 +1,32 @@
+[
+  {
+    "context": "A",
+    "provider_compatible_complete": false,
+    "capture": {
+      "context": "A",
+      "http_status": 403,
+      "body_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+      "provider_request_id": null,
+      "received_at_utc": "2026-12-21T11:18:58.393487+00:00",
+      "status": "UNRESOLVED_OR_REJECTED",
+      "reservation_retained": true,
+      "safe_error": "xAI returned HTTP 403",
+      "response_sha256": "dcc8713cddf59182b468349e3fc97b3f134d0037281cad88e309abdd73123b92"
+    },
+    "usage": {},
+    "provider": {},
+    "frozen_request_sha256": "e7fc6863b6d6dc75d2c1bbcd4dd86afc376caba8a9f5a6ac315f0c3b22055a33",
+    "historical_context_sha256": "4f98509f143e589263bff144f3565bb9706f1654d6a2632446e1afce847da950",
+    "prompt_version": "cardx_evolution_v2"
+  },
+  {
+    "context": "B",
+    "provider_compatible_complete": false,
+    "capture": {},
+    "usage": {},
+    "provider": {},
+    "frozen_request_sha256": "a9570b90a798336da7a009f5b9eb52817e327d7ca375502d86fd2f22675a8678",
+    "historical_context_sha256": "a67a9e77234d2c0438b7c338d2fb48137fe6743ad240fa607d1918034ea4492b",
+    "prompt_version": "cardx_evolution_v2"
+  }
+]

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "CARD-X",
-  "updated_at": "2026-12-21T00:27:44.833201+03:30",
+  "updated_at": "2026-12-21T14:52:03.733405+03:30",
   "phase": 3,
-  "phase_status": "WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION",
+  "phase_status": "WAIT_AT_CARDX_V1_1_REAL_CAMPAIGN_REVIEW",
   "branch": "feature/cardx-v1.1-ags-deb",
   "source_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
   "phase1_baseline_commit": "dab22545b2a6da12923f89c75d1ae71a94d19df1",
@@ -598,7 +598,7 @@
     "Fresh seeds and non-held-out scenario/dev panel digests must be sealed at authorization",
     "Independent H2 validation blocked: free disk 30.9GiB < authorized 50GiB floor; auth sealed, no train spent"
   ],
-  "next_action": "WAIT_AT_CARDX_V1_1_PRODUCTION_AUTHORIZATION",
+  "next_action": "WAIT_AT_CARDX_V1_1_REAL_CAMPAIGN_REVIEW",
   "report": "handover/CARDX_Integrated_Offline_Preflight_Review/EXECUTIVE_SUMMARY.md",
   "rq2_accepted_report": "handover/phase_rq2_300k_fresh/RQ2_REPORT_FA.md",
   "review_zip": "handover/CARDX_Integrated_Offline_Preflight_Review.zip",
@@ -1746,5 +1746,18 @@
     "physical_steps": 0,
     "regression_passed": 46,
     "evidence": "handover/CARDX_V1_1_STORAGE_AND_PREFLIGHT_HARDENING/EXECUTIVE_SUMMARY.md"
+  },
+  "v1_1_real_campaign_authorization": {
+    "boundary": "WAIT_AT_CARDX_V1_1_REAL_CAMPAIGN_REVIEW",
+    "state": "BLOCKED_BEFORE_LAUNCH",
+    "evidence": "handover/CARDX_V1_1_REAL_CAMPAIGN_AUTHORIZATION/EXECUTIVE_SUMMARY.md",
+    "provider_http_statuses": [
+      403,
+      400
+    ],
+    "production_grant_issued": false,
+    "physical_steps": 0,
+    "capacity_projection_pass_samples": 11,
+    "capacity_projection_total_samples": 13
   }
 }
