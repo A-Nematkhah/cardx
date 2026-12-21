@@ -1,0 +1,50 @@
+[
+  {
+    "context": "A",
+    "slot": "slot_0",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  },
+  {
+    "context": "A",
+    "slot": "slot_1",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  },
+  {
+    "context": "A",
+    "slot": "slot_2",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  },
+  {
+    "context": "B",
+    "slot": "slot_0",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  },
+  {
+    "context": "B",
+    "slot": "slot_1",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  },
+  {
+    "context": "B",
+    "slot": "slot_2",
+    "raw_proposal": null,
+    "canonical_spec": null,
+    "candidate_sha256": null,
+    "computed_diff": null
+  }
+]

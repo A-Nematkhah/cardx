@@ -1,0 +1,221 @@
+{
+  "preflight": {
+    "preflight_pass": false,
+    "checks": {
+      "provider_qualification_pass": false,
+      "production_capacity_pass": true,
+      "ram_pass": true,
+      "disk_pass": true,
+      "gen1_input_guard_pass": true,
+      "worker_guard_pass": true
+    },
+    "capacity_receipt": {
+      "pass": true,
+      "schema_version": 2,
+      "receipt_sha256": "19911156f483f18ec54f279c9246af697f66577dbc5383355cfa6f1e45992764",
+      "source_commit": "cdf547c66376071b6668cfbb0ed504468b5d303f",
+      "historical_measurements": true
+    },
+    "fresh_root": "D:\\Thesis\\Implementation\\cardx\\runs\\cardx-h15-v11-production",
+    "physical_ram_available_bytes": 6005600256,
+    "disk_free_bytes": 238790795264,
+    "gen1_input_guard": 4524,
+    "runtime_binding": {
+      "runtime_source_sha256": "555f2b6f87c66184752b174cb827701fb4761b59fdbc686bff33c6c0377b1f45",
+      "checkpoint_implementation_sha256": "f15904e5e645986651f93efe1fa2c34ed39f1b8433f3875741bd9fe9fd453c97",
+      "rvo2_binary_sha256": "167e76e3b33a9430fc5f5c3c6a2cb41d49570f682dbf13db6198bbb347a2e24a",
+      "runtime": {
+        "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "torch_backend": "2.11.0+cu128",
+        "numpy": "1.26.4",
+        "torch": "2.11.0+cu128",
+        "stable-baselines3": "2.9.0",
+        "gym": "0.15.7",
+        "gymnasium": "1.3.0",
+        "pyrvo2": "0.0.0",
+        "threads": 1,
+        "deterministic_algorithms": true
+      },
+      "interpreter_sha256": "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260",
+      "cloudpickle_version": "3.1.2",
+      "workers": {
+        "_integrated_live_segment_worker.py": "8e562136e5ea07ba54127f8dbc31a4915c0bc9b9f662d22eb9f1df5b7dbd4533",
+        "_integrated_live_eval_worker.py": "93aa89080f51b72e3f0ae141e8983e44f417ce4ae4e15ad057c63fae9e82612a"
+      }
+    },
+    "environment_contract": "crowdnav-h15-randomized-v1-obs116-act2-d7ce981692db5e84edc8051f2419920e2f8d374bae5dce0a0cfb3f49beedf8ec",
+    "seed_registry": {
+      "1": {
+        "network_seed": 1210000001,
+        "learner_seed": 1210000002,
+        "train_env_seed": 1210000003,
+        "validation_seed": 1211000000,
+        "verification_seed": 1212000000
+      },
+      "2": {
+        "network_seed": 1220000001,
+        "learner_seed": 1220000002,
+        "train_env_seed": 1220000003,
+        "validation_seed": 1221000000,
+        "verification_seed": 1222000000
+      },
+      "3": {
+        "network_seed": 1230000001,
+        "learner_seed": 1230000002,
+        "train_env_seed": 1230000003,
+        "validation_seed": 1231000000,
+        "verification_seed": 1232000000
+      }
+    },
+    "provider_calls": 0,
+    "execution_grant_issued": false
+  },
+  "samples": [
+    {
+      "working_set": 831279104,
+      "peak_working_set": 832110592,
+      "private_commit": 2180587520,
+      "host_available": 5968330752,
+      "host_commit_headroom": 8797138944,
+      "utc": "2026-12-21T20:53:34.614259+00:00",
+      "elapsed": 0.0,
+      "disk": 238790795264,
+      "pass": false
+    },
+    {
+      "working_set": 831426560,
+      "peak_working_set": 832110592,
+      "private_commit": 2180554752,
+      "host_available": 5959966720,
+      "host_commit_headroom": 8782409728,
+      "utc": "2026-12-21T20:53:39.616431+00:00",
+      "elapsed": 5.0,
+      "disk": 238790795264,
+      "pass": false
+    },
+    {
+      "working_set": 831426560,
+      "peak_working_set": 832110592,
+      "private_commit": 2180554752,
+      "host_available": 5474488320,
+      "host_commit_headroom": 7239860224,
+      "utc": "2026-12-21T20:53:44.620206+00:00",
+      "elapsed": 10.0,
+      "disk": 238790787072,
+      "pass": false
+    },
+    {
+      "working_set": 831426560,
+      "peak_working_set": 832110592,
+      "private_commit": 2180554752,
+      "host_available": 5745291264,
+      "host_commit_headroom": 8751038464,
+      "utc": "2026-12-21T20:53:49.633547+00:00",
+      "elapsed": 15.01500000001397,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831426560,
+      "peak_working_set": 832110592,
+      "private_commit": 2180554752,
+      "host_available": 5955493888,
+      "host_commit_headroom": 8793710592,
+      "utc": "2026-12-21T20:53:54.632244+00:00",
+      "elapsed": 20.01500000001397,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831426560,
+      "peak_working_set": 832110592,
+      "private_commit": 2180554752,
+      "host_available": 5966987264,
+      "host_commit_headroom": 8798126080,
+      "utc": "2026-12-21T20:53:59.617416+00:00",
+      "elapsed": 25.0,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831553536,
+      "peak_working_set": 832110592,
+      "private_commit": 2180640768,
+      "host_available": 5970116608,
+      "host_commit_headroom": 8801763328,
+      "utc": "2026-12-21T20:54:04.618080+00:00",
+      "elapsed": 30.0,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831557632,
+      "peak_working_set": 832110592,
+      "private_commit": 2180640768,
+      "host_available": 5976006656,
+      "host_commit_headroom": 8808349696,
+      "utc": "2026-12-21T20:54:09.631829+00:00",
+      "elapsed": 35.01500000001397,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831557632,
+      "peak_working_set": 832110592,
+      "private_commit": 2180640768,
+      "host_available": 5440409600,
+      "host_commit_headroom": 6707118080,
+      "utc": "2026-12-21T20:54:14.619985+00:00",
+      "elapsed": 40.0,
+      "disk": 238790770688,
+      "pass": false
+    },
+    {
+      "working_set": 831492096,
+      "peak_working_set": 832110592,
+      "private_commit": 2180526080,
+      "host_available": 5987614720,
+      "host_commit_headroom": 8828661760,
+      "utc": "2026-12-21T20:54:19.634888+00:00",
+      "elapsed": 45.01500000001397,
+      "disk": 238790766592,
+      "pass": false
+    },
+    {
+      "working_set": 831492096,
+      "peak_working_set": 832110592,
+      "private_commit": 2180526080,
+      "host_available": 5618483200,
+      "host_commit_headroom": 7382409216,
+      "utc": "2026-12-21T20:54:24.621685+00:00",
+      "elapsed": 50.0,
+      "disk": 238790766592,
+      "pass": false
+    },
+    {
+      "working_set": 831492096,
+      "peak_working_set": 832110592,
+      "private_commit": 2180526080,
+      "host_available": 5385723904,
+      "host_commit_headroom": 6636916736,
+      "utc": "2026-12-21T20:54:29.627386+00:00",
+      "elapsed": 55.01500000001397,
+      "disk": 238790766592,
+      "pass": false
+    },
+    {
+      "working_set": 831492096,
+      "peak_working_set": 832110592,
+      "private_commit": 2180526080,
+      "host_available": 5169786880,
+      "host_commit_headroom": 6438793216,
+      "utc": "2026-12-21T20:54:34.624189+00:00",
+      "elapsed": 60.01500000001397,
+      "disk": 238790766592,
+      "pass": false
+    }
+  ],
+  "projection": 2176800000,
+  "workers_after": [],
+  "grant_exists": false
+}
