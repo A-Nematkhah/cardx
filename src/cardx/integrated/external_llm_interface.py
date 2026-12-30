@@ -33,7 +33,10 @@ def load_json_strict(path: Path) -> Any:
 
 
 def parse_json_strict(text: str) -> Any:
-    return json.loads(text, object_pairs_hook=_reject_duplicate_keys)
+    def reject_nonfinite(value):
+        raise ModularSpecError(f"Nonfinite JSON constant: {value}")
+
+    return json.loads(text, object_pairs_hook=_reject_duplicate_keys, parse_constant=reject_nonfinite)
 
 
 def h4_json_schema() -> dict[str, Any]:

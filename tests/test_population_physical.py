@@ -46,7 +46,7 @@ def test_exact_physical_plans_and_denial(tmp_path):
     receipts = {}
     it = search.schedule(m, physical.execution_plan(m), receipts)
     key, op = next(it)
-    receipts[key] = op["record"]
+    receipts[key] = search.proposal_receipt(op)
     assert next(it)[1]["maxima"]["train_probe"] == 10000
     assert next(it)[1]["updates"] == 450000
 

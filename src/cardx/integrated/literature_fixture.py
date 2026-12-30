@@ -13,3 +13,17 @@ def proposals(g, *, floor_m=-0.5):
         )
         for i in range(3)
     }
+
+
+def fixed_response(prompt):
+    """Local mock provider. Fixed outputs remain independent of measured scores."""
+    from cardx.integrated.external_llm_interface import parse_json_strict
+
+    request = parse_json_strict(prompt)
+    previous = request["previous"]
+    generation = request["generation"]
+    if (previous is None and generation != 1) or (
+        previous is not None and previous["generation"] != generation - 1
+    ):
+        raise ValueError("Nonconsecutive proposal feedback")
+    return proposals(generation, floor_m=0.0)

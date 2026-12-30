@@ -5,7 +5,7 @@ from cardx.integrated.architecture_a_feedback import message, reflection
 from cardx.integrated.architecture_a_physical import engineering_plan
 from cardx.integrated.architecture_a_protocol import random_batch
 from cardx.integrated.architecture_a_worker import plan as stage_plan
-from cardx.integrated.literature_fixture import proposals
+from cardx.integrated.literature_fixture import fixed_response
 from cardx.integrated.population_pipeline import development_spec
 from cardx.scenarios import canonical_digest
 
@@ -50,10 +50,25 @@ def inputs(manifest):
     ):
         raise ValueError("Invalid offline search source or population method")
     if source == "fixed":
-        batches = [proposals(g, floor_m=0.0) for g in range(1, count + 1)]
+        batches = [None] * count  # Resolve only after the preceding selection has settled.
     elif source == "random":
         batches = [random_batch(seed + i) for i in range(count)]
     return profile(method, schedule, manifest["block"]), batches
+
+
+def proposal_receipt(spec):
+    """Resolve a local proposal once, inside the journal reservation."""
+    request = spec["request"]
+    batch = fixed_response(request["prompt"]) if request["source"] == "fixed" else spec["batch"]
+    checks = admission(spec["profile"], batch)
+    return dict(
+        **request,
+        batch=batch,
+        batch_sha256=canonical_digest(batch),
+        accepted=checks["accepted"],
+        reason=checks.get("reason"),
+        api_calls=0,
+    )
 
 
 def schedule(manifest, inputs_, receipts):
@@ -66,27 +81,23 @@ def schedule(manifest, inputs_, receipts):
     history, best = [], None
     status = "COMPLETE"
     for generation, batch in enumerate(batches, 1):
-        checks = admission(cfg, batch)
         prepare = f"g{generation}-proposal"
-        yield (
-            prepare,
-            dict(
-                kind="search-record",
-                maxima=ZERO,
-                record=dict(
-                    generation=generation,
-                    source=manifest["source"],
-                    batch_sha256=canonical_digest(batch),
-                    accepted=checks["accepted"],
-                    reason=checks.get("reason"),
-                    prompt=message(cfg, history),
-                    api_calls=0,
-                ),
-            ),
+        request = dict(
+            generation=generation,
+            source=manifest["source"],
+            prompt=message(cfg, history),
+            parent_selection_sha256=canonical_digest(receipts[f"g{generation - 1}-selection"])
+            if history
+            else None,
         )
-        if not receipts[prepare]["accepted"]:
+        yield prepare, dict(kind="search-proposal", maxima=ZERO, request=request, profile=cfg, batch=batch)
+        receipt = receipts[prepare]
+        if not receipt["accepted"]:
             status = "REJECTED"
             break
+        batch = receipt["batch"]
+        if canonical_digest(batch) != receipt["batch_sha256"]:
+            raise ValueError("Proposal batch changed")
         plan = (
             stage_plan(cfg, batch)
             if physical

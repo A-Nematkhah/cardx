@@ -28,6 +28,7 @@ from cardx.integrated.baseline_pipeline import (
 )
 from cardx.integrated.contracts import H5Error
 from cardx.integrated.external_llm_interface import parse_json_strict
+from cardx.integrated.seed_blocks import allocation
 from cardx.learner import resolved_sac
 from cardx.recording import checkpoint_link
 from cardx.resources import BUCKETS, BudgetExceeded, _disk_bytes, memory_bytes
@@ -58,8 +59,13 @@ def execution_plan(manifest):
     design = manifest["design"]["body"]
     if design["development_ages"] != AGES:
         raise ValueError("Physical runs require the A7 300k schedule")
-    for block in design["blocks"].values():
+    for block_id, block in design["blocks"].items():
         cfg = Config(**block["configuration"])
+        seeds = allocation(cfg.environment_profile, int(block_id))["registry"]["1"]
+        if (cfg.seed, cfg.validation_seed, cfg.validation_start_case) != (
+            seeds["train_env_seed"], seeds["validation_seed"], 0
+        ):
+            raise ValueError("Baseline seeds differ from the declared block")
         if (
             cfg.sac_profile != "explicit-sb3-2.9"
             or cfg.checkpoint_every != 50_000

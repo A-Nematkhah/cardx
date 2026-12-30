@@ -82,6 +82,12 @@ $env:CARDX_EXECUTION_SCOPE = "offline"
 & $py -m pytest -q --basetemp=".runs/t-$([guid]::NewGuid().ToString('N').Substring(0,6))"
 ```
 
+## Offline integration boundary
+
+The fixed source is a deterministic local mock. It receives the current generation prompt after the prior selection settles and returns the predeclared triplet for that generation. Scores do not change fixed rewards. Random and recorded batches remain predetermined. Each proposal stores the batch, digest, prompt and parent selection digest. Resume reuses settled responses. Each generation starts fresh SAC learners from the same prefix and restores only its promoted learners within the generation. Reward feedback does not transfer network weights or replay between generations.
+
+The CLI integration test uses synthetic training observations, counter-only updates, a fake development environment and local proposals. It exercises the real evaluator, SB3 checkpoint format, selection, ledger and resume with shortened clocks. Test-only substitutes replace physical approval and resource guards. These checks do not qualify live costs, simulator parity, a hosted provider or navigation quality. For the full allocation, 1,100,000 updates and 48,000 evaluation steps including verification exceed the 850,000 and 44,000 per-generation limits. The offline fixture remains available.
+
 ## Source and redistribution
 
 Extracted from the Architecture A working tree based on commit `3ff27f4eb63ca2a32be6ab5fdfa14fb43ae3c8d6`, including local pipeline changes. See [source provenance](PROVENANCE.json), [CrowdNav license](LICENSE-CrowdNav.txt) and [Python-RVO2 license](vendor/python-rvo2/LICENSE). The source CARD++ snapshot had no repository-wide license. Confirm redistribution rights before public release.

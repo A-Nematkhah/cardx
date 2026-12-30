@@ -227,7 +227,9 @@ def _perform(root, key, spec, journal, receipts, backend=None):
         update_limit=spec.get("updates"),
         runtime_guard=backend.guard if backend else None,
     ) as attempt:
-        if spec.get("kind") == "search-record":
+        if spec.get("kind") == "search-proposal":
+            receipt = search_pipeline.proposal_receipt(spec)
+        elif spec.get("kind") == "search-record":
             receipt = spec["record"]
         elif backend:
             receipt = backend.execute(root, key, spec, receipts, attempt)
