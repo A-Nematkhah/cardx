@@ -1,4 +1,4 @@
-"""Offline controller for paired A7 baselines and their shared cost journal."""
+"""Shared controller for standalone SAC, paired populations and search."""
 
 from pathlib import Path
 
@@ -9,11 +9,10 @@ from cardx.files import file_sha256
 from cardx.h4.handwritten import HANDWRITTEN_MODE, handwritten_spec
 from cardx.h4.trajectory_screen import examples
 from cardx.integrated import population_pipeline, search_pipeline
-from cardx.resources import BUCKETS, BudgetJournal, BudgetExceeded
+from cardx.resources import BUCKETS, BudgetExceeded, BudgetJournal
 from cardx.run import _resolve_reward
 from cardx.scenarios import canonical_digest
 from cardx.transitions import read_json, write_json, writer_lock
-
 
 VERSION = "A7_BASELINE_PIPELINE_V1"
 REWARD_MODES = {"native": "native", "handwritten": HANDWRITTEN_MODE}
@@ -228,15 +227,15 @@ def _perform(root, key, spec, journal, receipts, backend=None):
         update_limit=spec.get("updates"),
         runtime_guard=backend.guard if backend else None,
     ) as attempt:
-        if backend:
+        if spec.get("kind") == "search-record":
+            receipt = spec["record"]
+        elif backend:
             receipt = backend.execute(root, key, spec, receipts, attempt)
             backend.guard(boundary=True)
         elif "artifact" in spec:
             receipt = population_pipeline.population_operation(root, key, spec, receipts, attempt)
         elif spec.get("kind") == "population-development":
             receipt = population_pipeline.development_operation(root, spec, receipts, attempt)
-        elif spec.get("kind") == "search-record":
-            receipt = spec["record"]
         else:
             receipt = _fixture_operation(root, key, spec, receipts, attempt)
         write_json(path, receipt)
@@ -259,6 +258,20 @@ def _report(root, journal, receipts, status, *, physical=False):
     )
     if "search-lock" in receipts:
         report["search"] = receipts["search-lock"]
+    if physical and status == "COMPLETE" and "search-lock" not in receipts:
+        panels = {
+            key.split("-")[1]: row["panel"]
+            for key, row in receipts.items()
+            if key.endswith("-100000-train-development") and "panel" in row
+        }
+        if set(panels) == {"Im", "Pm"}:
+            deltas = {
+                cid: (row["clean"] - panels["Im"][cid]["clean"]) / row["episodes"]
+                for cid, row in panels["Pm"].items()
+            }
+            report["paired_100k"] = dict(
+                clean_rate_pm_minus_im=deltas, block_mean=sum(deltas.values()) / len(deltas)
+            )
     if physical:
         report.update(
             fixture_only=False,
@@ -276,22 +289,24 @@ def run_pipeline(root, manifest, *, resume=False):
 
 
 def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
-    binding = dict(manifest=manifest, fixture_source_sha256=file_sha256(__file__))
+    binding = dict(manifest=manifest, controller_sha256=file_sha256(__file__))
     if backend:
         binding["physical_approval"] = backend.binding
     journal_binding = None
     searching = manifest["version"] == search_pipeline.VERSION
     if manifest["version"] != VERSION:
-        binding["population_fixture_sha256"] = file_sha256(population_pipeline.__file__)
+        binding["population_sha256"] = file_sha256(population_pipeline.__file__)
         if searching:
-            binding["search_fixture_sha256"] = file_sha256(search_pipeline.__file__)
+            binding["search_sha256"] = file_sha256(search_pipeline.__file__)
             cfg, batches = operations
-            update_ceiling = len(batches) * sum(count**2 for _, count in cfg["stages"])
+            update_ceiling = (
+                manifest["updates"] if backend else len(batches) * sum(count**2 for _, count in cfg["stages"])
+            )
         else:
             update_ceiling = sum(spec.get("updates", 0) for spec in operations.values())
         journal_binding = seal_authorization(
             dict(
-                fixture_only=True,
+                fixture_only=backend is None,
                 run_sha256=canonical_digest(binding),
                 interaction_limits=manifest["limits"],
                 replay_mode="LARES_POPULATION_V1",
@@ -337,9 +352,14 @@ def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
             receipt = read_json(path)
             expected_files.add(path.name)
             if "artifact" in spec:
-                expected_files.add(population_pipeline.verify_artifact(root, key, spec, receipt).name)
+                if backend and "arm" in spec:
+                    backend.verify(root, key, spec, receipt)
+                else:
+                    expected_files.add(population_pipeline.verify_artifact(root, key, spec, receipt).name)
                 settlement = state["settlements"][key]
-                if settlement["updates_started"] != spec.get("updates", 0):
+                if settlement["updates_started"] != spec.get("updates", 0) or settlement[
+                    "updates_completed"
+                ] != spec.get("updates", 0):
                     raise ValueError(f"Changed population update count: {key}")
             elif "panel" not in spec and "kind" not in spec:
                 if backend:
@@ -350,7 +370,15 @@ def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
             receipts[key] = receipt
         if {path.name for path in (root / "operations").iterdir()} != expected_files:
             raise ValueError("Orphan operation files require reconciliation")
+
+        def halted():
+            return not searching and any(
+                (r.get("decision") or {}).get("action") == "HARM_STOP" for r in receipts.values()
+            )
+
         for key, spec in schedule:
+            if halted():
+                return _report(root, journal, receipts, "HARM_STOP", physical=backend is not None)
             if (root / "STOP").exists():
                 return _report(root, journal, receipts, "PAUSED", physical=backend is not None)
             try:
@@ -369,6 +397,6 @@ def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
             root,
             journal,
             receipts,
-            receipts.get("search-lock", {}).get("status", "COMPLETE"),
+            receipts.get("search-lock", {}).get("status", "HARM_STOP" if halted() else "COMPLETE"),
             physical=backend is not None,
         )

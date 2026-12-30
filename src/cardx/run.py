@@ -1,4 +1,5 @@
 """Run and account for a recorded native, numeric, or event-aware SAC experiment."""
+
 from contextlib import contextmanager
 from hashlib import sha256
 from time import perf_counter, process_time
@@ -6,16 +7,22 @@ from uuid import uuid4
 
 import torch
 
-from cardx.environment_profile import H10, environment_contract
 from cardx.checkpoint import (
-    PilotEnvironment, advance, load_frozen_model, resolve_identity, restore_checkpoint, restore_rng, rng_state,
+    PilotEnvironment,
+    advance,
+    load_frozen_model,
+    resolve_identity,
+    restore_checkpoint,
+    restore_rng,
+    rng_state,
 )
 from cardx.config import Config
+from cardx.environment_profile import H10, environment_contract
 from cardx.evaluation import evaluate
 from cardx.event_reward import (
     EVENT_AWARE_REWARD_IDS,
-    REWARD_ABI,
     REFERENCE_REWARD_ID,
+    REWARD_ABI,
     EpisodeCleanSuccessTracker,
     event_aware_reward_identity,
     make_event_aware_reward,
@@ -23,7 +30,12 @@ from cardx.event_reward import (
 from cardx.files import atomic_write_text
 from cardx.h4.handwritten import HANDWRITTEN_MODE, handwritten_reward
 from cardx.learner import make_sac, resolved_sac
-from cardx.recording import TrainingObserver, checkpoint_link, publish_checkpoint, recover_checkpoint_publication
+from cardx.recording import (
+    TrainingObserver,
+    checkpoint_link,
+    publish_checkpoint,
+    recover_checkpoint_publication,
+)
 from cardx.resources import current_attempt
 from cardx.reward import compile_numeric_reward
 from cardx.scenarios import canonical_digest
@@ -61,17 +73,24 @@ def _resolve_reward(source, reward_mode, reward_id):
     from cardx.independent_panel_rewards import INDEPENDENT_PANEL_REWARD_IDS
 
     supported_event_ids = EVENT_AWARE_REWARD_IDS | INDEPENDENT_PANEL_REWARD_IDS
-    if reward_id is not None and (reward_mode in ("native", "numeric") or reward_id not in supported_event_ids):
+    if reward_id is not None and (
+        reward_mode in ("native", "numeric") or reward_id not in supported_event_ids
+    ):
         raise ValueError("Incompatible event reward ID")
     if reward_mode == REWARD_ABI or (reward_mode is None and reward_id in supported_event_ids):
         rid = reward_id or REFERENCE_REWARD_ID
         reward = make_event_aware_reward(rid)
         identity = event_aware_reward_identity(rid)
-        return reward, identity["composer_sha256"], REWARD_ABI, {
-            "reward_abi": REWARD_ABI,
-            "reward_id": rid,
-            **identity,
-        }
+        return (
+            reward,
+            identity["composer_sha256"],
+            REWARD_ABI,
+            {
+                "reward_abi": REWARD_ABI,
+                "reward_id": rid,
+                **identity,
+            },
+        )
     if source is not None:
         reward = compile_numeric_reward(source)
         digest = sha256(source.encode()).hexdigest()
@@ -84,13 +103,17 @@ def _reward_and_identity(config, source, *, reward_mode=None, reward_id=None, sc
     reward, digest, kind, meta = _resolve_reward(source, reward_mode, reward_id)
     fields = config.fields()
     default_scenario = {
-        "train_seed": config.seed, "train_max_resets": config.steps + 1,
-        "validation_seed": config.validation_seed, "validation_start_case": config.validation_start_case,
+        "train_seed": config.seed,
+        "train_max_resets": config.steps + 1,
+        "validation_seed": config.validation_seed,
+        "validation_start_case": config.validation_start_case,
         "validation_episodes": config.validation_episodes,
     }
-    identity = resolve_identity(digest, canonical_digest(fields), canonical_digest(
-        default_scenario if scenario_contract is None else scenario_contract
-    ))
+    identity = resolve_identity(
+        digest,
+        canonical_digest(fields),
+        canonical_digest(default_scenario if scenario_contract is None else scenario_contract),
+    )
     if scenario_contract is not None:
         identity["runtime"]["device"] = "cpu"
     if config.environment_profile != H10:
@@ -121,8 +144,10 @@ def _settings(root):
 
 def _receipt(root, phase, data, clock, *, path=None):
     summary = {
-        "phase": phase, "wall_seconds": perf_counter() - clock[0],
-        "process_cpu_seconds": process_time() - clock[1], **data,
+        "phase": phase,
+        "wall_seconds": perf_counter() - clock[0],
+        "process_cpu_seconds": process_time() - clock[1],
+        **data,
     }
     if path is None:
         folder = root / "resources"
@@ -175,7 +200,10 @@ def train(
 
     with deterministic_cpu(config.threads):
         reward, identity, kind, meta = _reward_and_identity(
-            config, source, reward_mode=reward_mode, reward_id=reward_id,
+            config,
+            source,
+            reward_mode=reward_mode,
+            reward_id=reward_id,
         )
         if resume and identity != expected:
             raise ValueError("Incompatible run identity")
@@ -197,17 +225,20 @@ def train(
                     write_json(root / "reward_event_aware.json", meta)
                 write_json(root / "run.json", payload)
                 write_json(root / "sac_resolved.json", resolved_sac(config))
-            return _advance_run(root, config, reward, identity, target, clock, panels,
-                                track_restore=kind == HANDWRITTEN_MODE)
+            return _advance_run(
+                root, config, reward, identity, target, clock, panels, track_restore=kind == HANDWRITTEN_MODE
+            )
 
 
 def _advance_run(root, config, reward, identity, target, clock, panels=None, *, track_restore=False):
     env = PilotEnvironment("train", config.seed, reward, environment_profile=config.environment_profile)
     if reward is not None and getattr(reward, "abi", None) == REWARD_ABI:
         env._clean_tracker = EpisodeCleanSuccessTracker()
+
     def record_reset(environment, observation):
         if panels is not None:
             panels.observe("train", environment, observation)
+
     env.reset_observer = record_reset
     try:
         recovery = recover_checkpoint_publication(root, identity)
@@ -227,23 +258,38 @@ def _advance_run(root, config, reward, identity, target, clock, panels=None, *, 
         checkpoint_seconds = 0.0
         committed = 0
         if recovery is not None and target == start:
-            return _receipt(root, "training", {
-                "start_step": start, "end_step": start, "environment_steps": 0, "optimizer_updates": 0,
-                "checkpoint_seconds": 0.0, "recovery": recovery,
-            }, clock)
+            return _receipt(
+                root,
+                "training",
+                {
+                    "start_step": start,
+                    "end_step": start,
+                    "environment_steps": 0,
+                    "optimizer_updates": 0,
+                    "checkpoint_seconds": 0.0,
+                    "recovery": recovery,
+                },
+                clock,
+            )
         if target <= start:
             raise ValueError("Training boundary must follow the committed checkpoint")
-        with open_recorder(root / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor) as recorder:
+        with open_recorder(
+            root / "transitions", identity, shard_size=config.shard_size, resume_cursor=cursor
+        ) as recorder:
             observer = TrainingObserver(recorder)
             if start:
                 observer.reset(env, env.previous_obs)
+
             def on_reset(environment, observation):
                 record_reset(environment, observation)
                 observer.reset(environment, observation)
+
             env.reset_observer = on_reset
             env.step_observer = observer.step
             while model.num_timesteps < target:
-                boundary = min(target, (model.num_timesteps // config.checkpoint_every + 1) * config.checkpoint_every)
+                boundary = min(
+                    target, (model.num_timesteps // config.checkpoint_every + 1) * config.checkpoint_every
+                )
                 advance(model, boundary, horizon=config.steps)
                 checkpoint_started = perf_counter()
                 try:
@@ -258,21 +304,20 @@ def _advance_run(root, config, reward, identity, target, clock, panels=None, *, 
                 if attempt is not None:
                     attempt.mark_committed(train_probe=boundary - start - committed)
                     committed = boundary - start
-        return _receipt(root, "training", {
-            "start_step": start, "end_step": target, "environment_steps": target - start,
-            "optimizer_updates": model._n_updates - updates,
-            "checkpoint_seconds": checkpoint_seconds,
-        }, clock)
+        return _receipt(
+            root,
+            "training",
+            {
+                "start_step": start,
+                "end_step": target,
+                "environment_steps": target - start,
+                "optimizer_updates": model._n_updates - updates,
+                "checkpoint_seconds": checkpoint_seconds,
+            },
+            clock,
+        )
     finally:
         env.close()
-
-
-def validate(root, *, frozen=False, panels=None, event_sink=None):
-    state = rng_state()
-    try:
-        return _validate(root, frozen=frozen, panels=panels, event_sink=event_sink)
-    finally:
-        restore_rng(state)
 
 
 def validate_checkpoint(
@@ -295,8 +340,13 @@ def validate_checkpoint(
     state = rng_state()
     try:
         return _validate_checkpoint(
-            root, checkpoint_dir, episodes=episodes, start_case=start_case,
-            panels=panels, event_sink=event_sink, receipt_path=receipt_path,
+            root,
+            checkpoint_dir,
+            episodes=episodes,
+            start_case=start_case,
+            panels=panels,
+            event_sink=event_sink,
+            receipt_path=receipt_path,
             evaluation_binding=evaluation_binding,
             max_episode_steps=max_episode_steps,
         )
@@ -304,51 +354,20 @@ def validate_checkpoint(
         restore_rng(state)
 
 
-def _validate(root, *, frozen=False, panels=None, event_sink=None):
-    clock = perf_counter(), process_time()
-    config, source, expected, reward_mode, reward_id = _settings(root)
-    if panels is not None:
-        panels.authorize("development", config.validation_seed, config.validation_start_case, config.validation_episodes)
-    with deterministic_cpu(config.threads):
-        reward, identity, _, _ = _reward_and_identity(
-            config, source, reward_mode=reward_mode, reward_id=reward_id,
-        )
-        if identity != expected:
-            raise ValueError("Incompatible run identity")
-        path, cursor = checkpoint_link(root)
-        env = None if frozen else PilotEnvironment("train", config.seed, reward,
-                                                    environment_profile=config.environment_profile)
-        started = perf_counter()
-        try:
-            model = load_frozen_model(path, identity) if frozen else restore_checkpoint(path, env, identity)
-            restore_seconds = perf_counter() - started
-            rows, rollout_seconds = evaluate(model, config.validation_seed, config.validation_episodes,
-                                              start_case=config.validation_start_case, frozen=frozen,
-                                              panels=panels, event_sink=event_sink,
-                                              **({"environment_profile": config.environment_profile}
-                                                 if config.environment_profile != H10 else {}))
-        finally:
-            if env is not None:
-                env.close()
-    steps = sum(row["steps"] for row in rows)
-    result = _receipt(root, "validation", {
-        "checkpoint_step": cursor["step"], "rollout_seconds": rollout_seconds,
-        "environment_steps": steps,
-        **({"restore_seconds": restore_seconds, "evaluation_mode": "policy_only" if frozen else "full"}
-           if frozen or panels is not None or event_sink is not None else {}),
-        "success_rate": sum(row["success"] for row in rows) / len(rows),
-        "collision_rate": sum(row["collision"] for row in rows) / len(rows),
-        "episodes": rows,
-    }, clock)
-    attempt = current_attempt()
-    if attempt is not None:
-        attempt.mark_committed(development=steps)
-    return result
-
-
-def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None, panels=None, event_sink=None,
-                         receipt_path=None, evaluation_binding=None, max_episode_steps=None):
+def _validate_checkpoint(
+    root,
+    checkpoint_dir,
+    *,
+    episodes=None,
+    start_case=None,
+    panels=None,
+    event_sink=None,
+    receipt_path=None,
+    evaluation_binding=None,
+    max_episode_steps=None,
+):
     from pathlib import Path
+
     from cardx.checkpoint import verified_checkpoint
 
     clock = perf_counter(), process_time()
@@ -362,7 +381,10 @@ def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None
         panels.authorize("development", config.validation_seed, start_case, episodes)
     with deterministic_cpu(config.threads):
         _, identity, _, _ = _reward_and_identity(
-            config, source, reward_mode=reward_mode, reward_id=reward_id,
+            config,
+            source,
+            reward_mode=reward_mode,
+            reward_id=reward_id,
             scenario_contract=scenario_contract,
         )
         if identity != expected:
@@ -385,32 +407,48 @@ def _validate_checkpoint(root, checkpoint_dir, *, episodes=None, start_case=None
         restore_seconds = perf_counter() - started
         # Force factual safety-event observation for EpisodeCleanSuccess.
         rows, rollout_seconds = evaluate(
-            model, config.validation_seed, episodes,
-            start_case=start_case, frozen=True, panels=panels,
+            model,
+            config.validation_seed,
+            episodes,
+            start_case=start_case,
+            frozen=True,
+            panels=panels,
             event_sink=event_sink if event_sink is not None else (lambda _e: None),
             **({"max_episode_steps": max_episode_steps} if max_episode_steps is not None else {}),
-            **({"environment_profile": config.environment_profile}
-               if config.environment_profile != H10 else {}),
+            **(
+                {"environment_profile": config.environment_profile}
+                if config.environment_profile != H10
+                else {}
+            ),
         )
         if link_path.is_file():
             if link_before != link_path.read_bytes():
                 raise RuntimeError("Checkpoint-specific evaluation mutated checkpoint_link.json")
     steps = sum(row["steps"] for row in rows)
-    result = _receipt(root, "validation_checkpoint", {
-        "checkpoint_dir": checkpoint_dir.as_posix(),
-        "checkpoint_step": manifest["training_steps"],
-        "checkpoint_updates": manifest["updates"],
-        "rollout_seconds": rollout_seconds,
-        "restore_seconds": restore_seconds,
-        "evaluation_mode": "policy_only_explicit_checkpoint",
-        "environment_steps": steps,
-        "success_rate": sum(row["success"] for row in rows) / len(rows),
-        "collision_rate": sum(row["collision"] for row in rows) / len(rows),
-        "episode_clean_success_rate": sum(row.get("episode_clean_success", row.get("clean_success", False)) for row in rows) / len(rows),
-        "episodes": rows,
-        "checkpoint_link_mutated": False,
-        **({"evaluation_binding": evaluation_binding} if evaluation_binding is not None else {}),
-    }, clock, path=receipt_path)
+    result = _receipt(
+        root,
+        "validation_checkpoint",
+        {
+            "checkpoint_dir": checkpoint_dir.as_posix(),
+            "checkpoint_step": manifest["training_steps"],
+            "checkpoint_updates": manifest["updates"],
+            "rollout_seconds": rollout_seconds,
+            "restore_seconds": restore_seconds,
+            "evaluation_mode": "policy_only_explicit_checkpoint",
+            "environment_steps": steps,
+            "success_rate": sum(row["success"] for row in rows) / len(rows),
+            "collision_rate": sum(row["collision"] for row in rows) / len(rows),
+            "episode_clean_success_rate": sum(
+                row.get("episode_clean_success", row.get("clean_success", False)) for row in rows
+            )
+            / len(rows),
+            "episodes": rows,
+            "checkpoint_link_mutated": False,
+            **({"evaluation_binding": evaluation_binding} if evaluation_binding is not None else {}),
+        },
+        clock,
+        path=receipt_path,
+    )
     attempt = current_attempt()
     if attempt is not None:
         attempt.mark_committed(development=steps)

@@ -1,17 +1,17 @@
 """Durable per-attempt admission and cumulative simulator caps."""
+
+import json
+import os
+import shutil
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-import json
-import os
 from pathlib import Path
-import shutil
 from time import perf_counter, process_time, time
 from uuid import UUID, uuid4
 
 from cardx.files import atomic_write_bytes, track_publication
 from cardx.transitions import read_json, write_json, writer_lock
-
 
 BUCKETS = ("train_probe", "development", "reconstruction")
 _ATTEMPT = ContextVar("cardx_resource_attempt", default=None)
@@ -39,13 +39,32 @@ def memory_bytes():
 
     class Memory(ctypes.Structure):
         _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [
-            (name, ctypes.c_ulonglong) for name in
-            ("physical", "available", "page", "available_page", "virtual", "available_virtual", "extended")]
+            (name, ctypes.c_ulonglong)
+            for name in (
+                "physical",
+                "available",
+                "page",
+                "available_page",
+                "virtual",
+                "available_virtual",
+                "extended",
+            )
+        ]
 
     class Process(ctypes.Structure):
         _fields_ = [("length", ctypes.c_ulong), ("faults", ctypes.c_ulong)] + [
-            (name, ctypes.c_size_t) for name in
-            ("peak", "working", "peak_paged", "paged", "peak_nonpaged", "nonpaged", "pagefile", "peak_pagefile")]
+            (name, ctypes.c_size_t)
+            for name in (
+                "peak",
+                "working",
+                "peak_paged",
+                "paged",
+                "peak_nonpaged",
+                "nonpaged",
+                "pagefile",
+                "peak_pagefile",
+            )
+        ]
 
     memory, process = Memory(ctypes.sizeof(Memory)), Process(ctypes.sizeof(Process))
     ctypes.windll.kernel32.GetCurrentProcess.restype = ctypes.c_void_p
@@ -117,8 +136,11 @@ class _Progress:
     def grant(self, attempt, key, needed):
         if needed <= self.upper[key]:
             return
-        limit = (getattr(self, "update_limit", attempt.reserved["train_probe"]) if key == "updates"
-                 else attempt.reserved[key])
+        limit = (
+            getattr(self, "update_limit", attempt.reserved["train_probe"])
+            if key == "updates"
+            else attempt.reserved[key]
+        )
         if needed > limit:
             raise BudgetExceeded(f"Reservation exhausted for {key}")
         proposed = dict(self.upper)
@@ -127,11 +149,18 @@ class _Progress:
         self.upper = proposed
 
     def save(self, attempt, proposed=None):
-        write_json(self.path, {
-            "attempt_id": self.key, "token": self.token, "start": self.start,
-            "upper": proposed or self.upper, "used": attempt.used,
-            "committed": attempt.committed, "updates_completed": attempt.update_iterations_completed,
-        })
+        write_json(
+            self.path,
+            {
+                "attempt_id": self.key,
+                "token": self.token,
+                "start": self.start,
+                "upper": proposed or self.upper,
+                "used": attempt.used,
+                "committed": attempt.committed,
+                "updates_completed": attempt.update_iterations_completed,
+            },
+        )
 
 
 class BudgetJournal:
@@ -146,7 +175,11 @@ class BudgetJournal:
         self.reopening = not create or self.path.exists()
         self._sealed_authorization = dict(sealed_authorization) if sealed_authorization else None
         if self._sealed_authorization is not None:
-            from cardx.auth_seal import assert_limits_unchanged, assert_journal_reserve_limits_match, verify_authorization_digest
+            from cardx.auth_seal import (
+                assert_journal_reserve_limits_match,
+                assert_limits_unchanged,
+                verify_authorization_digest,
+            )
 
             verify_authorization_digest(self._sealed_authorization)
             sealed_limits = _counts(self._sealed_authorization.get("interaction_limits") or {})
@@ -186,17 +219,30 @@ class BudgetJournal:
                 raise ValueError("Progress outside reservation")
             completed = progress["updates_completed"]
             elapsed = time() - progress["start"]
-            if (type(updates) is not int or type(completed) is not int
-                    or not 0 <= completed <= updates <= reserve.get("update_limit", maximum["train_probe"]) or elapsed < 0):
+            if (
+                type(updates) is not int
+                or type(completed) is not int
+                or not 0 <= completed <= updates <= reserve.get("update_limit", maximum["train_probe"])
+                or elapsed < 0
+            ):
                 raise ValueError("Invalid interrupted progress")
             charged = {k: maximum[k] if k in reserve.get("charge_full", ()) else ceiling[k] for k in BUCKETS}
-            self._append({
-                "kind": "settle", "attempt_id": key, "status": "interrupted_upper_bound",
-                "used": charged, "measured_lower": lower, "committed": committed,
-                "physical_upper": ceiling,
-                "updates_upper": updates, "updates_completed_lower": completed,
-                "wall_seconds": elapsed, "wall_basis": "includes downtime", "cpu_seconds": None,
-            })
+            self._append(
+                {
+                    "kind": "settle",
+                    "attempt_id": key,
+                    "status": "interrupted_upper_bound",
+                    "used": charged,
+                    "measured_lower": lower,
+                    "committed": committed,
+                    "physical_upper": ceiling,
+                    "updates_upper": updates,
+                    "updates_completed_lower": completed,
+                    "wall_seconds": elapsed,
+                    "wall_basis": "includes downtime",
+                    "cpu_seconds": None,
+                }
+            )
             return self.snapshot()
 
     def _append(self, event):
@@ -250,16 +296,25 @@ class BudgetJournal:
                             physical = saved["used"]
                             if event["updates_completed"] != saved["updates_completed"]:
                                 raise ValueError("Update charge changed")
-                        charged = {k: reserved[key][k] if k in full_charge[key] else physical[k] for k in BUCKETS}
-                        physical_field = "physical_upper" if event["status"] == "interrupted_upper_bound" else "physical"
-                        if (event["used"] != charged or event["committed"] != saved["committed"]
-                                or event.get(physical_field, physical) != physical):
+                        charged = {
+                            k: reserved[key][k] if k in full_charge[key] else physical[k] for k in BUCKETS
+                        }
+                        physical_field = (
+                            "physical_upper" if event["status"] == "interrupted_upper_bound" else "physical"
+                        )
+                        if (
+                            event["used"] != charged
+                            or event["committed"] != saved["committed"]
+                            or event.get(physical_field, physical) != physical
+                        ):
                             raise ValueError("Settlement differs from durable progress")
                     settled[key] = event
         unknown = {k: v for k, v in reserved.items() if k not in settled}
         totals = {key: sum(event["used"][key] for event in settled.values()) for key in BUCKETS}
         committed = {key: sum(event["committed"][key] for event in settled.values()) for key in BUCKETS}
-        remaining = {key: self.limits[key] - totals[key] - sum(v[key] for v in unknown.values()) for key in BUCKETS}
+        remaining = {
+            key: self.limits[key] - totals[key] - sum(v[key] for v in unknown.values()) for key in BUCKETS
+        }
         if min(remaining.values()) < 0:
             raise ValueError("Attempt journal exceeds authorization")
         by_purpose = {}
@@ -268,16 +323,35 @@ class BudgetJournal:
             for bucket in BUCKETS:
                 group[bucket] += row["used"][bucket]
         failed = [row for row in settled.values() if row["status"] != "complete"]
-        return {"charged_by_purpose": by_purpose,
-                "failed_subset": {k: sum(row["used"][k] for row in failed) for k in BUCKETS},
-                "uncommitted_upper": {k: totals[k] - committed[k] for k in BUCKETS},
-                "attempted": totals, "committed": committed, "unknown_reserved": unknown, "remaining": remaining,
-                "reservations": reserved, "metadata": metadata,
-                "settlements": settled, "wall_seconds": sum(row["wall_seconds"] for row in settled.values())}
+        return {
+            "charged_by_purpose": by_purpose,
+            "failed_subset": {k: sum(row["used"][k] for row in failed) for k in BUCKETS},
+            "uncommitted_upper": {k: totals[k] - committed[k] for k in BUCKETS},
+            "attempted": totals,
+            "committed": committed,
+            "unknown_reserved": unknown,
+            "remaining": remaining,
+            "reservations": reserved,
+            "metadata": metadata,
+            "settlements": settled,
+            "wall_seconds": sum(row["wall_seconds"] for row in settled.values()),
+        }
 
     @contextmanager
-    def reserve(self, attempt_id, *, maxima, metadata, scratch=None, runtime_guard=None,
-                startup_wall=0.0, startup_cpu=0.0, durable_progress=False, charge_full=(), update_limit=None):
+    def reserve(
+        self,
+        attempt_id,
+        *,
+        maxima,
+        metadata,
+        scratch=None,
+        runtime_guard=None,
+        startup_wall=0.0,
+        startup_cpu=0.0,
+        durable_progress=False,
+        charge_full=(),
+        update_limit=None,
+    ):
         if _ATTEMPT.get() is not None:
             raise RuntimeError("Nested simulator reservations are unsupported")
         maxima = _counts(maxima)
@@ -291,8 +365,9 @@ class BudgetJournal:
                 raise ValueError("Attempt already reserved")
             if any(maxima[key] > state["remaining"][key] for key in BUCKETS):
                 raise BudgetExceeded("Request exceeds remaining simulator budget")
-            attempt = Attempt(maxima, Path(scratch) if scratch is not None else None,
-                              runtime_guard=runtime_guard)
+            attempt = Attempt(
+                maxima, Path(scratch) if scratch is not None else None, runtime_guard=runtime_guard
+            )
             extra = {}
             if charge_full:
                 extra["charge_full"] = sorted(set(charge_full))
@@ -302,13 +377,29 @@ class BudgetJournal:
                 attempt.progress = _Progress(self.root / (uid + ".json"), attempt_id, uid, startup_wall)
                 if update_limit is not None:
                     auth = self._sealed_authorization or {}
-                    if (auth.get("replay_mode") != "LARES_POPULATION_V1" or type(update_limit) is not int
-                            or not 0 < update_limit <= auth.get("attempted_gradient_update_ceiling", 0)):
+                    spent = sum(
+                        row.get("updates_upper", row.get("updates_started", 0))
+                        for row in state["settlements"].values()
+                    )
+                    if (
+                        state["unknown_reserved"]
+                        or auth.get("replay_mode") != "LARES_POPULATION_V1"
+                        or type(update_limit) is not int
+                        or not 0 < update_limit <= auth.get("attempted_gradient_update_ceiling", 0) - spent
+                    ):
                         raise BudgetExceeded("Invalid population update reservation")
                     extra["update_limit"] = attempt.progress.update_limit = update_limit
                 attempt.progress.save(attempt)
-            self._append({**extra, "kind": "reserve", "attempt_id": attempt_id, "reserved": maxima,
-                          "limits": self.limits, "metadata": metadata})
+            self._append(
+                {
+                    **extra,
+                    "kind": "reserve",
+                    "attempt_id": attempt_id,
+                    "reserved": maxima,
+                    "limits": self.limits,
+                    "metadata": metadata,
+                }
+            )
             self.reopening = True
             token = _ATTEMPT.set(attempt)
             wall, cpu = perf_counter(), process_time()
@@ -333,24 +424,36 @@ class BudgetJournal:
                     peak, end_bytes = None, None
                 runtime_measurements = getattr(runtime_guard, "receipt", None)
                 charged = {k: maxima[k] if k in charge_full else attempt.used[k] for k in BUCKETS}
-                self._append({
-                    "kind": "settle", "attempt_id": attempt_id, "status": status,
-                    "used": charged, "committed": attempt.committed,
-                    **({"physical": attempt.used} if charge_full else {}),
-                    **({"receipt_sha256": attempt.receipt_sha256, "completed_epoch_seconds": time()}
-                       if attempt.receipt_sha256 and status == "complete" else {}),
-                    "reset_calls": attempt.reset_calls, "updates_started": attempt.update_iterations_started,
-                    "updates_completed": attempt.update_iterations_completed, "checkpoint_seconds": attempt.checkpoint_seconds,
-                    "restore_seconds": attempt.restore_seconds, "simulator_seconds": attempt.simulator_seconds,
-                    "replay_array_bytes": attempt.replay_array_bytes,
-                    "wall_seconds": startup_wall + perf_counter() - wall,
-                    "cpu_seconds": startup_cpu + process_time() - cpu, "peak_working_set_bytes": peak,
-                    "scratch_bytes_at_end": end_bytes,
-                    "publication_retries": attempt.publication_retries,
-                    "publication_retry_seconds_subset_of_wall": attempt.publication_retry_seconds,
-                    **({"failure": failure} if failure is not None else {}),
-                    **({"runtime_measurements": runtime_measurements()} if runtime_measurements else {}),
-                })
+                self._append(
+                    {
+                        "kind": "settle",
+                        "attempt_id": attempt_id,
+                        "status": status,
+                        "used": charged,
+                        "committed": attempt.committed,
+                        **({"physical": attempt.used} if charge_full else {}),
+                        **(
+                            {"receipt_sha256": attempt.receipt_sha256, "completed_epoch_seconds": time()}
+                            if attempt.receipt_sha256 and status == "complete"
+                            else {}
+                        ),
+                        "reset_calls": attempt.reset_calls,
+                        "updates_started": attempt.update_iterations_started,
+                        "updates_completed": attempt.update_iterations_completed,
+                        "checkpoint_seconds": attempt.checkpoint_seconds,
+                        "restore_seconds": attempt.restore_seconds,
+                        "simulator_seconds": attempt.simulator_seconds,
+                        "replay_array_bytes": attempt.replay_array_bytes,
+                        "wall_seconds": startup_wall + perf_counter() - wall,
+                        "cpu_seconds": startup_cpu + process_time() - cpu,
+                        "peak_working_set_bytes": peak,
+                        "scratch_bytes_at_end": end_bytes,
+                        "publication_retries": attempt.publication_retries,
+                        "publication_retry_seconds_subset_of_wall": attempt.publication_retry_seconds,
+                        **({"failure": failure} if failure is not None else {}),
+                        **({"runtime_measurements": runtime_measurements()} if runtime_measurements else {}),
+                    }
+                )
 
 
 def require_physical_execution(operation, *, reservation_required=True, bucket=None):
@@ -368,57 +471,6 @@ def require_physical_execution(operation, *, reservation_required=True, bucket=N
 
 def current_attempt():
     return _ATTEMPT.get()
-
-
-class AuthorizationLedger:
-    """Durable attempt seals that survive deletion of experiment output trees.
-
-    A fresh authorization may open once. Subsequent fresh admission under the same
-    authorization digest or attempt key is denied even if the run directory was wiped.
-    """
-
-    def __init__(self, path):
-        self.path = Path(path)
-
-    def _rows(self):
-        if not self.path.is_file():
-            return []
-        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-    def entries(self):
-        return tuple(self._rows())
-
-    def find(self, *, authorization_sha256=None, attempt_key=None):
-        rows = self._rows()
-        matches = []
-        for row in rows:
-            if authorization_sha256 is not None and row.get("authorization_sha256") == authorization_sha256:
-                matches.append(row)
-            elif attempt_key is not None and row.get("attempt_key") == attempt_key:
-                matches.append(row)
-        return matches
-
-    def require_unused(self, *, authorization_sha256, attempt_key):
-        if self.find(authorization_sha256=authorization_sha256) or self.find(attempt_key=attempt_key):
-            raise PermissionError("Authorization or attempt already sealed; fresh admission denied")
-
-    def seal_open(self, *, authorization_sha256, attempt_key, interactions, metadata=None):
-        """Atomically seal a fresh authorization. Fail-closed if already present."""
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with writer_lock(self.path.parent):
-            self.require_unused(authorization_sha256=authorization_sha256, attempt_key=attempt_key)
-            event = {
-                "kind": "open",
-                "authorization_sha256": authorization_sha256,
-                "attempt_key": attempt_key,
-                "interactions": _counts(interactions),
-                "metadata": metadata or {},
-            }
-            with self.path.open("a", encoding="utf-8", newline="\n") as stream:
-                stream.write(json.dumps(event, allow_nan=False, sort_keys=True) + "\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-            return event
 
 
 def account_step(bucket):

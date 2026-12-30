@@ -5,8 +5,8 @@ A single manifest-driven pipeline for reward experiments in CrowdNav. The shared
 | Workflow | Manifest builder in `cardx.integrated` | Execution |
 | --- | --- | --- |
 | Native SAC and handwritten reward | `baseline_design` with `--pipeline` | Offline by default. Physical execution requires separate authorization. |
-| Independent (Im) and shared (Pm) replay | `population_pipeline.population_config(literature_fixture.proposals(1, floor_m=0.), with_development=True)` | Offline with a common prefix |
-| Multi-generation search | `search_pipeline.search_config()` | Offline with fixed, random or recorded proposals |
+| Independent (Im) and shared (Pm) replay | `population_pipeline.population_config(literature_fixture.proposals(1, floor_m=0.), with_development=True)` | Offline or authorized physical pair with a common prefix |
+| Multi-generation search | `search_pipeline.search_config()` | Offline or authorized physical Thin3 with fixed, random or recorded proposals |
 
 Offline runs use synthetic observations and costs. They test orchestration and recovery. They provide no evidence of navigation performance. This checkout contains no provider client, pilot launcher, approvals or experiment data.
 
@@ -43,7 +43,35 @@ To request an orderly stop, create an empty `STOP` file in the run directory. Af
 
 The controller checks the run identity in `pipeline.json`, receipts under `operations/` and settlements in `ledger/attempts.jsonl`. A budget stop preserves earlier work. Inspect the journal before any new attempt. Only load trusted checkpoints. Historical checkpoints belong to their original checkout because cleanup changes the source fingerprint.
 
-Physical baseline execution checks an independently pinned approval, a reserved execution scope, runtime identity and resource limits. No approval is bundled. The paired pilot and online search are outside this release.
+Physical baseline execution checks an independently pinned approval, a reserved execution scope, runtime identity and resource limits. No approval is bundled. Population runs use the same controller and require their own independent grant. The worker never requests proposals over the network.
+
+## Physical planning without dispatch
+
+The following local Python example builds manifests and estimates capacity. It performs no training. Use a reviewed reward triplet for an experiment. The example proposals are fixtures.
+
+```python
+from cardx.integrated.baseline_physical import projection
+from cardx.integrated.literature_fixture import proposals
+from cardx.integrated.population_physical import physical_config
+from cardx.integrated.population_pipeline import population_config
+from cardx.integrated.search_pipeline import search_config
+
+pair = physical_config(population_config(proposals(1, floor_m=0.), block=2))
+search = physical_config(search_config(block=5, method="Pm", schedule="thin3", generations=3))
+for manifest in (pair, search):
+    print(projection(manifest))
+```
+
+| Maximum per run | Training with prefix | Development | Reconstruction | SAC updates |
+| --- | ---: | ---: | ---: | ---: |
+| One paired block | 610,000 | 48,000 | 1,200 | 1,800,000 |
+| Three Thin3 generations | 1,360,000 | 72,000 | 1,800 | 2,550,000 |
+
+Each pair uses one block and output directory. Block 2 runs Im first and block 3 runs Pm first. Each arm retains three learners to 50k and 100k. The 100k difference is a single block estimate. Search uses a single 10k prefix, separate learners and replay per generation, and a common development panel. Thin3 retains 3, 2 and 1 learners to 50k, 100k and 300k respectively. The full schedule exceeds the per-generation update budget and is rejected for physical runs. Selection uses development data only. No held-out verification is performed.
+
+The physical entry point remains `cardx pipeline --config <manifest> --out <root> --approval <grant>`. A reviewed grant must bind the exact D drive root, manifest digest, deterministic runtime identity and expiry. The population kind is `A7_PHYSICAL_POPULATION_V1`. The independent pin is `research/architecture_a/POPULATION_PHYSICAL_APPROVED_SHA256.txt` outside tracked source. Physical scope must be reserved. Keep approvals and all run data private.
+
+Resume only from settled operations with the same approval and source. The controller verifies replay, member files and receipts before reuse. An interruption inside an operation can leave a failed or open reservation. Preserve the directory and reconcile the journal before further work. Never delete the ledger to force a retry. Legacy donor archives and older source fingerprints require their original runtime.
 
 ## Offline checks
 

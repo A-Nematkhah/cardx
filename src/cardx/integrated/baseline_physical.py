@@ -1,10 +1,10 @@
 """Authorization boundary and standalone SAC adapter for the shared A7 ledger."""
 
 import os
+import shutil
 from hashlib import sha256
 from math import prod
 from pathlib import Path
-import shutil
 from time import time
 
 from cardx import run
@@ -26,14 +26,13 @@ from cardx.integrated.baseline_pipeline import (
     _operations,
     _run_schedule,
 )
-from cardx.integrated.external_llm_interface import parse_json_strict
 from cardx.integrated.contracts import H5Error
+from cardx.integrated.external_llm_interface import parse_json_strict
 from cardx.learner import resolved_sac
 from cardx.recording import checkpoint_link
 from cardx.resources import BUCKETS, BudgetExceeded, _disk_bytes, memory_bytes
 from cardx.scenarios import canonical_digest
 from cardx.transitions import SCHEMA, read_json, write_json
-
 
 PIN = Path(__file__).resolve().parents[3] / "research/architecture_a/BASELINE_PHYSICAL_APPROVED_SHA256.txt"
 AGES = [50_000, 100_000, 300_000]
@@ -41,20 +40,24 @@ AGES = [50_000, 100_000, 300_000]
 
 def validate_run_paths(root):
     # Reserve room for temporary suffixes and the deepest checkpoint path.
-    tail = "g3/candidates/h15-gen3_slot_2/checkpoints/population_300000/.checkpoint.json.XXXXXXXX.tmp"
-    artifact = "g3/artifacts/gen3/slot_2.reward.json.identity.json.XXXXXXXX.tmp"
+    tail = "g3-Pm/candidates/slot_2/checkpoints/population_300000.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.partial/replay.pkl.gz"
+    artifact = "b100-handwritten/checkpoints/step_000000300000_XXXXXXXXXXXX_XXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.partial/replay.pkl.gz"
     for suffix in (tail, artifact):
         if len(str(root.resolve() / suffix).encode("utf-16-le")) // 2 >= 260:
             raise H5Error("Campaign path too long for Windows atomic publication")
 
 
 def execution_plan(manifest):
-    if manifest.get("version") != VERSION or manifest.get("mode") != "physical":
+    if manifest.get("version") != VERSION:
+        from cardx.integrated.population_physical import validated_operations
+
+        return validated_operations(manifest)
+    if manifest.get("mode") != "physical":
         raise ValueError("Expected a physical A7 baseline manifest")
     operations = _operations(dict(manifest, mode="offline"))
     design = manifest["design"]["body"]
     if design["development_ages"] != AGES:
-        raise ValueError("Physical baselines require the A7 300k schedule")
+        raise ValueError("Physical runs require the A7 300k schedule")
     for block in design["blocks"].values():
         cfg = Config(**block["configuration"])
         if (
@@ -80,6 +83,10 @@ def projection(manifest):
     import numpy as np
 
     operations = execution_plan(manifest)
+    if manifest["version"] != VERSION:
+        from cardx.integrated.population_physical import population_projection
+
+        return population_projection(manifest, operations)
     blocks = manifest["design"]["body"]["blocks"]
     capacity = max(block["learner"]["kwargs"]["buffer_size"] for block in blocks.values())
     replay = capacity * (2 * 116 + 2 + 3) * 4
@@ -113,21 +120,23 @@ def resource_margins(projected, *, available, rss, free):
 
 
 def authorize(root, manifest, path):
+    baseline = manifest.get("version") == VERSION
+    pin = PIN if baseline else PIN.with_name("POPULATION_PHYSICAL_APPROVED_SHA256.txt")
     if (
         os.environ.get("CARDX_EXECUTION_SCOPE") != "reserved"
         or path is None
-        or not PIN.is_file()
+        or not pin.is_file()
         or not path.is_file()
     ):
         raise PermissionError(
-            "Physical baselines require an independently pinned authorization and reserved scope"
+            "Physical runs require an independently pinned authorization and reserved scope"
         )
     raw = path.read_bytes()
-    if sha256(raw).hexdigest() != PIN.read_text(encoding="ascii").strip():
-        raise PermissionError("Unrecognized physical baseline authorization")
+    if sha256(raw).hexdigest() != pin.read_text(encoding="ascii").strip():
+        raise PermissionError("Unrecognized physical authorization")
     grant = parse_json_strict(raw.decode("utf-8"))
     if (
-        grant.get("kind") != "A7_PHYSICAL_BASELINES_V1"
+        grant.get("kind") != ("A7_PHYSICAL_BASELINES_V1" if baseline else "A7_PHYSICAL_POPULATION_V1")
         or grant.get("root") != str(root)
         or root.drive.casefold() != "d:"
         or grant.get("manifest_sha256") != canonical_digest(manifest)
@@ -135,20 +144,20 @@ def authorize(root, manifest, path):
         or type(grant.get("expires")) is not int
         or grant["expires"] <= time()
     ):
-        raise PermissionError("Physical baseline authorization differs or expired")
+        raise PermissionError("Physical authorization differs or expired")
     return grant
 
 
-class BaselineWorker:
+class PhysicalWorker:
     def __init__(self, root, manifest, grant):
         self.root = root
-        self.design = manifest["design"]["body"]
+        self.manifest = manifest
         self.grant = grant
         self.binding = canonical_digest(grant)
 
     def guard(self, *, start=False, boundary=False):
         if time() >= self.grant["expires"] or (self.root / "STOP").exists():
-            raise BudgetExceeded("Physical baseline deadline or operator stop")
+            raise BudgetExceeded("Physical deadline or operator stop")
         available, worker_rss, _ = memory_bytes()
         rss = process_tree_rss_bytes() if start or boundary else worker_rss
         free = shutil.disk_usage(self.root if self.root.exists() else self.root.parent).free
@@ -160,13 +169,15 @@ class BaselineWorker:
             or free < (START_DISK_FLOOR if start else DISK_FLOOR)
             or ((start or boundary) and self.root.exists() and _disk_bytes(self.root) >= DISK_LIMIT)
         ):
-            raise BudgetExceeded("Physical baseline RAM or D disk guard")
+            raise BudgetExceeded("Physical RAM or D disk guard")
         if (
             start
             and min(resource_margins(self.projected, available=available, rss=rss, free=free).values()) < 0
         ):
-            raise BudgetExceeded("Projected physical baseline capacity does not fit")
+            raise BudgetExceeded("Projected physical capacity does not fit")
 
+
+class BaselineWorker(PhysicalWorker):
     def verify(self, root, key, spec, receipt):
         reference = _load_checkpoint(root, key, receipt)
         worker = root / f"b{spec['block']}-{spec['arm']}"
@@ -234,7 +245,7 @@ class BaselineWorker:
             result = run.train(worker, resume=True, until=spec["age"])
         else:
             cfg = root / f"b{spec['block']}-config.json"
-            write_json(cfg, self.design["blocks"][spec["block"]]["configuration"])
+            write_json(cfg, self.manifest["design"]["body"]["blocks"][spec["block"]]["configuration"])
             result = run.train(worker, config_file=cfg, reward_mode=spec["mode"], until=spec["age"])
         updates = max(0, spec["age"] - spec["starts"]) - max(0, spec["prior"] - spec["starts"])
         steps = spec["maxima"]["train_probe"]
@@ -267,8 +278,14 @@ def run_physical(root, manifest, approval, *, resume=False):
     root = Path(root).resolve()
     grant = authorize(root, manifest, approval)
     operations = execution_plan(manifest)
-    validate_run_paths(root / "b100-handwritten")
-    backend = BaselineWorker(root, manifest, grant)
+    validate_run_paths(root)
+    if manifest["version"] == VERSION:
+        backend = BaselineWorker(root, manifest, grant)
+    else:
+        from cardx.integrated.population_physical import PopulationWorker
+
+        backend = PopulationWorker(root, manifest, grant)
     backend.projected = projection(manifest)
     backend.guard(start=True)
-    return _run_schedule(root, manifest, operations, resume=resume, backend=backend)
+    with run.deterministic_cpu(1):
+        return _run_schedule(root, manifest, operations, resume=resume, backend=backend)

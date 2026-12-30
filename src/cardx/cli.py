@@ -12,9 +12,7 @@ def main():
     pipeline.add_argument("--out", type=Path, required=True)
     pipeline.add_argument("--config", type=Path, required=True)
     pipeline.add_argument("--resume", action="store_true")
-    pipeline.add_argument(
-        "--approval", type=Path, help="Independently pinned physical baseline authorization"
-    )
+    pipeline.add_argument("--approval", type=Path, help="Independently pinned physical run authorization")
     args = parser.parse_args()
     from cardx.integrated.baseline_pipeline import run_pipeline
     from cardx.integrated.external_llm_interface import load_json_strict
@@ -26,7 +24,7 @@ def main():
         result = run_physical(args.out, manifest, args.approval, resume=args.resume)
     else:
         if args.approval is not None:
-            parser.error("--approval is only used by the physical baseline pipeline")
+            parser.error("--approval is only used by the physical pipeline")
         result = run_pipeline(args.out, manifest, resume=args.resume)
     print(json.dumps(result, indent=2, allow_nan=False))
 

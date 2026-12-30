@@ -1,13 +1,13 @@
-"""Offline three-generation schedule using the shared population worker."""
+"""Multi-generation schedule using the shared population worker."""
 
-from cardx.integrated.architecture_a import SLOTS, admission, incumbent, profile
+from cardx.integrated.architecture_a import PREFIX, SLOTS, admission, incumbent, profile
 from cardx.integrated.architecture_a_feedback import message, reflection
 from cardx.integrated.architecture_a_physical import engineering_plan
 from cardx.integrated.architecture_a_protocol import random_batch
+from cardx.integrated.architecture_a_worker import plan as stage_plan
 from cardx.integrated.literature_fixture import proposals
 from cardx.integrated.population_pipeline import development_spec
 from cardx.scenarios import canonical_digest
-
 
 VERSION = "A7_SEARCH_PIPELINE_V1"
 ZERO = dict(train_probe=0, development=0, reconstruction=0)
@@ -57,6 +57,8 @@ def inputs(manifest):
 
 
 def schedule(manifest, inputs_, receipts):
+    physical = manifest["mode"] == "physical"
+    warmup = PREFIX if physical else PREFIX_ROWS
     cfg, batches = inputs_
     block, method = cfg["block_id"], cfg["method"]
     prefix = f"b{block}-search-prefix"
@@ -85,19 +87,27 @@ def schedule(manifest, inputs_, receipts):
         if not receipts[prepare]["accepted"]:
             status = "REJECTED"
             break
-        plan = engineering_plan(profile(method, "short", block), batch, [1, len(ages)], PREFIX_ROWS)
+        plan = (
+            stage_plan(cfg, batch)
+            if physical
+            else engineering_plan(profile(method, "short", block), batch, [1, len(ages)], PREFIX_ROWS)
+        )
         if generation == 1:
             yield (
                 prefix,
                 dict(
                     artifact="prefix.npy",
-                    plan=engineering_plan(profile("Pm", "short", block), batch, [1, len(ages)], PREFIX_ROWS),
-                    maxima=dict(ZERO, train_probe=PREFIX_ROWS),
+                    plan=plan
+                    if physical
+                    else engineering_plan(profile("Pm", "short", block), batch, [1, len(ages)], PREFIX_ROWS),
+                    maxima=dict(ZERO, train_probe=warmup),
                 ),
             )
         parent, active, looks = None, list(SLOTS), []
         for stage, logical_age in enumerate(ages):
-            age = stage + 1  # Materialized fixture clock, separate from the scheduler clock.
+            age = logical_age if physical else stage + 1
+            prior = (ages[stage - 1] if stage else 0) if physical else stage
+            steps = len(active) * (age - prior)
             key = f"g{generation}-{method}-{age}-train"
             yield (
                 key,
@@ -106,13 +116,13 @@ def schedule(manifest, inputs_, receipts):
                     plan=plan,
                     arm=method,
                     age=age,
-                    prior=stage,
+                    prior=prior,
                     generation=generation,
                     active=active,
                     parent=parent,
                     prefix=prefix,
-                    updates=len(active) ** 2,
-                    maxima=dict(ZERO, train_probe=len(active), reconstruction=len(active) * stage),
+                    updates=len(active) * steps,
+                    maxima=dict(ZERO, train_probe=steps, reconstruction=len(active) * min(prior, 200)),
                 ),
             )
             look = f"g{generation}-{logical_age}-development"
@@ -128,6 +138,13 @@ def schedule(manifest, inputs_, receipts):
         best = incumbent(best, feedback, decision, evidence["panel_identity"], canonical_digest(evidence))
         if decision["action"] == "LOCK" and best["generation"] == generation:
             best = {**best, "checkpoint": parent, "checkpoint_sha256": receipts[parent]["sha256"]}
+            if physical:
+                member = receipts[parent]["members"][best["slot"]]
+                best.update(
+                    checkpoint_sha256=member["checkpoint_digest"],
+                    checkpoint_directory=member["checkpoint_directory"],
+                    replay_sha256=receipts[parent]["sha256"],
+                )
         finish = f"g{generation}-selection"
         yield (
             finish,

@@ -1,14 +1,8 @@
-"""Computational resource instrumentation for RQ-1+ (non-overlapping counters)."""
+"""Windows process-tree memory accounting."""
+
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
-from time import perf_counter
-from typing import Any
-
-from cardx.resources import memory_bytes
-
-UNAVAILABLE = "UNAVAILABLE"
 
 
 def process_tree_rss_bytes() -> int | None:
@@ -42,10 +36,16 @@ def process_tree_rss_bytes() -> int | None:
 
         class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
             _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
-                (name, ctypes.c_size_t) for name in (
-                    "PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage",
-                    "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage",
-                    "PagefileUsage", "PeakPagefileUsage",
+                (name, ctypes.c_size_t)
+                for name in (
+                    "PeakWorkingSetSize",
+                    "WorkingSetSize",
+                    "QuotaPeakPagedPoolUsage",
+                    "QuotaPagedPoolUsage",
+                    "QuotaPeakNonPagedPoolUsage",
+                    "QuotaNonPagedPoolUsage",
+                    "PagefileUsage",
+                    "PeakPagefileUsage",
                 )
             ]
 
@@ -83,7 +83,9 @@ def process_tree_rss_bytes() -> int | None:
                 try:
                     counters = PROCESS_MEMORY_COUNTERS()
                     counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS)
-                    if psapi.GetProcessMemoryInfo(ctypes.c_void_p(handle), ctypes.byref(counters), counters.cb):
+                    if psapi.GetProcessMemoryInfo(
+                        ctypes.c_void_p(handle), ctypes.byref(counters), counters.cb
+                    ):
                         total += int(counters.WorkingSetSize)
                         measured += 1
                 finally:
@@ -93,72 +95,3 @@ def process_tree_rss_bytes() -> int | None:
             kernel32.CloseHandle(snap)
     except Exception:
         return None
-
-
-@dataclass
-class ResourceProfile:
-    """Non-overlapping timing/memory counters. Missing → UNAVAILABLE, never silent 0."""
-
-    bank_construction_s: float | None = None
-    relabel_s: float | None = None
-    cache_hits: int | None = None
-    cache_misses: int | None = None
-    sampler_overhead_s: float | None = None
-    gradient_updates: int | None = None
-    env_interaction_s: float | None = None
-    checkpoint_publish_s: float | None = None
-    reconstruction_interactions: int | None = None
-    failed_attempts: int = 0
-    peak_rss_bytes: int | None = None
-    peak_tree_rss_bytes: int | None = None
-    active_wall_s: float | None = None
-    calibration_overhead_s: float | None = None
-    notes: dict[str, Any] = field(default_factory=dict)
-
-    def sample_memory(self) -> None:
-        _, working, peak = memory_bytes()
-        if peak is not None:
-            self.peak_rss_bytes = max(self.peak_rss_bytes or 0, int(peak))
-        if working is not None:
-            self.peak_rss_bytes = max(self.peak_rss_bytes or 0, int(working))
-        tree = process_tree_rss_bytes()
-        if tree is not None:
-            self.peak_tree_rss_bytes = max(self.peak_tree_rss_bytes or 0, int(tree))
-
-    def timed(self, field_name: str):
-        profile = self
-
-        class _Timer:
-            def __enter__(self_inner):
-                self_inner.t0 = perf_counter()
-                return self_inner
-
-            def __exit__(self_inner, *exc):
-                elapsed = perf_counter() - self_inner.t0
-                current = getattr(profile, field_name)
-                setattr(profile, field_name, (0.0 if current is None else float(current)) + elapsed)
-                profile.sample_memory()
-
-        return _Timer()
-
-    def to_row(self) -> dict[str, Any]:
-        def fmt(value):
-            return UNAVAILABLE if value is None else value
-
-        return {
-            "bank_construction_s": fmt(self.bank_construction_s),
-            "relabel_s": fmt(self.relabel_s),
-            "cache_hits": fmt(self.cache_hits),
-            "cache_misses": fmt(self.cache_misses),
-            "sampler_overhead_s": fmt(self.sampler_overhead_s),
-            "gradient_updates": fmt(self.gradient_updates),
-            "env_interaction_s": fmt(self.env_interaction_s),
-            "checkpoint_publish_s": fmt(self.checkpoint_publish_s),
-            "reconstruction_interactions": fmt(self.reconstruction_interactions),
-            "failed_attempts": self.failed_attempts,
-            "peak_rss_bytes": fmt(self.peak_rss_bytes),
-            "peak_tree_rss_bytes": fmt(self.peak_tree_rss_bytes),
-            "active_wall_s": fmt(self.active_wall_s),
-            "calibration_overhead_s": fmt(self.calibration_overhead_s),
-            **self.notes,
-        }

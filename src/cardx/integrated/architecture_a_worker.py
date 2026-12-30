@@ -15,10 +15,22 @@ RSS_LIMIT = 8 * GIB
 DISK_LIMIT = 20 * GIB
 
 
-def plan(cfg, triplet, limits=None):
-    """Seal a single-generation envelope before a subprocess can start."""
-    budget = grant(cfg, limits=limits)
-    require_headroom(budget)
+def plan(cfg, triplet):
+    """Validate a planning envelope independently of execution authorization."""
+    budget = grant(cfg)
+    if cfg["schedule"] == "pilot":
+        # The matched pair has a distinct protocol, independent of search limits.
+        maximum = budget["maximum"]
+        if (maximum["own"], maximum["updates"], maximum["evaluation"], maximum["reconstruction"]) != (
+            300000,
+            900000,
+            24000,
+            600,
+        ):
+            raise ValueError("Unexpected paired arm budget")
+        budget = dict(profile=cfg, maximum=maximum, protocol="paired")
+    else:
+        require_headroom(budget)
     cfg = budget["profile"]
     checks = admission(cfg, triplet)
     if not checks["accepted"]:
@@ -33,11 +45,11 @@ def plan(cfg, triplet, limits=None):
         payloads.append((occupied + (2 * PREFIX if private else 0)) * ROW_BYTES)
         previous = age
     return dict(
-        version="A8_OFFLINE_STAGE_V1",
-        fixture_only=True,
-        physical_authorized=False,
+        version="A7_STAGE_PLAN_V1",
         budget=budget,
         triplet=triplet,
+        ages=[age for age, _ in cfg["stages"]],
+        warmup=PREFIX,
         capacity=capacity,
         replay_allocation=capacity * (3 if private else 1) * ROW_BYTES,
         payloads=payloads,

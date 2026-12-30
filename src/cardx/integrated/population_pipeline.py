@@ -1,4 +1,4 @@
-"""Bounded offline Im/Pm worker for the shared pipeline and its journal."""
+"""Paired operation plans, common prefix validation and offline execution."""
 
 from types import SimpleNamespace
 
@@ -12,10 +12,9 @@ from cardx.h2.population import load_pool, run_cycles, save_pool
 from cardx.integrated.architecture_a import SLOTS, decide, profile
 from cardx.integrated.architecture_a_fixture import _fact, synthetic_panel
 from cardx.integrated.architecture_a_physical import engineering_plan
-
+from cardx.integrated.architecture_a_worker import plan as stage_plan
 from cardx.resources import account_step
 from cardx.scenarios import canonical_digest
-
 
 VERSION = "A7_POPULATION_PIPELINE_V1"
 
@@ -51,8 +50,11 @@ def population_config(triplet, *, block=5, ages=(2, 4), warmup=256, with_develop
 
 def population_operations(manifest):
     block, ages, warmup = manifest["block"], manifest["ages"], manifest["warmup"]
+    physical = manifest["mode"] == "physical"
     plans = {
-        arm: engineering_plan(profile(arm, "short", block), manifest["triplet"], ages, warmup)
+        arm: stage_plan(profile(arm, "pilot", block), manifest["triplet"])
+        if physical
+        else engineering_plan(profile(arm, "short", block), manifest["triplet"], ages, warmup)
         for arm in ("Im", "Pm")
     }
     prefix = f"b{block}-prefix"
@@ -63,7 +65,9 @@ def population_operations(manifest):
             maxima=dict(train_probe=warmup, development=0, reconstruction=0),
         )
     }
-    for arm, plan in plans.items():
+    order = ("Pm", "Im") if physical and block == 3 else ("Im", "Pm")
+    for arm in order:
+        plan = plans[arm]
         prior, parent = 0, None
         for age in ages:
             key = f"b{block}-{arm}-{age}-train"
@@ -77,11 +81,17 @@ def population_operations(manifest):
                 parent=parent,
                 prefix=prefix,
                 updates=len(SLOTS) * steps,
-                maxima=dict(train_probe=steps, development=0, reconstruction=len(SLOTS) * prior),
+                maxima=dict(
+                    train_probe=steps,
+                    development=0,
+                    reconstruction=len(SLOTS) * (min(200, prior) if physical else prior),
+                ),
             )
             if manifest.get("with_development"):
                 cfg = plan["budget"]["profile"]
-                operations[f"{key}-development"] = development_spec(key, cfg, age, list(SLOTS))
+                operations[f"{key}-development"] = development_spec(
+                    key, cfg, age, list(SLOTS), stage=ages.index(age) if physical else None
+                )
             prior, parent = age, key
     return operations
 

@@ -1,20 +1,18 @@
 """Append-only numeric transition shards for single-environment CrowdNav SAC H10."""
 
-import argparse
+import json
+import os
+import re
 from contextlib import contextmanager
 from hashlib import sha256
 from io import BytesIO
-import json
-import os
 from pathlib import Path
-import re
-from time import perf_counter
 
 import numpy as np
 
+from cardx.files import atomic_write_bytes, atomic_write_text
 from cardx.safety import COLLISION_SEMANTICS_VERSION
 from cardx.scenarios import canonical_digest
-from cardx.files import atomic_write_bytes, atomic_write_text
 
 VERSION = 1
 EMPTY = {"step": 0, "head": None}
@@ -51,16 +49,23 @@ def write_json(path, document):
 
 def load_manifest(root):
     document = read_json(root / "manifest.json")
-    if (document.get("schema_version") != VERSION
-            or document.get("collision_semantics") != COLLISION_SEMANTICS_VERSION):
+    if (
+        document.get("schema_version") != VERSION
+        or document.get("collision_semantics") != COLLISION_SEMANTICS_VERSION
+    ):
         raise ValueError("Unsupported transition archive schema")
     head = EMPTY
     names = set()
     for shard in document["shards"]:
         name = shard["file"]
-        if (not SHARD.fullmatch(name) or name in names or shard["first"] < 1
-                or shard["last"] < shard["first"] or type(shard["active"]) is not bool
-                or shard["head"] != shard_head(shard)):
+        if (
+            not SHARD.fullmatch(name)
+            or name in names
+            or shard["first"] < 1
+            or shard["last"] < shard["first"]
+            or type(shard["active"]) is not bool
+            or shard["head"] != shard_head(shard)
+        ):
             raise ValueError("Invalid transition shard index")
         names.add(name)
         if shard["active"]:
@@ -127,17 +132,28 @@ class TransitionRecorder:
         self.shard_size = shard_size
         self.count = 0
         self.unindexed_shard = None
-        self.buffer = {key: np.empty((shard_size, *shape), dtype=dtype)
-                       for key, (dtype, shape) in SCHEMA.items()}
-        self.sequence = max((int(path.stem.split("-")[-1]) for path in root.glob("shard-*.npz")
-                             if SHARD.fullmatch(path.name)), default=0)
+        self.buffer = {
+            key: np.empty((shard_size, *shape), dtype=dtype) for key, (dtype, shape) in SCHEMA.items()
+        }
+        self.sequence = max(
+            (
+                int(path.stem.split("-")[-1])
+                for path in root.glob("shard-*.npz")
+                if SHARD.fullmatch(path.name)
+            ),
+            default=0,
+        )
 
     @property
     def step(self):
         return self.cursor["step"] + self.count
 
     def append(self, **row):
-        if self.unindexed_shard is not None or row.keys() != SCHEMA.keys() or row["training_step"] != self.step + 1:
+        if (
+            self.unindexed_shard is not None
+            or row.keys() != SCHEMA.keys()
+            or row["training_step"] != self.step + 1
+        ):
             raise ValueError("Unexpected transition schema or training step")
         for key, column in self.buffer.items():
             column[self.count] = row[key]
@@ -150,12 +166,15 @@ class TransitionRecorder:
             return dict(self.cursor)
         if self.unindexed_shard is None:
             stream = BytesIO()
-            np.savez_compressed(stream, **{key: value[:self.count] for key, value in self.buffer.items()})
+            np.savez_compressed(stream, **{key: value[: self.count] for key, value in self.buffer.items()})
             data = stream.getvalue()
             self.sequence += 1
             shard = {
-                "file": f"shard-{self.sequence:08d}.npz", "sha256": sha256(data).hexdigest(),
-                "first": self.cursor["step"] + 1, "last": self.step, "parent": self.cursor["head"],
+                "file": f"shard-{self.sequence:08d}.npz",
+                "sha256": sha256(data).hexdigest(),
+                "first": self.cursor["step"] + 1,
+                "last": self.step,
+                "parent": self.cursor["head"],
                 "active": True,
             }
             shard["head"] = shard_head(shard)
@@ -202,8 +221,12 @@ def open_recorder(root, identity, *, shard_size=1024, resume_cursor=None):
         else:
             if resume_cursor is not None:
                 raise ValueError("Transition archive is missing on resume")
-            manifest = {"schema_version": VERSION, "collision_semantics": COLLISION_SEMANTICS_VERSION,
-                        "identity": identity, "shards": []}
+            manifest = {
+                "schema_version": VERSION,
+                "collision_semantics": COLLISION_SEMANTICS_VERSION,
+                "identity": identity,
+                "shards": [],
+            }
             write_json(path, manifest)
             cursor = EMPTY
         recorder = TransitionRecorder(root, manifest, cursor, shard_size)
@@ -219,37 +242,3 @@ def open_recorder(root, identity, *, shard_size=1024, resume_cursor=None):
             raise
         else:
             recorder.flush()
-
-
-def relabel_shards(root, reward_source):
-    from cardx.reward import _scalar_reward, compile_numeric_reward
-
-    reward = compile_numeric_reward(reward_source)
-    for _, batch in iter_shards(root):
-        values = np.empty(len(batch["training_step"]), dtype=np.float64)
-        for i, (pre_obs, action, obs) in enumerate(zip(
-            batch["pre_obs"], batch["action"], batch["next_obs"], strict=True,
-        )):
-            values[i] = _scalar_reward(reward(pre_obs, action, obs))
-        yield batch, values
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("--reward-file", type=Path, help="Relabel active rows and compare with stored SAC rewards")
-    args = parser.parse_args()
-    start = perf_counter()
-    count = mismatches = 0
-    if args.reward_file:
-        for batch, values in relabel_shards(args.archive, args.reward_file.read_text(encoding="utf-8")):
-            count += len(values)
-            mismatches += int(np.count_nonzero(values.astype(np.float32) != batch["sac_reward"]))
-    else:
-        count = sum(len(batch["training_step"]) for _, batch in iter_shards(args.archive))
-    print(json.dumps({"active_transitions": count, "seconds": perf_counter() - start,
-                      "sac_reward_mismatches": mismatches if args.reward_file else None}))
-
-
-if __name__ == "__main__":
-    main()

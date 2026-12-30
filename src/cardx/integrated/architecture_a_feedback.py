@@ -8,7 +8,6 @@ from cardx.h4.trajectory_screen import examples
 from cardx.integrated.architecture_a import SLOTS, packet
 from cardx.integrated.contracts import H5Error
 
-
 MAX_INPUT = 10_000
 
 CHAT_FRAMING_TOKENS = 256
@@ -57,7 +56,7 @@ def reflection(generation, triplet, stages, ages):
                         clean=row["clean"],
                         unsafe=row["unsafe"],
                         episodes=row["episodes"],
-                        **fixture_stats(spec, row),
+                        **(stage["telemetry"][cid] if "telemetry" in stage else fixture_stats(spec, row)),
                     )
                 )
         reason = "not_promoted" if len(looks) < len(stages) else stages[-1]["decision"]["action"]

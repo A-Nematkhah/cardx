@@ -1,21 +1,11 @@
 from pathlib import Path
-
 from time import perf_counter
 
 from cardx.config import Config
-
 from cardx.experience.paired import PairedReplay, reward_specs
-
 from cardx.h2.population import _train_bound_stage, load_pool
-
-from cardx.h4.contracts import parse_modular_spec
-
-from cardx.h4.integration import ModularEventAwareReward
-
 from cardx.h4.trajectory_screen import digest
-
 from cardx.integrated.architecture_a import PREFIX, SLOTS
-
 from cardx.integrated.architecture_a_worker import plan
 
 
@@ -49,14 +39,9 @@ def engineering_plan(cfg, triplet, ages, warmup):
 def stage_setup(approval):
     manifest = approval["manifest"]
     cfg = manifest["budget"]["profile"]
-    seeds = cfg["seeds"]["registry"]["1"]
+    generation = approval.get("generation", 1)
+    seeds = cfg["seeds"]["registry"][str(generation)]
     specs = reward_specs(manifest["triplet"])
-    rewards = {
-        cid: ModularEventAwareReward(
-            parse_modular_spec(manifest["triplet"][cid]), reward_id=specs[cid].reward_id
-        )
-        for cid in SLOTS
-    }
     configs = {
         cid: Config(
             seed=seeds["network_seed"],
@@ -78,25 +63,26 @@ def stage_setup(approval):
         method=cfg["method"],
     )
     auth = dict(
+        generation=generation,
         authorization_sha256=digest(approval),
         warmup_seed=cfg["seeds"]["warmup_seed"],
-        modular_by_candidate={cid: dict(identity=rewards[cid].identity) for cid in SLOTS},
+        modular_by_candidate={cid: dict(identity=specs[cid].identity) for cid in SLOTS},
         candidate_configs={cid: dict(horizon=manifest["ages"][-1], scenario=seeds) for cid in SLOTS},
     )
-    return auth, specs, rewards, configs, options
+    return auth, specs, configs, options
 
 
-def _stage(root, approval, *, prior, target, previous, attempt, prefix_rows=None):
-    auth, specs, rewards, configs, options = stage_setup(approval)
+def _stage(root, approval, *, prior, target, previous, attempt, prefix_rows=None, active=SLOTS):
+    auth, specs, configs, options = stage_setup(approval)
     warmup = 0 if prior else approval["manifest"]["warmup"]
     if prior:
         if prefix_rows is not None:
             raise ValueError("A resumed replay cannot import a second prefix")
         # The caller must validate the journal's settled receipt before reaching this load.
         if (
-            previous["total"] != approval["manifest"]["warmup"] + len(SLOTS) * prior
+            previous["generation"] != auth["generation"]
             or previous["step"] != prior
-            or set(previous["members"]) != set(SLOTS)
+            or not set(active) <= set(previous["members"])
         ):
             raise ValueError("Invalid continuation frontier")
         replay_started = perf_counter()
@@ -113,35 +99,31 @@ def _stage(root, approval, *, prior, target, previous, attempt, prefix_rows=None
         group = PairedReplay(
             specs, seed=auth["candidate_configs"][SLOTS[0]]["scenario"]["learner_seed"], **options
         )
-        if prefix_rows is not None:
-            from cardx.experience.population import EVENTS
+        from cardx.experience.population import EVENTS
 
-            if len(prefix_rows) != warmup:
-                raise ValueError("Wrong imported prefix size")
-            for row in prefix_rows:
-                group.append(
-                    "warmup",
-                    row["obs"],
-                    row["action"],
-                    row["replay_action"],
-                    row["next_obs"],
-                    {key: row[key].item() for key in EVENTS},
-                )
-            warmup = 0  # Imported data costs no new physical interactions.
+        if prefix_rows is None or len(prefix_rows) != warmup:
+            raise ValueError("Wrong imported prefix size")
+        for row in prefix_rows:
+            group.append(
+                "warmup",
+                row["obs"],
+                row["action"],
+                row["replay_action"],
+                row["next_obs"],
+                {key: row[key].item() for key in EVENTS},
+            )
     replay_restore_seconds = perf_counter() - replay_started if prior else 0.0
     receipt = _train_bound_stage(
         root,
         auth,
-        SLOTS,
+        active,
         prior,
         target,
         previous,
-        warmup,
         configs,
         group,
-        rewards.__getitem__,
+        specs.__getitem__,
         attempt,
-        paired=True,
     )
     receipt["replay_restore_seconds"] = replay_restore_seconds
     return receipt
