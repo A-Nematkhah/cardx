@@ -1,0 +1,158 @@
+"""Offline three-generation schedule using the shared population worker."""
+
+from cardx.integrated.architecture_a import SLOTS, admission, incumbent, profile
+from cardx.integrated.architecture_a_feedback import message, reflection
+from cardx.integrated.architecture_a_physical import engineering_plan
+from cardx.integrated.architecture_a_protocol import random_batch
+from cardx.integrated.literature_fixture import proposals
+from cardx.integrated.population_pipeline import development_spec
+from cardx.scenarios import canonical_digest
+
+
+VERSION = "A7_SEARCH_PIPELINE_V1"
+ZERO = dict(train_probe=0, development=0, reconstruction=0)
+PREFIX_ROWS = 256
+
+
+def search_config(
+    *, block=5, method="Im", source="fixed", seed=0, batches=None, schedule="full", generations=3
+):
+    manifest = dict(
+        version=VERSION, mode="offline", block=block, method=method, source=source, seed=seed, batches=batches
+    )
+    if schedule != "full" or generations != 3:
+        manifest.update(schedule=schedule, generations=generations)
+    cfg, proposals_ = inputs(manifest)
+    counts = [count for _, count in cfg["stages"]]
+    slots = len(proposals_) * sum(counts)
+    manifest["limits"] = dict(
+        train_probe=PREFIX_ROWS + slots,
+        development=slots * cfg["development"] * 200,
+        reconstruction=len(proposals_) * sum(i * count for i, count in enumerate(counts)),
+    )
+    return manifest
+
+
+def inputs(manifest):
+    method, source, seed = (manifest[k] for k in ("method", "source", "seed"))
+    batches = manifest.get("batches")
+    schedule, count = manifest.get("schedule", "full"), manifest.get("generations", 3)
+    if (
+        method not in ("Im", "Pm")
+        or source not in ("fixed", "random", "recorded")
+        or type(seed) is not int
+        or seed < 0
+        or schedule not in ("full", "thin3")
+        or type(count) is not int
+        or not 1 <= count <= 3
+        or (source == "recorded" and (not isinstance(batches, list) or len(batches) != count))
+        or (source != "recorded" and batches is not None)
+    ):
+        raise ValueError("Invalid offline search source or population method")
+    if source == "fixed":
+        batches = [proposals(g, floor_m=0.0) for g in range(1, count + 1)]
+    elif source == "random":
+        batches = [random_batch(seed + i) for i in range(count)]
+    return profile(method, schedule, manifest["block"]), batches
+
+
+def schedule(manifest, inputs_, receipts):
+    cfg, batches = inputs_
+    block, method = cfg["block_id"], cfg["method"]
+    prefix = f"b{block}-search-prefix"
+    ages = [age for age, _ in cfg["stages"]]
+    history, best = [], None
+    status = "COMPLETE"
+    for generation, batch in enumerate(batches, 1):
+        checks = admission(cfg, batch)
+        prepare = f"g{generation}-proposal"
+        yield (
+            prepare,
+            dict(
+                kind="search-record",
+                maxima=ZERO,
+                record=dict(
+                    generation=generation,
+                    source=manifest["source"],
+                    batch_sha256=canonical_digest(batch),
+                    accepted=checks["accepted"],
+                    reason=checks.get("reason"),
+                    prompt=message(cfg, history),
+                    api_calls=0,
+                ),
+            ),
+        )
+        if not receipts[prepare]["accepted"]:
+            status = "REJECTED"
+            break
+        plan = engineering_plan(profile(method, "short", block), batch, [1, len(ages)], PREFIX_ROWS)
+        if generation == 1:
+            yield (
+                prefix,
+                dict(
+                    artifact="prefix.npy",
+                    plan=engineering_plan(profile("Pm", "short", block), batch, [1, len(ages)], PREFIX_ROWS),
+                    maxima=dict(ZERO, train_probe=PREFIX_ROWS),
+                ),
+            )
+        parent, active, looks = None, list(SLOTS), []
+        for stage, logical_age in enumerate(ages):
+            age = stage + 1  # Materialized fixture clock, separate from the scheduler clock.
+            key = f"g{generation}-{method}-{age}-train"
+            yield (
+                key,
+                dict(
+                    artifact="replay.pkl",
+                    plan=plan,
+                    arm=method,
+                    age=age,
+                    prior=stage,
+                    generation=generation,
+                    active=active,
+                    parent=parent,
+                    prefix=prefix,
+                    updates=len(active) ** 2,
+                    maxima=dict(ZERO, train_probe=len(active), reconstruction=len(active) * stage),
+                ),
+            )
+            look = f"g{generation}-{logical_age}-development"
+            yield look, development_spec(key, cfg, logical_age, active, stage=stage)
+            evidence = receipts[look]
+            looks.append(evidence)
+            active = evidence["decision"]["active_next"]
+            parent = key
+            if not active:
+                break
+        decision = evidence["decision"]
+        feedback = reflection(generation, batch, looks, ages)
+        best = incumbent(best, feedback, decision, evidence["panel_identity"], canonical_digest(evidence))
+        if decision["action"] == "LOCK" and best["generation"] == generation:
+            best = {**best, "checkpoint": parent, "checkpoint_sha256": receipts[parent]["sha256"]}
+        finish = f"g{generation}-selection"
+        yield (
+            finish,
+            dict(
+                kind="search-record",
+                maxima=ZERO,
+                record=dict(feedback=feedback, incumbent=best, decision=decision),
+            ),
+        )
+        history.append(receipts[finish]["feedback"])
+        if decision["action"] == "HARM_STOP":
+            status = "HARM_STOP"
+            break
+    selected = best if status == "COMPLETE" else None
+    yield (
+        "search-lock",
+        dict(
+            kind="search-record",
+            maxima=ZERO,
+            record=dict(
+                status=status,
+                generations=generation,
+                incumbent=best,
+                selection=selected,
+                outcome=("LOCK" if selected else "ABSTAIN") if status == "COMPLETE" else "INCOMPLETE",
+            ),
+        ),
+    )

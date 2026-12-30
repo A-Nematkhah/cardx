@@ -1,0 +1,144 @@
+{
+  "A": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2
+      }
+    ]
+  },
+  "B": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2
+      },
+      {
+        "component": "clearance_normalized@1",
+        "params": {
+          "margin_m": 0.25
+        },
+        "weight": 0.25
+      }
+    ]
+  },
+  "C": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2
+      },
+      {
+        "component": "clearance_quadratic@1",
+        "params": {
+          "margin_m": 0.3
+        },
+        "weight": 0.8
+      },
+      {
+        "component": "stall@1",
+        "params": {
+          "speed_m_s": 0.05,
+          "goal_distance_m": 1
+        },
+        "weight": 0.05
+      }
+    ]
+  },
+  "E": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_clip@1",
+        "params": {
+          "clip_m": 0.25
+        },
+        "weight": 2
+      },
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "margin_m": 0.5,
+          "floor_m": 0
+        },
+        "weight": 1
+      },
+      {
+        "component": "legacy_absolute_alignment@1",
+        "params": {},
+        "weight": 0.1
+      }
+    ]
+  },
+  "IV_A": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 1
+      }
+    ]
+  },
+  "IV_B": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "goal_distance_penalty@1",
+        "params": {},
+        "weight": 0.1
+      }
+    ]
+  },
+  "IV_C": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "margin_m": 0.25,
+          "floor_m": 0
+        },
+        "weight": 2.5
+      }
+    ]
+  },
+  "IV_D": {
+    "schema_version": "h4_modular_v1",
+    "components": [
+      {
+        "component": "progress_delta@1",
+        "params": {},
+        "weight": 1.5
+      },
+      {
+        "component": "clearance_linear@1",
+        "params": {
+          "margin_m": 0.25,
+          "floor_m": -0.1
+        },
+        "weight": 4
+      },
+      {
+        "component": "stall@1",
+        "params": {
+          "speed_m_s": 0.1,
+          "goal_distance_m": 1
+        },
+        "weight": 0.05
+      }
+    ]
+  }
+}

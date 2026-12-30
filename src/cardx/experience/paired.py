@@ -1,0 +1,69 @@
+"""One replay treatment. Equal per-recipient ring capacity, private eviction in I."""
+import json
+import numpy as np
+from gymnasium.spaces import Box
+
+from cardx.experience.population import PopulationReplay, PopulationView
+from cardx.experience.relabel import h4_modular_reward_spec
+
+
+def reward_specs(triplet):
+    return {k: h4_modular_reward_spec(json.dumps(v, allow_nan=False)) for k, v in triplet.items()}
+
+
+class PairedReplay:
+    def __init__(self, specs, *, method, capacity, contract, campaign, seed):
+        if method not in ("Im", "Pm", "I1", "P1"):
+            raise ValueError("Invalid replay treatment")
+        self.method, self.contract, self.campaign = method, contract, campaign
+        self.slots = tuple(specs)
+        self.capacity = capacity
+        owners = self.slots if method.startswith("I") else (None,)
+        self.rings = {owner: PopulationReplay(specs, capacity=capacity, contract=contract,
+                      campaign=campaign, owner=owner, transform_mode="RAW") for owner in owners}
+        self.views = {}
+        for i, cid in enumerate(self.slots):
+            view = PopulationView(capacity, Box(-np.inf, np.inf, (116,)), Box(-1., 1., (2,)))
+            view.bind(self.ring(cid), cid, seed=(seed+i) % 2**32)
+            view.trace_samples = True
+            view.sample_counts = np.zeros(4, dtype=np.int64)
+            self.views[cid] = view
+
+    def ring(self, cid):
+        if cid not in self.slots:
+            raise ValueError("Foreign recipient")
+        return self.rings[cid if self.method.startswith("I") else None]
+
+    @property
+    def total(self):
+        # A replicated warm-up row represents one physical interaction.
+        return sum(p.total-p.warmup for p in self.rings.values()) + next(iter(self.rings.values())).warmup
+
+    def append(self, source, *fact):
+        if source == "warmup":
+            for pool in self.rings.values():
+                pool.append(source, *fact)
+        else:
+            self.ring(source).append(source, *fact)
+
+    def validate_columns(self):
+        expected = set(self.slots) if self.method.startswith("I") else {None}
+        if set(self.rings) != expected or set(self.views) != set(self.slots):
+            raise ValueError("Incomplete replay group")
+        common = next(iter(self.rings.values())).warmup
+        for owner, pool in self.rings.items():
+            if (owner != pool.owner or pool.transform_mode != "RAW" or pool.warmup != common
+                    or self.capacity != pool.capacity or tuple(pool.hashes) != self.slots):
+                raise ValueError("Replay group changed")
+            pool.validate_columns()
+
+    def restore(self, specs, *, method, capacity, contract, campaign):
+        if (self.method, self.capacity, self.contract, self.campaign, self.slots) != (
+                method, capacity, contract, campaign, tuple(specs)):
+            raise ValueError("Wrong paired snapshot")
+        self.validate_columns()
+        for pool in self.rings.values():
+            pool.bind(specs, contract=contract, campaign=campaign)
+        for cid, view in self.views.items():
+            view.bind(self.ring(cid), cid)
+        return self
