@@ -102,3 +102,31 @@ def test_random_streams_pass_screen_and_do_not_shift():
         assert admission(cfg, batch)["accepted"]
     assert random_batch(4, 2) != random_batch(5, 1)
     assert search.inputs(search.search_config(source="random", seed=4))[1][1] == random_batch(4, 2)
+
+
+def test_mixed_harm_is_ranked_last_only_for_thin3():
+    from cardx.integrated.architecture_a import profile, decide, SLOTS
+
+    panel = {s: dict(age=50000, episodes=20, clean=10, unsafe=1) for s in SLOTS}
+    panel["slot_0"].update(clean=4, unsafe=16)
+    result = decide(profile("Pm","thin3"),0,list(SLOTS),panel)
+    assert result["ranked"][-1]=="slot_0" and set(result["active_next"])==set(SLOTS[1:])
+    assert decide(profile("Pm","pilot"),0,list(SLOTS),panel)["action"]=="HARM_STOP"
+
+
+def test_later_harm_and_rejection_preserve_lock(tmp_path, monkeypatch):
+    original=population.synthetic_panel
+    def panel(age,slots):
+        if age==50000:
+            panel.round+=1
+        if panel.round==2:
+            return {s:dict(age=age,episodes=20,unsafe=16,clean=0) for s in slots}
+        return original(age,slots)
+    panel.round=0
+    monkeypatch.setattr(population,"synthetic_panel",panel)
+    cfg=search.search_config(source="recorded", batches=[proposals(1,floor_m=0.),proposals(2,floor_m=0.),{}])
+    result=pipeline.run_pipeline(tmp_path/"r",cfg)
+    assert result["status"]=="COMPLETE" and result["search"]["outcome"]=="LOCK"
+    assert result["search"]["selection"]["generation"]==1
+    assert result["operations"]["g2-selection"]["decision"]["reason"]=="ALL_HARMFUL"
+    assert result["search"]["rejected_generations"]==[3]

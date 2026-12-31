@@ -79,6 +79,7 @@ def schedule(manifest, inputs_, receipts):
     ages = [age for age, _ in cfg["stages"]]
     history, best = [], None
     status = "COMPLETE"
+    rejected = []
     for generation, batch in enumerate(batches, 1):
         prepare = f"g{generation}-proposal"
         request = dict(
@@ -92,8 +93,17 @@ def schedule(manifest, inputs_, receipts):
         yield prepare, dict(kind="search-proposal", maxima=ZERO, request=request, profile=cfg, batch=batch)
         receipt = receipts[prepare]
         if not receipt["accepted"]:
-            status = "REJECTED"
-            break
+            if cfg["schedule"] != "thin3":
+                status = "REJECTED"
+                break
+            rejected.append(generation)
+            feedback = dict(generation=generation, slots={}, reason=receipt["reason"], reference_status="rejected")
+            decision = dict(action="ABSTAIN", reason="REJECTED", selected=None, active_next=[])
+            finish = f"g{generation}-selection"
+            yield finish, dict(kind="search-record", maxima=ZERO,
+                               record=dict(feedback=feedback, incumbent=best, decision=decision))
+            history.append(receipts[finish]["feedback"])
+            continue
         batch = receipt["batch"]
         if canonical_digest(batch) != receipt["batch_sha256"]:
             raise ValueError("Proposal batch changed")
@@ -102,7 +112,7 @@ def schedule(manifest, inputs_, receipts):
             if physical
             else engineering_plan(profile(method, "short", block), batch, [1, len(ages)], PREFIX_ROWS)
         )
-        if generation == 1:
+        if prefix not in receipts:
             yield (
                 prefix,
                 dict(
@@ -168,6 +178,8 @@ def schedule(manifest, inputs_, receipts):
         if decision["action"] == "HARM_STOP":
             status = "HARM_STOP"
             break
+    if len(rejected) == len(batches):
+        status = "REJECTED"
     selected = best if status == "COMPLETE" else None
     yield (
         "search-lock",
@@ -177,6 +189,7 @@ def schedule(manifest, inputs_, receipts):
             record=dict(
                 status=status,
                 generations=generation,
+                rejected_generations=rejected,
                 incumbent=best,
                 selection=selected,
                 outcome=("LOCK" if selected else "ABSTAIN") if status == "COMPLETE" else "INCOMPLETE",

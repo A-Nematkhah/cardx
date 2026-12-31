@@ -203,13 +203,18 @@ def decide(cfg, stage, active, panel):
     def key(cid):
         clean, unsafe = panel[cid]["clean"], panel[cid]["unsafe"]
         if cfg["schedule"] == "thin3":
-            return priority_key(clean, unsafe, order.index(cid))
+            return unsafe >= HARM_STOP_UNSAFE, priority_key(clean, unsafe, order.index(cid))
         return -clean, unsafe, order.index(cid)
 
     ranked = sorted(active, key=key)
     eligible = [k for k in ranked if feasible_task_a(panel[k]["clean"], panel[k]["unsafe"])]
     result = dict(age=age, ranked=ranked, eligible=eligible, active_next=[], selected=None)
-    if any(x["unsafe"] >= HARM_STOP_UNSAFE for x in panel.values()):
+    harmful = [cid for cid in ranked if panel[cid]["unsafe"] >= HARM_STOP_UNSAFE]
+    if cfg["schedule"] == "thin3":
+        result["harmful"] = harmful
+        if len(harmful) == len(active):
+            return dict(result, action="ABSTAIN", reason="ALL_HARMFUL")
+    elif harmful:
         return dict(result, action="HARM_STOP")
     if stage + 1 == len(cfg["stages"]):
         if not cfg["verification"]:

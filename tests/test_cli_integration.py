@@ -140,7 +140,7 @@ def test_cli_thin3_provider_resume_and_frozen_evaluator(tmp_path, monkeypatch, c
     assert log.read_bytes() == before and len(prompts) == 3
 
 
-@pytest.mark.parametrize("unsafe,expected", [(2, "ABSTAIN"), (16, "INCOMPLETE")])
+@pytest.mark.parametrize("unsafe,expected", [(2, "ABSTAIN"), (16, "ABSTAIN")])
 def test_thin3_stop_before_finalist(tmp_path, monkeypatch, unsafe, expected):
     def panel(age, slots):
         return {s: dict(age=age, clean=8 if unsafe == 2 else 0, unsafe=unsafe, episodes=20) for s in slots}
@@ -159,7 +159,7 @@ def test_invalid_triplet_never_collects_prefix(tmp_path):
     report = controller.run_pipeline(tmp_path / "r", config)
     assert report["status"] == "REJECTED"
     assert not sum(report["fixture_attempted"].values())
-    assert set(report["operations"]) == {"g1-proposal", "search-lock"}
+    assert set(report["operations"]) == {"g1-proposal", "g1-selection", "search-lock"}
 
 
 def test_native_cli_dispatch_and_rehashed_seed_drift(tmp_path, monkeypatch, capsys):
