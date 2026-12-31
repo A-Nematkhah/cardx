@@ -8,8 +8,8 @@ from time import perf_counter
 
 import numpy as np
 
+from cardx.backends import make_environment
 from cardx.checkpoint import (
-    PilotEnvironment,
     restore_checkpoint,
     restore_rng,
     rng_state,
@@ -87,7 +87,8 @@ def load_pool(path, digest, *, campaign, contract):
 
 
 def _environment(cfg, scenario, reward, seed):
-    env = PilotEnvironment(
+    env = make_environment(
+        "crowdnav",
         "train", cfg.seed, reward, scenario_seed=seed, environment_profile=cfg.environment_profile
     )
     env.env.sim.case_counter["train"] = scenario.get("train_start_case", 0)

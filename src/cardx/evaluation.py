@@ -1,6 +1,7 @@
 """Native validation in a fresh CrowdNav environment."""
 import numpy as np
 from time import perf_counter
+from cardx.backends import make_environment
 from cardx.checkpoint import PilotEnvironment, isolated_evaluation, restore_rng, rng_state
 from cardx.scenarios import scene_identity
 from cardx.safety import EVENT_CONTRACT
@@ -19,7 +20,7 @@ def evaluate(model, seed, episodes, *, reset_observer=None, start_case=0, frozen
     require_physical_execution("evaluation dispatch", bucket="development")
 
     def run():
-        env = PilotEnvironment("val", seed, reset_observer=reset_observer,
+        env = make_environment("crowdnav", "val", seed, crowdnav_factory=PilotEnvironment, reset_observer=reset_observer,
                                environment_profile=environment_profile)
         env.observe_events = capture_events or event_sink is not None or panels is not None
         env.env.sim.case_counter["val"] = start_case

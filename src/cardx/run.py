@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import torch
 
+from cardx.backends import make_environment
 from cardx.checkpoint import (
     PilotEnvironment,
     advance,
@@ -231,7 +232,8 @@ def train(
 
 
 def _advance_run(root, config, reward, identity, target, clock, panels=None, *, track_restore=False):
-    env = PilotEnvironment("train", config.seed, reward, environment_profile=config.environment_profile)
+    env = make_environment("crowdnav", "train", config.seed, reward, environment_profile=config.environment_profile,
+                           crowdnav_factory=PilotEnvironment)
     if reward is not None and getattr(reward, "abi", None) == REWARD_ABI:
         env._clean_tracker = EpisodeCleanSuccessTracker()
 
