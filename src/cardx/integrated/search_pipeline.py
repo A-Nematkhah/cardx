@@ -47,9 +47,16 @@ def inputs(manifest):
         "generations",
         "limits",
         "updates",
+        "fixture_backend",
     }
     if set(manifest) - allowed:
         raise ValueError("Unexpected search fields; credentials belong in the environment")
+    if "fixture_backend" in manifest:
+        from cardx.gazebo_fixture import IDENTITY
+        if (manifest["fixture_backend"] != IDENTITY or manifest["mode"] != "offline"
+                or manifest["source"] != "fixed" or manifest.get("schedule") != "thin3"
+                or manifest.get("generations") not in (1, 2)):
+            raise ValueError("Jackal fixture requires offline fixed Thin3 with one or two generations")
     method, source, seed = (manifest[k] for k in ("method", "source", "seed"))
     batches = manifest.get("batches")
     schedule, count = manifest.get("schedule", "thin3"), manifest.get("generations", 3)
@@ -104,6 +111,7 @@ def proposal_receipt(spec, root=None, key=None, backend=None):
 
 def schedule(manifest, inputs_, receipts):
     physical = manifest["mode"] == "physical"
+    fixture = manifest.get("fixture_backend")
     warmup = PREFIX if physical else PREFIX_ROWS
     cfg, batches = inputs_
     block, method = cfg["block_id"], cfg["method"]
@@ -121,7 +129,7 @@ def schedule(manifest, inputs_, receipts):
                 generation=generation,
                 source=manifest["source"],
                 attempt=attempt,
-                prompt=message(cfg, history, rejection=reason),
+                prompt=message(cfg, history, rejection=reason, jackal_fixture=bool(fixture)),
                 parent_selection_sha256=canonical_digest(receipts[f"g{generation - 1}-selection"])
                 if history
                 else None,
@@ -162,13 +170,19 @@ def schedule(manifest, inputs_, receipts):
             if physical
             else engineering_plan(profile(method, "short", block), batch, [1, len(ages)], PREFIX_ROWS)
         )
+        if fixture:
+            # Two more float64 columns in both state arrays than the H10 planning template.
+            from cardx.integrated.architecture_a_worker import ROW_BYTES
+            plan = dict(plan, fixture_backend=fixture,
+                        replay_allocation=plan["replay_allocation"] // ROW_BYTES * (ROW_BYTES + 32),
+                        payloads=[v // ROW_BYTES * (ROW_BYTES + 32) for v in plan["payloads"]])
         if prefix not in receipts:
             yield (
                 prefix,
                 dict(
                     artifact="prefix.npy",
                     plan=plan
-                    if physical
+                    if physical or fixture
                     else engineering_plan(profile("Pm", "short", block), batch, [1, len(ages)], PREFIX_ROWS),
                     maxima=dict(ZERO, train_probe=warmup),
                 ),
@@ -196,7 +210,13 @@ def schedule(manifest, inputs_, receipts):
                 ),
             )
             look = f"g{generation}-{logical_age}-development"
-            yield look, development_spec(key, cfg, logical_age, active, stage=stage)
+            development = development_spec(key, cfg, logical_age, active, stage=stage)
+            if fixture:
+                development.update(fixture_backend=fixture, triplet=batch)
+                development["panel"] = dict(environment=fixture, development_seed=87000,
+                                            episodes=cfg["development"], horizon=2)
+                development["maxima"]["development"] = len(active) * cfg["development"] * 2
+            yield look, development
             evidence = receipts[look]
             looks.append(evidence)
             active = evidence["decision"]["active_next"]
@@ -258,10 +278,10 @@ def schedule(manifest, inputs_, receipts):
                 kind="verification",
                 lock_sha256=canonical_digest(lock),
                 seed=verification_seed(cfg, selected["generation"]) if physical else None,
-                environment=cfg["environment"],
+                environment=fixture or cfg["environment"],
                 episodes=episodes,
-                horizon=200,
-                maxima=dict(ZERO, development=episodes * 200),
+                horizon=2 if fixture else 200,
+                maxima=dict(ZERO, development=episodes * (2 if fixture else 200)),
             ),
         )
 

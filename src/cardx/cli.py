@@ -13,12 +13,22 @@ def main():
     pipeline.add_argument("--config", type=Path, required=True)
     pipeline.add_argument("--resume", action="store_true")
     pipeline.add_argument("--approval", type=Path, help="Independently pinned physical run authorization")
+    gazebo = commands.add_parser("gazebo", help="Inspect the offline Jackal contract or create a fixture")
+    gazebo.add_argument("action", choices=("smoke", "manifest", "request"))
+    gazebo.add_argument("--generations", type=int, choices=(1, 2), default=2)
+    gazebo.add_argument("--method", choices=("Im", "Pm"), default="Im")
     args = parser.parse_args()
+    if args.command == "gazebo":
+        from cardx.gazebo_fixture import command
+        print(json.dumps(command(args), indent=2, allow_nan=False))
+        return
     from cardx.integrated.baseline_pipeline import run_pipeline
     from cardx.integrated.external_llm_interface import load_json_strict
 
     manifest = load_json_strict(args.config)
     if manifest.get("mode") == "physical":
+        if "fixture_backend" in manifest:
+            parser.error("An offline fixture cannot be run physically")
         from cardx.integrated.baseline_physical import run_physical
 
         result = run_physical(args.out, manifest, args.approval, resume=args.resume)

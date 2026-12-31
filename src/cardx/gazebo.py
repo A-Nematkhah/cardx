@@ -105,7 +105,7 @@ class DrivenEnv(gym.Env):
 
     def __init__(self, profile, transport, reward):
         self.profile, self.transport, self.reward = profile, transport, reward
-        self.environment_contract = profile.identity
+        self.environment_contract = transport.contract
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (118,), np.float32)
         self.action_space = gym.spaces.Box(-1., 1., (2,), np.float32)
         self.seen = set()
@@ -117,6 +117,7 @@ class DrivenEnv(gym.Env):
         self.sequence += 1
         request = dict(contract=self.environment_contract, sequence=self.sequence, **op)
         self.active = False
+        require(self.transport.contract == self.environment_contract)
         reply = self.transport.exchange(request)
         require(reply["request_sha256"] == canonical_digest(request))
         require(reply["paused"] is True and reply["native_dart"] is True)

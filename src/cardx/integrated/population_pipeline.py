@@ -109,6 +109,8 @@ def verify_artifact(root, key, spec, receipt):
 
 def prefix_rows(root, key, receipt, plan):
     seed = plan["budget"]["profile"]["seeds"]["warmup_seed"]
+    if receipt.get("fixture_backend") != plan.get("fixture_backend"):
+        raise ValueError("Shared prefix belongs to another environment")
     return read_prefix(root / "operations" / f"{key}.prefix.npy", receipt, plan["warmup"], seed)
 
 
@@ -117,13 +119,22 @@ def _new_group(plan, capacity, generation=1):
     specs = reward_specs(plan["triplet"])
     options = dict(
         method=cfg["method"],
-        contract=cfg["motion"]["contract"],
+        contract=plan.get("fixture_backend", cfg["motion"]["contract"]),
         capacity=capacity,
         campaign=canonical_digest(plan),
     )
     if generation != 1:
         options["campaign"] = canonical_digest(dict(plan=plan, generation=generation))
     return specs, options, cfg["seeds"]["registry"][str(generation)]
+
+
+def _transition(plan, i, seed):
+    if "fixture_backend" in plan:
+        from cardx.gazebo_fixture import IDENTITY, fact
+        if plan["fixture_backend"] != IDENTITY:
+            raise ValueError("Unknown fixture contract")
+        return fact(i, seed)
+    return _fact(i, seed)
 
 
 def _prefix(path, plan, attempt):
@@ -133,12 +144,15 @@ def _prefix(path, plan, attempt):
     replay = PairedReplay(specs, seed=seed, **options)
     for i in range(rows):
         account_step("train_probe")
-        replay.append("warmup", *_fact(i, seed))
+        replay.append("warmup", *_transition(plan, i, seed))
     replay.validate_columns()
     with atomic_output(path) as output:
         np.save(output, replay.ring(SLOTS[0]).rows, allow_pickle=False)
     attempt.mark_committed(train_probe=rows)
-    return dict(seed=seed, rows=rows, sha256=file_sha256(path))
+    result = dict(seed=seed, rows=rows, sha256=file_sha256(path))
+    if "fixture_backend" in plan:
+        result["fixture_backend"] = plan["fixture_backend"]
+    return result
 
 
 def _fixture_stage(root, path, spec, receipts, attempt):
@@ -181,7 +195,7 @@ def _fixture_stage(root, path, spec, receipts, attempt):
     def collect(cid, model):
         account_step("train_probe")
         i = len(SLOTS) * model.num_timesteps + SLOTS.index(cid)
-        replay.append(cid, *_fact(i, seeds["train_env_seed"]))
+        replay.append(cid, *_transition(plan, i, seeds["train_env_seed"]))
         model.num_timesteps += 1
 
     def update(model, count):
@@ -234,6 +248,20 @@ def development_operation(root, spec, receipts, attempt):
     key = spec["checkpoint"]
     checkpoint = receipts[key]
     verify_artifact(root, key, {"artifact": "replay.pkl"}, checkpoint)
+    if "fixture_backend" in spec:
+        from cardx.gazebo_fixture import panel_stats
+
+        panel, telemetry = {}, {}
+        rewards = reward_specs(spec["triplet"])
+        for cid in spec["active"]:
+            row, telemetry[cid] = panel_stats(rewards[cid], spec["panel"]["episodes"],
+                                              spec["panel"]["development_seed"])
+            panel[cid] = dict(row, age=spec["age"])
+        steps = sum(row["steps"] for row in telemetry.values())
+        attempt.mark_committed(development=steps)
+        return dict(checkpoint=key, checkpoint_sha256=checkpoint["sha256"], panel=panel,
+                    panel_identity=spec["panel"], fixture_steps=steps, telemetry=telemetry,
+                    decision=decide(spec["decision_profile"], spec["stage"], spec["active"], panel))
     panel = synthetic_panel(spec["age"], spec["active"])
     cfg = spec["decision_profile"]
     decision = decide(cfg, spec["stage"], spec["active"], panel) if cfg is not None else None

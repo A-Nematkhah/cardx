@@ -32,8 +32,9 @@ class PairedReplay:
             for owner in owners
         }
         self.views = {}
+        width = 118 if contract.startswith("fixture-gazebo-") else 116
         for i, cid in enumerate(self.slots):
-            view = PopulationView(capacity, Box(-np.inf, np.inf, (116,)), Box(-1.0, 1.0, (2,)))
+            view = PopulationView(capacity, Box(-np.inf, np.inf, (width,)), Box(-1.0, 1.0, (2,)))
             view.bind(self.ring(cid), cid, seed=(seed + i) % 2**32)
             view.trace_samples = True
             view.sample_counts = np.zeros(4, dtype=np.int64)
@@ -50,6 +51,9 @@ class PairedReplay:
         return sum(p.total - p.warmup for p in self.rings.values()) + next(iter(self.rings.values())).warmup
 
     def append(self, source, *fact):
+        width = self.views[self.slots[0]].observation_space.shape
+        if np.shape(fact[0]) != width or np.shape(fact[3]) != width:
+            raise ValueError("Observation width differs from replay contract")
         if source == "warmup":
             for pool in self.rings.values():
                 pool.append(source, *fact)
@@ -64,6 +68,8 @@ class PairedReplay:
         for owner, pool in self.rings.items():
             if (
                 owner != pool.owner
+                or pool.contract != self.contract or pool.campaign != self.campaign
+                or (len(pool) and pool.rows["obs"].shape[1:] != self.views[self.slots[0]].observation_space.shape)
                 or pool.transform_mode != "RAW"
                 or pool.warmup != common
                 or self.capacity != pool.capacity

@@ -45,6 +45,8 @@ def _operations(manifest):
     limits = manifest["limits"]
     if set(limits) != set(BUCKETS) or any(type(v) is not int or v < 0 for v in limits.values()):
         raise ValueError("Invalid pipeline budget limits")
+    if "fixture_backend" in manifest and manifest["version"] != search_pipeline.VERSION:
+        raise ValueError("Fixture backend requires search")
     if manifest["version"] == population_pipeline.VERSION:
         return population_pipeline.population_operations(manifest)
     if manifest["version"] == search_pipeline.VERSION:
@@ -239,8 +241,18 @@ def _perform(root, key, spec, journal, receipts, backend=None):
             population_pipeline.verify_artifact(
                 root, selected["checkpoint"], {"artifact": "replay.pkl"}, receipts[selected["checkpoint"]]
             )
-            steps = 2 * spec["episodes"]
-            _record_fixture_usage(attempt, development=steps)
+            if spec["environment"].startswith("fixture-gazebo-"):
+                from cardx.gazebo_fixture import panel_stats
+                from cardx.h4.contracts import parse_modular_spec
+                from cardx.h4.integration import ModularEventAwareReward
+
+                reward = ModularEventAwareReward(parse_modular_spec(selected["spec"]))
+                scores, telemetry = panel_stats(reward, spec["episodes"], 89000)
+                steps = telemetry["steps"]
+            else:
+                scores = None
+                steps = 2 * spec["episodes"]
+                _record_fixture_usage(attempt, development=steps)
             attempt.mark_committed(development=steps)
             receipt = dict(
                 fixture_only=True,
@@ -249,6 +261,8 @@ def _perform(root, key, spec, journal, receipts, backend=None):
                 lock_sha256=spec["lock_sha256"],
                 checkpoint_sha256=selected["checkpoint_sha256"],
             )
+            if scores is not None:
+                receipt.update(scripted_scores=scores, fixture_backend=spec["environment"])
         elif "artifact" in spec:
             receipt = population_pipeline.population_operation(root, key, spec, receipts, attempt)
         elif spec.get("kind") == "population-development":
@@ -311,6 +325,9 @@ def run_pipeline(root, manifest, *, resume=False):
 
 def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
     binding = dict(manifest=manifest, controller_sha256=file_sha256(__file__))
+    if manifest.get("fixture_backend"):
+        from cardx import gazebo, gazebo_fixture
+        binding.update(adapter=file_sha256(gazebo.__file__), fixture=file_sha256(gazebo_fixture.__file__))
     if backend:
         binding["physical_approval"] = backend.binding
     journal_binding = None

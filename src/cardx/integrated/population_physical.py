@@ -30,6 +30,8 @@ from cardx.transitions import read_json
 
 def physical_config(config):
     """Materialize the physical clock and worst-case reservations without launching."""
+    if "fixture_backend" in config:
+        raise ValueError("Synthetic backend cannot enter physical execution")
     manifest = dict(config, mode="physical")
     if manifest["version"] == paired.VERSION:
         manifest.update(ages=[50000, 100000], warmup=PREFIX, with_development=True)

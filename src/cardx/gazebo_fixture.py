@@ -15,11 +15,12 @@ IDENTITY = "fixture-" + PROFILE.identity
 class ScriptedTransport:
     def __init__(self, profile):
         self.profile = profile
+        self.contract = "fixture-" + profile.identity
         self.closed = False
         self.clock = 0
 
     def exchange(self, request):
-        if self.closed or request["contract"] != self.profile.identity:
+        if self.closed or request["contract"] != self.contract:
             raise ConnectionError("Invalid fixture session")
         result = dict(complete=True, paused=True, native_dart=True, applied_once=True,
                       request_sha256=canonical_digest(request))
@@ -63,8 +64,11 @@ def environment(profile=PROFILE):
 
 
 def fact(index, seed):
+    from cardx.resources import account_reset
+
     env = environment()
     try:
+        account_reset("train")
         obs, _ = env.reset(seed=seed + index)
         action = np.array([.5, .1], dtype=np.float32)
         nxt, _, _, _, info = env.step(action)
@@ -75,7 +79,7 @@ def fact(index, seed):
 
 def panel_stats(reward, episodes, seed):
     from cardx.h4.composer import compose_modular_reward
-    from cardx.resources import account_step
+    from cardx.resources import account_step, account_reset
 
     env = environment()
     totals = {term.component: 0. for term in reward.spec.components}
@@ -90,6 +94,7 @@ def panel_stats(reward, episodes, seed):
     env.reward = evaluate
     try:
         for case in range(episodes):
+            account_reset("val")
             env.reset(seed=seed + case)
             action = np.array([.5 if case % 5 == 0 else 1., 0.], dtype=np.float32)
             while True:
@@ -105,6 +110,26 @@ def panel_stats(reward, episodes, seed):
         env.close()
     return (dict(clean=clean, unsafe=unsafe, episodes=episodes),
             dict(timeout=timeout, steps=steps, mean_weighted={k: v / steps for k, v in totals.items()}))
+
+
+def command(args):
+    if args.action == "smoke":
+        obs, _, _, nxt, events = fact(0, 42)
+        return dict(fixture_only=True, contract=IDENTITY, width=len(obs),
+                    delta_x=float(nxt[0]-obs[0]), events=events, real_interactions=0)
+    if args.action == "request":
+        from cardx.integrated.baseline_physical import runtime_identity
+        return dict(kind="REQUEST_ONLY_NOT_AUTHORIZATION", contract=Jackal().contract(),
+                    root=r"D:\CXG\eng01", runtime=runtime_identity(),
+                    max_elapsed_seconds=10800, max_interactions=20000, llm_calls=0, cost=0,
+                    phases=dict(contract=2000, benchmark=6000, independent=2000,
+                                one_generation=3000, two_generations=6000, recovery=1000),
+                    production=False, held_out=False, source="fixed", method="Im")
+    from cardx.integrated.search_pipeline import search_config
+    cfg = search_config(method=args.method, generations=args.generations)
+    cfg["fixture_backend"] = IDENTITY
+    cfg["limits"]["development"] = (6 * args.generations * 20 + 100) * PROFILE.horizon
+    return cfg
 
 
 def describe(task):

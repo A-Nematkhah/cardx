@@ -76,10 +76,13 @@ def reflection(generation, triplet, stages, ages):
     )
 
 
-def message(cfg, history, *, limit=MAX_INPUT, parent_only=False, rejection=None):
+def message(cfg, history, *, limit=MAX_INPUT, parent_only=False, rejection=None, jackal_fixture=False):
     if type(limit) is not int or not 1 <= limit <= MAX_INPUT or len(history) > 2:
         raise ValueError("Invalid input allowance or history")
     task = packet(cfg)
+    if jackal_fixture:
+        from cardx.gazebo_fixture import describe
+        describe(task)
     task["instruction"] = (
         "Return only one JSON object matching schema, with three semantically distinct rewards. "
         "Compare previous feedback at common ages. Improve weaknesses without inventing missing outcomes. "
