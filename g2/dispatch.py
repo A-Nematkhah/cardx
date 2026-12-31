@@ -30,12 +30,20 @@ def validate_credit(row, progress, dispatch, phase, pin, token):
 class Dispatch:
     def __init__(self, document, phase):
         self.pin = digest(document)
-        self.folder = ROOT/phase
+        single = phase == "train50"
+        self.root = Path("/mnt/d/CXG/test50-01") if single else ROOT
+        self.approval = "TEST50" if single else "G2_ENGINEERING"
+        self.prefix = "TEST50-" if single else "G2-"
+        self.folder = self.root/phase
+        self.tickets = self.folder/"tickets" if single else self.folder
         self.phase = phase
         check(phase in document["manifest"]["phases"])
         self.limits = document["manifest"]["phases"][phase]["limits"]
-        self.grant = read(ROOT/"grant.json")
-        check(self.grant["kind"] == "CARDX_G2_ENGINEERING_V1" and self.grant["request_sha256"] == self.pin)
+        self.grant = read(self.root/"grant.json")
+        kind = "CARDX_GAZEBO_TEST50_V1" if single else "CARDX_G2_ENGINEERING_V1"
+        check(self.grant["kind"] == document["manifest"]["kind"] == kind and self.grant["request_sha256"] == self.pin)
+        if single:
+            check(self.limits == dict(train_probe=50000, development=0, reconstruction=5000))
         check(self.grant["expires"] == self.grant["issued"] + 10800)
         self.deadline = time.monotonic()+self.grant["expires"]-time.time()
         self.guard()
@@ -43,8 +51,8 @@ class Dispatch:
     def guard(self):
         check(os.environ.get("CARDX_EXECUTION_SCOPE") == "reserved")
         check(self.grant["issued"] <= time.time() < self.grant["expires"] and time.monotonic() < self.deadline)
-        check((PINS/"G2_ENGINEERING_APPROVED_SHA256.txt").read_text().strip() == self.pin)
-        check(self.grant == read(PINS/("G2-"+self.pin+".consumed")) == read(ROOT/"grant.json"))
+        check((PINS/(self.approval+"_APPROVED_SHA256.txt")).read_text().strip() == self.pin)
+        check(self.grant == read(PINS/(self.prefix+self.pin+".consumed")) == read(self.root/"grant.json"))
         line, = (self.folder/"attempts.jsonl").read_text().splitlines()
         row = json.loads(line)
         check(row["kind"] == "reserve" and row["limits"] == self.limits and row["attempt_id"] == self.phase)
@@ -56,10 +64,10 @@ class Dispatch:
         row = self.guard()
         uid = row["progress_token"]
         check(re.fullmatch("[0-9a-f]{32}", uid))
-        validate_credit(row, read(self.folder/(uid+".json")), read(self.folder/(token+".dispatch")),
+        validate_credit(row, read(self.folder/(uid+".json")), read(self.tickets/(token+".dispatch")),
                         self.phase, self.pin, token)
         # Exclusive publication precedes any tick, including an ambiguous failed exchange.
-        with (self.folder/(token+".claimed")).open("xb") as file:
+        with (self.tickets/(token+".claimed")).open("xb") as file:
             file.write(token.encode())
             file.flush()
             os.fsync(file.fileno())

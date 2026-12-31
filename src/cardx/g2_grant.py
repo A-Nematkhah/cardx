@@ -195,16 +195,20 @@ def issue(path):
     return grant
 
 
-def check_clock(grant, pin, now):
+def check_clock(grant, pin, now, *, kind=KIND):
     start = grant.get("issued")
     if (type(start) is not int or not start <= now < start+DURATION
             or canonical_digest(grant) != canonical_digest(dict(
-                kind=KIND, request_sha256=pin, issued=start, expires=start+DURATION))):
+                kind=kind, request_sha256=pin, issued=start, expires=start+DURATION))):
         raise PermissionError("Invalid, future or expired G2 authorization")
 
 
 def ledger(folder, phase, pin):
-    train, dev, restore, updates = PHASES[phase]
+    return bounded_journal(folder, phase, pin, PHASES[phase])
+
+
+def bounded_journal(folder, phase, pin, ceilings):
+    train, dev, restore, updates = ceilings
     limits = dict(train_probe=train, development=dev, reconstruction=restore)
     binding = seal_authorization(dict(run_sha256=pin, phase=phase, interaction_limits=limits,
                                      replay_mode="LARES_POPULATION_V1",

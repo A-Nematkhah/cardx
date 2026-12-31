@@ -36,6 +36,8 @@ class Session:
 
     def publish_dispatch(self, request, charge):
         from cardx.g2_grant import APPROVAL, ROOT, persist_once
+        if self.phase == "train50":
+            from cardx.train50 import APPROVAL, ROOT
         from cardx.scenarios import canonical_digest
 
         self.check()
@@ -43,11 +45,14 @@ class Session:
         require(progress is not None and progress.path.parent == ROOT/self.phase)
         progress.save(self.attempt)
         token = canonical_digest(request)
-        persist_once(ROOT/self.phase/(token+".dispatch"), dict(
+        folder = ROOT/self.phase
+        if self.phase == "train50":
+            folder = folder/"tickets"
+        persist_once(folder/(token+".dispatch"), dict(
             phase=self.phase, pin=APPROVAL.read_text(encoding="ascii").strip(),
             progress_token=progress.token, bucket=charge, number=self.attempt.used[charge],
             request_sha256=token))
-        return ROOT/self.phase/(token+".claimed")
+        return folder/(token+".claimed")
 
     def transaction(self, request):
         self.check()
@@ -56,7 +61,7 @@ class Session:
         # Charge before sending. Failed, lost and ambiguous replies are never retried.
         charge = self.bucket
         if (request["op"] == "reset" and charge == "train_probe"
-                and self.phase in ("one_generation", "two_generations")):
+                and self.phase in ("one_generation", "two_generations", "train50")):
             charge = "reconstruction"  # The engineering lifecycle allocation.
         account_step(charge)
         if request["op"] == "reset":

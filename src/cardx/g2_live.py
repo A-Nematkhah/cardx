@@ -47,7 +47,12 @@ def live_environment(profile, reward, bucket, seed):
     session.minimum_ram = RAM_FLOOR
     from cardx.g2_scene import scenes
     key = f"{phase}/{profile.count}/{seed}"
-    scene = scenes().get(key)
+    if phase == "train50":
+        from cardx.train50 import ROOT as root, SCENE
+        scene = scenes()[SCENE]
+    else:
+        root = ROOT
+        scene = scenes().get(key)
     drive = document["environment"]["expected_drive"]
     spec = dict(profile=profile.contract(), seed=seed, scene=scene, drive=drive, phase=phase)
     cfg = document["manifest"]
@@ -61,7 +66,7 @@ def live_environment(profile, reward, bucket, seed):
         raise BudgetExceeded("G2 startup preflight failed")
     uid = uuid4().hex
     session.uid = uid
-    folder = ROOT/phase
+    folder = root/phase
     config = dict(document=document, spec=spec, uid=uid)
     session.check()
     with (folder/(uid+".log")).open("xb") as log, HostWindow() as window:
