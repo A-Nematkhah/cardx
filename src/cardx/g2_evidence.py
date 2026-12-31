@@ -93,7 +93,9 @@ class EvidenceBridge:
     """One synchronous exchange per reservation. Any protocol error poisons the session."""
 
     def __init__(self, profile, channel, scene, drive):
-        require(scene["human_dt_ns"] in (TICK_NS, 2*TICK_NS))
+        require(scene["human_dt_ns"] in (TICK_NS, 2*TICK_NS) or
+                ("scenario" in scene and scene["human_dt_ns"] == 5*TICK_NS))
+        self.expected_scene = scene
         self.profile, self.channel = profile, channel
         self.contract = "fixture-" + profile.identity if channel.offline else profile.identity
         self.scene, self.drive = scene, drive
@@ -118,7 +120,7 @@ class EvidenceBridge:
         token = canonical_digest(request)
         packet = self.channel.transaction(request)
         require(packet["request_sha256"] == token and packet["physics"] == "gz-physics7-dartsim")
-        require(packet["scene_sha256"] == canonical_digest(self.scene))
+        require(packet["scene_sha256"] == canonical_digest(self.expected_scene))
         require(packet["drive_sha256"] == canonical_digest(self.drive))
         end = packet["clock"]
         require(type(end) is int and end >= 0 and packet["idle_clocks"] == [end, end])
@@ -150,6 +152,9 @@ class EvidenceBridge:
         expected_reset = end-TICK_NS if "reset_ticks" in packet else end
         require(packet["command_ns"] == (expected_reset if reset else self.clock))
         samples = packet["human"]
+        if reset and "scenario" in self.expected_scene:
+            from cardx.g2_scene import bind_reset
+            self.scene = bind_reset(self.expected_scene, rows[0], samples)
         require(len({s["stamp"] for s in samples}) == len(samples))
         by_stamp = {s["stamp"]: s for s in samples}
         frames = []
@@ -206,7 +211,8 @@ class EvidenceBridge:
         if reset:
             start = dict(robot=robot[:2] + [robot[4]], goal=self.scene["goal"],
                          people=self.last_people, goals=self.goals, seed=request["seed"])
-            require(canonical_digest(start) == self.scene["start_sha256"])
+            from cardx.g2_scene import verify_start
+            verify_start(self.scene, start)
         self.clock, self.episode = end, episode
         self.failed = False
         return dict(request_sha256=token, paused=True, native_dart=True, complete=True,

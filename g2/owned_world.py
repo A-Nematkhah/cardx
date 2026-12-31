@@ -10,6 +10,7 @@ import time
 from startup import Credit, verify, supervise, WORK, GATE
 from driver import check
 from dispatch import Dispatch
+from reset_manifest import WORLDS
 
 
 def command(count, seed):
@@ -19,11 +20,8 @@ def command(count, seed):
             "viz:=false", "optim:=no_camera", "sim:=gazebo", "sim.physics:=gazebo", "headless:=true",
             "env.n:=1", "lockstep:=true", "lockstep.paused:=true", "sim.dt.physics:=0.01",
             "sim.dt.ros:=0.01", "task.episode.auto_reset:=false", "task.episode.silence_timeout:=-1", f"run_seed:={seed:x}"]
-    if count:
-        args.extend(["human:=arena", "task.obstacles:=random", f"task.random.dynamic.n:=[{count},{count}]",
-                     "task.random.dynamic.models:=[mannequin]"])
-    else:
-        args.append("human:=dummy")
+    args.extend(["world:=g1_s10_random_traffic", "task.robots:=scenario", "task.obstacles:=scenario",
+                 f"task.scenario.file:=n{count}_seed{seed}_sfm", "human:=arena" if count else "human:=dummy"])
     return args
 
 
@@ -76,7 +74,7 @@ class OwnedWorld:
         env = dict(ARENA_WS_DIR=str(WORK), ARENA_DIR=str(arena), ARENA_NATIVE_GAZEBO="1",
                    ARENA_ASSETS_DIR=str(WORK/"data/assets"), ARENA_ASSETS_DIR_LOCAL=str(arena/"_assets/_local"),
                    ARENA_ASSETS_DIR_IMPORTED=str(arena/"_assets/_imported"),
-                   ARENA_WORLD_PATH=str(WORK/"cardx_environment/worlds"), ARENA_MODELS_FORMATS="yaml,png,jpg,mdl,sdf",
+                   ARENA_WORLD_PATH=str(WORLDS), ARENA_MODELS_FORMATS="yaml,png,jpg,mdl,sdf",
                    PYTHONPATH=str(arena/"_meta")+":"+os.environ["PYTHONPATH"],
                    CARDX_G2_SOCKET=str(root/"gate.sock"), ROS_LOG_DIR=str(root/"ros"),
                    GZ_FUEL_CACHE_PATH=str(root/"fuel"), PYTHONDONTWRITEBYTECODE="1")

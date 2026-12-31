@@ -32,7 +32,14 @@ def main():
     spec, doc, uid = boot["spec"], boot["document"], boot["uid"]
     check(re.fullmatch("[0-9a-f]{32}", uid))
     auth = Dispatch(doc, spec["phase"])
-    check(digest(spec) in doc["manifest"]["scene_bindings"])
+    key = f"{spec['phase']}/{spec['profile']['count']}/{spec['seed']}"
+    cfg = doc["manifest"]
+    allowed = cfg["contract_matrix"] if spec["phase"] in ("contract", "benchmark") else [
+        cfg["engineering" if spec["phase"] in ("one_generation", "two_generations") else "target"]]
+    check(spec["profile"] in allowed and spec["drive"] == doc["environment"]["expected_drive"])
+    check(digest(spec["scene"]) == cfg["scene_bindings"][key])
+    from reset_manifest import verify_catalog
+    check(verify_catalog() == doc["environment"]["reset_catalog"])
     domain = 100 + int(uid[:4], 16) % 2
     partition = "cardx_g2_"+uid
     os.environ.update(ROS_DOMAIN_ID=str(domain), GZ_PARTITION=partition,

@@ -30,6 +30,7 @@ def tree(root):
 
 
 def inspect():
+    from reset_manifest import verify_catalog, drive
     startup = verify()
     sys.path.insert(0, str(OVERLAY))
     for name in ("arena_humansim.core.agent_manager", "arena_runtime.sim._control",
@@ -47,7 +48,7 @@ def inspect():
     engines = {str(p): digest(p) for p in DART_PATHS}
     if len(set(engines.values())) != 1:
         raise RuntimeError("Ambiguous DART installation")
-    identity = dict(startup=startup, bringup=tree(PREFIX), dart=engines,
+    identity = dict(reset_catalog=verify_catalog(), expected_drive=drive(), startup=startup, bringup=tree(PREFIX), dart=engines,
         python=sys.version, gazebo=output("gz", "sim", "--versions"),
         packages=output("dpkg-query", "-W", "ros-jazzy-diff-drive-controller",
                         "ros-jazzy-gz-sim-vendor", "ros-jazzy-gz-physics-vendor", "ros-jazzy-rclpy"),

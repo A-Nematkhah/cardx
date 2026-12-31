@@ -49,7 +49,7 @@ def test_capacity(monkeypatch):
 
 def test_no_unreserved_launch():
     with pytest.raises(PermissionError):
-        with live_environment(None, None, "development", 42, {}, {}):
+        with live_environment(None, None, "development", 42):
             pytest.fail("Offline launch")
 
 

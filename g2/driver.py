@@ -32,7 +32,8 @@ def held_ticks(obs, token, before, after, scene):
     for i, row in enumerate(native, 1):
         check(row["complete"] is True and row["command_token"] == token)
         check(row["stamp"] == before+i*10000000 and row["dt"] == 10000000)
-        check(row["shapes"] == scene["shapes"] and row["colliders"] == scene["colliders"])
+        expected = native[0] if "scenario" in scene else scene
+        check(row["shapes"] == expected["shapes"] and row["colliders"] == expected["colliders"])
         for a, b in row["pairs"]:
             check(a in row["shapes"] or b in row["shapes"])
             other = b if a in row["shapes"] else a
@@ -49,6 +50,8 @@ def held_ticks(obs, token, before, after, scene):
     check(all(before < t <= after for t in obs.clocks))
     check(all(before <= m["stamp"] <= after and m["velocity"] == [0.,0.] for m in obs.outputs))
     obs.clocks, obs.outputs, obs.pose = [], [], None
+    if native and "scenario" in scene:
+        obs.held_identity = {k: native[0][k] for k in ("model", "model_name", "shapes", "colliders")}
     return len(native)
 
 
@@ -160,6 +163,8 @@ class Driver:
                       physics=self.owner.loaded_physics(), scene_sha256=digest(self.owner.scene),
                       drive_sha256=digest(self.owner.observed_drive()))
         if reset:
+            if warmup and "scenario" in self.owner.scene:
+                check(all(packet["native"][0][k] == v for k,v in obs.held_identity.items()))
             packet.update(reset_ticks=warmup+1, previous_episode=previous, accepted=True, reset_token=token)
             packet["controller_cleared"] = self.owner.verify_clear(packet)
         else:

@@ -34,7 +34,7 @@ def wait_ready(process, session, probe, window):
 
 
 @contextmanager
-def live_environment(profile, reward, bucket, seed, scene, drive):
+def live_environment(profile, reward, bucket, seed):
     from cardx.backends import make_environment
     from cardx.g2_evidence import EvidenceBridge
     from cardx.g2_grant import RAM_FLOOR
@@ -45,13 +45,17 @@ def live_environment(profile, reward, bucket, seed, scene, drive):
     attempt, phase, document, probe = state
     session = Session(None, bucket)
     session.minimum_ram = RAM_FLOOR
+    from cardx.g2_scene import scenes
+    key = f"{phase}/{profile.count}/{seed}"
+    scene = scenes().get(key)
+    drive = document["environment"]["expected_drive"]
     spec = dict(profile=profile.contract(), seed=seed, scene=scene, drive=drive, phase=phase)
     cfg = document["manifest"]
     if (type(seed) is not int or profile.contract() not in
             (cfg["contract_matrix"] if phase in ("contract", "benchmark") else
              [cfg["engineering" if phase in ("one_generation", "two_generations") else "target"]])):
         raise PermissionError("Profile outside the G2 phase")
-    if canonical_digest(spec) not in cfg["scene_bindings"]:
+    if not scene or canonical_digest(scene) != cfg["scene_bindings"].get(key):
         raise PermissionError("No independently bound scene and controller")
     if blockers(probe, capacity(probe), active=True):
         raise BudgetExceeded("G2 startup preflight failed")

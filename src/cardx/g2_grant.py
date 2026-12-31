@@ -32,14 +32,8 @@ DURATION = 10800
 
 
 def scene_bindings():
-    path = REPO/"g2"/"scenes.json"
-    if not path.exists():
-        return []
-    items = load_json_strict(path)
-    if type(items) is not list or any(type(row) is not dict or
-            set(row) != {"profile", "seed", "scene", "drive", "phase"} for row in items):
-        raise ValueError("Invalid G2 scene evidence")
-    return sorted(canonical_digest(item) for item in items)
+    from cardx.g2_scene import scenes
+    return {k: canonical_digest(v) for k, v in scenes().items()}
 
 
 def protocol():
