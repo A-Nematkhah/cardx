@@ -284,6 +284,11 @@ def run_physical(root, manifest, approval, *, resume=False):
     root = Path(root).resolve()
     grant = authorize(root, manifest, approval)
     operations = execution_plan(manifest)
+    if manifest.get("source")=="http":
+        from cardx.integrated.providers import provider_identity
+        if (manifest["version"]==VERSION or grant.get("provider_sha256")!=provider_identity()
+                or grant.get("max_requests")!=3*manifest.get("generations",3)):
+            raise PermissionError("Missing provider identity or request allowance")
     validate_run_paths(root)
     if manifest["version"] == VERSION:
         backend = BaselineWorker(root, manifest, grant)

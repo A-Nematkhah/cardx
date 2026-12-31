@@ -76,15 +76,25 @@ def reflection(generation, triplet, stages, ages):
     )
 
 
-def message(cfg, history, *, limit=MAX_INPUT, parent_only=False):
+def message(cfg, history, *, limit=MAX_INPUT, parent_only=False, rejection=None):
     if type(limit) is not int or not 1 <= limit <= MAX_INPUT or len(history) > 2:
         raise ValueError("Invalid input allowance or history")
     task = packet(cfg)
-    # The per-component bounds fully describe this offline grammar. No provider schema.
-    task.pop("schema")
-    task["instruction"] = "Offline comparison only. Component means use all observed steps."
+    task["instruction"] = (
+        "Return only one JSON object matching schema, with three semantically distinct rewards. "
+        "Compare previous feedback at common ages. Improve weaknesses without inventing missing outcomes. "
+        "Component means cover observed steps. Use exactly the listed parameters or {} for no parameters."
+    )
+    task["screen"] = (
+        "Discount 0.99, zero continuation. Safe success must strictly beat both immediate "
+        "collision and frozen timeout. Slow, wait-then-go, late collision, simultaneous "
+        "success/collision and moving timeout are diagnostic only."
+    )
+    task["components"]["progress_clip@1"]["params"]["clip_m"] = "[0.01,0.25)"
+    if rejection:
+        task["previous_rejection"] = rejection
     recent = history[-1] if history else None
-    if recent and parent_only:
+    if recent and parent_only and recent["slots"]:
         key = recent["reference"]
         recent = {**recent, "slots": {key: recent["slots"][key]}}
     older = {}
@@ -94,9 +104,25 @@ def message(cfg, history, *, limit=MAX_INPUT, parent_only=False):
             older[cid] = dict(
                 sha256=item["sha256"], **{k: last[k] for k in ("age", "clean", "unsafe", "timeout")}
             )
-    for summary in (older, {}):
-        doc = dict(task=task, generation=len(history) + 1, previous=recent, earlier=summary)
+    compact = recent
+    if recent and recent["slots"]:
+        compact = dict(
+            recent,
+            slots={
+                cid: dict(
+                    item,
+                    looks=[{k: v for k, v in look.items() if k != "mean_weighted"} for look in item["looks"]],
+                )
+                for cid, item in recent["slots"].items()
+            },
+        )
+    minimal = compact
+    if compact and compact["slots"]:
+        minimal = dict(compact, slots={cid:{k:v for k,v in item.items() if k!="spec"}
+                                       for cid,item in compact["slots"].items()})
+    for feedback, summary in ((recent, older), (recent, {}), (compact, {}), (minimal, {})):
+        doc = dict(task=task, generation=len(history) + 1, previous=feedback, earlier=summary)
         text = json.dumps(doc, sort_keys=True, separators=(",", ":"), allow_nan=False)
         if byte_token_upper_bound(text) <= limit:
             return text
-    raise ValueError("Complete recent feedback exceeds offline input limit")
+    raise ValueError("Feedback exceeds input limit")

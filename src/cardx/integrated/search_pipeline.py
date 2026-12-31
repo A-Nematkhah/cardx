@@ -1,10 +1,12 @@
 """Multi-generation schedule using the shared population worker."""
 
+from cardx.integrated import providers
 from cardx.integrated.architecture_a import PREFIX, SLOTS, admission, incumbent, profile
 from cardx.integrated.architecture_a_feedback import message, reflection
 from cardx.integrated.architecture_a_physical import engineering_plan
 from cardx.integrated.architecture_a_protocol import random_batch
 from cardx.integrated.architecture_a_worker import plan as stage_plan
+from cardx.integrated.external_llm_interface import parse_json_strict
 from cardx.integrated.literature_fixture import fixed_response
 from cardx.integrated.population_pipeline import development_spec
 from cardx.scenarios import canonical_digest
@@ -33,12 +35,27 @@ def search_config(
 
 
 def inputs(manifest):
+    allowed = {
+        "version",
+        "mode",
+        "block",
+        "method",
+        "source",
+        "seed",
+        "batches",
+        "schedule",
+        "generations",
+        "limits",
+        "updates",
+    }
+    if set(manifest) - allowed:
+        raise ValueError("Unexpected search fields; credentials belong in the environment")
     method, source, seed = (manifest[k] for k in ("method", "source", "seed"))
     batches = manifest.get("batches")
     schedule, count = manifest.get("schedule", "thin3"), manifest.get("generations", 3)
     if (
         method not in ("Im", "Pm")
-        or source not in ("fixed", "random", "recorded")
+        or source not in ("fixed", "random", "recorded", "manual", "http")
         or type(seed) is not int
         or seed < 0
         or schedule not in ("full", "thin3")
@@ -48,25 +65,40 @@ def inputs(manifest):
         or (source != "recorded" and batches is not None)
     ):
         raise ValueError("Invalid offline search source or population method")
-    if source == "fixed":
+    if source in ("fixed", "manual", "http"):
         batches = [None] * count  # Resolve only after the preceding selection has settled.
     elif source == "random":
         batches = [random_batch(seed, generation=i + 1) for i in range(count)]
     return profile(method, schedule, manifest["block"]), batches
 
 
-def proposal_receipt(spec):
-    """Resolve a local proposal once, inside the journal reservation."""
+def proposal_receipt(spec, root=None, key=None, backend=None):
+    """Resolve a proposal once, inside the journal reservation."""
     request = spec["request"]
-    batch = fixed_response(request["prompt"]) if request["source"] == "fixed" else spec["batch"]
-    checks = admission(spec["profile"], batch)
+    source = request["source"]
+    external = source in ("manual", "http")
+    raw = providers.response(root, key, request, backend) if external else None
+    try:
+        if external:
+            batch = parse_json_strict(raw)
+        else:
+            batch = fixed_response(request["prompt"]) if source == "fixed" else spec["batch"]
+        checks = admission(spec["profile"], batch)
+        batch_digest = canonical_digest(batch)
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        if not external:
+            raise
+        checks = dict(accepted=False, reason="Invalid strict JSON or reward schema")
+        batch_digest = None
     return dict(
         **request,
-        batch=batch,
-        batch_sha256=canonical_digest(batch),
+        batch=batch if checks["accepted"] else None,
+        batch_sha256=batch_digest,
+        prompt_sha256=providers.digest(request["prompt"]),
+        response_sha256=providers.digest(raw) if external else batch_digest,
         accepted=checks["accepted"],
         reason=checks.get("reason"),
-        api_calls=0,
+        api_calls=int(source == "http"),
     )
 
 
@@ -81,27 +113,45 @@ def schedule(manifest, inputs_, receipts):
     status = "COMPLETE"
     rejected = []
     for generation, batch in enumerate(batches, 1):
-        prepare = f"g{generation}-proposal"
-        request = dict(
-            generation=generation,
-            source=manifest["source"],
-            prompt=message(cfg, history),
-            parent_selection_sha256=canonical_digest(receipts[f"g{generation - 1}-selection"])
-            if history
-            else None,
-        )
-        yield prepare, dict(kind="search-proposal", maxima=ZERO, request=request, profile=cfg, batch=batch)
-        receipt = receipts[prepare]
+        reason = None
+        attempts = 3 if manifest["source"] in ("manual", "http") else 1
+        for attempt in range(1, attempts + 1):
+            prepare = f"g{generation}-proposal" + (f"-{attempt}" if attempt > 1 else "")
+            request = dict(
+                generation=generation,
+                source=manifest["source"],
+                attempt=attempt,
+                prompt=message(cfg, history, rejection=reason),
+                parent_selection_sha256=canonical_digest(receipts[f"g{generation - 1}-selection"])
+                if history
+                else None,
+            )
+            yield (
+                prepare,
+                dict(kind="search-proposal", maxima=ZERO, request=request, profile=cfg, batch=batch),
+            )
+            receipt = receipts[prepare]
+            if receipt["accepted"]:
+                break
+            reason = receipt["reason"]
         if not receipt["accepted"]:
             if cfg["schedule"] != "thin3":
                 status = "REJECTED"
                 break
             rejected.append(generation)
-            feedback = dict(generation=generation, slots={}, reason=receipt["reason"], reference_status="rejected")
+            feedback = dict(
+                generation=generation, slots={}, reason=receipt["reason"], reference_status="rejected"
+            )
             decision = dict(action="ABSTAIN", reason="REJECTED", selected=None, active_next=[])
             finish = f"g{generation}-selection"
-            yield finish, dict(kind="search-record", maxima=ZERO,
-                               record=dict(feedback=feedback, incumbent=best, decision=decision))
+            yield (
+                finish,
+                dict(
+                    kind="search-record",
+                    maxima=ZERO,
+                    record=dict(feedback=feedback, incumbent=best, decision=decision),
+                ),
+            )
             history.append(receipts[finish]["feedback"])
             continue
         batch = receipt["batch"]

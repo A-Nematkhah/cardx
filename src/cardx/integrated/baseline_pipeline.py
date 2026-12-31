@@ -8,7 +8,7 @@ from cardx.environment_profile import H10
 from cardx.files import file_sha256
 from cardx.h4.handwritten import HANDWRITTEN_MODE, handwritten_spec
 from cardx.h4.trajectory_screen import examples
-from cardx.integrated import population_pipeline, search_pipeline
+from cardx.integrated import population_pipeline, providers, search_pipeline
 from cardx.resources import BUCKETS, BudgetExceeded, BudgetJournal
 from cardx.run import _resolve_reward
 from cardx.scenarios import canonical_digest
@@ -228,7 +228,7 @@ def _perform(root, key, spec, journal, receipts, backend=None):
         runtime_guard=backend.guard if backend else None,
     ) as attempt:
         if spec.get("kind") == "search-proposal":
-            receipt = search_pipeline.proposal_receipt(spec)
+            receipt = search_pipeline.proposal_receipt(spec,root,key,backend)
         elif spec.get("kind") == "search-record":
             receipt = spec["record"]
         elif backend:
@@ -252,7 +252,7 @@ def _report(root, journal, receipts, status, *, physical=False):
         fixture_only=True,
         real_interactions=0,
         real_optimizer_steps=0,
-        api_calls=0,
+        api_calls=sum(x.get("api_calls",0) for x in receipts.values()),
         fixture_attempted=state["attempted"],
         fixture_committed=state["committed"],
         fixture_updates=sum(row["updates_completed"] for row in state["settlements"].values()),
@@ -287,6 +287,8 @@ def _report(root, journal, receipts, status, *, physical=False):
 
 
 def run_pipeline(root, manifest, *, resume=False):
+    if manifest.get("source")=="http":
+        raise PermissionError("HTTP proposals require separate physical authorization")
     return _run_schedule(root, manifest, _operations(manifest), resume=resume)
 
 
@@ -383,6 +385,9 @@ def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
                 return _report(root, journal, receipts, "HARM_STOP", physical=backend is not None)
             if (root / "STOP").exists():
                 return _report(root, journal, receipts, "PAUSED", physical=backend is not None)
+            if spec.get("kind")=="search-proposal" and manifest["source"]=="manual":
+                if not providers.manual_ready(root,key,spec["request"]["prompt"]):
+                    return _report(root,journal,receipts,"AWAITING_RESPONSE",physical=backend is not None)
             try:
                 extras = {"backend": backend} if backend else {}
                 receipts[key] = _perform(root, key, spec, journal, receipts, **extras)

@@ -43,7 +43,13 @@ To request an orderly stop, create an empty `STOP` file in the run directory. Af
 
 The controller checks the run identity in `pipeline.json`, receipts under `operations/` and settlements in `ledger/attempts.jsonl`. A budget stop preserves earlier work. Inspect the journal before any new attempt. Only load trusted checkpoints. Historical checkpoints belong to their original checkout because cleanup changes the source fingerprint.
 
-Physical baseline execution checks an independently pinned approval, a reserved execution scope, runtime identity and resource limits. No approval is bundled. Population runs use the same controller and require their own independent grant. The worker never requests proposals over the network.
+Physical baseline execution checks an independently pinned approval, a reserved execution scope, runtime identity and resource limits. No approval is bundled. Population runs use the same controller and require their own independent grant. Only explicitly authorized HTTP proposals can use the network.
+
+## Proposal sources
+
+The default is Pm Thin3 with deterministic fixed proposals. For an interactive offline run build a configuration with `search_config(source="manual")`, serialize it as JSON, then use the same CLI as above. At `AWAITING_RESPONSE` read `proposals/g1-proposal.prompt.json` inside the run, write only the requested three-slot JSON to `proposals/g1-proposal.response.json` and resume. Follow each new prompt filename, replacing `.prompt.json` with `.response.json`. Attempts 2 and 3 use suffixes `-2` and `-3`. Rejected external answers get at most three total attempts per generation. Preserve settled files.
+
+`source="http"` requires a physical search authorization explicitly binding `provider_sha256` (from `providers.provider_identity()`) and `max_requests` of three per scheduled generation. Offline execution denies network dispatch. Set `CARDX_PROVIDER_URL` to a trusted HTTPS OpenAI-compatible chat completions endpoint, `CARDX_PROVIDER_MODEL` to the model and `CARDX_PROVIDER_KEY` via the environment only. No redirects or automatic transport retries. A transport failure requires reconciliation. The report counts settled requests, not provider billing. Never include credentials in prompts or configuration.
 
 ## Physical planning without dispatch
 
