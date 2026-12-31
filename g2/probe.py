@@ -42,7 +42,11 @@ def inspect():
     assets = ARENA / "arena_simulation_setup/assets/Common/Human/mannequin"
     files = [G1 / "scripts" / name for name in ("setup_environment.sh", "launch_scenario.sh")]
     files += [ARENA / "arena_bringup/launch/simulator/sim/sim.launch.py", NATIVE, BUILD/PED, BASE/"body.sdf", BASE/"PedSkeletonPlugin.cc"]
-    identity = dict(
+    from endpoint import DART_PATHS
+    engines = {str(p): digest(p) for p in DART_PATHS}
+    if len(set(engines.values())) != 1:
+        raise RuntimeError("Ambiguous DART installation")
+    identity = dict(dart=engines,
         python=sys.version, gazebo=output("gz", "sim", "--versions"),
         packages=output("dpkg-query", "-W", "ros-jazzy-diff-drive-controller",
                         "ros-jazzy-gz-sim-vendor", "ros-jazzy-gz-physics-vendor", "ros-jazzy-rclpy"),
