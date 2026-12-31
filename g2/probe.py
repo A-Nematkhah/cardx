@@ -10,7 +10,8 @@ from overlay import ROOT, WORK, OVERLAY, digest
 
 G1 = WORK / "cardx_environment"
 ARENA = WORK / "src/Arena"
-NATIVE = ROOT / "build/libcardx_witness.so"
+from deployment import activate, BUILD, BASE, MODEL, PED
+NATIVE = BUILD / "libcardx_witness.so"
 
 
 def output(*cmd):
@@ -28,16 +29,19 @@ def tree(root):
 
 
 def inspect():
+    activate()
     sys.path.insert(0, str(OVERLAY))
     for name in ("arena_humansim.core.agent_manager", "arena_runtime.sim._control",
                  "arena_runtime.sim.gazebo_simulator.gazebo_simulator", "g2_hooks"):
         if not Path(importlib.import_module(name).__file__).resolve().is_relative_to(OVERLAY):
             raise RuntimeError("Overlay shadowed")
-    if "not found" in output("ldd", str(NATIVE)):
+    if any("not found" in output("ldd", str(p)) for p in (NATIVE, BUILD/PED)):
         raise RuntimeError("Unresolved Gazebo witness library")
+    output(str(BUILD / "body_test"))
+    output(str(BUILD / "contact_test"))
     assets = ARENA / "arena_simulation_setup/assets/Common/Human/mannequin"
     files = [G1 / "scripts" / name for name in ("setup_environment.sh", "launch_scenario.sh")]
-    files += [ARENA / "arena_bringup/launch/simulator/sim/sim.launch.py", NATIVE]
+    files += [ARENA / "arena_bringup/launch/simulator/sim/sim.launch.py", NATIVE, BUILD/PED, BASE/"body.sdf", BASE/"PedSkeletonPlugin.cc"]
     identity = dict(
         python=sys.version, gazebo=output("gz", "sim", "--versions"),
         packages=output("dpkg-query", "-W", "ros-jazzy-diff-drive-controller",
@@ -45,7 +49,7 @@ def inspect():
         commits={str(p.relative_to(WORK)): output("git", "-C", str(p), "rev-parse", "HEAD")
                  for p in (ARENA, ARENA/"humansim", ARENA/"arena_robots", WORK/"src/gazebo/arena_gz_plugins")},
         files={str(p.relative_to(Path.home())): digest(p) for p in files},
-        overlay=tree(OVERLAY), mannequin=tree(assets), worlds=tree(G1/"worlds"),
+        overlay=tree(OVERLAY), mannequin=tree(assets), experimental=tree(MODEL), worlds=tree(G1/"worlds"),
         robot=tree(ARENA/"arena_robots/arena_robots/robots/jackal"),
         task_generator=tree(ARENA/"task_generator"), plugins=tree(WORK/"install/arena_gz_plugins"))
     archive = G1 / "diagnostics/stability-y3cclT"
@@ -56,8 +60,9 @@ def inspect():
     gpu = output("glxinfo", "-B")
     return dict(identity=identity, memory=mem, archived_max_tree_rss=max(rss)*1024,
                 accelerated="Accelerated: yes" in gpu and "NVIDIA" in gpu,
-                native_human_collisions=[len(ElementTree.parse(p).findall(".//collision"))
-                                         for p in (assets/"mannequin.sdf", assets/"rig/mannequin.sdf")])
+                native_human_collisions=[len(ElementTree.parse(BASE/"body.sdf").findall("./model/link/collision/geometry/cylinder"))],
+                actor_only_counts=[len(ElementTree.parse(p).findall(".//collision"))
+                                   for p in (assets/"mannequin.sdf", assets/"rig/mannequin.sdf")])
 
 
 if __name__ == "__main__":

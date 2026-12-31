@@ -3,6 +3,11 @@
 #include <gz/sim/System.hh>
 #include <gz/sim/Util.hh>
 #include <gz/sim/components/Collision.hh>
+#include <gz/sim/components/Actor.hh>
+#include <gz/sim/components/Pose.hh>
+#include <gz/sim/components/Model.hh>
+#include <gz/sim/components/Geometry.hh>
+#include <sdf/Cylinder.hh>
 #include <gz/sim/components/ContactSensorData.hh>
 #include <gz/sim/components/Joint.hh>
 #include <gz/sim/components/JointVelocityCmd.hh>
@@ -107,6 +112,35 @@ class Witness final : public System, public ISystemConfigure,
       }
     }
     out["pairs"] = pairs;
+    Json bodies = Json::object(), actors = Json::object(), colliders = Json::object();
+    ecm.Each<c::Actor,c::Name,c::TrajectoryPose>(
+      [&](Entity, const c::Actor *, const c::Name *name, const c::TrajectoryPose *pose) {
+        const auto &p=pose->Data().Pos();
+        actors[name->Data()]={p.X(),p.Y()};
+        return true;
+      });
+    ecm.Each<c::Collision,c::Geometry>(
+      [&](Entity id, const c::Collision *, const c::Geometry *geometry) {
+        auto link = ecm.ParentEntity(id);
+        auto owner = ecm.ParentEntity(link);
+        auto name = ecm.Component<c::Name>(owner);
+        if (!name || belongs(id,ecm)) return true;
+        const auto &s = name->Data();
+        auto label = scopedName(id,ecm,"::",false);
+        auto kind = (s == "ground_plane" || s == "env_0/floor_0") ? "ground" : "obstacle";
+        if (s.rfind("cardx_human_",0) == 0) {
+          kind = "human";
+          auto cylinder = geometry->Data().CylinderShape();
+          if (!cylinder) {complete=false; return true;}
+          const auto p = worldPose(link,ecm).Pos();
+          bodies[s.substr(12)]={{"id",id},{"xy",{p.X(),p.Y()}},{"radius",cylinder->Radius()}};
+        }
+        colliders[std::to_string(id)]={{"kind",kind},{"name",label}};
+        return true;
+      });
+    out["actors"]=actors;
+    out["bodies"]=bodies;
+    out["colliders"]=colliders;
     for (const auto &[name, id] : joints) {
       auto cmd = ecm.Component<c::JointVelocityCmd>(id);
       if (!cmd || cmd->Data().size() != 1) { complete = false; continue; }

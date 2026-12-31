@@ -37,6 +37,8 @@ def protocol():
                              limits=dict(train_probe=train, development=dev, reconstruction=restore))
     return dict(kind=KIND, root=str(ROOT), phases=phases, phase_order=list(phases),
                 ceiling=20000, seconds=DURATION, updates=4050, requests=0, cost=0, held_out=False,
+                mannequin=dict(version="G2_BODY_V1", geometry="cylinder", radius="HumanSim",
+                               length_m=1.66, z_center_m=.85, mass_kg=70., gravity=False),
                 physics="gazebo-dart", instances=1, backend="Arena", method="Im", source="fixed",
                 production=False, h3=False, schedule="thin3", slots=3, generations=[1, 2],
                 stages=[[50, 3], [100, 2], [300, 1]], prefix=256, dev_cases=20, check_cases=100,
@@ -89,7 +91,7 @@ def blockers(probe, resources):
         errors.append("renderer")
     if probe["identity"]["gazebo"] != "8.16.0":
         errors.append("gazebo_version")
-    if len(probe["native_human_collisions"]) != 2 or not all(probe["native_human_collisions"]):
+    if probe["native_human_collisions"] != [1]:
         errors.append("no_native_pedestrian_collision_surface")
     if ROOT.exists():
         errors.append("run_root_already_used")
@@ -177,7 +179,7 @@ def reservation(phase):
     grant = load_json_strict(ROOT/"grant.json")
     check_clock(grant, pin, time())
     if (canonical_digest(request(probe)) != pin or ROOT.resolve() != ROOT
-            or len(probe["native_human_collisions"]) != 2 or not all(probe["native_human_collisions"])
+            or probe["native_human_collisions"] != [1]
             or grant != load_json_strict(APPROVAL.with_name("G2-" + pin + ".consumed"))):
         raise PermissionError("Changed G2 authority")
     deadline = monotonic() + grant["expires"] - time()
