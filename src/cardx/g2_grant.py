@@ -10,6 +10,7 @@ from time import time, monotonic
 from cardx.auth_seal import seal_authorization
 from cardx.files import file_sha256
 from cardx.gazebo import Jackal
+from cardx.g2_memory import HostWindow, remaining_bytes
 from cardx.integrated.architecture_a_worker import (
     DISK_FLOOR, START_DISK_FLOOR, DISK_LIMIT, RSS_LIMIT, RAM_FLOOR)
 from cardx.integrated.baseline_physical import (
@@ -30,12 +31,23 @@ PHASES = dict(contract=(0, 2000, 0, 0), benchmark=(0, 6000, 0, 0),
 DURATION = 10800
 
 
+def scene_bindings():
+    path = REPO/"g2"/"scenes.json"
+    if not path.exists():
+        return []
+    items = load_json_strict(path)
+    if type(items) is not list or any(type(row) is not dict or
+            set(row) != {"profile", "seed", "scene", "drive", "phase"} for row in items):
+        raise ValueError("Invalid G2 scene evidence")
+    return sorted(canonical_digest(item) for item in items)
+
+
 def protocol():
     phases = {}
     for phase, (train, dev, restore, updates) in PHASES.items():
         phases[phase] = dict(interactions=train+dev+restore, updates=updates,
                              limits=dict(train_probe=train, development=dev, reconstruction=restore))
-    return dict(kind=KIND, root=str(ROOT), phases=phases, phase_order=list(phases),
+    return dict(kind=KIND, root=str(ROOT), scene_bindings=scene_bindings(), phases=phases, phase_order=list(phases),
                 ceiling=20000, seconds=DURATION, updates=4050, requests=0, cost=0, held_out=False,
                 mannequin=dict(version="G2_BODY_V1", geometry="cylinder", radius="HumanSim",
                                length_m=1.66, z_center_m=.85, mass_kg=70., gravity=False),
@@ -70,22 +82,38 @@ def request(probe):
                 hashes={k: canonical_digest(v) for k, v in body.items()})
 
 
-def capacity(probe):
+def capacity(probe, setup=None, live=None):
     free = shutil.disk_usage(ROOT.anchor).free
     rss = process_tree_rss_bytes()
     available = memory_bytes()[0]
     if not available or not rss:
         raise BudgetExceeded("Missing host telemetry")
     # Aggregate G1 tree RSS is conservative: shared pages may appear in multiple processes.
-    extra = probe["archived_max_tree_rss"] + (256 << 20) + 2 * 1500 * (1931+32)
+    reference = probe["archived_max_tree_rss"]
+    worker = (256 << 20) + 2 * 1500 * (1931+32)
+    # Setup is already reflected in Windows available bytes. Never deduct it from
+    # simulator-only RSS. Only actual in-flight simulator samples can replace forecast.
+    if live is None:
+        pending = reference
+    else:
+        available = min(available, live["last"])
+        pending = remaining_bytes(reference, max(0, live["baseline"]-available))
+        if live["minimum"] < RAM_FLOOR:
+            raise BudgetExceeded("Host RAM floor breached during Gazebo startup")
+    extra = pending + worker
     projection = dict(projected_additional_ram_bytes=extra,
                       projected_disk_bytes=20000 * (10*16384 + 1963) + (256 << 20))
     margins = resource_margins(projection, available=available, rss=rss, free=free)
+    # Process RSS remains a separate ceiling, even where pages are shared.
+    margins["process_rss"] = RSS_LIMIT-rss-reference-worker
     return dict(host_available=available, windows_rss=rss, disk_free=free, wsl=probe["memory"],
+                setup_window=setup, simulator_window=live, pending_simulator_bytes=pending,
+                worker_reserve_bytes=worker, ram_floor_bytes=RAM_FLOOR,
+                host_required_bytes=RAM_FLOOR+extra, forecast_source="G1_RSS_UNPAIRED" if live is None else "LIVE_HOST_DELTA",
                 reference_tree_rss=probe["archived_max_tree_rss"], projection=projection, margins=margins)
 
 
-def blockers(probe, resources):
+def blockers(probe, resources, *, active=False):
     errors = [name for name, value in resources["margins"].items() if value < 0]
     if not probe["accelerated"]:
         errors.append("renderer")
@@ -93,16 +121,19 @@ def blockers(probe, resources):
         errors.append("gazebo_version")
     if probe["native_human_collisions"] != [1]:
         errors.append("no_native_pedestrian_collision_surface")
-    if ROOT.exists():
+    if not active and ROOT.exists():
         errors.append("run_root_already_used")
     return errors
 
 
 def preflight():
-    probe = environment()
-    document = request(probe)
-    resources = capacity(probe)
+    with HostWindow() as setup:
+        probe = environment()
+        document = request(probe)
+    resources = capacity(probe, setup=setup.report())
     problems = blockers(probe, resources)
+    if not document["manifest"]["scene_bindings"]:
+        problems.append("missing_independent_scene")
     pin = APPROVAL.is_file() and APPROVAL.read_text(encoding="ascii").strip() == canonical_digest(document)
     validate_run_paths(ROOT)
     return dict(request=document, request_sha256=canonical_digest(document), resources=resources,
@@ -178,10 +209,13 @@ def reservation(phase):
     probe = environment()
     grant = load_json_strict(ROOT/"grant.json")
     check_clock(grant, pin, time())
-    if (canonical_digest(request(probe)) != pin or ROOT.resolve() != ROOT
+    document = request(probe)
+    if (canonical_digest(document) != pin or ROOT.resolve() != ROOT
             or probe["native_human_collisions"] != [1]
             or grant != load_json_strict(APPROVAL.with_name("G2-" + pin + ".consumed"))):
         raise PermissionError("Changed G2 authority")
+    if blockers(probe, capacity(probe), active=True):
+        raise BudgetExceeded("G2 phase startup capacity or runtime check failed")
     deadline = monotonic() + grant["expires"] - time()
 
     def guard():
@@ -214,7 +248,7 @@ def reservation(phase):
                              runtime_guard=guard, durable_progress=True,
                              update_limit=PHASES[phase][-1] or None) as attempt:
             from cardx.g2_channel import _ACTIVE
-            token = _ACTIVE.set((attempt, phase))
+            token = _ACTIVE.set((attempt, phase, document, probe))
             try:
                 yield attempt
             finally:

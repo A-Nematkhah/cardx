@@ -84,7 +84,7 @@ class Endpoint:
         check(len(row["wheels"]) == 4 and len(row["robot"]) == 6)
         values = [*row["wheels"].values(), *(row["robot"][i] for i in (2, 3, 5))]
         check(all(abs(v) < 1e-5 for v in values))
-        return self.lease.controller_reset_confirmed(packet["episode"])
+        return self.lease.controller_reset_confirmed(packet)
 
     def close(self):
         self.lease.close()

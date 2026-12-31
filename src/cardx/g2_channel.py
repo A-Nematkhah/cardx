@@ -92,9 +92,12 @@ class Session:
     def close(self):
         if not self.closed:
             self.closed = True
-            self.process.terminate()
             try:
-                self.process.wait(timeout=3)
+                self.process.stdin.close()
+            except (BrokenPipeError, OSError):
+                pass
+            try:
+                self.process.wait(timeout=10)
             except TimeoutExpired:
                 self.process.kill()
                 self.process.wait(timeout=3)

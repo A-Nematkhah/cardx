@@ -160,8 +160,8 @@ class Driver:
                       physics=self.owner.loaded_physics(), scene_sha256=digest(self.owner.scene),
                       drive_sha256=digest(self.owner.observed_drive()))
         if reset:
-            packet.update(reset_ticks=warmup+1, previous_episode=previous, accepted=True, reset_token=token,
-                          controller_cleared=self.owner.verify_clear(packet))
+            packet.update(reset_ticks=warmup+1, previous_episode=previous, accepted=True, reset_token=token)
+            packet["controller_cleared"] = self.owner.verify_clear(packet)
         else:
             packet["advanced_ns"] = round(advanced*1e9)
         self.owner.guard()

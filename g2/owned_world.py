@@ -117,8 +117,8 @@ class OwnedWorld:
         self.credit.finish(token, count)
         self.guard()
 
-    def controller_reset_confirmed(self, episode):
-        return self.authority.controller_reset_confirmed(episode)
+    def controller_reset_confirmed(self, packet):
+        return self.authority.controller_reset_confirmed(packet)
 
     def close(self):
         if self.closed.is_set():
@@ -169,6 +169,8 @@ def serve_owned(authority, node, scene, seed, contract, source, sink):
             if world.closed.wait(.1):
                 raise ConnectionError("Native server closed during startup")
         endpoint = Endpoint(world, node, Server(), scene, authority.seeds, contract)
+        sink.write(b"G2_READY\n")
+        sink.flush()
         endpoint.driver.serve(source, sink)
     finally:
         world.close()
