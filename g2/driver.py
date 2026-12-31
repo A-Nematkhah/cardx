@@ -21,6 +21,14 @@ def check(ok):
         raise RuntimeError("Unverified G2 transaction")
 
 
+def alignment(before, settled, people):
+    tick = 10_000_000
+    check(0 <= settled-before <= 9*tick and before % tick == settled % tick == 0)
+    extra = (-settled//tick-1) % 5 if people else 0
+    check(settled-before + (extra+1)*tick <= 10*tick)
+    return extra
+
+
 def held_ticks(obs, token, before, after, scene):
     """Reconcile the sensor warmup inside the paid reset, before the new episode sample."""
     delta = after-before
@@ -137,6 +145,14 @@ class Driver:
             self.episode = str(obs.episode.episode_id)
             self.wait(self.driven)
             settled = self.owner.idle_clock()
+            extra = alignment(before, settled, self.owner.scene.get("humans"))
+            if extra:
+                seconds = extra*.01
+                moved = self.call(self.advance, LockstepAdvance.Request(seconds=seconds)).advanced
+                check(math.isfinite(moved) and abs(moved-seconds) < 1e-10)
+                settled += extra*10000000
+                self.wait(lambda: self.driven() and obs.clocks and obs.clocks[-1] == settled)
+                check(self.owner.idle_clock() == settled)
             warmup = held_ticks(obs, token, before, settled, self.owner.scene)
         else:
             check(before == self.clock and not (obs.commands or obs.outputs or obs.overlaps or obs.clocks))

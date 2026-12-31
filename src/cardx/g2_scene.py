@@ -6,7 +6,7 @@ from cardx.integrated.external_llm_interface import load_json_strict
 
 
 def scenes():
-    data = load_json_strict(Path(__file__).resolve().parents[2]/"g2/independent_reset.json")
+    data = load_json_strict(Path(__file__).resolve().parents[2]/"g2/independent_reset_v2.json")
     result = {}
     for key, row in data["cases"].items():
         phase, count, seed = key.split("/")

@@ -11,8 +11,8 @@ import yaml
 from overlay import WORK, ROOT, digest
 
 GEN = WORK/"cardx_environment/scenarios/generate.py"
-WORLDS = ROOT/"reset-worlds"
-MANIFEST = Path(__file__).with_name("independent_reset.json")
+WORLDS = ROOT/"reset-worlds-v2"
+MANIFEST = Path(__file__).with_name("independent_reset_v2.json")
 COUNTS = (0, 1, 5, 10, 15, 20)
 
 
@@ -65,6 +65,10 @@ def build(root):
         data = yaml.safe_load((folder/"scenario.yaml").read_text())
         agent = yaml.safe_load((folder/"g1_adult.yaml").read_text())
         robot, = data["robots"]
+        if phase in ("one_generation", "two_generations"):
+            # The short engineering horizon permits at most one metre of travel.
+            robot["phases"][0]["goto"][0] = robot["start"][0] + .7
+            (folder/"scenario.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
         humans = {h["name"]: dict(start=h["pose"], goal=h["waypoints"][0],
                                   radius=agent["agent_radius"]["mean"], speed=h["agent"]["desired_velocity"])
                   for h in data["humans"]}

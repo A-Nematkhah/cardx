@@ -10,6 +10,25 @@ from driver import held_ticks, Driver, LockstepAdvance, LockstepStart, ResetEpis
 from test_overlay import Node, EpisodeRecord, LockstepStatus, PoseStamped, TwistStamped, Clock
 
 
+class ResetAlignment(unittest.TestCase):
+    def test_paid_window(self):
+        from driver import alignment
+        for start in range(5):
+            for warm in range(10):
+                before = start*10000000
+                at = before+warm*10000000
+                if warm+1+(-(start+warm)-1) % 5 > 10:
+                    with self.assertRaises(RuntimeError):
+                        alignment(before, at, True)
+                else:
+                    extra = alignment(before, at, True)
+                    self.assertEqual((start+warm+extra+1) % 5, 0)
+                    self.assertLessEqual(warm+extra+1, 10)
+        self.assertEqual(alignment(0, 0, False), 0)
+        with self.assertRaises(RuntimeError):
+            alignment(0, 1, True)
+
+
 class TestDriver(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
