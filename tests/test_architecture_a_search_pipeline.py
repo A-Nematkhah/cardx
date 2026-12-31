@@ -37,7 +37,7 @@ def test_three_generation_cli_resumes_development_and_locks_one_winner(tmp_path,
     assert report["status"] == "COMPLETE" and report["search"]["outcome"] == "LOCK"
     assert report["search"]["generations"] == 3
     assert report["search"]["selection"]["generation"] == 1  # Later ties preserve the incumbent.
-    assert report["fixture_attempted"] == dict(train_probe=277, development=840, reconstruction=0)
+    assert report["fixture_attempted"] == dict(train_probe=277, development=1040, reconstruction=0)
     assert report["fixture_updates"] == 57 and report["api_calls"] == 0
     rows = report["operations"]
     selected = report["search"]["selection"]

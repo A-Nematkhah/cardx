@@ -44,7 +44,7 @@ def physical_config(config):
         charges = budget["charges"]
         limits = dict(
             train_probe=PREFIX + n * sum(x["own"] for x in charges),
-            development=n * sum(x["evaluation"] for x in charges),
+            development=n * sum(x["evaluation"] for x in charges) + cfg["verification"] * 200,
             reconstruction=n * sum(x["reconstruction"] for x in charges),
         )
         updates = n * budget["maximum"]["updates"]
@@ -141,6 +141,8 @@ class PopulationWorker(PhysicalWorker):
                 raise ValueError("Population checkpoint frontier mismatch")
 
     def execute(self, root, key, spec, receipts, attempt):
+        if spec.get("kind") == "verification":
+            return verify_finalist(root, spec, receipts, attempt)
         if spec.get("kind") == "population-development":
             return self.development(spec, receipts, attempt)
         plan = spec["plan"]
@@ -258,3 +260,64 @@ class PopulationWorker(PhysicalWorker):
             cases=known,
             decision=decision,
         )
+
+
+def verify_finalist(root, spec, receipts, attempt):
+    """Read exactly one locked model. No training, proposal or decision callbacks."""
+    lock = receipts["search-lock"]
+    if lock["outcome"] != "LOCK" or canonical_digest(lock) != spec["lock_sha256"]:
+        raise ValueError("Unverified search lock")
+    selected = lock["selection"]
+    train = receipts[selected["checkpoint"]]
+    member = train["members"][selected["slot"]]
+    path = Path(selected["checkpoint_directory"])
+    if (
+        not path.resolve().is_relative_to(root.resolve())
+        or train["generation"] != selected["generation"]
+        or train["sha256"] != selected["replay_sha256"]
+        or member["checkpoint_digest"] != selected["checkpoint_sha256"]
+    ):
+        raise ValueError("Locked checkpoint mismatch")
+    identity = _member(path, member)
+    if (
+        identity["population_candidate"] != selected["slot"]
+        or identity["generation"] != selected["generation"]
+    ):
+        raise ValueError("Locked model identity mismatch")
+    model = load_frozen_model(path, identity)
+    rows, _ = evaluate(
+        model,
+        spec["seed"],
+        spec["episodes"],
+        frozen=True,
+        capture_events=True,
+        environment_profile=spec["environment"],
+        max_episode_steps=spec["horizon"],
+    )
+    if len(rows) != spec["episodes"]:
+        raise ValueError("Incomplete verification panel")
+    for case, row in enumerate(rows):
+        if (
+            row["scenario_case"] != case
+            or row["effective_seed"] != spec["seed"] + case
+            or not 1 <= row["steps"] <= spec["horizon"]
+            or any(type(row[k]) is not bool for k in ("clean_success", "unsafe_episode", "timeout"))
+            or row["clean_success"]
+            and (row["timeout"] or row["unsafe_episode"])
+        ):
+            raise ValueError("Invalid verification case")
+    steps = sum(r["steps"] for r in rows)
+    if attempt.used["development"] != steps:
+        raise ValueError("Verification accounting mismatch")
+    attempt.mark_committed(development=steps)
+    return dict(
+        lock_sha256=spec["lock_sha256"],
+        checkpoint_sha256=selected["checkpoint_sha256"],
+        seed=spec["seed"],
+        episodes=len(rows),
+        steps=steps,
+        rows=rows,
+        clean=sum(r["clean_success"] for r in rows),
+        unsafe=sum(r["unsafe_episode"] for r in rows),
+        timeout=sum(r["timeout"] for r in rows),
+    )

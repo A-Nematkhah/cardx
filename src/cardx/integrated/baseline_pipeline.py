@@ -228,12 +228,27 @@ def _perform(root, key, spec, journal, receipts, backend=None):
         runtime_guard=backend.guard if backend else None,
     ) as attempt:
         if spec.get("kind") == "search-proposal":
-            receipt = search_pipeline.proposal_receipt(spec,root,key,backend)
+            receipt = search_pipeline.proposal_receipt(spec, root, key, backend)
         elif spec.get("kind") == "search-record":
             receipt = spec["record"]
         elif backend:
             receipt = backend.execute(root, key, spec, receipts, attempt)
             backend.guard(boundary=True)
+        elif spec.get("kind") == "verification":
+            selected = receipts["search-lock"]["selection"]
+            population_pipeline.verify_artifact(
+                root, selected["checkpoint"], {"artifact": "replay.pkl"}, receipts[selected["checkpoint"]]
+            )
+            steps = 2 * spec["episodes"]
+            _record_fixture_usage(attempt, development=steps)
+            attempt.mark_committed(development=steps)
+            receipt = dict(
+                fixture_only=True,
+                episodes=spec["episodes"],
+                steps=steps,
+                lock_sha256=spec["lock_sha256"],
+                checkpoint_sha256=selected["checkpoint_sha256"],
+            )
         elif "artifact" in spec:
             receipt = population_pipeline.population_operation(root, key, spec, receipts, attempt)
         elif spec.get("kind") == "population-development":
@@ -252,7 +267,7 @@ def _report(root, journal, receipts, status, *, physical=False):
         fixture_only=True,
         real_interactions=0,
         real_optimizer_steps=0,
-        api_calls=sum(x.get("api_calls",0) for x in receipts.values()),
+        api_calls=sum(x.get("api_calls", 0) for x in receipts.values()),
         fixture_attempted=state["attempted"],
         fixture_committed=state["committed"],
         fixture_updates=sum(row["updates_completed"] for row in state["settlements"].values()),
@@ -260,6 +275,8 @@ def _report(root, journal, receipts, status, *, physical=False):
     )
     if "search-lock" in receipts:
         report["search"] = receipts["search-lock"]
+        if "verification" in receipts:
+            report["verification"] = receipts["verification"]
     if physical and status == "COMPLETE" and "search-lock" not in receipts:
         panels = {
             key.split("-")[1]: row["panel"]
@@ -287,7 +304,7 @@ def _report(root, journal, receipts, status, *, physical=False):
 
 
 def run_pipeline(root, manifest, *, resume=False):
-    if manifest.get("source")=="http":
+    if manifest.get("source") == "http":
         raise PermissionError("HTTP proposals require separate physical authorization")
     return _run_schedule(root, manifest, _operations(manifest), resume=resume)
 
@@ -385,9 +402,9 @@ def _run_schedule(root, manifest, operations, *, resume=False, backend=None):
                 return _report(root, journal, receipts, "HARM_STOP", physical=backend is not None)
             if (root / "STOP").exists():
                 return _report(root, journal, receipts, "PAUSED", physical=backend is not None)
-            if spec.get("kind")=="search-proposal" and manifest["source"]=="manual":
-                if not providers.manual_ready(root,key,spec["request"]["prompt"]):
-                    return _report(root,journal,receipts,"AWAITING_RESPONSE",physical=backend is not None)
+            if spec.get("kind") == "search-proposal" and manifest["source"] == "manual":
+                if not providers.manual_ready(root, key, spec["request"]["prompt"]):
+                    return _report(root, journal, receipts, "AWAITING_RESPONSE", physical=backend is not None)
             try:
                 extras = {"backend": backend} if backend else {}
                 receipts[key] = _perform(root, key, spec, journal, receipts, **extras)

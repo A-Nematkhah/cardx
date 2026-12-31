@@ -71,9 +71,9 @@ for manifest in (pair, search):
 | Maximum per run | Training with prefix | Development | Reconstruction | SAC updates |
 | --- | ---: | ---: | ---: | ---: |
 | One paired block | 610,000 | 48,000 | 1,200 | 1,800,000 |
-| Three Thin3 generations | 1,360,000 | 72,000 | 1,800 | 2,550,000 |
+| Three Thin3 generations | 1,360,000 | 92,000 | 1,800 | 2,550,000 |
 
-Each pair uses one block and output directory. Block 2 runs Im first and block 3 runs Pm first. Each arm retains three learners to 50k and 100k. The 100k difference is a single block estimate. Search uses a single 10k prefix, separate learners and replay per generation, and a common development panel. Thin3 retains 3, 2 and 1 learners to 50k, 100k and 300k respectively. The full schedule exceeds the per-generation update budget and is rejected for physical runs. Selection uses development data only. No held-out verification is performed.
+Each pair uses one block and output directory. Block 2 runs Im first and block 3 runs Pm first. Each arm retains three learners to 50k and 100k. The 100k difference is a single block estimate. Search uses a single 10k prefix, separate learners and replay per generation, and a common development panel. Thin3 retains 3, 2 and 1 learners to 50k, 100k and 300k respectively. The full schedule exceeds the per-generation update budget and is rejected for physical runs. Selection uses development data only. After a settled lock, one frozen finalist receives 100 separate verification episodes on its generation-specific reserved seed. The evaluation bucket includes up to 20,000 steps for this single operation. Abstention costs no verification steps. Offline verification is accounting-only and does not produce scientific scores.
 
 The physical entry point remains `cardx pipeline --config <manifest> --out <root> --approval <grant>`. A reviewed grant must bind the exact D drive root, manifest digest, deterministic runtime identity and expiry. The population kind is `A7_PHYSICAL_POPULATION_V1`. The independent pin is `research/architecture_a/POPULATION_PHYSICAL_APPROVED_SHA256.txt` outside tracked source. Physical scope must be reserved. Keep approvals and all run data private.
 

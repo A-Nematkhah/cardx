@@ -41,7 +41,7 @@ def test_exact_physical_plans_and_denial(tmp_path):
     with pytest.raises(ValueError, match="Over budget"):
         worker.physical_config(search.search_config(schedule="full"))
     m = generations()
-    assert m["limits"] == dict(train_probe=1360000, development=72000, reconstruction=1800)
+    assert m["limits"] == dict(train_probe=1360000, development=92000, reconstruction=1800)
     assert m["updates"] == 2550000
     receipts = {}
     it = search.schedule(m, physical.execution_plan(m), receipts)
@@ -53,6 +53,8 @@ def test_exact_physical_plans_and_denial(tmp_path):
 
 def synthetic_evaluation(model, seed, episodes, **kwargs):
     assert kwargs["frozen"] and kwargs["capture_events"]
+    if episodes == 100:
+        assert seed == 777 and "development_spec" not in kwargs
     rows = []
     for case in range(episodes):
         account_step("development")
@@ -67,7 +69,9 @@ def synthetic_evaluation(model, seed, episodes, **kwargs):
                 unsafe_episode=False,
                 timeout=False,
                 development_telemetry=dict(
-                    weighted_sum={t.component: 0.25 for t in kwargs["development_spec"].components}
+                    weighted_sum={
+                        t.component: 0.25 for t in getattr(kwargs.get("development_spec"), "components", ())
+                    }
                 ),
             )
         )
@@ -101,6 +105,7 @@ def test_physical_resume_and_frozen_selection(tmp_path, monkeypatch, searching):
         checkpoint, "simulator_fingerprint", lambda env: checkpoint.fingerprint(env.previous_obs)
     )
     monkeypatch.setattr(worker, "evaluate", synthetic_evaluation)
+    monkeypatch.setattr(search, "verification_seed", lambda cfg, g: 777)
     monkeypatch.setattr(
         SAC,
         "train",

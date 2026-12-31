@@ -54,6 +54,7 @@ class FakePanel:
 def test_cli_thin3_provider_resume_and_frozen_evaluator(tmp_path, monkeypatch, capsys):
     root = tmp_path / "r"
     path = tmp_path / "m.json"
+    monkeypatch.setattr(search, "verification_seed", lambda cfg, g: 777)
     manifest = generations("Im")
     write_json(path, manifest)
     args = ["cardx", "pipeline", "--config", str(path), "--out", str(root)]
@@ -115,8 +116,12 @@ def test_cli_thin3_provider_resume_and_frozen_evaluator(tmp_path, monkeypatch, c
     report = json.loads(capsys.readouterr().out)
     ops = report["operations"]
     assert report["api_calls"] == 0 and report["real_optimizer_steps"] == 42
-    assert report["physical_attempted"] == dict(train_probe=274, development=360, reconstruction=12)
+    assert report["physical_attempted"] == dict(train_probe=274, development=460, reconstruction=12)
     assert report["search"]["selection"]["generation"] == 1
+    assert list(ops)[-2:] == ["search-lock", "verification"]
+    assert report["verification"]["seed"] == 777 and report["verification"]["clean"] == 100
+    assert report["verification"]["checkpoint_sha256"] == report["search"]["selection"]["checkpoint_sha256"]
+    assert all("verification" not in p["previous"] for p in prompts[1:])
     prefix = ops["b5-search-prefix"]["sha256"]
     for g in range(1, 4):
         proposal = ops[f"g{g}-proposal"]
@@ -150,6 +155,7 @@ def test_thin3_stop_before_finalist(tmp_path, monkeypatch, unsafe, expected):
     assert report["search"]["outcome"] == expected and report["search"]["selection"] is None
     assert report["fixture_updates"] == (13 if unsafe == 2 else 9)
     assert "g1-300000-development" not in report["operations"]
+    assert "verification" not in report
 
 
 def test_invalid_triplet_never_collects_prefix(tmp_path):

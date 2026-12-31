@@ -28,7 +28,7 @@ def search_config(
     slots = len(proposals_) * sum(counts)
     manifest["limits"] = dict(
         train_probe=PREFIX_ROWS + slots,
-        development=slots * cfg["development"] * 200,
+        development=(slots * cfg["development"] + cfg["verification"]) * 200,
         reconstruction=len(proposals_) * sum(i * count for i, count in enumerate(counts)),
     )
     return manifest
@@ -246,3 +246,25 @@ def schedule(manifest, inputs_, receipts):
             ),
         ),
     )
+
+    if selected is not None:
+        lock = receipts["search-lock"]
+        if lock["outcome"] != "LOCK" or lock["selection"] != selected:
+            raise ValueError("Finalist differs from settled search lock")
+        episodes = cfg["verification"]
+        yield (
+            "verification",
+            dict(
+                kind="verification",
+                lock_sha256=canonical_digest(lock),
+                seed=verification_seed(cfg, selected["generation"]) if physical else None,
+                environment=cfg["environment"],
+                episodes=episodes,
+                horizon=200,
+                maxima=dict(ZERO, development=episodes * 200),
+            ),
+        )
+
+
+def verification_seed(cfg, generation):
+    return cfg["seeds"]["registry"][str(generation)]["verification_seed"]
