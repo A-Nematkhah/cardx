@@ -1,0 +1,114 @@
+"""Supervise a single private G2 native process group. No standalone entry point."""
+import os
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+from startup import Credit, verify, supervise, WORK, GATE
+from driver import check
+
+
+def command(count, seed):
+    check(type(count) is int and count in (0, 1, 5, 10, 15, 20))
+    check(type(seed) is int and seed >= 0)
+    args = [sys.executable, "-B", "-m", "arena_cli", "launch", "robot:=jackal", "robot.mobile:=external",
+            "viz:=false", "optim:=no_camera", "sim:=gazebo", "sim.physics:=gazebo", "headless:=true",
+            "env.n:=1", "lockstep:=true", "lockstep.paused:=true", "sim.dt.physics:=0.01",
+            "sim.dt.ros:=0.01", "task.episode.silence_timeout:=-1", f"run_seed:={seed:x}"]
+    if count:
+        args.extend(["human:=arena", "task.obstacles:=random", f"task.random.dynamic.n:=[{count},{count}]",
+                     "task.random.dynamic.models:=[mannequin]"])
+    else:
+        args.append("human:=dummy")
+    return args
+
+
+class OwnedWorld:
+    def __init__(self, authority):
+        self.authority = authority
+        self.domain = authority.domain
+        self.partition = authority.partition
+        self.credit = Credit()
+        self.ready = threading.Event()
+        self.server_pid = self.process = self.listener = None
+
+    def guard(self):
+        self.authority.guard()
+        check(self.process.poll() is None and not self.credit.failed)
+        check(os.getpgid(self.process.pid) == self.pgid != os.getpgrp())
+
+    def launch(self, count, seed):
+        self.authority.guard()
+        check(self.process is None and seed in self.authority.seeds and count == self.authority.count)
+        check(self.authority.startup == verify() and GATE.is_file())
+        check(os.environ["GZ_PARTITION"] == self.partition and self.partition.startswith("cardx_g2_")
+              and int(os.environ["ROS_DOMAIN_ID"]) == self.domain and os.environ["GZ_IP"] == "127.0.0.1"
+              and os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] == "LOCALHOST")
+        root = self.authority.workspace
+        root.mkdir(mode=0o700, exist_ok=False)
+        arena = WORK/"src/Arena"
+        env = dict(ARENA_WS_DIR=str(WORK), ARENA_DIR=str(arena), ARENA_NATIVE_GAZEBO="1",
+                   ARENA_ASSETS_DIR=str(WORK/"data/assets"), ARENA_ASSETS_DIR_LOCAL=str(arena/"_assets/_local"),
+                   ARENA_ASSETS_DIR_IMPORTED=str(arena/"_assets/_imported"),
+                   ARENA_WORLD_PATH=str(WORK/"cardx_environment/worlds"), ARENA_MODELS_FORMATS="yaml,png,jpg,mdl,sdf",
+                   PYTHONPATH=str(arena/"_meta")+":"+os.environ["PYTHONPATH"],
+                   CARDX_G2_SOCKET=str(root/"gate.sock"), ROS_LOG_DIR=str(root/"ros"),
+                   GZ_FUEL_CACHE_PATH=str(root/"fuel"), PYTHONDONTWRITEBYTECODE="1")
+        for key in ("TRANSACTION", "DRIVE_LOG", "PEOPLE_LOG", "NATIVE_LOG"):
+            path = root/key
+            path.touch(exist_ok=False)
+            env["CARDX_G2_"+key] = str(path)
+        os.environ.update(env)
+        self.listener = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+        try:
+            self.listener.bind(env["CARDX_G2_SOCKET"])
+            self.listener.listen(1)
+            self.listener.settimeout(75)
+            self.authority.guard()
+            with (root/"launch.log").open("xb") as log:
+                self.process = subprocess.Popen(command(count, seed), cwd=WORK, stdin=subprocess.DEVNULL,
+                                                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            self.pgid = self.process.pid
+            threading.Thread(target=supervise, args=(self.listener, self, self.credit, self.ready),
+                             daemon=True).start()
+            limit = time.monotonic()+75
+            while not self.ready.wait(.1):
+                self.guard()
+                check(time.monotonic() < limit)
+            self.guard()
+            return self.server_pid
+        except BaseException:
+            self.close()
+            raise
+
+    def consume_dispatch(self, token):
+        self.guard()
+        self.authority.consume_dispatch(token)
+        self.credit.begin(token)
+
+    def finish_dispatch(self, token, count):
+        self.credit.finish(token, count)
+        self.guard()
+
+    def controller_reset_confirmed(self, episode):
+        return self.authority.controller_reset_confirmed(episode)
+
+    def close(self):
+        with self.credit.lock:
+            self.credit.failed = True
+        if self.listener:
+            self.listener.close()
+        if self.process and self.process.poll() is None:
+            check(os.getpgid(self.process.pid) == self.pgid == self.process.pid != os.getpgrp())
+            for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGKILL):
+                try:
+                    os.killpg(self.pgid, sig)
+                    self.process.wait(timeout=3)
+                    break
+                except ProcessLookupError:
+                    break
+                except subprocess.TimeoutExpired:
+                    continue

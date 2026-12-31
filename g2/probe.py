@@ -10,7 +10,8 @@ from overlay import ROOT, WORK, OVERLAY, digest
 
 G1 = WORK / "cardx_environment"
 ARENA = WORK / "src/Arena"
-from deployment import activate, BUILD, BASE, MODEL, PED
+from startup import verify, GATE, PREFIX
+from deployment import BUILD, BASE, MODEL, PED
 NATIVE = BUILD / "libcardx_witness.so"
 
 
@@ -29,13 +30,13 @@ def tree(root):
 
 
 def inspect():
-    activate()
+    startup = verify()
     sys.path.insert(0, str(OVERLAY))
     for name in ("arena_humansim.core.agent_manager", "arena_runtime.sim._control",
                  "arena_runtime.sim.gazebo_simulator.gazebo_simulator", "g2_hooks"):
         if not Path(importlib.import_module(name).__file__).resolve().is_relative_to(OVERLAY):
             raise RuntimeError("Overlay shadowed")
-    if any("not found" in output("ldd", str(p)) for p in (NATIVE, BUILD/PED)):
+    if any("not found" in output("ldd", str(p)) for p in (NATIVE, BUILD/PED, GATE)):
         raise RuntimeError("Unresolved Gazebo witness library")
     output(str(BUILD / "body_test"))
     output(str(BUILD / "contact_test"))
@@ -46,7 +47,7 @@ def inspect():
     engines = {str(p): digest(p) for p in DART_PATHS}
     if len(set(engines.values())) != 1:
         raise RuntimeError("Ambiguous DART installation")
-    identity = dict(dart=engines,
+    identity = dict(startup=startup, bringup=tree(PREFIX), dart=engines,
         python=sys.version, gazebo=output("gz", "sim", "--versions"),
         packages=output("dpkg-query", "-W", "ros-jazzy-diff-drive-controller",
                         "ros-jazzy-gz-sim-vendor", "ros-jazzy-gz-physics-vendor", "ros-jazzy-rclpy"),

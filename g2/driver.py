@@ -127,6 +127,7 @@ class Driver:
         else:
             packet["advanced_ns"] = round(advanced*1e9)
         self.owner.guard()
+        self.owner.finish_dispatch(token, 1 if reset else 10)
         self.clock = packet["clock"]
         self.failed = False
         return packet

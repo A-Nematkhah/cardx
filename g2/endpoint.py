@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from deployment import BUILD, PED
+from startup import GATE
 from driver import Driver, check, ns
 
 DART = Path("/opt/ros/jazzy/opt/gz_physics_vendor/lib/libgz-physics7-dartsim-plugin.so").resolve()
@@ -20,7 +21,7 @@ def check_maps(lines):
             libraries.add(Path(fields[5].strip()).resolve())
     check(len(libraries & DART_PATHS) == 1)
     dart, = libraries & DART_PATHS
-    wanted = {dart, BUILD/PED, BUILD/"libcardx_witness.so"}
+    wanted = {dart, GATE, BUILD/PED, BUILD/"libcardx_witness.so"}
     check(wanted <= libraries)
     for lib in libraries - wanted:
         check(not (lib.name.startswith(("libgz-physics7-", "libmujoco", "libPedSkeletonPlugin",
@@ -39,7 +40,7 @@ class Endpoint:
 
     def guard(self):
         self.lease.guard()
-        check(self.server.poll() is None and self.server.pid > 1)
+        check(self.server.poll() is None and self.server.pid > 1 and self.server.pid == self.lease.server_pid)
         check(os.getpgid(self.server.pid) == self.lease.pgid != os.getpgrp())
         check(os.environ["GZ_PARTITION"] == self.lease.partition and self.lease.partition.startswith("cardx_g2_"))
         check(os.environ["GZ_IP"] == "127.0.0.1" and os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] == "LOCALHOST")
@@ -56,6 +57,9 @@ class Endpoint:
     def consume_dispatch(self, token):
         self.guard()
         self.lease.consume_dispatch(token)
+
+    def finish_dispatch(self, token, count):
+        self.lease.finish_dispatch(token, count)
 
     def spin_once(self, seconds):
         import rclpy

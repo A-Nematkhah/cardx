@@ -1,12 +1,12 @@
 """Executable mapping and controller failure fixtures."""
 import unittest
 from unittest.mock import Mock
-from endpoint import Endpoint, check_maps, BUILD, DART, PED
+from endpoint import GATE, Endpoint, check_maps, BUILD, DART, PED
 
 
 class TestEndpoint(unittest.TestCase):
     def test_maps(self):
-        lines = [f"000-001 r-xp 0 0 0 {p}" for p in (BUILD/PED, BUILD/"libcardx_witness.so", DART)]
+        lines = [f"000-001 r-xp 0 0 0 {p}" for p in (GATE, BUILD/PED, BUILD/"libcardx_witness.so", DART)]
         self.assertEqual(check_maps(lines), "gz-physics7-dartsim")
         for bad in (lines[1:], lines[:-1], lines+["000-001 r-xp 0 0 0 /tmp/libmujoco.so"]):
             with self.assertRaises(RuntimeError):
