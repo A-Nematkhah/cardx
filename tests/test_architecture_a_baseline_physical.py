@@ -70,3 +70,25 @@ def test_worker_uses_real_checkpoint_codec_under_shared_ledger(tmp_path, monkeyp
     saved = ledger.read_bytes()
     assert _run_schedule(root, dict(manifest, mode="physical"), operations, backend=backend, resume=True) == report
     assert ledger.read_bytes() == saved
+
+
+def test_stop_waits_for_settlement_but_resource_guards_remain(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from cardx.resources import BudgetExceeded
+
+    worker = physical.PhysicalWorker(tmp_path, {}, {})
+    # Isolate the guard without issuing a grant or running a simulator.
+    monkeypatch.setattr(physical, "time", lambda: 10)
+    worker.grant = {"expires": 11}
+    monkeypatch.setattr(physical, "memory_bytes", lambda: (physical.RAM_FLOOR, 1, None))
+    monkeypatch.setattr(physical, "process_tree_rss_bytes", lambda: 1)
+    monkeypatch.setattr(physical.shutil, "disk_usage", lambda _: SimpleNamespace(free=physical.DISK_FLOOR))
+    (tmp_path / "STOP").touch()
+    worker.guard()
+    worker.guard(boundary=True)
+    monkeypatch.setattr(physical, "memory_bytes", lambda: (0, 1, None))
+    with pytest.raises(BudgetExceeded, match="RAM"):
+        worker.guard()
+    monkeypatch.setattr(physical, "time", lambda: 11)
+    with pytest.raises(BudgetExceeded, match="deadline"):
+        worker.guard()

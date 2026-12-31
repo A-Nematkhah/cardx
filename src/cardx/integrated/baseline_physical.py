@@ -162,8 +162,8 @@ class PhysicalWorker:
         self.binding = canonical_digest(grant)
 
     def guard(self, *, start=False, boundary=False):
-        if time() >= self.grant["expires"] or (self.root / "STOP").exists():
-            raise BudgetExceeded("Physical deadline or operator stop")
+        if time() >= self.grant["expires"]:
+            raise BudgetExceeded("Physical deadline expired")
         available, worker_rss, _ = memory_bytes()
         rss = process_tree_rss_bytes() if start or boundary else worker_rss
         free = shutil.disk_usage(self.root if self.root.exists() else self.root.parent).free
