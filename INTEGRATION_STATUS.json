@@ -2,11 +2,11 @@
   "verdict": "NO_GO_CARDX_GAZEBO_INTEGRATION",
   "stop": "WAIT_AT_CARDX_GAZEBO_INTEGRATED_ENGINEERING_REVIEW",
   "branch": "integration/arena-gazebo",
-  "tested_code": "dbbdfc18ca05f3aac216a0fc60b7af5c5d99c8b1",
+  "tested_code": "7ecf67eac36d849d0b9ed9cb04ac22339f502eab",
   "base": "d63d1f36a09e7796b8fdcf49462671b8412c7256",
   "offline": {
     "cardx_before": 34,
-    "cardx_passed": 109,
+    "cardx_passed": 114,
     "cardx_failed": 0,
     "cardx_skipped": 0,
     "cardx_warnings": 12,
@@ -21,7 +21,10 @@
       "Pm": 1
     },
     "overlay_tests_passed": 2,
-    "cpp_contact_tests_passed": 1
+    "cpp_contact_tests_passed": 1,
+    "cpp_body_tests_passed": 1,
+    "driver_tests_passed": 3,
+    "endpoint_tests_passed": 2
   },
   "live": {
     "authorized": false,
@@ -39,19 +42,43 @@
     "clock_started": false
   },
   "blockers": [
-    "Projected RAM margin -1952607208 bytes",
-    "No native pedestrian collision surfaces in either mannequin SDF",
+    "Projected RAM margin -1751190504 bytes",
     "Independent G2 pin absent",
-    "Live supervisor, actual DART contact, controller and recovery qualification outstanding"
+    "Accounted startup, live supervisor, scene and reset binding outstanding",
+    "DART contact, controller and recovery unqualified"
   ],
   "previous_tested_code": "f150715db7c655d138700fdbc6ef169ccf11c191",
   "previous_runtime_source_sha256": "a84dc4281acade4d3f62644722df4774640762c13d793e9337c48a410a74037c",
   "g2": {
-    "request_sha256": "bda82b112c7c8e4acdde3f8f30522d80eb8377ac8cb48a28c1a88bec63fd923d",
+    "request_sha256": "f54b57c575c2586fddfe76b43d3fc57929c5f87dc9053463a197e3f1ddfc1403",
     "hashes": {
-      "manifest": "9ae821e7c068fff75262075daaec3e71cb71e1813568f44dbf54fcea1520f6fc",
-      "runtime": "6b805458c4baf5fd7635dc8d49731ad707878f78a1d4792d49141e6cf09b78b3",
-      "environment": "a8a67f85ce082e952081f0bb0da3a0cde60fbf3790c0c6e8c0f6bf725f7cced2"
-    }
+      "manifest": "99a0c00b14a054dd613ad3ec1a5d3937444b8c963a8fd1aabc07af2c58ab36f2",
+      "runtime": "fe5a9adaa025dd2ac49e4112e2d6772157a0ee66c7f1de6a8013858a3777e90a",
+      "environment": "5c9e0e93b953796189c6cd8306c8575a5099fdc2525c02ec0b34afbe7d48943e"
+    },
+    "resources": {
+      "host_available": 5846061056,
+      "windows_rss": 559611904,
+      "disk_free": 220879355904,
+      "wsl": {
+        "MemAvailable": 9704783872,
+        "MemTotal": 10430865408
+      },
+      "reference_tree_rss": 3027959808,
+      "projection": {
+        "projected_additional_ram_bytes": 3302284264,
+        "projected_disk_bytes": 3584495456
+      },
+      "margins": {
+        "available_ram": -1751190504,
+        "process_rss": 4728038424,
+        "disk_start": 145717428224,
+        "disk_runtime": 163607769248,
+        "disk_quota": 17890341024
+      }
+    },
+    "experimental_cylinders": [
+      1
+    ]
   }
 }
