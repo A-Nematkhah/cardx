@@ -12,7 +12,7 @@ Offline runs use synthetic observations and costs. They test orchestration and r
 
 ## Arena / Gazebo engineering branch
 
-Read [the review](CARDX_GAZEBO_INTEGRATION_REPORT.md) and [operator runbook](CARDX_GAZEBO_RUNBOOK.md) first. The [G2 follow-up](G2_ENGINEERING_REVIEW.md) adds an isolated native witness, ROS observer and read-only preflight. See the [experimental mannequin review](G2_MANNEQUIN_REVIEW.md) for the private build, ROS driver and the [paused startup review](G2_STARTUP_REVIEW.md) for the native gate and latest capacity checks. No live training, policy evaluation or physical resume is enabled.
+Read [the review](CARDX_GAZEBO_INTEGRATION_REPORT.md) and [operator runbook](CARDX_GAZEBO_RUNBOOK.md) first. The [G2 follow-up](G2_ENGINEERING_REVIEW.md) adds an isolated native witness, ROS observer and read-only preflight. See the [experimental mannequin review](G2_MANNEQUIN_REVIEW.md) for the private build, ROS driver and the [paused startup review](G2_STARTUP_REVIEW.md) for the native gate. See the [G2 admission and reset report](G2_HOST_AND_RESET_REVIEW.md) for current evidence and authorization status. No live training, policy evaluation or physical resume is enabled.
 
 PowerShell on the inspected host, using the existing read-only Python environment:
 
