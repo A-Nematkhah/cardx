@@ -14,11 +14,17 @@ def main():
     pipeline.add_argument("--resume", action="store_true")
     pipeline.add_argument("--approval", type=Path, help="Independently pinned physical run authorization")
     gazebo = commands.add_parser("gazebo", help="Inspect the offline Jackal contract or create a fixture")
-    gazebo.add_argument("action", choices=("smoke", "manifest", "request", "ros-probe"))
+    gazebo.add_argument("action", choices=("smoke", "manifest", "request", "ros-probe", "preflight"))
     gazebo.add_argument("--generations", type=int, choices=(1, 2), default=2)
     gazebo.add_argument("--method", choices=("Im", "Pm"), default="Im")
     args = parser.parse_args()
     if args.command == "gazebo":
+        if args.action in ("request", "preflight"):
+            from cardx.g2_grant import preflight
+            result = preflight()
+            print(json.dumps(result if args.action == "preflight" else result["request"],
+                             indent=2, allow_nan=False, ensure_ascii=True))
+            return
         from cardx.gazebo_fixture import command
         print(json.dumps(command(args), indent=2, allow_nan=False))
         return

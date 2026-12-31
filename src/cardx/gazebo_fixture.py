@@ -153,23 +153,6 @@ def command(args):
         obs, _, _, nxt, events = fact(0, 42)
         return dict(fixture_only=True, contract=IDENTITY, width=len(obs),
                     delta_x=float(nxt[0]-obs[0]), events=events, real_interactions=0)
-    if args.action == "request":
-        from cardx.integrated.baseline_physical import runtime_identity
-        from cardx.integrated.architecture_a_worker import (
-            START_DISK_FLOOR, DISK_FLOOR, RAM_FLOOR, RSS_LIMIT, DISK_LIMIT)
-        return dict(kind="REQUEST_ONLY_NOT_AUTHORIZATION", contract=Jackal().contract(),
-                    policy=dict(start_disk_bytes=START_DISK_FLOOR, runtime_disk_bytes=DISK_FLOOR,
-                                ram_floor_bytes=RAM_FLOOR, rss_cap_bytes=RSS_LIMIT, disk_cap_bytes=DISK_LIMIT),
-                    scenario_seeds=dict(engineering_train=[10000, 29999], engineering_dev=[30000, 49999],
-                                        engineering_check=[50000, 59999], engineering_benchmark=[60000, 79999]),
-                    selection="Thin3; three slots; fixed generations; no H3",
-                    dependencies=["instrumented contact and action proof", "dedicated grant validator",
-                                  "approved engineering ages and horizons", "independent pin and expiry"],
-                    root=r"D:\CXG\eng01", runtime=runtime_identity(),
-                    max_elapsed_seconds=10800, max_interactions=20000, llm_calls=0, cost=0,
-                    phases=dict(contract=2000, benchmark=6000, independent=2000,
-                                one_generation=3000, two_generations=6000, recovery=1000),
-                    production=False, held_out=False, source="fixed", method="Im")
     from cardx.integrated.search_pipeline import search_config
     cfg = search_config(method=args.method, generations=args.generations)
     cfg["fixture_backend"] = IDENTITY

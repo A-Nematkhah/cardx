@@ -105,7 +105,13 @@ class DrivenEnv(gym.Env):
 
     def __init__(self, profile, transport, reward):
         self.profile, self.transport, self.reward = profile, transport, reward
-        require(transport.contract == "fixture-" + profile.identity)
+        if transport.contract == profile.identity:
+            from cardx.g2_channel import Session
+            from cardx.g2_evidence import EvidenceBridge
+            require(type(transport) is EvidenceBridge and type(transport.channel) is Session)
+            transport.channel.check()
+        else:
+            require(transport.contract == "fixture-" + profile.identity)
         self.environment_contract = transport.contract
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (118,), np.float32)
         self.action_space = gym.spaces.Box(-1., 1., (2,), np.float32)
