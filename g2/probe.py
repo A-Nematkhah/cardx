@@ -62,6 +62,7 @@ def inspect():
            for f in archive.glob("process-sample-*.json")]
     mem = {line.split(":")[0]: int(line.split()[1])*1024 for line in Path("/proc/meminfo").read_text().splitlines()
            if line.startswith(("MemAvailable:", "MemTotal:"))}
+    identity["startup_rss_limit"] = max(rss)*1024
     gpu = output("glxinfo", "-B")
     return dict(identity=identity, memory=mem, archived_max_tree_rss=max(rss)*1024,
                 accelerated="Accelerated: yes" in gpu and "NVIDIA" in gpu,

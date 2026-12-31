@@ -1,6 +1,6 @@
 """Supervise a single private G2 native process group. No standalone entry point."""
 import os
-from pathlib import Path
+import psutil
 import signal
 import socket
 import subprocess
@@ -36,8 +36,27 @@ class OwnedWorld:
         self.credit = Credit()
         self.ready = threading.Event()
         self.server_pid = self.process = self.listener = None
+        self.closed = threading.Event()
+        self.peak_rss = 0
+
+    def monitor(self):
+        try:
+            guards = self.authority.document["manifest"]["guards"]
+            parent = psutil.Process(self.process.pid)
+            while not self.closed.is_set():
+                self.guard()
+                children = parent.children(recursive=True)
+                rss = sum(p.memory_info().rss for p in [parent, *children, psutil.Process()])
+                self.peak_rss = max(rss, self.peak_rss)
+                check(psutil.virtual_memory().available >= guards["ram_floor"])
+                check(0 < rss <= self.authority.document["environment"]["startup_rss_limit"])
+                self.closed.wait(.2)
+        except Exception:
+            self.close()
+            raise
 
     def guard(self):
+        check(not self.closed.is_set())
         self.authority.guard()
         self.dispatch.guard()
         check(self.process.poll() is None and not self.credit.failed)
@@ -76,6 +95,7 @@ class OwnedWorld:
                 self.process = subprocess.Popen(command(count, seed), cwd=WORK, stdin=subprocess.DEVNULL,
                                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             self.pgid = self.process.pid
+            threading.Thread(target=self.monitor, daemon=True).start()
             threading.Thread(target=supervise, args=(self.listener, self, self.credit, self.ready),
                              daemon=True).start()
             limit = time.monotonic()+75
@@ -101,6 +121,9 @@ class OwnedWorld:
         return self.authority.controller_reset_confirmed(episode)
 
     def close(self):
+        if self.closed.is_set():
+            return
+        self.closed.set()
         with self.credit.lock:
             self.credit.failed = True
         if self.listener:
@@ -116,3 +139,36 @@ class OwnedWorld:
                     break
                 except subprocess.TimeoutExpired:
                     continue
+
+
+def serve_owned(authority, node, scene, seed, contract, source, sink):
+    """Bind the endpoint to the authenticated peer PID, never to a process by name."""
+    from endpoint import Endpoint
+
+    world = OwnedWorld(authority)
+    try:
+        pid = world.launch(authority.count, seed)
+        peer = psutil.Process(pid)
+        check(peer in psutil.Process(world.process.pid).children(recursive=True))
+
+        class Server:
+            def __init__(self):
+                self.pid = pid
+
+            def poll(self):
+                return None if peer.is_running() and peer.status() != psutil.STATUS_ZOMBIE else 1
+
+        # READY comes from world configuration, before the Jackal is spawned.
+        deadline = time.monotonic()+60
+        while True:
+            world.guard()
+            paths = {os.path.basename(m.path) for m in peer.memory_maps(grouped=True)}
+            if {"libcardx_witness.so", "libPedSkeletonPlugin.so", GATE.name} <= paths:
+                break
+            check(time.monotonic() < deadline)
+            if world.closed.wait(.1):
+                raise ConnectionError("Native server closed during startup")
+        endpoint = Endpoint(world, node, Server(), scene, authority.seeds, contract)
+        endpoint.driver.serve(source, sink)
+    finally:
+        world.close()

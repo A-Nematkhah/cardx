@@ -10,7 +10,7 @@ import unittest
 from dispatch import validate_credit
 from startup import Credit, BUILD, render, supervise, verify
 from owned_world import command, OwnedWorld
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 
 class TestStartup(unittest.TestCase):
@@ -34,6 +34,22 @@ class TestStartup(unittest.TestCase):
             args = command(count, 42)
             self.assertIn("lockstep.paused:=true", args)
             self.assertIn("sim.physics:=gazebo", args)
+
+    def test_resource_stop(self):
+        authority = Mock()
+        authority.document = dict(manifest=dict(guards=dict(ram_floor=4096)),
+                                  environment=dict(startup_rss_limit=1000))
+        world = OwnedWorld(authority)
+        world.process = Mock(pid=1234)
+        world.guard = Mock()
+        world.close = Mock()
+        with patch("owned_world.psutil") as ps:
+            ps.Process.return_value.memory_info.return_value.rss = 600
+            ps.virtual_memory.return_value.available = 8192
+            with self.assertRaises(RuntimeError):
+                world.monitor()
+        world.close.assert_called_once()
+        self.assertEqual(world.peak_rss, 1200)
 
     def test_no_grant(self):
         authority = Mock()
