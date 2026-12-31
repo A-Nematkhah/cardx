@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from time import time, monotonic
+from time import time, monotonic, sleep
 
 from cardx.auth_seal import seal_authorization
 from cardx.files import file_sha256
@@ -120,11 +120,29 @@ def blockers(probe, resources, *, active=False):
     return errors
 
 
+def settled_capacity(probe, setup=None):
+    """Allow transient probe pages to settle, then use the minimum of a fixed window."""
+    # An idle WSL VM can exit during sampling and give back the RAM under test.
+    with subprocess.Popen(["wsl.exe", "-d", "Ubuntu-24.04", "--", "cat"],
+                          stdin=subprocess.PIPE, stdout=subprocess.DEVNULL) as keeper:
+        sleep(10)
+        with HostWindow() as stable:
+            sleep(5)
+        sample = stable.report()
+        result = capacity(probe, setup=setup)
+        if keeper.poll() is not None:
+            raise BudgetExceeded("WSL exited during capacity measurement")
+    result["settled_window"] = sample
+    result["host_available"] = min(sample["minimum"], result["host_available"])
+    result["margins"]["available_ram"] = result["host_available"] - result["host_required_bytes"]
+    return result
+
+
 def preflight():
     with HostWindow() as setup:
         probe = environment()
         document = request(probe)
-    resources = capacity(probe, setup=setup.report())
+    resources = settled_capacity(probe, setup=setup.report())
     problems = blockers(probe, resources)
     if not document["manifest"]["scene_bindings"]:
         problems.append("missing_independent_scene")
@@ -208,7 +226,7 @@ def reservation(phase):
             or probe["native_human_collisions"] != [1]
             or grant != load_json_strict(APPROVAL.with_name("G2-" + pin + ".consumed"))):
         raise PermissionError("Changed G2 authority")
-    if blockers(probe, capacity(probe), active=True):
+    if blockers(probe, settled_capacity(probe), active=True):
         raise BudgetExceeded("G2 phase startup capacity or runtime check failed")
     deadline = monotonic() + grant["expires"] - time()
 

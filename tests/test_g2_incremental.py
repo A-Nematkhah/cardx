@@ -67,3 +67,16 @@ def test_transient_floor():
     window = SimpleNamespace(report=lambda: {"minimum": 100})
     with pytest.raises(BudgetExceeded):
         wait_ready(process, session, {}, window)
+
+
+def test_settled_capacity_uses_low_water_mark(monkeypatch):
+    from contextlib import nullcontext
+    monkeypatch.setattr(g.subprocess, "Popen", lambda *a, **kw: nullcontext(SimpleNamespace(poll=lambda: None)))
+    values = iter([950, 700, 930])
+    monkeypatch.setattr(g, "HostWindow", lambda: HostWindow(lambda: [next(values)]))
+    monkeypatch.setattr(g, "sleep", lambda _: None)
+    monkeypatch.setattr(g, "capacity", lambda *a, **k: dict(
+        host_available=930, host_required_bytes=800, margins={}))
+    result = g.settled_capacity({})
+    assert result["host_available"] == 700
+    assert result["margins"]["available_ram"] == -100
