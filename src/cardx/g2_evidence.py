@@ -20,6 +20,29 @@ def wheel_proof(commands, limited, drive):
         require(math.isclose(value, target, abs_tol=1e-5, rel_tol=1e-5))
 
 
+def mannequin_proof(row, scene, people, elapsed):
+    actors, bodies = row["actors"], row["bodies"]
+    names = scene["actor_names"]
+    require(names.keys() == people.keys() and len(set(names.values())) == len(people))
+    require(actors.keys() == bodies.keys() == set(names.values()))
+    require(row["colliders"] == scene["colliders"])
+    ids = {k for k, v in row["colliders"].items() if v["kind"] == "human"}
+    require(len(ids) == len(people))
+    dx, dy = vector(scene["map_translation"], 2)
+    for key, name in names.items():
+        body = bodies[name]
+        require(type(body["id"]) is int and str(body["id"]) in ids)
+        ids.remove(str(body["id"]))
+        actor = vector(actors[name], 2)
+        require(math.dist(actor, vector(body["xy"], 2)) <= 1e-4)
+        x, y, vx, vy, radius = vector(people[key], 5)
+        require(abs(vector([body["radius"]], 1)[0] - radius) <= 1e-6)
+        # Permit the skeleton's constant-velocity extrapolation between resolver ticks.
+        mapped = (actor[0]+dx, actor[1]+dy)
+        require(min(math.dist(mapped, (x, y)),
+                    math.dist(mapped, (x+vx*elapsed, y+vy*elapsed))) <= 1e-4)
+
+
 def contacts(row, scene):
     ids = row["shapes"]
     require(ids and all(type(i) is int and i > 0 for i in ids))
@@ -169,6 +192,8 @@ class EvidenceBridge:
             else:
                 self.last_people, self.goals, pre = {}, {}, 15.
             require(len(self.last_people) == self.profile.count)
+            mannequin_proof(row, self.scene, self.last_people,
+                            (stamp-self.human_stamp)/1e9 if self.last_people else 0.)
             require(type(row["arena_overlap"]) is bool)
             frames.append(dict(frame="map", episode=episode, stamp=stamp, fresh=True, robot=robot,
                                people=self.last_people, goal=self.scene["goal"], obstacle_gap=wall,

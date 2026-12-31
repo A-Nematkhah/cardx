@@ -16,7 +16,7 @@ DRIVE = dict(wheel_radius=.098, wheel_separation=.37559,
 ROSTER = {"1": [2., 0., 0., 0., .3, 4., 0.]}
 START = dict(robot=[0., 0., 0.], goal=[.35, 0.], people={"1": ROSTER["1"][:5]},
              goals={"1": [4., 0.]}, seed=42)
-SCENE = dict(world="isolated", model=8, model_name="jackal", shapes=[7],
+SCENE = dict(actor_names={"1": "ped"}, world="isolated", model=8, model_name="jackal", shapes=[7],
              colliders={"1": dict(name="floor", kind="ground"), "9": dict(name="wall", kind="obstacle"),
                         "10": dict(name="person", kind="human")},
              bounds=[-6., -6., 6., 6.], map_translation=[0., 0.], interior_obstacles=[],
@@ -35,7 +35,8 @@ def capture(reset):
         wheels = {f"{axle}_{side}_wheel_joint": action[0]/.098 for axle in ("front", "rear")
                   for side in ("left", "right")}
         rows.append(dict(command_token=canonical_digest(key), iteration=i, stamp=i*TICK_NS, dt=TICK_NS, model=8, model_name="jackal",
-                         complete=True, shapes=[7], pairs=[[7, 1]], names={"1": "floor"},
+                         actors={"ped": [2., 0.]}, bodies={"ped": dict(id=10, radius=.3, xy=[2., 0.])},
+                         colliders=deepcopy(SCENE["colliders"]), complete=True, shapes=[7], pairs=[[7, 1]], names={"1": "floor"},
                          wheels=wheels, robot=[i*.01, 0., action[0], 0., 0., 0.]))
         if i % 2 == 0:
             people.append(dict(episode="A", command_token=canonical_digest(key), stamp=i*TICK_NS, tick=i//2, dt=2*TICK_NS, frame="map",
@@ -89,6 +90,11 @@ def test_interval(case):
     lambda p: p["outputs"].pop(1), lambda p: p["commands"][0].update(velocity=[0., 0.]),
     lambda p: p["native"][2].update(shapes=[]), lambda p: p["native"][3].update(complete=False),
     lambda p: p["human"][0].update(tick=2), lambda p: p.update(advanced_ns=1),
+    lambda p: p["native"][3]["actors"].clear(),
+    lambda p: p["native"][5]["bodies"]["ped"].update(id=9),
+    lambda p: p["native"][5]["bodies"]["ped"].update(xy=[1., 0.]),
+    lambda p: p["native"][6]["bodies"]["ped"].update(radius=.2),
+    lambda p: p["native"][7]["colliders"]["10"].update(kind="ground"),
     lambda p: p.update(episode="B"), lambda p: p.update(drive_sha256="wrong"),
 ])
 def test_invalid_interval(fault):
