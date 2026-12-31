@@ -96,6 +96,37 @@ class TestStartup(unittest.TestCase):
                     self.assertIsNone(credit.last)
                 self.assertEqual(child.wait(timeout=4), 0 if paid else 78)
 
+    def test_nested_runtime(self):
+        from startup import owned_peer
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = str(root/"gate.sock")
+            env = dict(os.environ, CARDX_G2_SOCKET=path, GZ_PARTITION="cardx_g2_fixture")
+            script = "import subprocess,sys; sys.exit(subprocess.call(sys.argv[1:]))"
+            launch = ("import subprocess,sys; p=subprocess.Popen(sys.argv[1:],start_new_session=True); "
+                      "print('arena launch: spawned runtime (pid=%s)'%p.pid,flush=True); sys.exit(p.wait())")
+            cmd = [sys.executable, "-c", launch, sys.executable, "-c", script, BUILD/"gate_test"]
+            with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as sock, (root/"launch.log").open("wb") as log:
+                sock.bind(path)
+                sock.listen(1)
+                sock.settimeout(5)
+                with subprocess.Popen(cmd, env=env, start_new_session=True, stdout=log) as child:
+                    owner = SimpleNamespace(pgid=child.pid, authority=SimpleNamespace(workspace=root),
+                                            partition=env["GZ_PARTITION"], guard=lambda: None)
+                    credit = Credit()
+                    credit.begin("paid")
+                    # The standalone test binary embeds the gate instead of loading its .so.
+                    with patch("startup.GATE", BUILD/"gate_test"):
+                        supervise(sock, owner, credit, threading.Event())
+                    self.assertEqual(child.wait(timeout=4), 0)
+                    self.assertNotEqual(owner.server_pgid, owner.pgid)
+                    self.assertEqual(credit.last, (10, 100000000))
+            with self.assertRaises(PermissionError):
+                owned_peer(owner, os.getpid(), os.getuid())
+            with self.assertRaises(PermissionError):
+                owned_peer(owner, os.getpid(), os.getuid()+1)
+
     def test_gate_paid(self):
         self.native(True)
 

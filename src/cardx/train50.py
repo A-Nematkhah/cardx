@@ -17,8 +17,8 @@ from cardx.g2_steps import policy, act, save
 from cardx.gazebo import Jackal
 from cardx.run import deterministic_cpu
 
-ROOT = Path(r"D:\CXG\test50-01")
-APPROVAL = g.PIN.with_name("TEST50_APPROVED_SHA256.txt")
+ROOT = Path(r"D:\CXG\test50-02")
+APPROVAL = g.PIN.with_name("TEST50_02_APPROVED_SHA256.txt")
 KIND = "CARDX_GAZEBO_TEST50_V1"
 PHASE = "train50"
 SEED = 10000

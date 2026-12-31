@@ -31,8 +31,8 @@ class Dispatch:
     def __init__(self, document, phase):
         self.pin = digest(document)
         single = phase == "train50"
-        self.root = Path("/mnt/d/CXG/test50-01") if single else ROOT
-        self.approval = "TEST50" if single else "G2_ENGINEERING"
+        self.root = Path("/mnt/d/CXG/test50-02") if single else ROOT
+        self.approval = "TEST50_02" if single else "G2_ENGINEERING"
         self.prefix = "TEST50-" if single else "G2-"
         self.folder = self.root/phase
         self.tickets = self.folder/"tickets" if single else self.folder

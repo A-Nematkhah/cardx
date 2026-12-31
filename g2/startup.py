@@ -82,13 +82,40 @@ class Credit:
             self.remaining = 0
 
 
+def owned_peer(owner, pid, uid):
+    """Arena Supervisor.spawn starts its runtime in a private child session."""
+    import psutil
+    import re
+    if uid != os.getuid() or owner.pgid == os.getpgrp() or pid <= 1:
+        raise PermissionError("Invalid Gazebo peer credentials")
+    group = os.getpgid(pid)
+    if group == owner.pgid:
+        return group
+    # Bind the exact recorded child, never an arbitrary same-user process.
+    log = (owner.authority.workspace/"launch.log").read_bytes()
+    matches = re.findall(rb"^arena launch: spawned runtime [(]pid=([0-9]+)[)]$", log, re.M)
+    peer = psutil.Process(pid)
+    parents = [p.pid for p in peer.parents()]
+    if (matches != [str(group).encode()] or group <= 1 or os.getsid(pid) != group
+            or group not in parents or owner.pgid not in parents
+            or parents.index(group) >= parents.index(owner.pgid)
+            or os.getpgid(owner.pgid) != owner.pgid or os.getsid(owner.pgid) != owner.pgid
+            or peer.uids().effective != uid):
+        raise PermissionError(f"Unowned Gazebo peer pid={pid} group={group} launcher={owner.pgid}")
+    env = peer.environ()
+    if (env.get("CARDX_G2_SOCKET") != str(owner.authority.workspace/"gate.sock")
+            or env.get("GZ_PARTITION") != owner.partition
+            or str(GATE) not in {m.path for m in peer.memory_maps(grouped=True)}):
+        raise PermissionError("Gazebo peer does not match the private gate or partition")
+    return group
+
+
 def supervise(listener, owner, credit, ready):
     """The simulator exits before physics on a missing or malformed response."""
     try:
         with listener.accept()[0] as peer:
             pid, uid, _ = struct.unpack("3i", peer.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
-            if uid != os.getuid() or os.getpgid(pid) != owner.pgid or owner.pgid == os.getpgrp():
-                raise PermissionError("Unowned Gazebo peer")
+            owner.server_pgid = owned_peer(owner, pid, uid)
             owner.guard()
             if peer.recv(128) != b"READY":
                 raise ConnectionError("Missing native ready signal")

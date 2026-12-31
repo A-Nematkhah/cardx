@@ -42,7 +42,7 @@ class Endpoint:
     def guard(self):
         self.lease.guard()
         check(self.server.poll() is None and self.server.pid > 1 and self.server.pid == self.lease.server_pid)
-        check(os.getpgid(self.server.pid) == self.lease.pgid != os.getpgrp())
+        check(os.getpgid(self.server.pid) == self.lease.server_pgid != os.getpgrp())
         check(os.environ["GZ_PARTITION"] == self.lease.partition and self.lease.partition.startswith("cardx_g2_"))
         check(os.environ["GZ_IP"] == "127.0.0.1" and os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] == "LOCALHOST")
         check(int(os.environ["ROS_DOMAIN_ID"]) == self.lease.domain == self.node.context.get_domain_id())

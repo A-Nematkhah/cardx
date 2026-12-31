@@ -33,7 +33,7 @@ class OwnedWorld:
         self.partition = authority.partition
         self.credit = Credit()
         self.ready = threading.Event()
-        self.server_pid = self.process = self.listener = None
+        self.server_pgid = self.server_pid = self.process = self.listener = None
         self.closed = threading.Event()
         self.peak_rss = 0
 
