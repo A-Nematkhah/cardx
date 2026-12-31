@@ -70,6 +70,7 @@ class EvidenceBridge:
     """One synchronous exchange per reservation. Any protocol error poisons the session."""
 
     def __init__(self, profile, channel, scene, drive):
+        require(scene["human_dt_ns"] in (TICK_NS, 2*TICK_NS))
         self.profile, self.channel = profile, channel
         self.contract = "fixture-" + profile.identity if channel.offline else profile.identity
         self.scene, self.drive = scene, drive
@@ -98,6 +99,8 @@ class EvidenceBridge:
         require(packet["drive_sha256"] == canonical_digest(self.drive))
         end = packet["clock"]
         require(type(end) is int and end >= 0 and packet["idle_clocks"] == [end, end])
+        require(all(type(t) is int for t in packet["idle_clocks"]))
+        require(type(packet["fresh_pose_ns"]) is int and type(packet["command_ns"]) is int)
         require(packet["driven"] is True and packet["gated"] is True)
         episode = packet["episode"]
         require(type(episode) is str and episode and packet["lifecycle"] == "RUNNING")
@@ -107,7 +110,7 @@ class EvidenceBridge:
         require(len(rows) == (1 if reset else TICKS))
         if reset:
             require(episode not in self.seen and packet["previous_episode"] == self.episode)
-            require(packet["seed"] == request["seed"] and packet["controller_cleared"] is True)
+            require(type(packet["seed"]) is int and packet["seed"] == request["seed"] and packet["controller_cleared"] is True)
             require(packet["accepted"] is True and packet["reset_token"] == token)
             self.seen.add(episode)
             self.last_people = None
@@ -129,7 +132,7 @@ class EvidenceBridge:
         previous_limited = [0., 0.] if reset else self.limited
         for i, row in enumerate(rows):
             stamp = end - (len(rows)-1-i)*TICK_NS
-            require(row["stamp"] == stamp and row["complete"] is True and row["dt"] == TICK_NS)
+            require(type(row["stamp"]) is int and row["stamp"] == stamp and row["complete"] is True and row["dt"] == TICK_NS)
             require(type(row["iteration"]) is int and (self.iteration is None
                                                        or row["iteration"] == self.iteration + 1))
             self.iteration = row["iteration"]
@@ -153,6 +156,7 @@ class EvidenceBridge:
             native_human, native_wall = contacts(row, self.scene)
             if self.profile.count and stamp in by_stamp:
                 sample = by_stamp.pop(stamp)
+                require(type(sample["stamp"]) is int and type(sample["tick"]) is int)
                 require(sample["dt"] == self.scene["human_dt_ns"] and sample["episode"] == episode)
                 require(self.human_tick is None or (sample["tick"] == self.human_tick + 1
                         and stamp == self.human_stamp + sample["dt"]))

@@ -34,13 +34,13 @@ def capture(reset):
     for i in ([0] if reset else range(1, 11)):
         wheels = {f"{axle}_{side}_wheel_joint": action[0]/.098 for axle in ("front", "rear")
                   for side in ("left", "right")}
-        rows.append(dict(iteration=i, stamp=i*TICK_NS, dt=TICK_NS, model=8, model_name="jackal",
+        rows.append(dict(command_token=canonical_digest(key), iteration=i, stamp=i*TICK_NS, dt=TICK_NS, model=8, model_name="jackal",
                          complete=True, shapes=[7], pairs=[[7, 1]], names={"1": "floor"},
                          wheels=wheels, robot=[i*.01, 0., action[0], 0., 0., 0.]))
         if i % 2 == 0:
-            people.append(dict(stamp=i*TICK_NS, tick=i//2, dt=2*TICK_NS, frame="map",
+            people.append(dict(episode="A", command_token=canonical_digest(key), stamp=i*TICK_NS, tick=i//2, dt=2*TICK_NS, frame="map",
                                before=deepcopy(ROSTER), after=deepcopy(ROSTER)))
-    return dict(episode="A", lifecycle="RUNNING", previous_episode=None, reset_token=canonical_digest(key),
+    return dict(command_token=canonical_digest(key), episode="A", lifecycle="RUNNING", previous_episode=None, reset_token=canonical_digest(key),
                 controller_cleared=True, accepted=True, world="isolated", seed=42, gated=True, driven=True,
                 clock=clock, idle_clocks=[clock, clock], fresh_pose_ns=clock, advanced_ns=clock, before=0,
                 request_sha256=canonical_digest(key), physics="gz-physics7-dartsim",
@@ -78,6 +78,9 @@ def test_interval(case):
 
 
 @pytest.mark.parametrize("fault", [
+    lambda p: p["human"][0].update(episode="B"),
+    lambda p: p["human"][0].update(command_token="foreign"),
+    lambda p: p["native"][0].update(command_token="foreign"),
     lambda p: p["native"].pop(1), lambda p: p["human"].pop(0),
     lambda p: p["native"][2].update(iteration=4), lambda p: p.update(command_count=2),
     lambda p: p["native"][0]["wheels"].update(front_right_wheel_joint=0.),

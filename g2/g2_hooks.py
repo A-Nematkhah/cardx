@@ -20,7 +20,10 @@ def people(manager):
 
 def record(manager, before, after):
     header = manager._header()
-    event = dict(stamp=header.stamp.sec * 10**9 + header.stamp.nanosec,
+    path = Path(os.environ["CARDX_G2_TRANSACTION"])
+    parts = path.read_text(encoding="ascii").split()
+    token, episode = parts if len(parts) == 2 else ("", "")
+    event = dict(command_token=token, episode=episode, stamp=header.stamp.sec * 10**9 + header.stamp.nanosec,
                  frame=header.frame_id, tick=manager._tick_count, dt=round(manager._dt * 10**9),
                  before=before, after=after)
     with Path(os.environ["CARDX_G2_PEOPLE_LOG"]).open("a", encoding="utf8") as stream:

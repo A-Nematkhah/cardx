@@ -6,7 +6,7 @@ import shutil
 
 WORK = Path.home() / "arena_ws"
 ROOT = Path.home() / "cardx_g2_475316c"
-OVERLAY = ROOT / "overlay-v2"
+OVERLAY = ROOT / "overlay-v3"
 SOURCES = {
     "arena_humansim": WORK / "build/arena_humansim/arena_humansim",
     "arena_runtime": WORK / "cardx_environment/build/arena_runtime/arena_runtime",

@@ -38,6 +38,15 @@ class Witness final : public System, public ISystemConfigure,
   std::set<Entity> shapes;
   std::map<std::string, Entity> joints;
   std::ofstream stream;
+  std::string token;
+  static std::string transaction() {
+    auto path = std::getenv("CARDX_G2_TRANSACTION");
+    std::string id;
+    if (path) std::ifstream(path) >> id;
+    if (id.size() != 64 || id.find_first_not_of("0123456789abcdef") != std::string::npos)
+      return "";
+    return id;
+  }
   bool belongs(Entity id, const EntityComponentManager &ecm) const {
     while (id != kNullEntity && id != model) id = ecm.ParentEntity(id);
     return id == model;
@@ -54,6 +63,7 @@ class Witness final : public System, public ISystemConfigure,
   }
 
   void PreUpdate(const UpdateInfo &, EntityComponentManager &ecm) override {
+    token = transaction();
     if (!shapes.empty()) return;
     ecm.Each<c::Collision>([&](Entity id, const c::Collision *) {
       if (belongs(id, ecm)) shapes.insert(id);
@@ -110,7 +120,8 @@ class Witness final : public System, public ISystemConfigure,
       out["robot"] = {p.Pos().X(), p.Pos().Y(), v->Data().X(), v->Data().Y(),
                       p.Rot().Yaw(), w->Data().Z()};
     } else complete = false;
-    out["complete"] = complete;
+    out["command_token"] = token;
+    out["complete"] = complete && !token.empty() && token == transaction();
     stream << out.dump() << std::endl;
   }
 };

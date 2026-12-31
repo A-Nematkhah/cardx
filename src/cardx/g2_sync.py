@@ -9,6 +9,8 @@ def synchronize(request, capture):
     reset = request["op"] == "reset"
     start, end = capture["before"], capture["clock"]
     require(capture["request_sha256"] == token and capture["command_count"] == 1)
+    require(capture["command_token"] == token)
+    require(all(s["episode"] == capture["episode"] and s["command_token"] == token for s in capture["human"]))
     require(capture["command_ns"] == (end if reset else start))
     require(len(capture["commands"]) == 1)
     command, = capture["commands"]
@@ -25,13 +27,13 @@ def synchronize(request, capture):
         now = sample["stamp"]
         while cursor+1 < len(limited) and limited[cursor+1]["stamp"] <= now:
             cursor += 1
+        require(sample["command_token"] == token)
         require(0 <= now-limited[cursor]["stamp"] <= 2*TICK_NS)
         alarm = any(now-TICK_NS < o["stamp"] <= now or (now == start+TICK_NS and o["stamp"] == start)
                     for o in capture["overlaps"])
-        rows.append(dict(sample, limited=limited[cursor]["velocity"], command_token=token,
+        rows.append(dict(sample, limited=limited[cursor]["velocity"],
                          arena_overlap=alarm))
-    return dict(capture, native=rows, command_token=token, stamped_command=command["velocity"],
-                human=[dict(s, episode=capture["episode"]) for s in capture["human"]])
+    return dict(capture, native=rows, stamped_command=command["velocity"])
 
 
 class Transcript:
