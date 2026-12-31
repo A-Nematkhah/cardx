@@ -105,6 +105,7 @@ class DrivenEnv(gym.Env):
 
     def __init__(self, profile, transport, reward):
         self.profile, self.transport, self.reward = profile, transport, reward
+        require(transport.contract == "fixture-" + profile.identity)
         self.environment_contract = transport.contract
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (118,), np.float32)
         self.action_space = gym.spaces.Box(-1., 1., (2,), np.float32)
@@ -156,7 +157,7 @@ class DrivenEnv(gym.Env):
         return {key for key in names if frame[key]}
 
     def step(self, action):
-        require(self.active and self.action_space.contains(action))
+        require(self.active and isinstance(action, np.ndarray) and self.action_space.contains(action))
         rep = self._exchange(op="step", episode=self.episode, start=self.stamp,
                              velocity=[float(action[0]), float(action[1]) * 2], ticks=TICKS)
         require(rep["episode"] == self.episode and len(rep["frames"]) == TICKS)

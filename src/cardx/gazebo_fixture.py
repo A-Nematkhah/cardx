@@ -112,14 +112,59 @@ def panel_stats(reward, episodes, seed):
             dict(timeout=timeout, steps=steps, mean_weighted={k: v / steps for k, v in totals.items()}))
 
 
+def ros_probe():
+    """Send one bounded fixture transcript through the installed WSL ROS serializers."""
+    import json
+    from pathlib import Path
+    import subprocess
+    from cardx.integrated.external_llm_interface import parse_json_strict
+
+    transcript = []
+    script = ScriptedTransport(PROFILE)
+    for request in (dict(op="reset", seed=42, sequence=1),
+                    dict(op="step", episode="1", start=0, ticks=TICKS, sequence=2, velocity=[.5, .25])):
+        request.update(contract=IDENTITY)
+        transcript.append(dict(request=request, reply=script.exchange(request)))
+    result = subprocess.run(
+        ["wsl.exe", "-d", "Ubuntu-24.04", "--cd", str(Path(__file__).resolve().parent),
+         "--", "bash", "-lc", "source ~/arena_ws/cardx_environment/scripts/setup_environment.sh"
+         " >&2 && exec python -B arena_codec.py"],
+        input=json.dumps(transcript), capture_output=True, text=True, timeout=45, check=True)
+    replies = parse_json_strict(result.stdout)
+    if len(replies) != 2:
+        raise ValueError("Incomplete ROS transcript")
+    env = environment()
+    try:
+        env.transport.exchange = lambda request: replies.pop(0)
+        env.reset(seed=42)
+        obs, _, _, _, _ = env.step(np.array([.5, .125], dtype=np.float32))
+        if not np.allclose(obs[:4], transcript[1]["reply"]["frames"][-1]["robot"][:4]):
+            raise ValueError("Map velocity or pose changed in ROS serialization")
+        return dict(fixture_only=True, real_interactions=0, ros_cdr=True, clock_ns=env.stamp,
+                    width=len(obs), people=int(obs[15]), contract=IDENTITY)
+    finally:
+        env.close()
+
+
 def command(args):
+    if args.action == "ros-probe":
+        return ros_probe()
     if args.action == "smoke":
         obs, _, _, nxt, events = fact(0, 42)
         return dict(fixture_only=True, contract=IDENTITY, width=len(obs),
                     delta_x=float(nxt[0]-obs[0]), events=events, real_interactions=0)
     if args.action == "request":
         from cardx.integrated.baseline_physical import runtime_identity
+        from cardx.integrated.architecture_a_worker import (
+            START_DISK_FLOOR, DISK_FLOOR, RAM_FLOOR, RSS_LIMIT, DISK_LIMIT)
         return dict(kind="REQUEST_ONLY_NOT_AUTHORIZATION", contract=Jackal().contract(),
+                    policy=dict(start_disk_bytes=START_DISK_FLOOR, runtime_disk_bytes=DISK_FLOOR,
+                                ram_floor_bytes=RAM_FLOOR, rss_cap_bytes=RSS_LIMIT, disk_cap_bytes=DISK_LIMIT),
+                    scenario_seeds=dict(engineering_train=[10000, 29999], engineering_dev=[30000, 49999],
+                                        engineering_check=[50000, 59999], engineering_benchmark=[60000, 79999]),
+                    selection="Thin3; three slots; fixed generations; no H3",
+                    dependencies=["instrumented contact and action proof", "dedicated grant validator",
+                                  "approved engineering ages and horizons", "independent pin and expiry"],
                     root=r"D:\CXG\eng01", runtime=runtime_identity(),
                     max_elapsed_seconds=10800, max_interactions=20000, llm_calls=0, cost=0,
                     phases=dict(contract=2000, benchmark=6000, independent=2000,

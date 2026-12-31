@@ -14,7 +14,7 @@ def main():
     pipeline.add_argument("--resume", action="store_true")
     pipeline.add_argument("--approval", type=Path, help="Independently pinned physical run authorization")
     gazebo = commands.add_parser("gazebo", help="Inspect the offline Jackal contract or create a fixture")
-    gazebo.add_argument("action", choices=("smoke", "manifest", "request"))
+    gazebo.add_argument("action", choices=("smoke", "manifest", "request", "ros-probe"))
     gazebo.add_argument("--generations", type=int, choices=(1, 2), default=2)
     gazebo.add_argument("--method", choices=("Im", "Pm"), default="Im")
     args = parser.parse_args()
