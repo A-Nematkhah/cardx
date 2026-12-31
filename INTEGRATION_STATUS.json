@@ -2,11 +2,11 @@
   "verdict": "NO_GO_CARDX_GAZEBO_INTEGRATION",
   "stop": "WAIT_AT_CARDX_GAZEBO_INTEGRATED_ENGINEERING_REVIEW",
   "branch": "integration/arena-gazebo",
-  "tested_code": "7ecf67eac36d849d0b9ed9cb04ac22339f502eab",
+  "tested_code": "6cafe0b32818a1021f95002019f5c32deac38cc4",
   "base": "d63d1f36a09e7796b8fdcf49462671b8412c7256",
   "offline": {
     "cardx_before": 34,
-    "cardx_passed": 114,
+    "cardx_passed": 118,
     "cardx_failed": 0,
     "cardx_skipped": 0,
     "cardx_warnings": 12,
@@ -23,8 +23,9 @@
     "overlay_tests_passed": 2,
     "cpp_contact_tests_passed": 1,
     "cpp_body_tests_passed": 1,
-    "driver_tests_passed": 3,
-    "endpoint_tests_passed": 2
+    "driver_tests_passed": 4,
+    "endpoint_tests_passed": 2,
+    "startup_tests_passed": 7
   },
   "live": {
     "authorized": false,
@@ -42,27 +43,27 @@
     "clock_started": false
   },
   "blockers": [
-    "Projected RAM margin -1751190504 bytes",
+    "Projected host RAM margin -2054081512 bytes",
     "Independent G2 pin absent",
-    "Accounted startup, live supervisor, scene and reset binding outstanding",
-    "DART contact, controller and recovery unqualified"
+    "End-to-end reserved WSL handoff, independent scene and reset proof pending",
+    "No physical qualification of startup, contacts, SAC or recovery"
   ],
   "previous_tested_code": "f150715db7c655d138700fdbc6ef169ccf11c191",
   "previous_runtime_source_sha256": "a84dc4281acade4d3f62644722df4774640762c13d793e9337c48a410a74037c",
   "g2": {
-    "request_sha256": "f54b57c575c2586fddfe76b43d3fc57929c5f87dc9053463a197e3f1ddfc1403",
+    "request_sha256": "41fe155dd4f2891e711f7adea8da9ae4e3eff2762c4d716601aa81090b9e8aaf",
     "hashes": {
       "manifest": "99a0c00b14a054dd613ad3ec1a5d3937444b8c963a8fd1aabc07af2c58ab36f2",
-      "runtime": "fe5a9adaa025dd2ac49e4112e2d6772157a0ee66c7f1de6a8013858a3777e90a",
-      "environment": "5c9e0e93b953796189c6cd8306c8575a5099fdc2525c02ec0b34afbe7d48943e"
+      "runtime": "39c95864892bbcc2609edd71b3bd87075547933c7f3877cfb045d882df3a487a",
+      "environment": "ed90017882e00af906c09ada486343cbfcaf8ee9845f784aef36eda73c78129c"
     },
     "resources": {
-      "host_available": 5846061056,
-      "windows_rss": 559611904,
-      "disk_free": 220879355904,
+      "host_available": 5543170048,
+      "windows_rss": 559808512,
+      "disk_free": 220819398656,
       "wsl": {
-        "MemAvailable": 9704783872,
-        "MemTotal": 10430865408
+        "MemAvailable": 9631006720,
+        "MemTotal": 10430869504
       },
       "reference_tree_rss": 3027959808,
       "projection": {
@@ -70,15 +71,16 @@
         "projected_disk_bytes": 3584495456
       },
       "margins": {
-        "available_ram": -1751190504,
-        "process_rss": 4728038424,
-        "disk_start": 145717428224,
-        "disk_runtime": 163607769248,
+        "available_ram": -2054081512,
+        "process_rss": 4727841816,
+        "disk_start": 145657470976,
+        "disk_runtime": 163547812000,
         "disk_quota": 17890341024
       }
     },
     "experimental_cylinders": [
       1
-    ]
+    ],
+    "best_diagnostic_ram_margin": -732425192
   }
 }
