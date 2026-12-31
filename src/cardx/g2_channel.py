@@ -34,7 +34,7 @@ class Session:
             raise PermissionError("No active G2 reservation")
         self.attempt.guard()
 
-    def publish_dispatch(self, request):
+    def publish_dispatch(self, request, charge):
         from cardx.g2_grant import APPROVAL, ROOT, persist_once
         from cardx.scenarios import canonical_digest
 
@@ -45,7 +45,7 @@ class Session:
         token = canonical_digest(request)
         persist_once(ROOT/self.phase/(token+".dispatch"), dict(
             phase=self.phase, pin=APPROVAL.read_text(encoding="ascii").strip(),
-            progress_token=progress.token, bucket=self.bucket, number=self.attempt.used[self.bucket],
+            progress_token=progress.token, bucket=charge, number=self.attempt.used[charge],
             request_sha256=token))
         return ROOT/self.phase/(token+".claimed")
 
@@ -54,7 +54,11 @@ class Session:
         require(request["op"] in ("reset", "step"))
         raw = json.dumps(request, allow_nan=False, separators=(",", ":")).encode() + b"\n"
         # Charge before sending. Failed, lost and ambiguous replies are never retried.
-        account_step(self.bucket)
+        charge = self.bucket
+        if (request["op"] == "reset" and charge == "train_probe"
+                and self.phase in ("one_generation", "two_generations")):
+            charge = "reconstruction"  # The engineering lifecycle allocation.
+        account_step(charge)
         if request["op"] == "reset":
             account_reset("val" if self.bucket == "development" else "train")
         result = Queue(maxsize=1)
@@ -68,7 +72,7 @@ class Session:
                 result.put(exc)
 
         try:
-            claimed = self.publish_dispatch(request)
+            claimed = self.publish_dispatch(request, charge)
             Thread(target=transfer, daemon=True).start()
             for _ in range(150):
                 self.check()

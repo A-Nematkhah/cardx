@@ -105,6 +105,8 @@ class Driver:
         self.failed = True
         self.deadline = time.monotonic()+25
         self.sequence += 1
+        if getattr(self.owner, "session_uid", None) is not None:
+            check(req.get("session") == self.owner.session_uid)
         token = digest(req)
         check(req["contract"] == self.owner.contract and req["sequence"] == self.sequence)
         check(req["op"] in ("reset", "step"))

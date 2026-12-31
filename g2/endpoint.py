@@ -33,6 +33,7 @@ def check_maps(lines):
 class Endpoint:
     def __init__(self, lease, node, server, scene, seeds, contract):
         self.lease, self.node, self.server = lease, node, server
+        self.session_uid = lease.authority.workspace.name
         self.scene, self.seeds, self.contract = scene, seeds, contract
         self.guard()
         self.loaded_physics()

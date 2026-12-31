@@ -27,7 +27,7 @@ class TestDriver(unittest.TestCase):
             service_is_ready=lambda: True, call_async=self.request)
         self.node.create_publisher = lambda *a: SimpleNamespace(
             get_subscription_count=lambda: 1, publish=self.publish)
-        self.owner = Mock(node=self.node, contract="test-only", scene={"world": "test"}, seeds={42})
+        self.owner = Mock(session_uid=None, node=self.node, contract="test-only", scene={"world": "test"}, seeds={42})
         self.owner.idle_clock.side_effect = lambda: self.now
         self.owner.observed_drive.return_value = {}
         self.owner.spin_once.side_effect = AssertionError("Unexpected wait")

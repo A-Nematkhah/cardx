@@ -125,6 +125,8 @@ class DrivenEnv(gym.Env):
         request = dict(contract=self.environment_contract, sequence=self.sequence, **op)
         self.active = False
         require(self.transport.contract == self.environment_contract)
+        if self.transport.contract == self.profile.identity:
+            request["session"] = self.transport.channel.uid
         reply = self.transport.exchange(request)
         require(reply["request_sha256"] == canonical_digest(request))
         require(reply["paused"] is True and reply["native_dart"] is True)

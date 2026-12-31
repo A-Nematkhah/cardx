@@ -60,6 +60,7 @@ def live_environment(profile, reward, bucket, seed):
     if blockers(probe, capacity(probe), active=True):
         raise BudgetExceeded("G2 startup preflight failed")
     uid = uuid4().hex
+    session.uid = uid
     folder = ROOT/phase
     config = dict(document=document, spec=spec, uid=uid)
     session.check()
