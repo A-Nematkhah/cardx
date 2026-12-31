@@ -51,7 +51,7 @@ def inputs(manifest):
     if source == "fixed":
         batches = [None] * count  # Resolve only after the preceding selection has settled.
     elif source == "random":
-        batches = [random_batch(seed + i) for i in range(count)]
+        batches = [random_batch(seed, generation=i + 1) for i in range(count)]
     return profile(method, schedule, manifest["block"]), batches
 
 

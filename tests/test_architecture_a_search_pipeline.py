@@ -71,8 +71,9 @@ def test_no_eligible_candidate_and_harm_stop(tmp_path, monkeypatch, unsafe, stat
     assert not any("300000-development" in key for key in report["operations"])
 
 
-def test_random_rejection_keeps_cost_and_separate_population_evaluation(tmp_path):
-    result = pipeline.run_pipeline(tmp_path / "search", search.search_config(method="Im", schedule="full", source="random", seed=4))
+def test_recorded_rejection_keeps_cost_and_separate_population_evaluation(tmp_path):
+    batches = [proposals(1, floor_m=0.), {}, {}]
+    result = pipeline.run_pipeline(tmp_path / "search", search.search_config(method="Im", schedule="full", source="recorded", batches=batches))
     assert result["status"] == "REJECTED" and result["search"]["incumbent"]
     assert result["search"]["selection"] is None and "g2-Im-1-train" not in result["operations"]
     assert result["fixture_attempted"]["train_probe"] == 263
@@ -88,3 +89,16 @@ def test_defaults_match_declared_and_implicit_thin3():
     assert (manifest["method"], manifest.pop("schedule"), manifest["source"]) == ("Pm", "thin3", "fixed")
     assert search.inputs(manifest)[0]["stages"] == [[50000, 3], [100000, 2], [300000, 1]]
     assert search.search_config(schedule="full")["schedule"] == "full"
+
+
+def test_random_streams_pass_screen_and_do_not_shift():
+    from cardx.integrated.architecture_a import admission, profile
+    from cardx.integrated.architecture_a_protocol import random_batch
+
+    cfg = profile("Pm", "thin3", 5)
+    for seed in (0, 1, 4, 5, 999):
+        batch = random_batch(seed)
+        assert batch == random_batch(seed)
+        assert admission(cfg, batch)["accepted"]
+    assert random_batch(4, 2) != random_batch(5, 1)
+    assert search.inputs(search.search_config(source="random", seed=4))[1][1] == random_batch(4, 2)
