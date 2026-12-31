@@ -17,14 +17,15 @@ from cardx.g2_steps import policy, act, save
 from cardx.gazebo import Jackal
 from cardx.run import deterministic_cpu
 
-ROOT = Path(r"D:\CXG\test50-02")
-APPROVAL = g.PIN.with_name("TEST50_02_APPROVED_SHA256.txt")
+ROOT = Path(r"D:\CXG\test50-03")
+APPROVAL = g.PIN.with_name("TEST50_03_APPROVED_SHA256.txt")
 KIND = "CARDX_GAZEBO_TEST50_V1"
 PHASE = "train50"
 SEED = 10000
 SCENE = "independent/15/10000"
 STEPS, RESETS, WARMUP = 50000, 5000, 100
 UPDATES = STEPS-WARMUP
+STARTUP_UNITS = 500  # One lifecycle unit covers at most ten native ticks.
 REWARD = "jackal_progress_clearance_v1"
 RAM_FLOOR = 3 << 30
 
@@ -54,6 +55,7 @@ def request(probe):
     manifest["guards"] = dict(base["guards"], ram_floor=RAM_FLOOR)
     manifest["arena_optim"] = "no_camera,no_lidar"
     manifest["arena_markers"] = False
+    manifest["startup_units"] = STARTUP_UNITS
     manifest.update(kind=KIND, root=str(ROOT), seed=SEED, reward=REWARD, replay_capacity=1500,
                     checkpoint_interval=5000, warmup=WARMUP, updates=UPDATES, ceiling=STEPS+RESETS,
                     scene_bindings={"train50/15/10000": base["scene_bindings"][SCENE]},
@@ -103,7 +105,7 @@ def authorize(path, report, doc):
     return grant
 
 
-def learn(env, model, attempt, folder, pin):
+def learn(env, model, attempt, folder, pin, *, startup_units=0):
     obs = None
     rng = np.random.default_rng(SEED)
     total = 0.
@@ -144,11 +146,11 @@ def learn(env, model, attempt, folder, pin):
     if model.num_timesteps > last:
         checkpoint(folder, model, attempt, pin)
     require(attempt.used["train_probe"] == model.num_timesteps
-            and attempt.reset_calls == attempt.used["reconstruction"]
+            and attempt.reset_calls + startup_units == attempt.used["reconstruction"]
             and attempt.update_iterations_completed == attempt.update_iterations_started == max(0, model.num_timesteps-WARMUP),
             "Ledger mismatch")
     return dict(status="COMPLETE" if model.num_timesteps == STEPS else "STOPPED",
-                steps=model.num_timesteps, resets=attempt.reset_calls, reward_sum=total, outcomes=outcomes,
+                steps=model.num_timesteps, resets=attempt.reset_calls, startup_units=startup_units, reward_sum=total, outcomes=outcomes,
                 updates=attempt.update_iterations_completed, request_sha256=pin, reward=REWARD)
 
 
@@ -190,7 +192,8 @@ def execute(probe, doc, grant):
             token = _ACTIVE.set((attempt, PHASE, doc, probe))
             try:
                 with live_environment(Jackal(), navigation_reward, "train_probe", SEED) as env:
-                    result = learn(env, policy(env, SEED, False), attempt, folder, pin)
+                    result = learn(env, policy(env, SEED, False), attempt, folder, pin,
+                                   startup_units=STARTUP_UNITS)
             finally:
                 _ACTIVE.reset(token)
             guard()

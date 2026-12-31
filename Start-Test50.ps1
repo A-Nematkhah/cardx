@@ -1,9 +1,9 @@
 param([switch]$Run)
 $ErrorActionPreference = 'Stop'
-$expected = 'd4c77a51924b7ff270440a7ac89f4707360afa5a2e9cc42ffe10ff2920810bd0'
-$request = Join-Path $env:USERPROFILE 'Documents\ChatGPT\CARDX\Test50-request-ram.json'
+$expected = 'b394219817c03459e11ef391ed2725fca369a3aba8d81285b0f308b8e4aaa06b'
+$request = Join-Path $env:USERPROFILE 'Documents\ChatGPT\CARDX\Test50-request-03.json'
 $python = 'D:\Thesis\Implementation\cardx\.t\final-env\Scripts\python.exe'
-$pin = Join-Path $PSScriptRoot 'research\architecture_a\TEST50_02_APPROVED_SHA256.txt'
+$pin = Join-Path $PSScriptRoot 'research\architecture_a\TEST50_03_APPROVED_SHA256.txt'
 $oldScope = $env:CARDX_EXECUTION_SCOPE
 $oldPath = $env:PYTHONPATH
 Push-Location $PSScriptRoot
@@ -15,10 +15,10 @@ try {
         if ($LASTEXITCODE) { throw 'Preflight blocked. Review the diagnostic above.' }
         return
     }
-    if (Test-Path -LiteralPath 'D:\CXG\test50-02') { throw 'Run root already exists.' }
+    if (Test-Path -LiteralPath 'D:\CXG\test50-03') { throw 'Run root already exists.' }
     $digest = & $python -B -c 'import sys,json; from cardx.scenarios import canonical_digest; print(canonical_digest(json.load(open(sys.argv[1]))))' $request
     if ($LASTEXITCODE -or $digest -cne $expected) { throw 'Request mismatch.' }
-    Write-Host "Independent Jackal Test50. 50000 training + up to 5000 resets, 49900 updates, 3 hours, zero API. Single use."
+    Write-Host "Independent Jackal Test50. 50000 training + 500 startup units + up to 4500 resets, 49900 updates, 3 hours, zero API. Single use."
     Write-Host "Review $request before approval. Expected SHA256 $expected"
     if ((Read-Host 'Owner only: paste the exact reviewed SHA256 to authorize, or press Enter to cancel') -cne $expected) {
         throw 'Cancelled.'

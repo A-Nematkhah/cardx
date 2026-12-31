@@ -114,6 +114,12 @@ class TestDriver(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 held_ticks(obs, "test", 0, end, scene)
 
+    def test_first_reset_rejects_moving_startup_clock(self):
+        self.d.startup_clock = 10000000
+        with self.assertRaises(RuntimeError):
+            self.d.exchange(self.reset)
+        self.owner.consume_dispatch.assert_not_called()
+
     def test_seed_scope(self):
         with self.assertRaises(RuntimeError):
             self.d.exchange(dict(self.reset, seed=41))

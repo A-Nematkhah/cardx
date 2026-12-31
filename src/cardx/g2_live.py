@@ -67,6 +67,15 @@ def live_environment(profile, reward, bucket, seed):
     session.uid = uid
     folder = root/phase
     config = dict(document=document, spec=spec, uid=uid)
+    startup_claim = None
+    if phase == "train50":
+        from cardx.resources import account_step
+        units = cfg["startup_units"]
+        if attempt.used["reconstruction"] != 0 or (root/"STOP").exists():
+            raise PermissionError("Test50 startup requires a fresh reservation")
+        for _ in range(units):
+            account_step("reconstruction")
+        startup_claim = session.publish_dispatch(dict(op="startup", uid=uid, units=units), "reconstruction")
     session.check()
     with (folder/(uid+".log")).open("xb") as log, HostWindow() as window:
         cmd = ["wsl.exe", "-d", "Ubuntu-24.04", "--cd", str(REPO), "--", "bash", "-lc",
@@ -80,6 +89,15 @@ def live_environment(profile, reward, bucket, seed):
             process.stdin.write(json.dumps(config, allow_nan=False).encode()+b"\n")
             process.stdin.flush()
             admitted = wait_ready(process, session, probe, window)
+            if startup_claim is not None:
+                from cardx.g2_grant import load_json_strict
+                receipt = load_json_strict(folder/(uid+".startup.json"))
+                ticks = receipt.get("native_ticks")
+                if (startup_claim.read_text(encoding="ascii") != startup_claim.stem
+                        or type(ticks) is not int or not 0 < ticks <= units*10
+                        or receipt != dict(uid=uid, token=startup_claim.stem, charged_units=units,
+                                           native_ticks=ticks, paused_clock_ns=ticks*10_000_000)):
+                    raise PermissionError("Unverified Test50 startup receipt")
             bridge = EvidenceBridge(profile, session, scene, drive)
             yield make_environment("gazebo", profile=profile, reward=reward, transport=bridge)
         finally:

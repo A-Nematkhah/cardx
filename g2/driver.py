@@ -78,6 +78,7 @@ class Driver:
         self.cmd = self.node.create_publisher(Twist, env+"/jackal/cmd_vel", 10)
         self.episode = self.clock = None
         self.sequence = 0
+        self.startup_clock = None
         self.failed = False
 
     def wait(self, predicate):
@@ -127,9 +128,12 @@ class Driver:
         else:
             check(self.clock is not None and self.clock == req["start"] and
                   self.episode == req["episode"] and req["ticks"] == 10)
+        if self.sequence == 1 and self.startup_clock is not None:
+            check(reset and self.owner.idle_clock() == self.startup_clock)
+            self.owner.lease.credit.assert_idle(self.startup_clock)
         self.owner.consume_dispatch(token)
         obs = self.obs
-        if self.sequence == 1:
+        if self.sequence == 1 and self.startup_clock is None:
             self.call(self.start, LockstepStart.Request(driven=True, ungated=False))
         self.wait(self.driven)
         self.wait(lambda: self.cmd.get_subscription_count() == 1)

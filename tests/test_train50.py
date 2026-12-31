@@ -21,6 +21,7 @@ def test_scenes_and_authority(monkeypatch):
     m = doc["manifest"]
     assert m["kind"] != t.g.KIND and t.ROOT != t.g.ROOT and t.APPROVAL != t.g.APPROVAL
     assert m["phases"]["train50"]["limits"] == dict(train_probe=50000, reconstruction=5000, development=0)
+    assert m["startup_units"] == 500
     assert m["ceiling"] == 55000 and t.g.protocol()["ceiling"] == 20000
     assert m["scene_bindings"] == {"train50/15/10000": t.g.canonical_digest(scenes()[t.SCENE])}
     assert m["updates"] == 49900 and not m["held_out"] and m["requests"] == m["cost"] == 0

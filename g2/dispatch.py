@@ -31,8 +31,8 @@ class Dispatch:
     def __init__(self, document, phase):
         self.pin = digest(document)
         single = phase == "train50"
-        self.root = Path("/mnt/d/CXG/test50-02") if single else ROOT
-        self.approval = "TEST50_02" if single else "G2_ENGINEERING"
+        self.root = Path("/mnt/d/CXG/test50-03") if single else ROOT
+        self.approval = "TEST50_03" if single else "G2_ENGINEERING"
         self.prefix = "TEST50-" if single else "G2-"
         self.folder = self.root/phase
         self.tickets = self.folder/"tickets" if single else self.folder
@@ -42,6 +42,8 @@ class Dispatch:
         self.grant = read(self.root/"grant.json")
         kind = "CARDX_GAZEBO_TEST50_V1" if single else "CARDX_G2_ENGINEERING_V1"
         check(self.grant["kind"] == document["manifest"]["kind"] == kind and self.grant["request_sha256"] == self.pin)
+        self.startup_units = document["manifest"].get("startup_units", 0)
+        check(self.startup_units == (500 if single else 0))
         if single:
             check(self.limits == dict(train_probe=50000, development=0, reconstruction=5000))
         check(self.grant["expires"] == self.grant["issued"] + 10800)
@@ -59,13 +61,22 @@ class Dispatch:
         check(row["metadata"]["pin"] == self.pin)
         return row
 
-    def consume_dispatch(self, token):
+    def consume_startup(self, session_uid):
+        check(self.phase == "train50" and re.fullmatch("[0-9a-f]{32}", session_uid))
+        token = digest(dict(op="startup", uid=session_uid, units=self.startup_units))
+        self.consume_dispatch(token, startup=True)
+        return token
+
+    def consume_dispatch(self, token, *, startup=False):
         check(re.fullmatch("[0-9a-f]{64}", token))
         row = self.guard()
         uid = row["progress_token"]
         check(re.fullmatch("[0-9a-f]{32}", uid))
-        validate_credit(row, read(self.folder/(uid+".json")), read(self.tickets/(token+".dispatch")),
-                        self.phase, self.pin, token)
+        ticket = read(self.tickets/(token+".dispatch"))
+        if startup:
+            check(self.phase == "train50" and ticket["bucket"] == "reconstruction"
+                  and ticket["number"] == self.startup_units)
+        validate_credit(row, read(self.folder/(uid+".json")), ticket, self.phase, self.pin, token)
         # Exclusive publication precedes any tick, including an ambiguous failed exchange.
         with (self.tickets/(token+".claimed")).open("xb") as file:
             file.write(token.encode())

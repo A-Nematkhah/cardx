@@ -86,26 +86,41 @@ class Credit:
         self.seen = set()
         self.failed = False
 
-    def begin(self, token):
+    def begin(self, token, *, ticks=10):
         with self.lock:
-            if self.failed or self.active or token in self.seen:
+            if self.failed or self.active or token in self.seen or type(ticks) is not int or not 1 <= ticks <= 5000:
                 raise PermissionError("Duplicate or overlapping native credit")
             self.seen.add(token)
             self.active = token
-            self.remaining = 10
+            self.remaining = self.limit = ticks
+
+    def close_startup(self, token, expected_stamp):
+        with self.lock:
+            if (self.failed or self.active != token or self.last is None
+                    or self.last[1] != expected_stamp or self.last[0] != self.limit-self.remaining):
+                self.failed = True
+                raise PermissionError("Startup clock differs from native tick accounting")
+            self.active = None
+            self.remaining = 0
+            return self.last[0]
+
+    def assert_idle(self, expected_stamp):
+        with self.lock:
+            if self.failed or self.active or self.remaining or self.last is None or self.last[1] != expected_stamp:
+                raise PermissionError("Native physics advanced after startup was closed")
 
     def tick(self, iteration, stamp):
         with self.lock:
             expected = (1, 10000000) if self.last is None else (self.last[0]+1, self.last[1]+10000000)
             if self.failed or not self.remaining or (iteration, stamp) != expected:
                 self.failed = True
-                raise PermissionError("Unpaid, skipped or repeated native tick")
+                raise PermissionError(f"Unpaid, skipped or repeated native tick: observed={(iteration, stamp)}, expected={expected}, remaining={self.remaining}")
             self.remaining -= 1
             self.last = expected
 
     def finish(self, token, count):
         with self.lock:
-            if self.failed or self.active != token or count != 10-self.remaining or not 1 <= count <= 10:
+            if self.failed or self.active != token or count != self.limit-self.remaining or not 1 <= count <= self.limit:
                 self.failed = True
                 raise PermissionError("Unreconciled native ticks")
             self.active = None

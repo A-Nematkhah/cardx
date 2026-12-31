@@ -26,6 +26,32 @@ class TestStartup(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 validate_credit(row, progress, dict(packet, **bad), "contract", "p", "r")
 
+    def test_startup_ticket_is_precharged_and_single_use(self):
+        import json
+        from dispatch import Dispatch, digest
+        role, pin, uid = "reconstruction", "p", "1"*32
+        token = digest(dict(op="startup", uid=uid, units=500))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            auth = Dispatch.__new__(Dispatch)
+            auth.phase, auth.pin, auth.startup_units = "train50", pin, 500
+            auth.folder = auth.tickets = folder
+            auth.guard = lambda: dict(kind="reserve", attempt_id="train50",
+                metadata=dict(purpose="train50", pin=pin), progress_token=uid,
+                reserved={role: 5000}, limits={role: 5000})
+            progress = dict(attempt_id="train50", token=uid, upper={role: 500}, used={role: 499})
+            (folder/(uid+".json")).write_text(json.dumps(progress))
+            (folder/(token+".dispatch")).write_text(json.dumps(dict(
+                phase="train50", progress_token=uid, bucket=role, number=500,
+                request_sha256=token, pin=pin)))
+            with self.assertRaises(RuntimeError):
+                auth.consume_startup(uid)
+            progress["used"][role] = 500
+            (folder/(uid+".json")).write_text(json.dumps(progress))
+            self.assertEqual(auth.consume_startup(uid), token)
+            with self.assertRaises(FileExistsError):
+                auth.consume_startup(uid)
+
     def test_prefix(self):
         self.assertTrue(verify()["gate"])
         self.assertNotIn(' -r --render-engine', render())
@@ -78,6 +104,28 @@ class TestStartup(unittest.TestCase):
         with self.assertRaises(PermissionError):
             owner.launch(15, 42)
         self.assertIsNone(owner.process)
+
+    def test_startup_credit_and_pause(self):
+        from owned_world import paused_stats
+        credit = Credit()
+        credit.begin("startup", ticks=5000)
+        for n in range(1, 14):
+            credit.tick(n, n*10_000_000)
+        clock = paused_stats("sim_time {\n  nsec: 130000000\n}\npaused: true\n")
+        self.assertEqual(credit.close_startup("startup", clock), 13)
+        credit.assert_idle(clock)
+        with self.assertRaises(PermissionError):
+            credit.tick(14, 140_000_000)
+        with self.assertRaises(PermissionError):
+            credit.assert_idle(clock)
+        with self.assertRaises(RuntimeError):
+            paused_stats("sim_time {}\npaused: false\n")
+        credit = Credit()
+        credit.begin("startup", ticks=5000)
+        for n in range(1, 5001):
+            credit.tick(n, n*10_000_000)
+        with self.assertRaises(PermissionError):
+            credit.tick(5001, 50_010_000_000)
 
     def test_credit(self):
         c = Credit()

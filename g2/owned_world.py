@@ -2,6 +2,7 @@
 import json
 import os
 import psutil
+import re
 import signal
 import socket
 import subprocess
@@ -47,6 +48,55 @@ def report_memory(processes):
     print(json.dumps(dict(event="arena_ready_memory", processes=rows)), file=sys.stderr, flush=True)
 
 
+def paused_stats(text):
+    # gz.msgs.WorldStatistics omits zero-valued sec/nsec fields in text output.
+    stamp, = re.findall(r"(?m)^sim_time\s*\{([^}]*)\}", text)
+    check(re.findall(r"(?m)^paused:\s*(\w+)\s*$", text) == ["true"])
+    seconds = re.findall(r"\bsec:\s*(\d+)", stamp)
+    nanos = re.findall(r"\bnsec:\s*(\d+)", stamp)
+    check(len(seconds) <= 1 and len(nanos) <= 1 and int((nanos or ["0"])[0]) < 1_000_000_000)
+    return int((seconds or ["0"])[0])*1_000_000_000 + int((nanos or ["0"])[0])
+
+
+def prove_startup_idle(endpoint, token):
+    from arena_runtime_msgs.srv import LockstepStart
+    from controller_manager_msgs.srv import ListControllers
+
+    driver = endpoint.driver
+    driver.deadline = time.monotonic()+40
+    service = "/arena/env_0/arena_env_node/jackal/controller_manager/list_controllers"
+    client = endpoint.node.create_client(ListControllers, service)
+    try:
+        driver.wait(client.service_is_ready)
+        while True:
+            future = client.call_async(ListControllers.Request())
+            driver.wait(future.done)
+            rows = future.result().controller
+            if [row.state for row in rows if row.name == "jackal_velocity_controller"] == ["active"]:
+                break
+            endpoint.spin_once(.1)
+    finally:
+        endpoint.node.destroy_client(client)
+    driver.call(driver.start, LockstepStart.Request(driven=True, ungated=False))
+    driver.wait(driver.driven)
+    driver.wait(lambda: driver.cmd.get_subscription_count() == 1)
+    clock = endpoint.idle_clock()
+    ticks = endpoint.lease.credit.close_startup(token, clock)
+    for _ in range(2):
+        endpoint.guard()
+        stats = subprocess.check_output(["gz", "topic", "-e", "-t", "/world/default/stats", "-n", "1"],
+                                        text=True, timeout=5)
+        check(paused_stats(stats) == clock == endpoint.idle_clock())
+        endpoint.lease.credit.assert_idle(clock)
+    # Startup data is never eligible for a training transition.
+    driver.obs.native.drain()
+    driver.obs.people.drain()
+    driver.obs.clocks, driver.obs.outputs, driver.obs.commands, driver.obs.overlaps = [], [], [], []
+    driver.obs.pose = None
+    driver.startup_clock = clock
+    return ticks, clock
+
+
 class OwnedWorld:
     def __init__(self, authority):
         self.authority = authority
@@ -55,6 +105,7 @@ class OwnedWorld:
         self.partition = authority.partition
         self.credit = Credit()
         self.ready = threading.Event()
+        self.startup_token = None
         self.server_pgid = self.server_pid = self.process = self.listener = None
         self.closed = threading.Event()
         self.peak_rss = 0
@@ -88,6 +139,9 @@ class OwnedWorld:
         self.authority.guard()
         check(self.process is None and seed in self.authority.seeds and count == self.authority.count)
         self.dispatch = Dispatch(self.authority.document, self.authority.phase)
+        if self.dispatch.startup_units:
+            self.startup_token = self.dispatch.consume_startup(self.authority.workspace.name)
+            self.credit.begin(self.startup_token, ticks=self.dispatch.startup_units*10)
         check(self.authority.document["environment"]["startup"] == verify() and GATE.is_file())
         check(os.environ["GZ_PARTITION"] == self.partition and self.partition.startswith("cardx_g2_")
               and int(os.environ["ROS_DOMAIN_ID"]) == self.domain and os.environ["GZ_IP"] == "127.0.0.1"
@@ -197,6 +251,13 @@ def serve_owned(authority, node, scene, seed, contract, source, sink):
                 raise ConnectionError("Native server closed during startup")
         endpoint = Endpoint(world, node, Server(), scene, authority.seeds, contract)
         if authority.phase == "train50":
+            ticks, clock = prove_startup_idle(endpoint, world.startup_token)
+            uid = authority.workspace.name
+            with (world.dispatch.folder/(uid+".startup.json")).open("x", encoding="ascii") as receipt:
+                json.dump(dict(uid=uid, token=world.startup_token, charged_units=world.dispatch.startup_units,
+                               native_ticks=ticks, paused_clock_ns=clock), receipt)
+                receipt.flush()
+                os.fsync(receipt.fileno())
             parent = psutil.Process(world.process.pid)
             report_memory([psutil.Process(), parent, *parent.children(recursive=True)])
         sink.write(b"G2_READY\n")
