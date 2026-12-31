@@ -116,3 +116,19 @@ def test_failed_reset(fault):
     fault(start)
     with pytest.raises(ProtocolError):
         make(start, capture(False)).reset(seed=42)
+
+
+@pytest.mark.parametrize("ticks", [1, 10, 11, 0])
+def test_bounded_reset_clock(ticks):
+    from cardx.g2_sync import synchronize
+    packet = capture(True)
+    packet.update(before=0, reset_ticks=ticks, clock=ticks*TICK_NS, command_ns=(ticks-1)*TICK_NS)
+    packet["commands"][0]["stamp"] = packet["command_ns"]
+    packet["outputs"] = [dict(stamp=packet["command_ns"], velocity=[0., 0.])]
+    packet["native"][0]["stamp"] = packet["clock"]
+    req = dict(op="reset", contract="fixture-"+PROFILE.identity, sequence=1, seed=42)
+    if 1 <= ticks <= 10:
+        assert synchronize(req, packet)["reset_ticks"] == ticks
+    else:
+        with pytest.raises(ProtocolError):
+            synchronize(req, packet)

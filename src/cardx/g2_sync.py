@@ -11,7 +11,12 @@ def synchronize(request, capture):
     require(capture["request_sha256"] == token and capture["command_count"] == 1)
     require(capture["command_token"] == token)
     require(all(s["episode"] == capture["episode"] and s["command_token"] == token for s in capture["human"]))
-    require(capture["command_ns"] == (end if reset else start))
+    if reset and "reset_ticks" in capture:
+        n = capture["reset_ticks"]
+        require(type(n) is int and 1 <= n <= TICKS and end-start == n*TICK_NS)
+        require(capture["command_ns"] == end-TICK_NS)
+    else:
+        require(capture["command_ns"] == (end if reset else start))
     require(len(capture["commands"]) == 1)
     command, = capture["commands"]
     require(command["stamp"] == capture["command_ns"])

@@ -21,6 +21,37 @@ def check(ok):
         raise RuntimeError("Unverified G2 transaction")
 
 
+def held_ticks(obs, token, before, after, scene):
+    """Reconcile the sensor warmup inside the paid reset, before the new episode sample."""
+    delta = after-before
+    check(0 <= delta <= 90000000 and delta % 10000000 == 0)
+    check(not obs.overlaps and not obs.commands)
+    native = obs.native.drain()
+    people = obs.people.drain()
+    check(len(native) == delta//10000000)
+    for i, row in enumerate(native, 1):
+        check(row["complete"] is True and row["command_token"] == token)
+        check(row["stamp"] == before+i*10000000 and row["dt"] == 10000000)
+        check(row["shapes"] == scene["shapes"] and row["colliders"] == scene["colliders"])
+        for a, b in row["pairs"]:
+            check(a in row["shapes"] or b in row["shapes"])
+            other = b if a in row["shapes"] else a
+            check(other in row["shapes"] or row["colliders"][str(other)]["kind"] == "ground")
+        check(len(row["wheels"]) == 4 and all(abs(v) < 1e-5 for v in row["wheels"].values()))
+    for frame in people:
+        check(frame["episode"] == "pending" and frame["command_token"] == token)
+        check(before < frame["stamp"] <= after and frame["frame"] == "map")
+        robot = native[(frame["stamp"]-before-1)//10000000]["robot"]
+        x, y = (a+b for a,b in zip(robot[:2], scene["map_translation"]))
+        for side in ("before", "after"):
+            for person in frame[side].values():
+                check(math.dist([x,y], person[:2]) > math.hypot(.229,.207795)+person[4])
+    check(all(before < t <= after for t in obs.clocks))
+    check(all(before <= m["stamp"] <= after and m["velocity"] == [0.,0.] for m in obs.outputs))
+    obs.clocks, obs.outputs, obs.pose = [], [], None
+    return len(native)
+
+
 class Driver:
     """No standalone ROS entry point. The parent must own the graph and each reservation."""
     def __init__(self, owner):
@@ -99,6 +130,9 @@ class Driver:
                       obs.episode.outcome_state == obs.episode.RUNNING)
             check(obs.episode.seed == req["seed"] and obs.episode.world == self.owner.scene["world"])
             self.episode = str(obs.episode.episode_id)
+            self.wait(self.driven)
+            settled = self.owner.idle_clock()
+            warmup = held_ticks(obs, token, before, settled, self.owner.scene)
         else:
             check(before == self.clock and not (obs.commands or obs.outputs or obs.overlaps or obs.clocks))
         self.mark(token, self.episode)
@@ -108,13 +142,17 @@ class Driver:
         self.cmd.publish(msg)
         self.wait(lambda: obs.commands)
         check(len(obs.commands) == 1 and obs.commands[0]["velocity"] == velocity)
-        if not reset:
+        if reset:
+            check(obs.commands[0]["stamp"] == settled)
+            fresh = self.call(self.advance, LockstepAdvance.Request(seconds=.01)).advanced
+            check(math.isfinite(fresh) and abs(fresh-.01) < 1e-10)
+        else:
             check(obs.commands[0]["stamp"] == before)
             advanced = self.call(self.advance, LockstepAdvance.Request(seconds=.1)).advanced
             check(math.isfinite(advanced) and abs(advanced-.1) < 1e-10)
         self.wait(lambda: self.driven() and obs.clocks and obs.outputs and
                   obs.pose == obs.clocks[-1] == ns(obs.status.tick) and
-                  (reset or obs.pose == before+100000000))
+                  obs.pose == (settled+10000000 if reset else before+100000000))
         idle = [self.owner.idle_clock(), self.owner.idle_clock()]
         packet = obs.take()
         check(idle == [packet["clock"]]*2 and packet["episode"] == self.episode)
@@ -122,12 +160,12 @@ class Driver:
                       physics=self.owner.loaded_physics(), scene_sha256=digest(self.owner.scene),
                       drive_sha256=digest(self.owner.observed_drive()))
         if reset:
-            packet.update(previous_episode=previous, accepted=True, reset_token=token,
+            packet.update(reset_ticks=warmup+1, previous_episode=previous, accepted=True, reset_token=token,
                           controller_cleared=self.owner.verify_clear(packet))
         else:
             packet["advanced_ns"] = round(advanced*1e9)
         self.owner.guard()
-        self.owner.finish_dispatch(token, 1 if reset else 10)
+        self.owner.finish_dispatch(token, warmup+1 if reset else 10)
         self.clock = packet["clock"]
         self.failed = False
         return packet

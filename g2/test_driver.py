@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from driver import Driver, LockstepAdvance, LockstepStart, ResetEpisode
+from driver import held_ticks, Driver, LockstepAdvance, LockstepStart, ResetEpisode
 from test_overlay import Node, EpisodeRecord, LockstepStatus, PoseStamped, TwistStamped, Clock
 
 
@@ -35,13 +35,14 @@ class TestDriver(unittest.TestCase):
         self.addCleanup(self.d.obs.close)
         self.reset = dict(op="reset", contract="test-only", seed=42, sequence=1)
         self.step = dict(op="step", contract="test-only", velocity=[.3, -.5],
-                         sequence=2, start=0, episode="5", ticks=10)
+                         sequence=2, start=10000000, episode="5", ticks=10)
 
     def publish(self, msg):
-        self.node.callbacks["cmd_vel"](TwistStamped(twist=msg))
-        self.node.callbacks["cmd_vel_out"](TwistStamped(twist=msg))
-        if self.d.sequence == 1:
-            self.frame()
+        command = TwistStamped(twist=msg)
+        command.header.stamp.nanosec = self.now
+        self.node.callbacks["cmd_vel"](command)
+        self.node.callbacks["cmd_vel_out"](command)
+
 
     def frame(self):
         clock = Clock()
@@ -61,16 +62,16 @@ class TestDriver(unittest.TestCase):
                                                          outcome_state=EpisodeRecord.RUNNING))
         else:
             self.assertIsInstance(msg, LockstepAdvance.Request)
-            self.assertEqual(msg.seconds, .1)
-            self.now = 100000000
+            self.assertEqual(msg.seconds, .01 if self.d.sequence == 1 else .1)
+            self.now += round(msg.seconds*1e9)
             self.frame()
-        return SimpleNamespace(done=lambda: True, result=lambda: SimpleNamespace(success=True, advanced=self.advance))
+        return SimpleNamespace(done=lambda: True, result=lambda: SimpleNamespace(success=True, advanced=.01 if self.d.sequence == 1 else self.advance))
 
     def test_exchange(self):
         self.assertEqual(self.d.exchange(self.reset)["episode"], "5")
         packet = self.d.exchange(self.step)
         self.assertEqual(packet["commands"][0]["velocity"], self.step["velocity"])
-        self.assertEqual(packet["advanced_ns"], self.now)
+        self.assertEqual(packet["advanced_ns"], 100000000)
         self.assertEqual(self.owner.consume_dispatch.call_count, 2)
 
     def test_wrong_interval_poisons_driver(self):
@@ -80,6 +81,19 @@ class TestDriver(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.d.exchange(self.step)
         self.assertEqual(self.owner.consume_dispatch.call_count, 2)
+
+    def test_warmup(self):
+        obs = self.d.obs
+        row = dict(complete=True, stamp=10000000, dt=10000000, command_token="test",
+                   shapes=[1], colliders={"2": {"kind": "ground"}}, pairs=[[1, 2]],
+                   wheels=dict.fromkeys("abcd", 0.))
+        scene = dict(shapes=row["shapes"], colliders=row["colliders"])
+        obs.native.drain = lambda: [row]
+        self.assertEqual(held_ticks(obs, "test", 0, 10000000, scene), 1)
+        row["colliders"]["2"]["kind"] = "human"
+        for end in (10000000, 100000000):
+            with self.assertRaises(RuntimeError):
+                held_ticks(obs, "test", 0, end, scene)
 
     def test_seed_scope(self):
         with self.assertRaises(RuntimeError):

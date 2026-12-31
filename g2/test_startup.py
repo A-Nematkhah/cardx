@@ -7,12 +7,25 @@ import tempfile
 import threading
 from types import SimpleNamespace
 import unittest
+from dispatch import validate_credit
 from startup import Credit, BUILD, render, supervise, verify
 from owned_world import command, OwnedWorld
 from unittest.mock import Mock
 
 
 class TestStartup(unittest.TestCase):
+    def test_dispatch(self):
+        role = "development"
+        row = dict(kind="reserve", attempt_id="contract", metadata=dict(pin="p", purpose="contract"),
+                   limits={role: 2000}, reserved={role: 2000}, progress_token="uid")
+        progress = dict(attempt_id="contract", token="uid", used={role: 1}, upper={role: 32})
+        packet = dict(phase="contract", bucket=role, number=1, request_sha256="r", pin="p", progress_token="uid")
+        validate_credit(row, progress, packet, "contract", "p", "r")
+        for bad in (dict(number=2), dict(number=0), dict(pin="other"), dict(phase="other"),
+                    dict(progress_token="old"), dict(request_sha256="stale")):
+            with self.assertRaises(RuntimeError):
+                validate_credit(row, progress, dict(packet, **bad), "contract", "p", "r")
+
     def test_prefix(self):
         self.assertTrue(verify()["gate"])
         self.assertNotIn(' -r --render-engine', render())

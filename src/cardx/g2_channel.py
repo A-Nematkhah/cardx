@@ -34,6 +34,21 @@ class Session:
             raise PermissionError("No active G2 reservation")
         self.attempt.guard()
 
+    def publish_dispatch(self, request):
+        from cardx.g2_grant import APPROVAL, ROOT, persist_once
+        from cardx.scenarios import canonical_digest
+
+        self.check()
+        progress = self.attempt.progress
+        require(progress is not None and progress.path.parent == ROOT/self.phase)
+        progress.save(self.attempt)
+        token = canonical_digest(request)
+        persist_once(ROOT/self.phase/(token+".dispatch"), dict(
+            phase=self.phase, pin=APPROVAL.read_text(encoding="ascii").strip(),
+            progress_token=progress.token, bucket=self.bucket, number=self.attempt.used[self.bucket],
+            request_sha256=token))
+        return ROOT/self.phase/(token+".claimed")
+
     def transaction(self, request):
         self.check()
         require(request["op"] in ("reset", "step"))
@@ -53,6 +68,7 @@ class Session:
                 result.put(exc)
 
         try:
+            claimed = self.publish_dispatch(request)
             Thread(target=transfer, daemon=True).start()
             for _ in range(150):
                 self.check()
@@ -67,6 +83,7 @@ class Session:
                 raise ConnectionError("Incomplete G2 transaction")
             reply = synchronize(request, parse_json_strict(data.decode("utf8")))
             self.check()
+            require(claimed.read_text(encoding="ascii") == claimed.stem)
             return reply
         except BaseException:
             self.close()

@@ -9,6 +9,7 @@ import threading
 import time
 from startup import Credit, verify, supervise, WORK, GATE
 from driver import check
+from dispatch import Dispatch
 
 
 def command(count, seed):
@@ -17,7 +18,7 @@ def command(count, seed):
     args = [sys.executable, "-B", "-m", "arena_cli", "launch", "robot:=jackal", "robot.mobile:=external",
             "viz:=false", "optim:=no_camera", "sim:=gazebo", "sim.physics:=gazebo", "headless:=true",
             "env.n:=1", "lockstep:=true", "lockstep.paused:=true", "sim.dt.physics:=0.01",
-            "sim.dt.ros:=0.01", "task.episode.silence_timeout:=-1", f"run_seed:={seed:x}"]
+            "sim.dt.ros:=0.01", "task.episode.auto_reset:=false", "task.episode.silence_timeout:=-1", f"run_seed:={seed:x}"]
     if count:
         args.extend(["human:=arena", "task.obstacles:=random", f"task.random.dynamic.n:=[{count},{count}]",
                      "task.random.dynamic.models:=[mannequin]"])
@@ -29,6 +30,7 @@ def command(count, seed):
 class OwnedWorld:
     def __init__(self, authority):
         self.authority = authority
+        self.dispatch = None
         self.domain = authority.domain
         self.partition = authority.partition
         self.credit = Credit()
@@ -37,13 +39,15 @@ class OwnedWorld:
 
     def guard(self):
         self.authority.guard()
+        self.dispatch.guard()
         check(self.process.poll() is None and not self.credit.failed)
         check(os.getpgid(self.process.pid) == self.pgid != os.getpgrp())
 
     def launch(self, count, seed):
         self.authority.guard()
         check(self.process is None and seed in self.authority.seeds and count == self.authority.count)
-        check(self.authority.startup == verify() and GATE.is_file())
+        self.dispatch = Dispatch(self.authority.document, self.authority.phase)
+        check(self.authority.document["environment"]["startup"] == verify() and GATE.is_file())
         check(os.environ["GZ_PARTITION"] == self.partition and self.partition.startswith("cardx_g2_")
               and int(os.environ["ROS_DOMAIN_ID"]) == self.domain and os.environ["GZ_IP"] == "127.0.0.1"
               and os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] == "LOCALHOST")
@@ -86,7 +90,7 @@ class OwnedWorld:
 
     def consume_dispatch(self, token):
         self.guard()
-        self.authority.consume_dispatch(token)
+        self.dispatch.consume_dispatch(token)
         self.credit.begin(token)
 
     def finish_dispatch(self, token, count):

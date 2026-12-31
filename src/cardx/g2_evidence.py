@@ -145,7 +145,10 @@ class EvidenceBridge:
             require(end - self.clock == TICKS*TICK_NS and packet["advanced_ns"] == TICKS*TICK_NS)
             action = request["velocity"]
         require(vector(packet["stamped_command"], 2) == vector(action, 2))
-        require(packet["command_ns"] == (end if reset else self.clock))
+        if reset and not self.channel.offline:
+            require("reset_ticks" in packet)
+        expected_reset = end-TICK_NS if "reset_ticks" in packet else end
+        require(packet["command_ns"] == (expected_reset if reset else self.clock))
         samples = packet["human"]
         require(len({s["stamp"] for s in samples}) == len(samples))
         by_stamp = {s["stamp"]: s for s in samples}
