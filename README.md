@@ -1,6 +1,6 @@
 # CARD-X
 
-A single manifest-driven pipeline for reward experiments in CrowdNav. The shared controller schedules work, records cost in a journal, restores checkpoints and produces a JSON report.
+A manifest-driven pipeline for CrowdNav reward experiments with an isolated Arena/Jackal offline fixture. The shared controller schedules work, records cost in a journal, restores checkpoints and produces a JSON report.
 
 | Workflow | Manifest builder in `cardx.integrated` | Execution |
 | --- | --- | --- |
@@ -9,6 +9,31 @@ A single manifest-driven pipeline for reward experiments in CrowdNav. The shared
 | Multi-generation search | `search_pipeline.search_config()` | Offline or authorized physical Thin3 with fixed, random, recorded, manual or separately authorized HTTP proposals |
 
 Offline runs use synthetic observations and costs. They test orchestration and recovery. They provide no evidence of navigation performance. This checkout contains a disabled-by-default HTTP client. It contains no approvals, credentials or experiment data.
+
+## Arena / Gazebo engineering branch
+
+Read [the review](CARDX_GAZEBO_INTEGRATION_REPORT.md) and [operator runbook](CARDX_GAZEBO_RUNBOOK.md) first. Only scripted Jackal telemetry and the offline ROS serialization probe are available. No live training, policy evaluation or physical resume is enabled.
+
+PowerShell on the inspected host, using the existing read-only Python environment:
+
+~~~powershell
+Set-Location D:\Thesis\Implementation\cardx-pipeline
+$py = 'D:\Thesis\Implementation\cardx\.t\final-env\Scripts\python.exe'
+$env:PYTHONPATH = "$PWD\src"
+$env:CARDX_EXECUTION_SCOPE = 'offline'
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+& $py -B -m pytest -p no:cacheprovider -q tests
+& $py -B -m cardx.cli gazebo smoke
+& $py -B -m cardx.cli gazebo ros-probe
+& $py -B -m cardx.cli gazebo request
+$run = Join-Path $env:TEMP ("cxg-" + [guid]::NewGuid().ToString('N').Substring(0,8))
+$config = "$run.json"
+& $py -B -m cardx.cli gazebo manifest --method Im --generations 2 | Set-Content -Encoding ascii $config
+Write-Output $run
+& $py -B -m cardx.cli pipeline --config $config --out $run
+~~~
+
+Use Pm with one generation for the shared replay fixture. For CrowdNav use a fresh output and the unmodified manifest builders below. Never edit a fixture manifest into a physical one. See [stop, resume, evaluation limits and standalone Arena startup](CARDX_GAZEBO_RUNBOOK.md).
 
 ## Windows setup
 

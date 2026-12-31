@@ -1,0 +1,41 @@
+{
+  "verdict": "NO_GO_CARDX_GAZEBO_INTEGRATION",
+  "stop": "WAIT_AT_CARDX_GAZEBO_INTEGRATED_ENGINEERING_REVIEW",
+  "branch": "integration/arena-gazebo",
+  "tested_code": "f150715db7c655d138700fdbc6ef169ccf11c191",
+  "base": "d63d1f36a09e7796b8fdcf49462671b8412c7256",
+  "runtime_source_sha256": "a84dc4281acade4d3f62644722df4774640762c13d793e9337c48a410a74037c",
+  "offline": {
+    "cardx_before": 34,
+    "cardx_passed": 67,
+    "cardx_failed": 0,
+    "cardx_skipped": 0,
+    "cardx_warnings": 12,
+    "arena_runtime_passed": 235,
+    "arena_runtime_failed": 1,
+    "humansim_passed": 10,
+    "task_generator_passed": 65,
+    "ros_cdr_fixture": true,
+    "sac_inference_fixture": true,
+    "scripted_generations": {
+      "Im": 2,
+      "Pm": 1
+    }
+  },
+  "live": {
+    "authorized": false,
+    "physics_verified_this_session": false,
+    "interactions": 0,
+    "optimizer_steps": 0,
+    "api_calls": 0,
+    "cost": 0,
+    "steps_per_second": null,
+    "trained_policy_evaluated": false,
+    "held_out_access": false
+  },
+  "blockers": [
+    "Dedicated grant and bounded engineering plan",
+    "Missing controller and safety telemetry",
+    "Live backend, learner, evaluation and recovery unqualified"
+  ]
+}
