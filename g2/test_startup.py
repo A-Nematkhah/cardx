@@ -35,6 +35,26 @@ class TestStartup(unittest.TestCase):
             self.assertIn("lockstep.paused:=true", args)
             self.assertIn("sim.physics:=gazebo", args)
 
+    def test_sensorless_profile(self):
+        self.assertIn("optim:=no_camera,no_lidar", command(15, 10000, optim="no_camera,no_lidar"))
+        self.assertIn("optim:=no_camera", command(15, 10000))
+
+    def test_markerless_private_runtime(self):
+        from startup import ENV_LAUNCH, RUNTIME_SOURCE, markerless_launch, private_runtime
+        from ament_index_python.packages import get_package_share_directory
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)/"runtime"
+            with self.assertRaises(PermissionError):
+                private_runtime(root, {})
+            rendered, expected = markerless_launch()
+            with patch.dict(os.environ, AMENT_PREFIX_PATH=private_runtime(root, expected)):
+                self.assertEqual(Path(get_package_share_directory("arena_runtime")), root/"share/arena_runtime")
+            self.assertFalse((root/ENV_LAUNCH).is_symlink())
+            self.assertEqual((root/ENV_LAUNCH).read_bytes(), rendered)
+            self.assertEqual((RUNTIME_SOURCE/ENV_LAUNCH).read_bytes().replace(
+                b"human_launch, pedestrian_marker_node, arena_env_node",
+                b"human_launch, arena_env_node"), rendered)
+
     def test_resource_stop(self):
         authority = Mock()
         authority.document = dict(manifest=dict(guards=dict(ram_floor=4096)),

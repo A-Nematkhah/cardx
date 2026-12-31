@@ -11,7 +11,9 @@ Set-Location D:\Thesis\Implementation\cardx-pipeline
 .\Start-Test50.ps1
 ~~~
 
-Review the request and the measured margins. The reviewed canonical digest is e77b7b5e9b048909bf3c0a68a15ffbd7917a09c5e804e5f79efd50d34569faf9. Only the owner should use the following command, after technical blockers clear and acceptance of the separate limits. It asks for the reviewed digest, persists an independent pin, repeats admission and consumes the one-use authorization only on success. A changed identity requires review. Do not remove a claim, overwrite a pin or reuse the root.
+The Test50 RAM floor is 3 GiB on Windows and inside WSL. The admission forecast keeps the historical G1 RSS upper estimate and the separate learner reserve. Only a paired resident host delta from the active launch offsets the rollout forecast after READY. The worker log includes a per-process RSS, PSS and USS snapshot at READY. Test50 disables camera and LiDAR in the private robot profile and suppresses the RViz pedestrian marker producer in a per-run private Arena prefix.
+
+Review the request and the measured margins. The reviewed canonical digest is d4c77a51924b7ff270440a7ac89f4707360afa5a2e9cc42ffe10ff2920810bd0. Only the owner should use the following command, after technical blockers clear and acceptance of the separate limits. It asks for the reviewed digest, persists an independent pin, repeats admission and consumes the one-use authorization only on success. A changed identity requires review. Do not remove a claim, overwrite a pin or reuse the root.
 
 ~~~powershell
 .\Start-Test50.ps1 -Run

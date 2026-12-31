@@ -24,7 +24,7 @@ def wait_ready(process, session, probe, window):
         try:
             if replies.get(timeout=.2) != b"G2_READY\n":
                 raise ConnectionError("No supervised G2 endpoint")
-            result = capacity(probe, live=window.report())
+            result = capacity(probe, live=window.report(), ram_floor=session.minimum_ram)
             if blockers(probe, result, active=True):
                 raise BudgetExceeded("Insufficient capacity after startup")
             return result
@@ -37,14 +37,13 @@ def wait_ready(process, session, probe, window):
 def live_environment(profile, reward, bucket, seed):
     from cardx.backends import make_environment
     from cardx.g2_evidence import EvidenceBridge
-    from cardx.g2_grant import RAM_FLOOR
 
     state = _ACTIVE.get()
     if not state or len(state) != 4:
         raise PermissionError("Missing G2 reservation")
     attempt, phase, document, probe = state
     session = Session(None, bucket)
-    session.minimum_ram = RAM_FLOOR
+    session.minimum_ram = document["manifest"]["guards"]["ram_floor"]
     from cardx.g2_scene import scenes
     key = f"{phase}/{profile.count}/{seed}"
     if phase == "train50":
@@ -62,7 +61,7 @@ def live_environment(profile, reward, bucket, seed):
         raise PermissionError("Profile outside the G2 phase")
     if not scene or canonical_digest(scene) != cfg["scene_bindings"].get(key):
         raise PermissionError("No independently bound scene and controller")
-    if blockers(probe, capacity(probe), active=True):
+    if blockers(probe, capacity(probe, ram_floor=session.minimum_ram), active=True):
         raise BudgetExceeded("G2 startup preflight failed")
     uid = uuid4().hex
     session.uid = uid

@@ -43,6 +43,13 @@ def test_capacity(monkeypatch):
     assert post["pending_simulator_bytes"] == 1 << 30
     assert pre["margins"] == post["margins"]
     assert post["ram_floor_bytes"] == 4 << 30
+    smaller = g.capacity(probe, ram_floor=3 << 30)
+    assert smaller["ram_floor_bytes"] == 3 << 30
+    assert smaller["pending_simulator_bytes"] == 3 << 30
+    available -= 1 << 29
+    later = g.capacity(probe, live=window, ram_floor=3 << 30)
+    assert later["pending_simulator_bytes"] == 1 << 30
+    assert later["margins"]["available_ram"] == post["margins"]["available_ram"] + (1 << 29)
     with pytest.raises(BudgetExceeded):
         g.capacity(probe, live=dict(window, minimum=g.RAM_FLOOR-1))
 

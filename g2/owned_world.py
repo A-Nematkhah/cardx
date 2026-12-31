@@ -1,4 +1,5 @@
 """Supervise a single private G2 native process group. No standalone entry point."""
+import json
 import os
 import psutil
 import signal
@@ -7,22 +8,43 @@ import subprocess
 import sys
 import threading
 import time
-from startup import Credit, verify, supervise, WORK, GATE
+from startup import Credit, verify, supervise, WORK, GATE, private_runtime
 from driver import check
 from dispatch import Dispatch
 from reset_manifest import WORLDS
 
 
-def command(count, seed):
+def command(count, seed, *, optim="no_camera"):
+    check(optim in ("no_camera", "no_camera,no_lidar"))
     check(type(count) is int and count in (0, 1, 5, 10, 15, 20))
     check(type(seed) is int and seed >= 0)
     args = [sys.executable, "-B", "-m", "arena_cli", "launch", "robot:=jackal", "robot.mobile:=external",
-            "viz:=false", "optim:=no_camera", "sim:=gazebo", "sim.physics:=gazebo", "headless:=true",
+            "viz:=false", f"optim:={optim}", "sim:=gazebo", "sim.physics:=gazebo", "headless:=true",
             "env.n:=1", "lockstep:=true", "lockstep.paused:=true", "sim.dt.physics:=0.01",
             "sim.dt.ros:=0.01", "task.episode.auto_reset:=false", "task.episode.silence_timeout:=-1", f"run_seed:={seed:x}"]
     args.extend(["world:=g1_s10_random_traffic", "task.robots:=scenario", "task.obstacles:=scenario",
                  f"task.scenario.file:=n{count}_seed{seed}_sfm", "human:=arena" if count else "human:=dummy"])
     return args
+
+
+def resident_processes(processes):
+    for process in processes:
+        try:
+            yield process, process.memory_info().rss
+        except psutil.NoSuchProcess:
+            continue
+
+
+def report_memory(processes):
+    """PSS apportions shared pages. Keep RSS as the independent hard guard."""
+    rows = []
+    for process, rss in resident_processes(processes):
+        try:
+            info = process.memory_full_info()
+            rows.append(dict(pid=process.pid, name=process.name(), rss=rss, pss=info.pss, uss=info.uss))
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    print(json.dumps(dict(event="arena_ready_memory", processes=rows)), file=sys.stderr, flush=True)
 
 
 class OwnedWorld:
@@ -44,7 +66,9 @@ class OwnedWorld:
             while not self.closed.is_set():
                 self.guard()
                 children = parent.children(recursive=True)
-                rss = sum(p.memory_info().rss for p in [parent, *children, psutil.Process()])
+                processes = [parent, *children, psutil.Process()]
+                # A short-lived launcher may exit between enumeration and sampling.
+                rss = sum(value for _, value in resident_processes(processes))
                 self.peak_rss = max(rss, self.peak_rss)
                 check(psutil.virtual_memory().available >= guards["ram_floor"])
                 check(0 < rss <= self.authority.document["environment"]["startup_rss_limit"])
@@ -82,6 +106,10 @@ class OwnedWorld:
             path = root/key
             path.touch(exist_ok=False)
             env["CARDX_G2_"+key] = str(path)
+        if self.authority.document["manifest"].get("arena_markers") is False:
+            check(self.authority.phase == "train50")
+            env["AMENT_PREFIX_PATH"] = private_runtime(
+                root/"runtime", self.authority.document["environment"]["markerless_runtime"])
         os.environ.update(env)
         self.listener = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         try:
@@ -90,7 +118,8 @@ class OwnedWorld:
             self.listener.settimeout(75)
             self.authority.guard()
             with (root/"launch.log").open("xb") as log:
-                self.process = subprocess.Popen(command(count, seed), cwd=WORK, stdin=subprocess.DEVNULL,
+                optim = self.authority.document["manifest"].get("arena_optim", "no_camera")
+                self.process = subprocess.Popen(command(count, seed, optim=optim), cwd=WORK, stdin=subprocess.DEVNULL,
                                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             self.pgid = self.process.pid
             threading.Thread(target=self.monitor, daemon=True).start()
@@ -167,6 +196,9 @@ def serve_owned(authority, node, scene, seed, contract, source, sink):
             if world.closed.wait(.1):
                 raise ConnectionError("Native server closed during startup")
         endpoint = Endpoint(world, node, Server(), scene, authority.seeds, contract)
+        if authority.phase == "train50":
+            parent = psutil.Process(world.process.pid)
+            report_memory([psutil.Process(), parent, *parent.children(recursive=True)])
         sink.write(b"G2_READY\n")
         sink.flush()
         endpoint.driver.serve(source, sink)

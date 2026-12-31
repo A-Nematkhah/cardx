@@ -76,7 +76,7 @@ def request(probe):
                 hashes={k: canonical_digest(v) for k, v in body.items()})
 
 
-def capacity(probe, setup=None, live=None):
+def capacity(probe, setup=None, live=None, *, ram_floor=RAM_FLOOR):
     free = shutil.disk_usage(ROOT.anchor).free
     rss = process_tree_rss_bytes()
     available = memory_bytes()[0]
@@ -91,19 +91,22 @@ def capacity(probe, setup=None, live=None):
         pending = reference
     else:
         available = min(available, live["last"])
-        pending = remaining_bytes(reference, max(0, live["baseline"]-available))
-        if live["minimum"] < RAM_FLOOR:
+        # Pair baseline and resident delta from the same simulator window.
+        # A later drop in host availability may be from an unrelated process.
+        pending = remaining_bytes(reference, max(0, live["baseline"]-live["last"]))
+        if live["minimum"] < ram_floor:
             raise BudgetExceeded("Host RAM floor breached during Gazebo startup")
     extra = pending + worker
     projection = dict(projected_additional_ram_bytes=extra,
                       projected_disk_bytes=20000 * (10*16384 + 1963) + (256 << 20))
     margins = resource_margins(projection, available=available, rss=rss, free=free)
+    margins["available_ram"] = available-ram_floor-extra
     # Process RSS remains a separate ceiling, even where pages are shared.
     margins["process_rss"] = RSS_LIMIT-rss-reference-worker
     return dict(host_available=available, windows_rss=rss, disk_free=free, wsl=probe["memory"],
                 setup_window=setup, simulator_window=live, pending_simulator_bytes=pending,
-                worker_reserve_bytes=worker, ram_floor_bytes=RAM_FLOOR,
-                host_required_bytes=RAM_FLOOR+extra, forecast_source="G1_RSS_UNPAIRED" if live is None else "LIVE_HOST_DELTA",
+                worker_reserve_bytes=worker, ram_floor_bytes=ram_floor,
+                host_required_bytes=ram_floor+extra, forecast_source="G1_RSS_UNPAIRED" if live is None else "LIVE_HOST_DELTA",
                 reference_tree_rss=probe["archived_max_tree_rss"], projection=projection, margins=margins)
 
 
@@ -120,7 +123,7 @@ def blockers(probe, resources, *, active=False):
     return errors
 
 
-def settled_capacity(probe, setup=None):
+def settled_capacity(probe, setup=None, *, ram_floor=RAM_FLOOR):
     """Allow transient probe pages to settle, then use the minimum of a fixed window."""
     # An idle WSL VM can exit during sampling and give back the RAM under test.
     with subprocess.Popen(["wsl.exe", "-d", "Ubuntu-24.04", "--", "cat"],
@@ -129,7 +132,7 @@ def settled_capacity(probe, setup=None):
         with HostWindow() as stable:
             sleep(5)
         sample = stable.report()
-        result = capacity(probe, setup=setup)
+        result = capacity(probe, setup=setup, ram_floor=ram_floor)
         if keeper.poll() is not None:
             raise BudgetExceeded("WSL exited during capacity measurement")
     result["settled_window"] = sample

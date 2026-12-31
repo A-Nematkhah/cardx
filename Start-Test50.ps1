@@ -1,7 +1,7 @@
 param([switch]$Run)
 $ErrorActionPreference = 'Stop'
-$expected = 'e77b7b5e9b048909bf3c0a68a15ffbd7917a09c5e804e5f79efd50d34569faf9'
-$request = Join-Path $env:USERPROFILE 'Documents\ChatGPT\CARDX\Test50-request-02.json'
+$expected = 'd4c77a51924b7ff270440a7ac89f4707360afa5a2e9cc42ffe10ff2920810bd0'
+$request = Join-Path $env:USERPROFILE 'Documents\ChatGPT\CARDX\Test50-request-ram.json'
 $python = 'D:\Thesis\Implementation\cardx\.t\final-env\Scripts\python.exe'
 $pin = Join-Path $PSScriptRoot 'research\architecture_a\TEST50_02_APPROVED_SHA256.txt'
 $oldScope = $env:CARDX_EXECUTION_SCOPE

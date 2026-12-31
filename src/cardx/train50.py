@@ -26,6 +26,7 @@ SCENE = "independent/15/10000"
 STEPS, RESETS, WARMUP = 50000, 5000, 100
 UPDATES = STEPS-WARMUP
 REWARD = "jackal_progress_clearance_v1"
+RAM_FLOOR = 3 << 30
 
 
 def navigation_reward(pre, action, post, events):
@@ -50,6 +51,9 @@ def request(probe):
     limits = dict(train_probe=STEPS, reconstruction=RESETS, development=0)
     manifest = {k: base[k] for k in ("guards", "target", "physics", "mannequin", "instances", "backend",
                                     "requests", "cost", "seconds", "production", "held_out")}
+    manifest["guards"] = dict(base["guards"], ram_floor=RAM_FLOOR)
+    manifest["arena_optim"] = "no_camera,no_lidar"
+    manifest["arena_markers"] = False
     manifest.update(kind=KIND, root=str(ROOT), seed=SEED, reward=REWARD, replay_capacity=1500,
                     checkpoint_interval=5000, warmup=WARMUP, updates=UPDATES, ceiling=STEPS+RESETS,
                     scene_bindings={"train50/15/10000": base["scene_bindings"][SCENE]},
@@ -64,7 +68,7 @@ def preflight():
     with g.HostWindow() as setup:
         probe = g.environment()
         doc = request(probe)
-    resources = g.settled_capacity(probe, setup.report())
+    resources = g.settled_capacity(probe, setup.report(), ram_floor=RAM_FLOOR)
     # Reserve the larger disk envelope even though the replay ring stays at 1500.
     disk = (STEPS+RESETS)*(10*16384+1963)+(512 << 20)
     resources["projection"]["projected_disk_bytes"] = disk
@@ -170,7 +174,7 @@ def execute(probe, doc, grant):
         # instead of traversing up to 110,000 immutable files on every poll.
         disk = (STEPS+RESETS)*8192 + sum(p.stat().st_size for d in (ROOT, folder)
                                         for p in d.iterdir() if p.is_file())
-        if (monotonic() >= deadline or not available or available < g.RAM_FLOOR or not rss
+        if (monotonic() >= deadline or not available or available < RAM_FLOOR or not rss
                 or rss+probe["archived_max_tree_rss"] >= g.RSS_LIMIT or disk >= g.DISK_LIMIT
                 or g.shutil.disk_usage(ROOT).free < g.DISK_FLOOR or APPROVAL.read_text().strip() != pin
                 or ROOT.resolve() != ROOT or g.load_json_strict(claim(pin)) != grant

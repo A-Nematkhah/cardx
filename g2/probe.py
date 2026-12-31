@@ -10,7 +10,7 @@ from overlay import ROOT, WORK, OVERLAY, digest
 
 G1 = WORK / "cardx_environment"
 ARENA = WORK / "src/Arena"
-from startup import verify, GATE, PREFIX
+from startup import verify, GATE, PREFIX, markerless_launch
 from deployment import BUILD, BASE, MODEL, PED
 NATIVE = BUILD / "libcardx_witness.so"
 
@@ -63,6 +63,7 @@ def inspect():
            for f in archive.glob("process-sample-*.json")]
     mem = {line.split(":")[0]: int(line.split()[1])*1024 for line in Path("/proc/meminfo").read_text().splitlines()
            if line.startswith(("MemAvailable:", "MemTotal:"))}
+    identity["markerless_runtime"] = markerless_launch()[1]
     identity["startup_rss_limit"] = max(rss)*1024
     gpu = output("glxinfo", "-B")
     return dict(identity=identity, memory=mem, archived_max_tree_rss=max(rss)*1024,

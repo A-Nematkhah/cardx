@@ -1,4 +1,5 @@
 """Private paused launch and native per-tick authorization for G2."""
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -12,6 +13,35 @@ SOURCE = WORK/"cardx_environment/install/arena_bringup"
 PREFIX = ROOT/"paused-bringup"
 LAUNCH = Path("share/arena_bringup/launch/simulator/sim/gazebo/gazebo.launch.py")
 GATE = BUILD/"libcardx_tick_gate.so"
+RUNTIME_SOURCE = WORK/"cardx_environment/install/arena_runtime"
+ENV_LAUNCH = Path("share/arena_runtime/launch/env.launch.py")
+
+
+def markerless_launch():
+    source = (RUNTIME_SOURCE/ENV_LAUNCH).read_bytes()
+    marker = b"human_launch, pedestrian_marker_node, arena_env_node"
+    if source.count(marker) != 1:
+        raise RuntimeError("Unknown Arena marker launch")
+    rendered = source.replace(marker, b"human_launch, arena_env_node")
+    compile(rendered, str(ENV_LAUNCH), "exec")
+    return rendered, dict(source=hashlib.sha256(source).hexdigest(),
+                          launch=hashlib.sha256(rendered).hexdigest())
+
+
+def private_runtime(root, expected):
+    rendered, identity = markerless_launch()
+    if identity != expected:
+        raise PermissionError("Arena marker launch changed")
+    dirs = (Path("."), *reversed(ENV_LAUNCH.parents[:-1]))
+    for relative in dirs:
+        dest = root/relative
+        dest.mkdir()
+        for entry in (RUNTIME_SOURCE/relative).iterdir():
+            child = relative/entry.name
+            if child != ENV_LAUNCH and child not in dirs:
+                (root/child).symlink_to(entry, target_is_directory=entry.is_dir())
+    (root/ENV_LAUNCH).write_bytes(rendered)
+    return str(root)+os.pathsep+os.environ["AMENT_PREFIX_PATH"]
 
 
 def render():
