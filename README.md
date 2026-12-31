@@ -6,9 +6,9 @@ A single manifest-driven pipeline for reward experiments in CrowdNav. The shared
 | --- | --- | --- |
 | Native SAC and handwritten reward | `baseline_design` with `--pipeline` | Offline by default. Physical execution requires separate authorization. |
 | Independent (Im) and shared (Pm) replay | `population_pipeline.population_config(literature_fixture.proposals(1, floor_m=0.), with_development=True)` | Offline or authorized physical pair with a common prefix |
-| Multi-generation search | `search_pipeline.search_config()` | Offline or authorized physical Thin3 with fixed, random or recorded proposals |
+| Multi-generation search | `search_pipeline.search_config()` | Offline or authorized physical Thin3 with fixed, random, recorded, manual or separately authorized HTTP proposals |
 
-Offline runs use synthetic observations and costs. They test orchestration and recovery. They provide no evidence of navigation performance. This checkout contains no provider client, pilot launcher, approvals or experiment data.
+Offline runs use synthetic observations and costs. They test orchestration and recovery. They provide no evidence of navigation performance. This checkout contains a disabled-by-default HTTP client. It contains no approvals, credentials or experiment data.
 
 ## Windows setup
 
@@ -93,6 +93,8 @@ $env:CARDX_EXECUTION_SCOPE = "offline"
 The fixed source is a deterministic local mock. It receives the current generation prompt after the prior selection settles and returns the predeclared triplet for that generation. Scores do not change fixed rewards. Random and recorded batches remain predetermined. Each proposal stores the batch, digest, prompt and parent selection digest. Resume reuses settled responses. Each generation starts fresh SAC learners from the same prefix and restores only its promoted learners within the generation. Reward feedback does not transfer network weights or replay between generations.
 
 The CLI integration test uses synthetic training observations, counter-only updates, a fake development environment and local proposals. It exercises the real evaluator, SB3 checkpoint format, selection, ledger and resume with shortened clocks. Test-only substitutes replace physical approval and resource guards. These checks do not qualify live costs, simulator parity, a hosted provider or navigation quality. For the full allocation, 1,100,000 updates and 48,000 evaluation steps including verification exceed the 850,000 and 44,000 per-generation limits. The offline fixture remains available.
+
+See [offline review and experimental design](OFFLINE_REVIEW.md) and [recovery design](RECOVERY_DESIGN.md).
 
 ## Source and redistribution
 
