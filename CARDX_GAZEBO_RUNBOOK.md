@@ -1,5 +1,7 @@
 # Local operator runbook
 
+Current status and commands are in [G2 engineering review](G2_ENGINEERING_REVIEW.md). Physical dispatch is blocked. The original offline review below is preserved for comparison.
+
 PowerShell on the inspected host, using the existing read-only Python environment:
 
 ~~~powershell

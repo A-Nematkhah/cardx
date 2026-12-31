@@ -12,7 +12,7 @@ Offline runs use synthetic observations and costs. They test orchestration and r
 
 ## Arena / Gazebo engineering branch
 
-Read [the review](CARDX_GAZEBO_INTEGRATION_REPORT.md) and [operator runbook](CARDX_GAZEBO_RUNBOOK.md) first. Only scripted Jackal telemetry and the offline ROS serialization probe are available. No live training, policy evaluation or physical resume is enabled.
+Read [the review](CARDX_GAZEBO_INTEGRATION_REPORT.md) and [operator runbook](CARDX_GAZEBO_RUNBOOK.md) first. The [G2 follow-up](G2_ENGINEERING_REVIEW.md) adds an isolated native witness, ROS observer and read-only preflight. No live training, policy evaluation or physical resume is enabled.
 
 PowerShell on the inspected host, using the existing read-only Python environment:
 
@@ -25,6 +25,7 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
 & $py -B -m pytest -p no:cacheprovider -q tests
 & $py -B -m cardx.cli gazebo smoke
 & $py -B -m cardx.cli gazebo ros-probe
+& $py -B -m cardx.cli gazebo preflight
 & $py -B -m cardx.cli gazebo request
 $run = Join-Path $env:TEMP ("cxg-" + [guid]::NewGuid().ToString('N').Substring(0,8))
 $config = "$run.json"

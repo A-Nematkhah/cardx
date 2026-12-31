@@ -1,5 +1,7 @@
 # Acceptance record
 
+Current status and commands are in [G2 engineering review](G2_ENGINEERING_REVIEW.md). Physical dispatch is blocked. The original offline review below is preserved for comparison.
+
 | Check | Observed result |
 |---|---|
 | CARD-X before changes | 34 passed in 45.64 s, offline on d63d1f3 |

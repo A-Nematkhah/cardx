@@ -1,5 +1,7 @@
 # CARD-X × Arena engineering review
 
+Current status and commands are in [G2 engineering review](G2_ENGINEERING_REVIEW.md). Physical dispatch is blocked. The original offline review below is preserved for comparison.
+
 **NO_GO_CARDX_GAZEBO_INTEGRATION**. The offline path runs. Physical execution remains closed. See [acceptance](GAZEBO_ACCEPTANCE_TEST_REPORT.md), [architecture](CARDX_BACKEND_DEPENDENCY_MAP.md), [contract](GAZEBO_ENVIRONMENT_CONTRACT.md), [timing](GAZEBO_PERFORMANCE_BENCHMARK.md), [recovery](GAZEBO_RECOVERY_CONTRACT.md), [runbook](CARDX_GAZEBO_RUNBOOK.md) and [open work](REMAINING_ISSUES.md).
 
 ## Freeze
