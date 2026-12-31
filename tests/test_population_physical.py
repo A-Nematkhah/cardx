@@ -39,7 +39,7 @@ def test_exact_physical_plans_and_denial(tmp_path):
             physical.execution_plan(dict(config, updates=config["updates"] + 1))
     assert not (tmp_path / "run").exists()
     with pytest.raises(ValueError, match="Over budget"):
-        worker.physical_config(search.search_config())
+        worker.physical_config(search.search_config(schedule="full"))
     m = generations()
     assert m["limits"] == dict(train_probe=1360000, development=72000, reconstruction=1800)
     assert m["updates"] == 2550000

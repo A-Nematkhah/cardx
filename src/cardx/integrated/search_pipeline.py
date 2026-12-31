@@ -15,13 +15,12 @@ PREFIX_ROWS = 256
 
 
 def search_config(
-    *, block=5, method="Im", source="fixed", seed=0, batches=None, schedule="full", generations=3
+    *, block=5, method="Pm", source="fixed", seed=0, batches=None, schedule="thin3", generations=3
 ):
     manifest = dict(
         version=VERSION, mode="offline", block=block, method=method, source=source, seed=seed, batches=batches
     )
-    if schedule != "full" or generations != 3:
-        manifest.update(schedule=schedule, generations=generations)
+    manifest.update(schedule=schedule, generations=generations)
     cfg, proposals_ = inputs(manifest)
     counts = [count for _, count in cfg["stages"]]
     slots = len(proposals_) * sum(counts)
@@ -36,7 +35,7 @@ def search_config(
 def inputs(manifest):
     method, source, seed = (manifest[k] for k in ("method", "source", "seed"))
     batches = manifest.get("batches")
-    schedule, count = manifest.get("schedule", "full"), manifest.get("generations", 3)
+    schedule, count = manifest.get("schedule", "thin3"), manifest.get("generations", 3)
     if (
         method not in ("Im", "Pm")
         or source not in ("fixed", "random", "recorded")
